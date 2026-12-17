@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8.2 Finding interaction partners, and docking</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/draw.js" defer></script>
+<script src="assets/quiz.js" defer></script>
+<style>
+  svg.fig { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  svg.fig text { font-family: inherit; font-size: 13px; fill: var(--ink, #222); }
+  svg.fig .muted { fill: #666; font-size: 12px; }
+  svg.fig .b { font-weight: 700; }
+  .steps li { margin-bottom: 10px; }
+  .steps li strong:first-child { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+
+<nav class="nav"><a href="8.01_evolution_and_interacting_regions.html">← 8.1 Evolution and interfaces</a><a href="index.html">Chapter 8 index</a><a href="8.03_ppi_networks.html">8.3 PPI networks →</a></nav>
+
+<h1>8.2 Finding interaction partners, and docking</h1>
+<p class="lede">In one sentence: partners are found in the lab (yeast two-hybrid, mass spectrometry) and on the computer (from genomes and alignments), and docking predicts how two molecules fit together by searching many positions and scoring each one.</p>
+
+<p><strong>Why it matters.</strong> Page 8.1 asked <em>where</em> a protein touches its partner. This page asks <em>who</em> the partner is (syllabus 8.4)
+and how to predict the shape of the complex, which is central to designing drugs (syllabus 8.5). The ClusPro docking server is used in the
+course workshop.</p>
+
+<!-- ============================================================ -->
+<h2>1. The experimental approach: yeast two-hybrid (8.4)</h2>
+<p>Experimental ways to find interaction partners made great progress in the <strong>late 1980s</strong>, with strategies based on the
+<strong>yeast two-hybrid</strong> system (<strong>Y2H</strong>): a classical method to detect <strong>binary</strong> interactions (between exactly two proteins).</p>
+
+<p><strong>Begin state: what you need to know first.</strong> A <strong>transcription factor</strong> is a protein that switches a gene on. In Y2H it
+consists of two parts that normally sit together:</p>
+<ul>
+  <li>a <strong>DNA-binding domain</strong>: the part that sticks to the DNA just in front of the gene;</li>
+  <li>a <strong>transcriptional activation domain</strong>: the part that actually turns the gene on.</li>
+</ul>
+<p>Only when both parts are close together is the gene switched on. <strong>Goal:</strong> test whether protein X and protein Y bind each other.</p>
+
+<ol class="steps">
+  <li><strong>Make the bait.</strong> Protein X (the <strong>"bait"</strong>, Dutch: aas) is <strong>fused</strong> (genetically glued) to the <strong>DNA-binding domain</strong>.</li>
+  <li><strong>Make the prey.</strong> Protein Y (the <strong>"prey"</strong>, Dutch: prooi) is fused to the <strong>transcriptional activation domain</strong>.</li>
+  <li><strong>Put both in a yeast cell.</strong> The bait sits on the DNA in front of a <strong>reporter gene</strong> (a gene whose product is easy to see or measure).</li>
+  <li><strong>If X and Y interact</strong>, the prey is held next to the bait. The two halves together <strong>reconstitute</strong> (rebuild) a functional transcription factor.</li>
+  <li><strong>Result.</strong> The reporter gene is <strong>activated</strong>: that is the signal that the two proteins interact. No interaction → the activation domain floats away → no reporter signal.</li>
+</ol>
+
+<svg class="fig" viewBox="0 0 720 210" role="img" aria-label="Yeast two-hybrid: bait on DNA-binding domain, prey on activation domain, reporter gene switched on when they interact">
+  <line x1="20" y1="170" x2="700" y2="170" stroke="#555" stroke-width="6"/>
+  <text x="20" y="195" class="muted">DNA</text>
+  <rect x="470" y="158" width="200" height="24" rx="4" fill="#a8d4a8" stroke="#555"/>
+  <text x="570" y="175" text-anchor="middle" class="b">reporter gene</text>
+  <!-- left: no interaction -->
+  <rect x="60" y="130" width="80" height="34" rx="8" fill="#c9daf8" stroke="#555"/><text x="100" y="152" text-anchor="middle">DBD</text>
+  <circle cx="100" cy="100" r="26" fill="#f6c6c6" stroke="#555"/><text x="100" y="105" text-anchor="middle" class="b">X bait</text>
+  <rect x="190" y="40" width="80" height="34" rx="8" fill="#fde7b0" stroke="#555"/><text x="230" y="62" text-anchor="middle">AD</text>
+  <rect x="200" y="74" width="60" height="30" rx="15" fill="#e3d0f5" stroke="#555"/><text x="230" y="94" text-anchor="middle" class="b">Z prey</text>
+  <text x="160" y="22" text-anchor="middle" class="muted">no interaction → gene off</text>
+  <!-- right: interaction -->
+  <rect x="330" y="130" width="80" height="34" rx="8" fill="#c9daf8" stroke="#555"/><text x="370" y="152" text-anchor="middle">DBD</text>
+  <circle cx="370" cy="100" r="26" fill="#f6c6c6" stroke="#555"/><text x="370" y="105" text-anchor="middle" class="b">X bait</text>
+  <path d="M396 92 q10 -6 18 0 v20 q-8 6 -18 0 z" fill="#d7ecd2" stroke="#555"/>
+  <rect x="414" y="80" width="60" height="30" rx="15" fill="#d7ecd2" stroke="#555"/><text x="444" y="100" text-anchor="middle" class="b">Y prey</text>
+  <rect x="420" y="48" width="80" height="32" rx="8" fill="#fde7b0" stroke="#555"/><text x="460" y="69" text-anchor="middle">AD</text>
+  <path d="M505 70 Q560 90 560 150" fill="none" stroke="#2a8a2a" stroke-width="2.5"/><polygon points="553,145 560,158 567,145" fill="#2a8a2a"/>
+  <text x="560" y="40" text-anchor="middle" class="muted">X binds Y → AD next to DBD → gene ON</text>
+</svg>
+<p class="small">DBD = DNA-binding domain, AD = activation domain. Own drawing of the principle described in syllabus 8.4.</p>
+
+<h3>Mass spectrometry and the interactome</h3>
+<p>Other proteome techniques (the <strong>proteome</strong> = all proteins of a cell or organism) such as <strong>mass spectrometry</strong> (a machine that identifies proteins by weighing their pieces very precisely)
+are also used to determine the <strong>complete interactome</strong> (the full set of interactions of a protein or a cell). Syllabus Figure 8.4 shows
+<strong>co-immunoprecipitation</strong> followed by <strong>shotgun mass spectrometry</strong>: pull a protein with its partners out of the cell, then
+identify everything that came along.</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p><strong>Yeast two-hybrid</strong> (Y2H, eind jaren 1980) toont binaire interacties. Een transcriptiefactor heeft een DNA-bindend domein en een
+activatiedomein. Het <strong>aas</strong> (bait) wordt gefuseerd aan het DNA-bindend domein, de <strong>prooi</strong> (prey) aan het activatiedomein.
+Binden aas en prooi, dan vormen ze samen weer een werkende transcriptiefactor en wordt een <strong>reportergen</strong> aangezet: dat is het bewijs van
+interactie. Ook <strong>massaspectrometrie</strong> (na co-immunoprecipitatie) wordt gebruikt om het volledige <strong>interactoom</strong> te bepalen.</p></div>
+
+<!-- ============================================================ -->
+<h2>2. Computational methods to find partners (8.4)</h2>
+<p>In parallel with the lab methods, several bioinformatics techniques were developed, based on <strong>genomic</strong> and on <strong>sequence</strong>
+information (syllabus Figure 8.5). Results of some of these methods are present in the <strong>STRING</strong> database.</p>
+
+<h3>Based on genomes (whole sets of genes of many species)</h3>
+<table>
+  <tr><th>Method</th><th>The idea</th></tr>
+  <tr><td><strong>conservation of gene neighbouring</strong></td><td>Two genes that stay <strong>next to each other</strong> in the genomes of many species probably work together (Figure 8.5-2).</td></tr>
+  <tr><td><strong>gene fusion</strong></td><td>In some organisms the two interacting proteins are encoded by <strong>two separate genes</strong>, while in other organisms they are encoded by <strong>one single fused gene</strong> (Figure 8.5-3).</td></tr>
+  <tr><td><strong>phylogenetic profiling</strong></td><td>Look for pairs of genes with a <strong>similar species distribution</strong>: present or absent in the <strong>same</strong> species (Figure 8.5-4). Write each gene as a row of 1 (present) and 0 (absent) per species; two genes with the same row of 1s and 0s probably belong together.</td></tr>
+</table>
+
+<svg class="fig" viewBox="0 0 640 160" role="img" aria-label="Phylogenetic profiles: two genes with the same presence pattern">
+  <text x="20" y="30" class="b">species →</text>
+  <g font-weight="700">
+    <text x="160" y="30">1</text><text x="200" y="30">2</text><text x="240" y="30">3</text><text x="280" y="30">4</text><text x="320" y="30">5</text><text x="360" y="30">6</text>
+  </g>
+  <text x="20" y="70">gene A</text><text x="20" y="105">gene B</text><text x="20" y="140">gene C</text>
+  <g font-family="Consolas, monospace" font-size="16">
+    <text x="160" y="70">1</text><text x="200" y="70">0</text><text x="240" y="70">1</text><text x="280" y="70">1</text><text x="320" y="70">0</text><text x="360" y="70">1</text>
+    <text x="160" y="105">1</text><text x="200" y="105">0</text><text x="240" y="105">1</text><text x="280" y="105">1</text><text x="320" y="105">0</text><text x="360" y="105">1</text>
+    <text x="160" y="140">0</text><text x="200" y="140">1</text><text x="240" y="140">1</text><text x="280" y="140">0</text><text x="320" y="140">1</text><text x="360" y="140">0</text>
+  </g>
+  <rect x="150" y="50" width="225" height="65" rx="6" fill="none" stroke="#2a8a2a" stroke-width="2"/>
+  <text x="400" y="80" fill="#2a8a2a" class="b">same profile →</text>
+  <text x="400" y="100" fill="#2a8a2a" class="b">A and B probably interact</text>
+  <text x="400" y="140" class="muted">C has another pattern</text>
+</svg>
+
+<h3>Based on sequences</h3>
+<ul>
+  <li>Multiple sequence alignments (MSA, page 8.1) are used by the next two methods (Figure 8.5-5).</li>
+  <li><strong>Similar phylogenetic trees</strong>: interacting proteins tend to have similar family trees, because they evolved together (Figure 8.5-6).</li>
+  <li><strong>Correlated mutations between two MSAs</strong>: if many positions in protein A change together with positions in protein B, that is an indicator of interaction (Figure 8.5-7).</li>
+</ul>
+
+<div class="callout warn"><span class="tag">Genome-based or sequence-based?</span>
+<p><strong>Genomic</strong>: gene neighbouring, gene fusion, phylogenetic profiling (they look at <em>where</em> and <em>whether</em> genes occur).
+<strong>Sequence</strong>: similar phylogenetic trees and correlated mutations (they look <em>inside</em> the aligned sequences).</p></div>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Computationele methoden om partners te vinden. Op basis van <strong>genomen</strong>: <strong>behoud van genburen</strong> (genen blijven naast elkaar),
+<strong>genfusie</strong> (twee genen in de ene soort, één gefuseerd gen in een andere), <strong>fylogenetische profielen</strong> (aanwezig/afwezig in
+dezelfde soorten). Op basis van <strong>sequenties</strong> (via MSA's): <strong>gelijkaardige stambomen</strong> en <strong>gecorreleerde mutaties</strong>
+tussen twee MSA's. Sommige resultaten staan in <strong>STRING</strong>.</p></div>
+
+<!-- ============================================================ -->
+<h2>3. Docking: the idea (8.5)</h2>
+<p><strong>Context.</strong> <strong>Drug discovery</strong> (finding new medicines) combines chemistry, pharmacology, biochemistry, molecular biology and
+biophysics. Computer tools are used more and more, from finding and checking a <strong>target</strong> to designing new molecules. In
+<strong>structure-based drug design</strong>, the known or predicted shape of a binding site is used to optimise the ligand so it fits the receptor best.</p>
+
+<table>
+  <tr><th>Word</th><th>Meaning in the syllabus</th></tr>
+  <tr><td><strong>lock-and-key</strong></td><td>idea of <strong>Emil Fischer</strong> (1894; the syllabus spells it "Fisher") for enzymes: the substrate (the molecule the enzyme works on) must fit <strong>exactly</strong> into the binding site, like a key in a lock</td></tr>
+  <tr><td><strong>ligand</strong></td><td>from Latin <em>ligare</em>, "to bind": the molecule (any size) that binds another molecule through <strong>non-covalent</strong> interactions (hydrogen bonds, van der Waals contacts, ionic attraction), not through covalent atom bonds</td></tr>
+  <tr><td><strong>target</strong> or <strong>receptor</strong></td><td>the second molecule, typically the <strong>bigger</strong> one</td></tr>
+  <tr><td><strong>complex</strong></td><td>the result; it can contain several copies of ligand and/or receptor</td></tr>
+</table>
+
+<p>What drives a specific interaction? <strong>Complementarity</strong> (Dutch: complementariteit, "fitting each other") in both <strong>shape</strong>
+and <strong>electrostatics</strong> (the + and − charges on the surfaces) between the binding site and the ligand. <strong>Docking</strong> is a tool to
+explore this steric (shape) and electrostatic complementarity and to <strong>predict the interaction</strong> (Figure 8.6).</p>
+
+<div class="callout key"><span class="tag">Docking = two components</span>
+<ol>
+  <li>a <strong>search strategy</strong>: try many positions and orientations of the ligand on the receptor;</li>
+  <li>a <strong>scoring function</strong>: give each try a score for how good the fit is, and rank them.</li>
+</ol></div>
+
+<h3>Rigid or flexible</h3>
+<table>
+  <tr><th></th><th>Rigid-body docking</th><th>Flexible docking</th></tr>
+  <tr><td>flexibility</td><td>neither ligand nor receptor can change shape</td><td>several conformations (shapes) of the ligand, the receptor, or both are allowed</td></tr>
+  <tr><td>speed</td><td><strong>fastest</strong></td><td>more computing cost</td></tr>
+  <tr><td>quality</td><td>limited specificity and accuracy</td><td>more realistic</td></tr>
+  <tr><td>typical use</td><td>first screening, e.g. of a database of small molecules</td><td>closer study of good candidates</td></tr>
+</table>
+<p class="small">"More realistic" and "closer study of good candidates" for flexible docking are general background; the syllabus only says flexible docking allows several conformations at greater computational expense.</p>
+
+<h3>Four types of search algorithms</h3>
+<ol>
+  <li>shape matching</li>
+  <li>systematic search algorithms</li>
+  <li>conformational ensemble methods</li>
+  <li>fragment-based methods</li>
+</ol>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Docking voorspelt hoe twee moleculen samenpassen, belangrijk voor geneesmiddelontwerp. <strong>Sleutel-slot</strong> (Emil Fischer, 1894): het substraat
+moet precies passen. Een <strong>ligand</strong> (Latijn <em>ligare</em> = binden) bindt niet-covalent aan een groter <strong>target/receptor</strong>.
+Drijvende kracht: complementariteit in <strong>vorm</strong> en <strong>elektrostatica</strong>. Docking = <strong>zoekstrategie</strong> +
+<strong>scorefunctie</strong>. <strong>Rigide</strong> docking (geen flexibiliteit, snelst, voor screening) tegenover <strong>flexibele</strong> docking
+(meerdere vormen, duurder). Vier zoekalgoritmen: vormherkenning, systematisch zoeken, conformationele ensembles, fragmentgebaseerd.</p></div>
+
+<!-- ============================================================ -->
+<h2>4. Docking programs and servers</h2>
+<p>Most common <strong>protein-ligand docking programs</strong>, ranked by number of citations (Sousa et al., 2013):</p>
+<ol>
+  <li><strong>AutoDock</strong></li>
+  <li><strong>GOLD</strong></li>
+  <li><strong>DOCK</strong></li>
+  <li><strong>FlexX</strong></li>
+</ol>
+<table>
+  <tr><th>Program</th><th>What the syllabus says</th></tr>
+  <tr><td><strong>AutoDock</strong></td><td>two programs: <strong>AutoGrid</strong> pre-calculates grids (a 3D raster of values that describes the target), <strong>AutoDock</strong> docks the ligand onto that set of grids. <strong>AutoDock 4</strong> is <strong>open-source</strong> (free code).</td></tr>
+  <tr><td><strong>AutoDock Vina</strong></td><td>latest distribution: no need to choose atom types or pre-calculate a grid; it calculates the grid internally</td></tr>
+  <tr><td><strong>GOLD</strong>, <strong>FlexX</strong></td><td><strong>commercial</strong> packages (you pay for them)</td></tr>
+</table>
+
+<p><strong>Docking servers</strong> work through a website: you upload the structures of the interacting proteins as <strong>separate .pdb files</strong>,
+and the server predicts possible interactions as a number of conformations (candidate complexes).</p>
+<ul>
+  <li><strong>ClusPro</strong>: widely used for automated protein docking; it has kept a high ranking in earlier <strong>CAPRI</strong> assessments (the blind
+  test of docking, page 9.1). It is used in the <strong>workshop on docking</strong>.</li>
+  <li><strong>PyDockWeb</strong></li>
+  <li><strong>ZDOCK</strong></li>
+</ul>
+<p>The latest <strong>AlphaFold version 3</strong> can also accurately predict interactions; see the chapter on structure prediction (page 9.4).</p>
+
+<div class="callout warn"><span class="tag">Programs versus servers</span>
+<p>Protein-<strong>ligand</strong> docking <strong>programs</strong> (you install them): AutoDock (+AutoGrid, Vina), GOLD, DOCK, FlexX. Protein-protein docking
+<strong>servers</strong> (on the web): ClusPro, PyDockWeb, ZDOCK. Open-source: AutoDock 4. Commercial: GOLD, FlexX.</p></div>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Meest geciteerde docking<strong>programma's</strong>: <strong>AutoDock, GOLD, DOCK, FlexX</strong>. AutoDock = AutoGrid (rekent roosters vooraf) +
+AutoDock (dockt het ligand); AutoDock 4 is open source, GOLD en FlexX zijn commercieel; <strong>AutoDock Vina</strong> berekent het rooster zelf.
+Docking<strong>servers</strong> (upload aparte .pdb-bestanden): <strong>ClusPro</strong> (scoort goed in CAPRI, gebruikt in de workshop),
+<strong>PyDockWeb</strong>, <strong>ZDOCK</strong>. Ook <strong>AlphaFold 3</strong> voorspelt interacties.</p></div>
+
+<!-- ============================================================ -->
+<h2>5. Vocabulary</h2>
+<table>
+  <tr><th>Term</th><th>Nederlands</th><th>Meaning</th></tr>
+  <tr><td>yeast two-hybrid (Y2H)</td><td>gist-twee-hybride</td><td>lab test for binary protein interactions with a reporter gene</td></tr>
+  <tr><td>binary interaction</td><td>binaire interactie</td><td>interaction between exactly two proteins</td></tr>
+  <tr><td>bait / prey</td><td>aas / prooi</td><td>protein fused to the DNA-binding domain / to the activation domain</td></tr>
+  <tr><td>transcription factor</td><td>transcriptiefactor</td><td>protein that switches a gene on</td></tr>
+  <tr><td>reporter gene</td><td>reportergen</td><td>gene whose activity is easy to see; signals the interaction</td></tr>
+  <tr><td>interactome</td><td>interactoom</td><td>complete set of interactions</td></tr>
+  <tr><td>mass spectrometry</td><td>massaspectrometrie</td><td>identifying proteins by the precise mass of their pieces</td></tr>
+  <tr><td>gene fusion</td><td>genfusie</td><td>two genes in one species, one fused gene in another</td></tr>
+  <tr><td>phylogenetic profiling</td><td>fylogenetische profilering</td><td>genes present/absent in the same species</td></tr>
+  <tr><td>lock-and-key</td><td>sleutel-slot</td><td>substrate fits exactly in the binding site (Fischer 1894)</td></tr>
+  <tr><td>ligand</td><td>ligand</td><td>molecule that binds another non-covalently</td></tr>
+  <tr><td>target / receptor</td><td>doelwit / receptor</td><td>the bigger molecule that the ligand binds</td></tr>
+  <tr><td>complementarity</td><td>complementariteit</td><td>fitting each other in shape and charge</td></tr>
+  <tr><td>search strategy / scoring function</td><td>zoekstrategie / scorefunctie</td><td>the two parts of docking</td></tr>
+  <tr><td>rigid-body / flexible docking</td><td>rigide / flexibele docking</td><td>without / with changes of shape</td></tr>
+  <tr><td>open-source / commercial</td><td>open source / commercieel</td><td>free code / paid software</td></tr>
+</table>
+
+<h2>6. What the exam expects</h2>
+<ul>
+  <li>The principle of Y2H: bait on the DNA-binding domain, prey on the activation domain, interaction reconstitutes the transcription factor, reporter gene on.</li>
+  <li>Sort the computational partner-finding methods: genomic (gene neighbouring, gene fusion, phylogenetic profiling) versus sequence-based (similar trees, correlated mutations).</li>
+  <li>Definitions of ligand, receptor/target, lock-and-key (Fischer 1894), and the two components of docking.</li>
+  <li>Rigid versus flexible docking: speed versus accuracy.</li>
+  <li>Names: AutoDock (AutoGrid, Vina, open-source), GOLD and FlexX (commercial), DOCK; servers ClusPro, PyDockWeb, ZDOCK.</li>
+</ul>
+
+<h2>7. Questions and answers</h2>
+<dl class="qa">
+  <dt>What does yeast two-hybrid detect?</dt>
+  <dd>Binary protein-protein interactions (between two proteins).</dd>
+  <dt>In Y2H, what is the bait and what is the prey fused to?</dt>
+  <dd>The bait is fused to a DNA-binding domain, the prey to a transcriptional activation domain.</dd>
+  <dt>How do you know in Y2H that bait and prey interact?</dt>
+  <dd>Their interaction reconstitutes a functional transcription factor, which activates a reporter gene.</dd>
+  <dt>Which other proteome technique is used to determine the complete interactome?</dt>
+  <dd>Mass spectrometry, for example after co-immunoprecipitation (shotgun mass spectrometry).</dd>
+  <dt>What is phylogenetic profiling?</dt>
+  <dd>Finding pairs of genes with the same species distribution (present or absent in the same species).</dd>
+  <dt>What is the gene fusion method?</dt>
+  <dd>Interacting proteins are encoded by two genes in some organisms but by one single fused gene in others.</dd>
+  <dt>Name two sequence-based methods to predict partners.</dt>
+  <dd>Similar phylogenetic trees of the two protein families, and correlated mutations between their two MSAs.</dd>
+  <dt>What is a ligand?</dt>
+  <dd>A molecule of any size that binds another molecule (the usually bigger target or receptor) through non-covalent interactions. From Latin ligare, to bind.</dd>
+  <dt>What are the two components of docking?</dt>
+  <dd>A search strategy and a scoring function.</dd>
+  <dt>Rigid-body or flexible docking: which is faster, and what is it used for?</dt>
+  <dd>Rigid-body docking is fastest and used for initial screening (e.g. a small-molecule database), but it is less specific and accurate.</dd>
+  <dt>What do AutoGrid and AutoDock each do?</dt>
+  <dd>AutoGrid pre-calculates grids describing the target; AutoDock docks the ligand onto those grids. AutoDock Vina calculates the grid internally.</dd>
+  <dt>Name three docking servers.</dt>
+  <dd>ClusPro, PyDockWeb and ZDOCK.</dd>
+</dl>
+
+<h2>8. To memorize</h2>
+<div class="callout memo"><span class="tag">Learn these by heart</span>
+<ul>
+  <li>Y2H (late 1980s): binary interactions; bait–DNA-binding domain, prey–activation domain; interaction → reporter gene on.</li>
+  <li>Mass spectrometry (e.g. after Co-IP) → complete interactome.</li>
+  <li>Genomic methods: gene neighbouring, gene fusion, phylogenetic profiling.</li>
+  <li>Sequence methods: similar phylogenetic trees, correlated mutations between two MSAs. Results partly in STRING.</li>
+  <li>Lock-and-key: Emil Fischer, 1894.</li>
+  <li>Ligand (ligare = bind) binds non-covalently to the bigger target/receptor.</li>
+  <li>Specific binding = complementarity of shape and electrostatics.</li>
+  <li>Docking = search strategy + scoring function.</li>
+  <li>Rigid-body: fastest, screening. Flexible: several conformations, more expensive.</li>
+  <li>Search algorithms: shape matching, systematic search, conformational ensembles, fragment-based.</li>
+  <li>Programs AutoDock (AutoGrid, Vina; open-source), GOLD, DOCK, FlexX. Servers ClusPro, PyDockWeb, ZDOCK.</li>
+</ul></div>
+
+<h2>9. Mini-quiz</h2>
+<p class="small">Written by Claude in the multiple-choice style of the exam; there is no official quiz for this course. Answer in your head, then click to check.</p>
+<div class="mq-tools"><button class="show" type="button">Show all answers</button><button class="hide" type="button">Hide all answers</button></div>
+<ol class="mq">
+  <li>In a yeast two-hybrid experiment, the "bait" protein is fused to:
+    <ul class="opts" data-l="a">
+      <li>a transcriptional activation domain</li>
+      <li>a DNA-binding domain</li>
+      <li>the reporter gene</li>
+      <li>a fluorescent tag</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Bait → DNA-binding domain; prey → activation domain.</p></div></details></li>
+  <li>What is the read-out that shows that bait and prey interact in Y2H?
+    <ul class="opts" data-l="a">
+      <li>the yeast cells die</li>
+      <li>a reporter gene is activated</li>
+      <li>the bait protein is degraded</li>
+      <li>the DNA is cut</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The interaction rebuilds a working transcription factor, which turns on the reporter gene.</p></div></details></li>
+  <li>Which method is based on genomic information, not on sequence alignments?
+    <ul class="opts" data-l="a">
+      <li>similar phylogenetic trees</li>
+      <li>correlated mutations between two MSAs</li>
+      <li>phylogenetic profiling</li>
+      <li>tree determinants</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> Phylogenetic profiling looks at presence/absence of genes across species. Options a and b use MSAs; d belongs to interface prediction (page 8.1).</p></div></details></li>
+  <li>In some organisms two interacting proteins are made from two genes, in others from one gene. Which method uses this?
+    <ul class="opts" data-l="a">
+      <li>gene fusion</li>
+      <li>conservation of gene neighbouring</li>
+      <li>yeast two-hybrid</li>
+      <li>docking</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> Gene fusion. Gene neighbouring is about genes staying next to each other, not merging into one.</p></div></details></li>
+  <li>Who introduced the lock-and-key concept, and when?
+    <ul class="opts" data-l="a">
+      <li>Fred Sanger, 1952</li>
+      <li>Emil Fischer, 1894</li>
+      <li>Linus Pauling, 1936</li>
+      <li>John Kendrew, 1958</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Emil Fischer, 1894, for enzymes and their substrates.</p></div></details></li>
+  <li>Which statement about a ligand is correct?
+    <ul class="opts" data-l="a">
+      <li>it always binds covalently to the receptor</li>
+      <li>it binds another molecule through non-covalent interactions and can be of any size</li>
+      <li>it is always bigger than the receptor</li>
+      <li>it can only be a small drug molecule</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Non-covalent (H-bonds, van der Waals, ionic), any size. The receptor/target is typically the bigger one.</p></div></details></li>
+  <li>Docking combines which two components?
+    <ul class="opts" data-l="a">
+      <li>a crystal and an X-ray beam</li>
+      <li>a search strategy and a scoring function</li>
+      <li>a bait and a prey</li>
+      <li>a template and a target sequence</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Search many poses, score each one.</p></div></details></li>
+  <li>Which type of docking is fastest and suited for a first screening of a small-molecule database?
+    <ul class="opts" data-l="a">
+      <li>flexible docking</li>
+      <li>rigid-body docking</li>
+      <li>fragment-based NMR</li>
+      <li>ab initio folding</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Rigid-body docking ignores flexibility: fast, but less specific and accurate.</p></div></details></li>
+  <li>Which of these is <strong>not</strong> one of the four types of docking search algorithms in the syllabus?
+    <ul class="opts" data-l="a">
+      <li>shape matching</li>
+      <li>systematic search</li>
+      <li>fragment-based methods</li>
+      <li>phylogenetic profiling</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> The four are shape matching, systematic search, conformational ensemble methods and fragment-based methods. Phylogenetic profiling finds partners from genomes.</p></div></details></li>
+  <li>What does AutoGrid do?
+    <ul class="opts" data-l="a">
+      <li>it pre-calculates the grids that describe the target protein</li>
+      <li>it predicts secondary structure</li>
+      <li>it is a commercial docking server</li>
+      <li>it aligns sequences</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> AutoDock then docks the ligand to those grids. AutoDock Vina no longer needs this step: it calculates the grid internally.</p></div></details></li>
+  <li>Which docking packages are commercial according to the syllabus?
+    <ul class="opts" data-l="a">
+      <li>AutoDock 4 and AutoDock Vina</li>
+      <li>GOLD and FlexX</li>
+      <li>ClusPro and ZDOCK</li>
+      <li>DOCK and AutoGrid</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> GOLD and FlexX. AutoDock 4 is open-source.</p></div></details></li>
+  <li>Which docking server has kept a high ranking in CAPRI assessments and is used in the workshop?
+    <ul class="opts" data-l="a">
+      <li>ClusPro</li>
+      <li>STRING</li>
+      <li>PSIPRED</li>
+      <li>SWISS-MODEL</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> ClusPro. STRING is an interaction database, PSIPRED predicts secondary structure, SWISS-MODEL builds homology models.</p></div></details></li>
+  <li>What do you upload to a protein docking server?
+    <ul class="opts" data-l="a">
+      <li>one FASTA file with both sequences joined</li>
+      <li>the structures of the interacting proteins as separate .pdb files</li>
+      <li>a multiple sequence alignment</li>
+      <li>the electron density map</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Separate .pdb files; the server returns a number of candidate conformations of the complex.</p></div></details></li>
+</ol>
+
+<nav class="nav" style="margin-top:40px"><a href="8.01_evolution_and_interacting_regions.html">← 8.1 Evolution and interfaces</a><a href="index.html">Chapter 8 index</a><a href="8.03_ppi_networks.html">8.3 PPI networks →</a></nav>
+</main>
+</body>
+</html>

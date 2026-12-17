@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheatsheet 2 – Protein structure</title>
+<link rel="stylesheet" href="cs.css">
+</head>
+<body>
+<main>
+<nav class="nav"><a href="../index.html">All chapters</a><a href="index.html">Cheatsheets</a><a href="../chapter_2/index.html">Chapter 2 pages</a><a href="index.html">← 1 Introduction (map)</a><a href="cs3_nucleic.html">3 DNA and RNA →</a></nav>
+<h1>2 · Fundamentals of protein structure</h1>
+<div class="anims"><b>Watch first: animations</b>
+<ul>
+  <li><a href="../animations/proteins.html#pp=1">▶ 1 · From chain to helix and sheet</a> <span class="note">peptide plates, φ/ψ, Ramachandran, α helix, β sheet · cards <a href="#c-phipsi">φ and ψ</a>, <a href="#c-helices">helices</a></span></li>
+  <li><a href="../animations/proteins.html#fold=1">▶ 2 · What holds the fold together</a> <span class="note">hydrophobic core, H-bonds, salt bridge, disulfide bond, quaternary · card <a href="#c-forces">forces</a></span></li>
+</ul></div>
+
+<div class="kapstok"><b>Kapstok – map of this chapter</b>
+<p>Structure leads to function. A protein is described on four levels; each level is built from the one before. Click a name to jump to its card.</p>
+<ul class="tree">
+  <li><a href="#c-levels">Four levels: primary → secondary → tertiary → quaternary</a>
+    <ul>
+      <li><a href="#c-aminoacid">Primary: the amino acid core</a> · <a href="#c-classes">20 amino acids in 4 boxes</a> · <a href="#c-special">Pro, Gly, L/D, U and O</a></li>
+      <li><a href="#c-phipsi">The peptide bond; only φ and ψ can turn</a></li>
+      <li><a href="#c-rama">Secondary: the Ramachandran plot</a> · <a href="#c-helices">helices</a> · <a href="#c-sheets">β-sheets and loops</a></li>
+      <li><a href="#c-domains">Tertiary: domains vs motifs</a> · <a href="#c-topo-a">α topologies</a> · <a href="#c-topo-b">β topologies</a> · <a href="#c-topo-ab">α/β topologies</a></li>
+      <li><a href="#c-forces">What holds the fold; modifications, metals</a> · <a href="#c-foldclass">fold classes</a></li>
+      <li><a href="#c-quaternary">Quaternary: several chains</a></li>
+    </ul></li>
+  <li><a href="#c-traps">Quick traps</a></li>
+</ul></div>
+
+<h2 class="sec">A · Primary structure<small>Syllabus 2.1–2.2 · study page <a href="../chapter_2/2.01_primary_structure.html">2.1</a></small></h2>
+<div class="grid">
+
+<div class="card" id="c-levels">
+<p class="crumb">Chapter 2 › <b>Four levels</b></p>
+<h2>Four levels of protein structure</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <g fill="#eef4ff" stroke="#8aa0c8"><rect x="6" y="10" width="118" height="100" rx="8"/><rect x="134" y="10" width="118" height="100" rx="8"/><rect x="262" y="10" width="118" height="100" rx="8"/><rect x="390" y="10" width="124" height="100" rx="8"/></g>
+  <g fill="currentColor" font-weight="700" text-anchor="middle"><text x="65" y="28">1 primary</text><text x="193" y="28">2 secondary</text><text x="321" y="28">3 tertiary</text><text x="452" y="28">4 quaternary</text></g>
+  <text x="65" y="62" text-anchor="middle" fill="currentColor" font-family="monospace">M-K-T-A-Y…</text>
+  <path d="M150 66 q8 -16 16 0 t16 0 t16 0" fill="none" stroke="#d1495b" stroke-width="3"/>
+  <path d="M206 58 h28 l-6 -5 M206 72 h28 l-6 5" fill="none" stroke="#3a86ff" stroke-width="3"/>
+  <path d="M296 70 c8 -24 32 -24 32 0 s20 12 28 -8 s-20 -14 -36 8" fill="none" stroke="#555" stroke-width="3"/>
+  <circle cx="436" cy="64" r="15" fill="#f4a261" stroke="#555"/><circle cx="468" cy="64" r="15" fill="#2a9d8f" stroke="#555"/>
+  <g fill="currentColor" font-size="10" text-anchor="middle"><text x="65" y="96">order of amino acids</text><text x="193" y="96">local: helix, strand</text><text x="321" y="96">whole chain in 3D</text><text x="452" y="96">several chains</text></g>
+  <text x="260" y="138" text-anchor="middle" fill="currentColor" font-size="10">a way to DESCRIBE a structure – not the physics of folding</text>
+</svg>
+</figure>
+<ol class="steps">
+  <li>Kendrew: myoglobin, first globular structure, 1958</li>
+  <li>Perutz: hemoglobin, 1959</li>
+  <li>Both: Nobel Prize Chemistry 1962</li>
+</ol>
+<p class="mnemo">The pillar: <b>structure leads to function</b>.</p>
+</div>
+
+<div class="card" id="c-aminoacid">
+<p class="crumb">Primary structure › <b>The amino acid</b></p>
+<h2>Every amino acid: the same core, a different R</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="12">
+  <g stroke="#333" stroke-width="2"><line x1="150" y1="70" x2="220" y2="70"/><line x1="240" y1="70" x2="310" y2="70"/><line x1="230" y1="58" x2="230" y2="26"/><line x1="230" y1="82" x2="230" y2="112"/></g>
+  <circle cx="230" cy="70" r="14" fill="#555"/><text x="230" y="75" text-anchor="middle" fill="#fff" font-weight="700">Cα</text>
+  <text x="120" y="75" text-anchor="middle" fill="#3a86ff" font-weight="700">H₂N</text>
+  <text x="340" y="75" text-anchor="middle" fill="#d1495b" font-weight="700">COOH</text>
+  <text x="230" y="20" text-anchor="middle" fill="currentColor" font-weight="700">H</text>
+  <rect x="210" y="112" width="40" height="26" rx="5" fill="#f4a261" fill-opacity=".35" stroke="#f4a261"/>
+  <text x="230" y="130" text-anchor="middle" fill="currentColor" font-weight="700">R</text>
+  <g fill="currentColor" font-size="10"><text x="96" y="96">amino group</text><text x="312" y="96">carboxyl group</text><text x="262" y="130">side chain: the only part that differs</text></g>
+</svg>
+</figure>
+<div class="legend"><ul>
+  <li><i style="background:#555"></i>Cα = an ordinary carbon with a name tag (the central carbon)</li>
+  <li><i style="background:#f4a261"></i>R = placeholder for the side chain; gives the chemical properties</li>
+</ul></div>
+<ol class="steps">
+  <li>Before 1902: proteins = loose colloids</li>
+  <li>1902 Fischer &amp; Hofmeister: linear chains</li>
+  <li>End 1920s: chain idea accepted</li>
+  <li>1940: all 20 amino acids known</li>
+  <li>1952 Sanger: same protein, same sequence</li>
+</ol>
+<p class="trap">PTMs happen after translation: glycosylation (sugar), phosphorylation (Ser, Thr, Tyr, His), methylation (Lys, Arg).</p>
+</div>
+
+<div class="card" id="c-classes">
+<p class="crumb">Primary structure › <b>20 amino acids</b></p>
+<h2>The 20 amino acids in the 4 boxes of Figure 2.4</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 190" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <rect x="6" y="8" width="190" height="174" rx="10" fill="#fff3c4" stroke="#d4b23a"/>
+  <rect x="204" y="8" width="150" height="174" rx="10" fill="#d8f0d2" stroke="#6aa85e"/>
+  <rect x="362" y="8" width="152" height="84" rx="10" fill="#d6e4fb" stroke="#5b85c9"/>
+  <rect x="362" y="98" width="152" height="84" rx="10" fill="#f8d3da" stroke="#d1495b"/>
+  <g fill="currentColor" font-weight="700"><text x="16" y="28">Hydrophobic (9)</text><text x="214" y="28">Polar (6)</text><text x="372" y="28">Charged + (3)</text><text x="372" y="118">Charged − (2)</text></g>
+  <g fill="currentColor" font-family="monospace" font-size="11">
+    <text x="16" y="50">G Gly glycine</text><text x="16" y="66">A Ala alanine</text><text x="16" y="82">V Val valine</text><text x="16" y="98">L Leu leucine</text><text x="16" y="114">I Ile isoleucine</text><text x="16" y="130">M Met methionine</text><text x="16" y="146">P Pro proline</text><text x="16" y="162">F Phe phenylalanine</text><text x="16" y="178">W Trp tryptophan</text>
+    <text x="214" y="50">S Ser serine</text><text x="214" y="66">T Thr threonine</text><text x="214" y="82">C Cys cysteine</text><text x="214" y="98">Y Tyr tyrosine</text><text x="214" y="114">N Asn asparagine</text><text x="214" y="130">Q Gln glutamine</text>
+    <text x="372" y="50">K Lys lysine</text><text x="372" y="66">R Arg arginine</text><text x="372" y="82">H His histidine</text>
+    <text x="372" y="140">D Asp aspartic a.</text><text x="372" y="156">E Glu glutamic a.</text>
+  </g>
+</svg>
+</figure>
+<p class="mnemo">Hard letters: <b>F</b> Phe, <b>W</b> Trp ("tWo rings"), <b>Y</b> Tyr, <b>N</b> Asn, <b>Q</b> Gln, <b>K</b> Lys, <b>R</b> Arg, <b>D</b> Asp, <b>E</b> Glu.</p>
+<p class="trap">This course: Trp = hydrophobic, Tyr = polar, His = charged +. Asp/Asn and Glu/Gln look alike: D, E charged; N, Q polar.</p>
+</div>
+
+<div class="card" id="c-special">
+<p class="crumb">Primary structure › <b>Special cases</b></p>
+<h2>Proline, glycine, L and D, number 21 and 22</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 140" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <line x1="260" y1="10" x2="260" y2="110" stroke="#999" stroke-dasharray="4 4"/>
+  <circle cx="160" cy="62" r="13" fill="#555"/><text x="160" y="66" text-anchor="middle" fill="#fff" font-weight="700">Cα</text>
+  <line x1="160" y1="49" x2="160" y2="20" stroke="#555" stroke-width="2"/><text x="160" y="16" text-anchor="middle" fill="currentColor">H</text>
+  <line x1="149" y1="70" x2="110" y2="96" stroke="#555" stroke-width="6"/><text x="96" y="110" text-anchor="middle" fill="currentColor">NH₂</text>
+  <line x1="171" y1="70" x2="210" y2="96" stroke="#555" stroke-width="2" stroke-dasharray="4 3"/><text x="222" y="110" text-anchor="middle" fill="currentColor">COOH</text>
+  <line x1="173" y1="58" x2="215" y2="46" stroke="#d1495b" stroke-width="2.5"/><text x="226" y="46" fill="#d1495b" font-weight="700">R</text>
+  <circle cx="360" cy="62" r="13" fill="#555"/><text x="360" y="66" text-anchor="middle" fill="#fff" font-weight="700">Cα</text>
+  <line x1="360" y1="49" x2="360" y2="20" stroke="#555" stroke-width="2"/><text x="360" y="16" text-anchor="middle" fill="currentColor">H</text>
+  <line x1="371" y1="70" x2="410" y2="96" stroke="#555" stroke-width="6"/><text x="424" y="110" text-anchor="middle" fill="currentColor">NH₂</text>
+  <line x1="349" y1="70" x2="310" y2="96" stroke="#555" stroke-width="2" stroke-dasharray="4 3"/><text x="298" y="110" text-anchor="middle" fill="currentColor">COOH</text>
+  <line x1="347" y1="58" x2="305" y2="46" stroke="#d1495b" stroke-width="2.5"/><text x="286" y="46" fill="#d1495b" font-weight="700">R</text>
+  <g fill="currentColor" font-weight="700" text-anchor="middle"><text x="160" y="132">L-form (in proteins)</text><text x="360" y="132">D-form (mirror image)</text></g>
+</svg>
+</figure>
+<table class="mini">
+  <tr><td>proline</td><td>side chain binds its own N → ring, <b>imino acid</b>, stiff</td></tr>
+  <tr><td>glycine</td><td>side chain = H → <b>achiral</b>, most flexible</td></tr>
+  <tr><td>chiral</td><td>C with 4 different groups → L and D mirror forms</td></tr>
+  <tr><td>proteins</td><td>coded proteins: only <b>L</b>; D only via enzymes</td></tr>
+  <tr><td>21st / 22nd</td><td>selenocysteine (Sec, U) / pyrrolysine (Pyl, O, methanogenic bacteria)</td></tr>
+</table>
+<p class="trap">Thick line = towards you, dashed = away from you.</p>
+</div>
+
+
+<div class="card" id="c-phipsi">
+<p class="crumb">Primary structure › <b>φ and ψ</b></p>
+<h2>The peptide bond, and the only two angles that turn: φ and ψ</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 160" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <polygon points="20,100 70,40 180,70 130,130" fill="#cfe0f7" stroke="#6b8fc7"/>
+  <polygon points="180,70 290,30 340,100 230,140" fill="#dfeadb" stroke="#7aa56f"/>
+  <polygon points="340,100 390,40 500,70 450,130" fill="#cfe0f7" stroke="#6b8fc7"/>
+  <g stroke="#333" stroke-width="2.5"><line x1="20" y1="100" x2="75" y2="75"/><line x1="75" y1="75" x2="125" y2="100"/><line x1="125" y1="100" x2="180" y2="70"/><line x1="180" y1="70" x2="235" y2="100"/><line x1="235" y1="100" x2="285" y2="70"/><line x1="285" y1="70" x2="340" y2="100"/><line x1="340" y1="100" x2="395" y2="75"/><line x1="395" y1="75" x2="445" y2="100"/><line x1="445" y1="100" x2="500" y2="70"/></g>
+  <line x1="180" y1="70" x2="180" y2="22" stroke="#d1495b" stroke-width="2.5"/><text x="180" y="16" text-anchor="middle" fill="#d1495b" font-weight="700">R</text>
+  <g font-weight="700"><circle cx="180" cy="70" r="11" fill="#555"/><text x="180" y="74" text-anchor="middle" fill="#fff" font-size="9">Cα</text>
+    <circle cx="125" cy="100" r="9" fill="#fff" stroke="#3a86ff"/><text x="125" y="104" text-anchor="middle" fill="#3a86ff" font-size="10">N</text>
+    <circle cx="235" cy="100" r="9" fill="#fff" stroke="#333"/><text x="235" y="104" text-anchor="middle" fill="currentColor" font-size="10">C</text></g>
+  <ellipse cx="152" cy="85" rx="6" ry="16" transform="rotate(-30 152 85)" fill="none" stroke="#e08a1e" stroke-width="2.5"/>
+  <ellipse cx="208" cy="85" rx="6" ry="16" transform="rotate(30 208 85)" fill="none" stroke="#e08a1e" stroke-width="2.5"/>
+  <text x="138" y="62" fill="#e08a1e" font-weight="700" font-size="16">φ</text><text x="214" y="62" fill="#e08a1e" font-weight="700" font-size="16">ψ</text>
+  <text x="260" y="154" text-anchor="middle" fill="currentColor" font-size="10">each plate = one flat peptide bond (C=O, C–N, N–H) · plates hinge at Cα</text>
+</svg>
+</figure>
+<ol class="steps">
+  <li>Peptide bond is planar: no rotation</li>
+  <li>φ (phi) = rotation around N–Cα</li>
+  <li>ψ (psi) = rotation around Cα–C</li>
+  <li>Side chains bump: steric hindrance</li>
+  <li>φ and ψ set the 3D structure</li>
+</ol>
+<table class="mini">
+  <tr><td>peptide</td><td>2 or more amino acids</td></tr>
+  <tr><td>polypeptide</td><td>long chain; a protein</td></tr>
+  <tr><td>residue</td><td>amino acid inside a chain</td></tr>
+  <tr><td>backbone</td><td>N–Cα–C repeated</td></tr>
+  <tr><td>N- / C-terminus</td><td>start (free amino) / end (free carboxyl)</td></tr>
+</table>
+<p class="mnemo">Order along the chain N → Cα → C; <b>ph</b>i before <b>ps</b>i. Sample exam Q1 = this figure.</p>
+</div>
+
+</div>
+
+<h2 class="sec">B · Secondary structure<small>Syllabus 2.3 · study page <a href="../chapter_2/2.02_secondary_structure.html">2.2</a></small></h2>
+<div class="grid">
+
+<div class="card" id="c-rama">
+<p class="crumb">Secondary structure › <b>Ramachandran plot</b></p>
+<h2>Ramachandran plot: allowed φ/ψ pairs</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 200" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <rect x="60" y="10" width="200" height="170" fill="#fff" stroke="#888"/>
+  <line x1="160" y1="10" x2="160" y2="180" stroke="#ccc"/><line x1="60" y1="95" x2="260" y2="95" stroke="#ccc"/>
+  <ellipse cx="100" cy="35" rx="34" ry="20" fill="#3a86ff" fill-opacity=".45"/>
+  <ellipse cx="105" cy="115" rx="22" ry="22" fill="#d1495b" fill-opacity=".45"/>
+  <ellipse cx="190" cy="78" rx="14" ry="12" fill="#2a9d8f" fill-opacity=".45"/>
+  <g fill="currentColor" font-size="10"><text x="160" y="196" text-anchor="middle">φ (−180° … +180°)</text><text x="22" y="99">ψ</text><text x="88" y="38">β</text><text x="98" y="119">α</text><text x="185" y="82">L</text></g>
+  <g fill="currentColor" font-size="10.5">
+    <text x="280" y="30"><tspan fill="#3a86ff" font-weight="700">β</tspan> region: β-strands</text>
+    <text x="280" y="50"><tspan fill="#d1495b" font-weight="700">α</tspan> region: right-handed α helix</text>
+    <text x="280" y="70"><tspan fill="#2a9d8f" font-weight="700">L</tspan>: left-handed helix (rare)</text>
+    <text x="280" y="100">white = atoms closer than their</text>
+    <text x="280" y="114">van der Waals radii: not allowed</text>
+    <text x="280" y="140">exception: glycine (no side chain)</text>
+    <text x="280" y="160">G.N. Ramachandran, 1963</text>
+  </g>
+</svg>
+</figure>
+<p class="trap">Region positions are general background (sketch); the syllabus says only "dark = allowed, white = not allowed". Used again in chapter 6 as a quality check.</p>
+</div>
+
+<div class="card" id="c-helices">
+<p class="crumb">Secondary structure › <b>Helices</b></p>
+<h2>Three helix types (sample exam Q2)</h2>
+<table class="mini">
+  <tr><th>helix</th><th>residues / turn</th><th>H-bond to</th><th>how common</th></tr>
+  <tr><td><b>α</b></td><td>3.6</td><td>residue i+4</td><td>most common</td></tr>
+  <tr><td><b>3₁₀</b></td><td>3</td><td>residue i+3</td><td>less</td></tr>
+  <tr><td><b>π</b></td><td>4.4</td><td>residue i+5</td><td>rare, least common</td></tr>
+</table>
+<figure class="svg">
+<svg viewBox="0 0 520 90" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <g fill="#ddd" stroke="#555"><circle cx="40" cy="60" r="9"/><circle cx="80" cy="60" r="9"/><circle cx="120" cy="60" r="9"/><circle cx="160" cy="60" r="9"/><circle cx="200" cy="60" r="9"/><circle cx="240" cy="60" r="9"/></g>
+  <g fill="currentColor" font-size="9" text-anchor="middle"><text x="40" y="63">i</text><text x="160" y="63">i+3</text><text x="200" y="63">i+4</text><text x="240" y="63">i+5</text></g>
+  <path d="M40 50 Q100 10 160 50" fill="none" stroke="#2a9d8f" stroke-width="2" stroke-dasharray="4 3"/>
+  <path d="M40 50 Q120 0 200 50" fill="none" stroke="#d1495b" stroke-width="2.5" stroke-dasharray="4 3"/>
+  <path d="M40 70 Q140 112 240 70" fill="none" stroke="#9b59b6" stroke-width="2" stroke-dasharray="4 3"/>
+  <g font-size="10.5"><text x="280" y="30" fill="#2a9d8f">3₁₀: C=O of i → N–H of i+3</text><text x="280" y="50" fill="#d1495b">α: C=O of i → N–H of i+4</text><text x="280" y="70" fill="#9b59b6">π: C=O of i → N–H of i+5</text></g>
+</svg>
+</figure>
+<ol class="steps">
+  <li>Almost all helices are right-handed</li>
+  <li>Left-handed: hard, steric restrictions</li>
+  <li>α: side chains point outward</li>
+</ol>
+<p class="mnemo">3₁₀ → i+3, α → i+4, π → i+5: the turn gets wider, the partner further.</p>
+</div>
+
+<div class="card" id="c-sheets">
+<p class="crumb">Secondary structure › <b>β-sheets</b></p>
+<h2>β-strands, β-sheets and the loops between them</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 130" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="2.4" markerHeight="2.4" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#3a86ff"/></marker></defs>
+  <g stroke="#3a86ff" stroke-width="7" marker-end="url(#ah)"><line x1="20" y1="30" x2="140" y2="30"/><line x1="140" y1="70" x2="20" y2="70"/>
+    <line x1="190" y1="30" x2="310" y2="30"/><line x1="190" y1="70" x2="310" y2="70"/>
+    <line x1="360" y1="20" x2="480" y2="20"/><line x1="360" y1="55" x2="480" y2="55"/><line x1="480" y1="90" x2="360" y2="90"/></g>
+  <g stroke="#2a9d8f" stroke-dasharray="3 3"><line x1="50" y1="36" x2="50" y2="64"/><line x1="90" y1="36" x2="90" y2="64"/><line x1="220" y1="36" x2="220" y2="64"/><line x1="270" y1="36" x2="270" y2="64"/></g>
+  <g fill="currentColor" font-weight="700" text-anchor="middle"><text x="80" y="104">anti-parallel</text><text x="250" y="104">parallel</text><text x="420" y="116">mixed (rare)</text></g>
+  <g fill="currentColor" font-size="10" text-anchor="middle"><text x="80" y="118">N and C alternate</text><text x="250" y="118">all N ends on one side</text></g>
+</svg>
+</figure>
+<ol class="steps">
+  <li>Strand: 5–8 residues, almost fully extended</li>
+  <li>H-bonds between neighbouring strands → sheet</li>
+  <li>Side chains alternate above and below</li>
+  <li>Twist: (φ,ψ) = (−135°,135°), right-handed</li>
+  <li>Local break of H-bonds = β bulge</li>
+</ol>
+<p class="trap">Fully extended would be (−180°, 180°); real strands twist. β bulge: Richardson 1978.</p>
+<table class="mini">
+  <tr><th>type</th><th>length</th><th>where / what</th></tr>
+  <tr><td>hairpin loop (turn)</td><td>4–5 aa</td><td>between antiparallel strands; the minimum</td></tr>
+  <tr><td>omega (ω) loop</td><td>6–16 aa</td><td>shape of the capital Ω</td></tr>
+  <tr><td>extended loop</td><td>&gt;16 aa</td><td>long connection</td></tr>
+  <tr><td>random coil</td><td>–</td><td>disordered, no stable structure</td></tr>
+</table>
+<p class="mnemo">Loops usually sit at the <b>surface</b>, connect regular elements, and can hold the active site.</p>
+</div>
+
+
+</div>
+
+<h2 class="sec">C · Tertiary and quaternary structure<small>Syllabus 2.4–2.6 · study pages <a href="../chapter_2/2.03_tertiary_structure_topologies.html">2.3</a>, <a href="../chapter_2/2.04_interactions_and_quaternary.html">2.4</a></small></h2>
+<div class="grid">
+
+<div class="card" id="c-domains">
+<p class="crumb">Tertiary structure › <b>Domains vs motifs</b></p>
+<h2>Domain vs motif (supersecondary structure)</h2>
+<table class="mini">
+  <tr><th></th><th>domain</th><th>motif</th></tr>
+  <tr><td>size</td><td>compact section</td><td>small: 2–3 secondary elements</td></tr>
+  <tr><td>independent?</td><td><b>yes</b>: keeps its shape alone</td><td>not necessarily</td></tr>
+  <tr><td>re-use</td><td>appears in different proteins</td><td>appears in many proteins</td></tr>
+  <tr><td>role</td><td>structural unit</td><td>often a minimal functional unit</td></tr>
+</table>
+<ol class="steps">
+  <li>Tertiary = global 3D of one chain</li>
+  <li>Side chains interact (not only backbone)</li>
+  <li>Final 3D shape = the protein fold</li>
+  <li>Process of getting there = folding</li>
+</ol>
+<p class="trap">Mirsky &amp; Pauling 1936: one chain, folded, held by hydrogen bonds.</p>
+</div>
+
+<div class="card" id="c-topo-a">
+<p class="crumb">Tertiary structure › <b>α topologies</b></p>
+<h2>α topologies: helix-turn-helix, four-helix bundle</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 130" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <rect x="30" y="20" width="26" height="80" rx="12" fill="#d1495b"/><rect x="110" y="40" width="26" height="70" rx="12" fill="#d1495b" transform="rotate(-25 123 75)"/>
+  <path d="M43 20 Q60 0 90 30" fill="none" stroke="#555" stroke-width="3"/>
+  <text x="90" y="124" text-anchor="middle" fill="currentColor" font-weight="700">helix-turn-helix</text>
+  <g fill="#d1495b"><rect x="290" y="20" width="24" height="84" rx="11"/><rect x="330" y="20" width="24" height="84" rx="11"/><rect x="370" y="20" width="24" height="84" rx="11"/><rect x="410" y="20" width="24" height="84" rx="11"/></g>
+  <g fill="none" stroke="#555" stroke-width="3"><path d="M302 104 Q322 122 342 104"/><path d="M342 20 Q362 2 382 20"/><path d="M382 104 Q402 122 422 104"/></g>
+  <text x="362" y="124" text-anchor="middle" fill="currentColor" font-weight="700">four-helix bundle</text>
+</svg>
+</figure>
+<table class="mini">
+  <tr><td>HTH</td><td>2 α helices + a short turn; binds <b>DNA</b>. Not the bHLH (helix-loop-helix)</td></tr>
+  <tr><td>four-helix bundle</td><td>4 helices, 3 loops, usually one chain; <b>hydrophobic</b> inside, polar outside</td></tr>
+</table>
+<p class="mnemo">Sample exam Q14 shows a four-helix bundle with its topology diagram.</p>
+</div>
+
+<div class="card" id="c-topo-b">
+<p class="crumb">Tertiary structure › <b>β topologies</b></p>
+<h2>β topologies: hairpin, Greek key, sandwich, barrel</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 140" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="10.5">
+  <defs><marker id="bh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="2.4" markerHeight="2.4" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#3a86ff"/></marker></defs>
+  <g stroke="#3a86ff" stroke-width="6" marker-end="url(#bh)"><line x1="20" y1="100" x2="20" y2="30"/><line x1="44" y1="30" x2="44" y2="100"/>
+    <line x1="120" y1="100" x2="120" y2="30"/><line x1="144" y1="30" x2="144" y2="100"/><line x1="168" y1="100" x2="168" y2="30"/><line x1="96" y1="30" x2="96" y2="100"/></g>
+  <g fill="none" stroke="#555" stroke-width="2"><path d="M20 30 Q32 14 44 30"/><path d="M120 30 Q132 14 144 30"/><path d="M144 100 Q156 116 168 100"/><path d="M168 30 Q140 0 96 30"/></g>
+  <text x="32" y="130" text-anchor="middle" fill="currentColor" font-weight="700">β hairpin</text>
+  <text x="132" y="130" text-anchor="middle" fill="currentColor" font-weight="700">Greek key</text>
+  <g fill="#3a86ff" fill-opacity=".7"><rect x="220" y="30" width="80" height="10" rx="3"/><rect x="220" y="46" width="80" height="10" rx="3"/><rect x="220" y="80" width="80" height="10" rx="3" fill="#2a9d8f"/><rect x="220" y="96" width="80" height="10" rx="3" fill="#2a9d8f"/></g>
+  <text x="260" y="130" text-anchor="middle" fill="currentColor" font-weight="700">β sandwich</text>
+  <ellipse cx="420" cy="34" rx="50" ry="14" fill="none" stroke="#3a86ff" stroke-width="2"/>
+  <g stroke="#3a86ff" stroke-width="5"><line x1="375" y1="38" x2="375" y2="100"/><line x1="395" y1="46" x2="395" y2="108"/><line x1="420" y1="48" x2="420" y2="110"/><line x1="445" y1="46" x2="445" y2="108"/><line x1="465" y1="38" x2="465" y2="100"/></g>
+  <text x="420" y="130" text-anchor="middle" fill="currentColor" font-weight="700">β barrel</text>
+</svg>
+</figure>
+<table class="mini">
+  <tr><td>β hairpin</td><td>2 antiparallel strands + hairpin loop; often Gly or Pro (unusual angles)</td></tr>
+  <tr><td>Greek key</td><td>3 up-down strands + long link to a 4th strand next to the 1st</td></tr>
+  <tr><td>β sandwich</td><td>2 sheets on top of each other; immunoglobulin fold</td></tr>
+  <tr><td>β barrel</td><td>one closed, round sheet, mostly antiparallel; porins; hydrophobic core, polar outside (syllabus)</td></tr>
+</table>
+</div>
+
+<div class="card" id="c-topo-ab">
+<p class="crumb">Tertiary structure › <b>α/β topologies</b></p>
+<h2>α/β topologies: β-α-β, Rossmann fold, horseshoe</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 138" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="10.5">
+  <defs><marker id="rh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="2.4" markerHeight="2.4" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#3a86ff"/></marker></defs>
+  <g stroke="#3a86ff" stroke-width="6" marker-end="url(#rh)"><line x1="40" y1="100" x2="40" y2="30"/><line x1="70" y1="100" x2="70" y2="30"/></g>
+  <rect x="98" y="34" width="22" height="66" rx="10" fill="#d1495b"/>
+  <g fill="none" stroke="#555" stroke-width="2"><path d="M40 30 Q75 4 109 34"/><path d="M109 100 Q90 124 70 100"/></g>
+  <text x="80" y="124" text-anchor="middle" fill="currentColor" font-weight="700">β-α-β (right-handed)</text>
+  <path d="M330 110 C250 110 250 20 330 20 S410 110 330 110" fill="none" stroke="#3a86ff" stroke-width="9" stroke-dasharray="4 3" transform="translate(40 0)"/>
+  <g fill="#d1495b"><circle cx="300" cy="30" r="7"/><circle cx="285" cy="65" r="7"/><circle cx="300" cy="100" r="7"/><circle cx="440" cy="30" r="7"/><circle cx="455" cy="65" r="7"/><circle cx="440" cy="100" r="7"/></g>
+  <text x="370" y="132" text-anchor="middle" fill="currentColor" font-weight="700">horseshoe</text>
+</svg>
+</figure>
+<table class="mini">
+  <tr><td>β-α-β</td><td>always right-handed; α/β proteins repeat it</td></tr>
+  <tr><td>Rossmann fold</td><td>β-α-β units: strands parallel, helices parallel, helices antiparallel to strands</td></tr>
+  <tr><td>horseshoe</td><td>ribonuclease inhibitor: 17-stranded sheet bent like a horseshoe, 16 helices outside</td></tr>
+</table>
+<p class="trap">Syllabus spells "Rossman"; correct is Rossmann. Sample exam Q14 shows a horseshoe and a β barrel.</p>
+</div>
+
+<div class="card" id="c-forces">
+<p class="crumb">Tertiary structure › <b>What holds the fold</b></p>
+<h2>What stabilises the fold (sample exam Q4), plus extras</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="10.5">
+  <ellipse cx="200" cy="75" rx="170" ry="66" fill="#eef4ff" stroke="#8aa0c8"/>
+  <ellipse cx="200" cy="75" rx="80" ry="32" fill="#fff3c4" stroke="#d4b23a"/>
+  <text x="200" y="79" text-anchor="middle" fill="currentColor" font-weight="700">hydrophobic core</text>
+  <g font-weight="700"><text x="64" y="40" fill="#d1495b">−</text><text x="80" y="40" fill="#3a86ff">+</text></g>
+  <text x="56" y="56" fill="currentColor" font-size="9.5">salt bridge</text>
+  <g stroke="#e9a400" stroke-width="3"><line x1="310" y1="40" x2="334" y2="52"/></g><text x="340" y="36" fill="currentColor" font-size="9.5">S–S disulfide</text>
+  <line x1="280" y1="110" x2="306" y2="104" stroke="#2a9d8f" stroke-dasharray="3 3" stroke-width="2"/><text x="270" y="128" fill="currentColor" font-size="9.5">H-bond</text>
+  <g fill="#3a86ff" fill-opacity=".5"><circle cx="40" cy="100" r="5"/><circle cx="380" cy="70" r="5"/><circle cx="200" cy="146" r="5"/></g>
+  <text x="400" y="74" fill="currentColor" font-size="9.5">water outside</text>
+</svg>
+</figure>
+<table class="mini">
+  <tr><td>hydrophobic effect</td><td>hydrophobic side chains packed in the core, away from water</td></tr>
+  <tr><td>hydrogen bonds</td><td>buried polar groups must be saturated; helices and sheets do this</td></tr>
+  <tr><td>salt bridge (ion pair)</td><td>+ and − residue together, net 0 (Eyring &amp; Stearn 1939)</td></tr>
+  <tr><td>disulfide bond</td><td>covalent –S–S– between two <b>cysteines</b>; most Cys are not in one</td></tr>
+</table>
+<table class="mini">
+  <tr><td>collagen</td><td>3 chains in a triple helix; repeat Gly–Pro–hydroxyproline</td></tr>
+  <tr><td>hydroxyproline</td><td>made by prolyl hydroxylase, which needs <b>vitamin C</b></td></tr>
+  <tr><td>carbohydrates</td><td>common on extracellular proteins</td></tr>
+  <tr><td>lipids</td><td>anchor a protein in the membrane</td></tr>
+  <tr><td>metals / cofactors</td><td>help catalysis or folding</td></tr>
+  <tr><td>zinc finger</td><td>needs Zn bound to Cys (or Cys + His); binds DNA</td></tr>
+</table>
+<p class="mnemo">No vitamin C → no hydroxyproline → weak collagen.</p>
+</div>
+
+
+<div class="card" id="c-foldclass">
+<p class="crumb">Tertiary structure › <b>Fold classes</b></p>
+<h2>Classifying proteins: by properties and by structure</h2>
+<table class="mini">
+  <tr><th colspan="2">3 groups by global biochemical properties</th></tr>
+  <tr><td>globular</td><td>myoglobin (1A6M)</td></tr>
+  <tr><td>membrane</td><td>rhodopsin (1AT9)</td></tr>
+  <tr><td>fibrous</td><td>collagen (1QSU)</td></tr>
+  <tr><th colspan="2">4 structural classes (Levitt &amp; Chothia 1976)</th></tr>
+  <tr><td>all α</td><td>almost only helices</td></tr>
+  <tr><td>all β</td><td>almost only sheets</td></tr>
+  <tr><td>α/β</td><td><b>mixed</b>: parallel strands joined by helices</td></tr>
+  <tr><td>α+β</td><td><b>separate</b> α and β parts, not mixed</td></tr>
+</table>
+<p class="trap">α/β = mixed, α+β = separate. Same 4 classes return in SCOP and CATH (chapter 5).</p>
+</div>
+
+<div class="card" id="c-quaternary">
+<p class="crumb">Chapter 2 › <b>Quaternary structure</b></p>
+<h2>Quaternary: two or more chains</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 100" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <circle cx="90" cy="45" r="28" fill="#f4a261"/><circle cx="146" cy="45" r="28" fill="#f4a261"/>
+  <circle cx="330" cy="45" r="28" fill="#f4a261"/><circle cx="386" cy="45" r="28" fill="#2a9d8f"/>
+  <g fill="currentColor" font-weight="700" text-anchor="middle"><text x="118" y="92">homomeric (same subunits)</text><text x="358" y="92">heteromeric (different)</text></g>
+</svg>
+</figure>
+<ol class="steps">
+  <li>Several independently folded chains</li>
+  <li>Subunits = protomers; multimeric protein</li>
+  <li>Same forces as tertiary structure</li>
+  <li>Interface: non-polar, H-bonds, disulfides</li>
+</ol>
+</div>
+
+</div>
+
+<h2 class="sec">D · Quick check<small>Short traps from the whole chapter.</small></h2>
+<div class="grid">
+<div class="card" id="c-traps">
+<p class="crumb">Whole chapter › <b>Quick traps</b></p>
+<h2>Quick traps of chapter 2</h2>
+<table class="mini">
+  <tr><td>φ vs ψ</td><td>φ = N–Cα, ψ = Cα–C; the peptide bond itself does not turn</td></tr>
+  <tr><td>most common helix</td><td>α (3.6, i+4); rarest π (4.4, i+5)</td></tr>
+  <tr><td>parallel vs antiparallel</td><td>parallel: N ends on the same side; mixed sheets are rare</td></tr>
+  <tr><td>domain vs motif</td><td>domain = independent; motif = supersecondary, not necessarily</td></tr>
+  <tr><td>α/β vs α+β</td><td>mixed vs separate</td></tr>
+  <tr><td>only covalent side-chain link</td><td>disulfide between two Cys</td></tr>
+  <tr><td>Gly vs Pro</td><td>Gly achiral, flexible; Pro ring, imino acid, stiff</td></tr>
+  <tr><td>homo- vs heteromeric</td><td>same vs different subunits</td></tr>
+  <tr><td>proteins use</td><td>L-amino acids only</td></tr>
+</table>
+</div>
+</div>
+
+<nav class="nav"><a href="../index.html">All chapters</a><a href="index.html">Cheatsheets</a><a href="index.html">← 1 Introduction (map)</a><a href="cs3_nucleic.html">3 DNA and RNA →</a></nav>
+</main>
+</body>
+</html>

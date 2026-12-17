@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8.3 Protein-protein interactions and networks</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/draw.js" defer></script>
+<script src="assets/quiz.js" defer></script>
+<style>
+  svg.fig { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  svg.fig text { font-family: inherit; font-size: 13px; fill: var(--ink, #222); }
+  svg.fig .muted { fill: #666; font-size: 12px; }
+  svg.fig .b { font-weight: 700; }
+  .steps li { margin-bottom: 10px; }
+  .steps li strong:first-child { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+
+<nav class="nav"><a href="8.02_partners_and_docking.html">← 8.2 Partners and docking</a><a href="index.html">Chapter 8 index</a><a href="../chapter_9/9.01_casp_and_1d_prediction.html">9.1 CASP and 1D prediction →</a></nav>
+
+<h1>8.3 Protein-protein interactions and biological networks</h1>
+<p class="lede">In one sentence: all interactions of a cell together form a network of dots (proteins) and lines (interactions), and the place a protein takes in that network (hub, bottleneck, module) tells you how important it is.</p>
+
+<p><strong>Why it matters.</strong> Pages 8.1 and 8.2 looked at one pair of proteins at a time. This page (syllabus 8.6) zooms out: how interactions are
+classified, how they are drawn as a network, which network positions matter, and where you download interaction data and in which file formats.</p>
+
+<!-- ============================================================ -->
+<h2>1. What a protein-protein interaction is, and why study it (8.6.1, 8.6.2)</h2>
+<p>Most proteins do not work alone. They interact with other proteins to form <strong>complexes</strong> and molecular <strong>pathways</strong> that
+together decide how a cell behaves.</p>
+<div class="callout key"><span class="tag">Definition</span>
+<p>A <strong>protein-protein interaction</strong> (<strong>PPI</strong>) is a <strong>physical association</strong> between two or more proteins that
+contributes to a biological function. The complete set of interactions in a cell forms a <strong>protein interaction network</strong>: a
+"systems-level" view (looking at the whole system at once) of how the cell is organised.</p></div>
+
+<p>The syllabus writes the link between genes and function as a chain:</p>
+<svg class="fig" viewBox="0 0 700 70" role="img" aria-label="DNA to protein to PPI to biological function">
+  <g>
+    <rect x="10" y="15" width="120" height="40" rx="8" fill="#eef4ff" stroke="#99b"/><text x="70" y="40" text-anchor="middle" class="b">DNA</text>
+    <rect x="190" y="15" width="120" height="40" rx="8" fill="#eef4ff" stroke="#99b"/><text x="250" y="40" text-anchor="middle" class="b">Protein</text>
+    <rect x="370" y="15" width="140" height="40" rx="8" fill="#fff6e0" stroke="#cb8"/><text x="440" y="32" text-anchor="middle" class="b">Protein-protein</text><text x="440" y="48" text-anchor="middle" class="b">interactions</text>
+    <rect x="560" y="15" width="130" height="40" rx="8" fill="#eef9ee" stroke="#8b8"/><text x="625" y="40" text-anchor="middle" class="b">Biological function</text>
+  </g>
+  <g stroke="#555" stroke-width="2"><line x1="130" y1="35" x2="185" y2="35"/><line x1="310" y1="35" x2="365" y2="35"/><line x1="510" y1="35" x2="555" y2="35"/></g>
+  <g fill="#555"><polygon points="185,30 192,35 185,40"/><polygon points="365,30 372,35 365,40"/><polygon points="555,30 562,35 555,40"/></g>
+</svg>
+
+<h3>Why study PPIs?</h3>
+<ol class="steps">
+  <li><strong>Many processes need multi-protein complexes.</strong></li>
+  <li><strong>A mutation can hit the interactions.</strong> A mutation in a protein can change not only the protein itself but also its interactions: weaker binding or even <strong>loss of interaction</strong>.</li>
+  <li><strong>That often causes disease.</strong> Such changes are frequently linked to disease and can reveal the molecular mechanism behind it.</li>
+  <li><strong>So networks show more than single genes.</strong> Network-based approaches give insights that you cannot get by studying genes or proteins in isolation.</li>
+</ol>
+
+<div class="callout key"><span class="tag">"Guilty by association"</span>
+<p>Proteins that interact often take part in <strong>related biological functions</strong>. So the function of an <strong>uncharacterised</strong> protein
+(one whose function is still unknown) can sometimes be <strong>inferred</strong> from the functions of its interaction partners. (Dutch: "schuldig door
+omgang": zeg me met wie je omgaat…)</p></div>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Een <strong>eiwit-eiwitinteractie (PPI)</strong> is een fysieke associatie van twee of meer eiwitten die bijdraagt aan een biologische functie. Alle
+interacties samen vormen een <strong>interactienetwerk</strong>. Keten: DNA → eiwit → PPI's → biologische functie. Waarom bestuderen? Veel processen hangen
+af van complexen; een mutatie kan een interactie verzwakken of doen verdwijnen, wat vaak met ziekte samenhangt; netwerken tonen meer dan losse genen.
+<strong>"Guilty by association"</strong>: de functie van een onbekend eiwit kan je soms afleiden uit de functies van zijn partners.</p></div>
+
+<!-- ============================================================ -->
+<h2>2. Types of protein-protein interactions (8.6.3)</h2>
+<p>Proteins can form <strong>dimers</strong> (two units), <strong>oligomers</strong> (a few units) or larger complexes. Single subunits
+(<strong>protomers</strong>) may have little or no activity on their own; the complex is what works. Complex formation can regulate enzyme activity,
+signalling or structural stability. Examples: ribosomes, proteasomes (the protein shredders of the cell), transcription-factor complexes and signalling
+assemblies in apoptosis (programmed cell death).</p>
+<p>The syllabus classifies interactions by <strong>stability</strong> and by how much each protein <strong>depends</strong> on its partner (Nooren and Thornton, 2003):</p>
+
+<table>
+  <tr><th>Type</th><th>What it means</th><th>Example in the syllabus</th></tr>
+  <tr><td><strong>obligate</strong> (obligatory)</td><td>The single proteins are <strong>unstable or non-functional when separated</strong>; they normally exist only as a complex. Usually <strong>permanent</strong>; partners strongly depend on each other.</td><td>human <strong>cathepsin D</strong></td></tr>
+  <tr><td><strong>non-obligate</strong></td><td>The proteins <strong>can exist independently</strong> and only associate when needed. Three sub-types by binding strength ↓</td><td></td></tr>
+  <tr><td>&nbsp;&nbsp;1. permanent</td><td>stable association over long periods</td><td><strong>antigen–antibody</strong> complexes</td></tr>
+  <tr><td>&nbsp;&nbsp;2. intermediate</td><td>needed for the protein's function but still <strong>reversible</strong> (can come apart again)</td><td>often in <strong>membrane-associated</strong> complexes</td></tr>
+  <tr><td>&nbsp;&nbsp;3. transient</td><td><strong>temporary</strong> interactions for signalling or regulation; either <strong>weak transient</strong> (sensitive to the environment, e.g. pH) or <strong>strong transient</strong> (needs a molecular <strong>trigger</strong>)</td><td>trigger: e.g. <strong>GTP</strong></td></tr>
+</table>
+
+<svg class="fig" viewBox="0 0 700 170" role="img" aria-label="Tree of PPI types">
+  <rect x="270" y="10" width="160" height="34" rx="8" fill="#eef4ff" stroke="#99b"/><text x="350" y="32" text-anchor="middle" class="b">PPI</text>
+  <rect x="60" y="70" width="180" height="34" rx="8" fill="#f6c6c6" stroke="#b77"/><text x="150" y="92" text-anchor="middle" class="b">obligate (permanent)</text>
+  <rect x="420" y="70" width="180" height="34" rx="8" fill="#d7ecd2" stroke="#7a7"/><text x="510" y="92" text-anchor="middle" class="b">non-obligate</text>
+  <rect x="300" y="128" width="110" height="34" rx="8" fill="#fff" stroke="#7a7"/><text x="355" y="150" text-anchor="middle">permanent</text>
+  <rect x="455" y="128" width="110" height="34" rx="8" fill="#fff" stroke="#7a7"/><text x="510" y="150" text-anchor="middle">intermediate</text>
+  <rect x="580" y="128" width="110" height="34" rx="8" fill="#fff" stroke="#7a7"/><text x="635" y="150" text-anchor="middle">transient</text>
+  <g stroke="#555" stroke-width="1.5" fill="none">
+    <path d="M350 44 V58 H150 V70 M350 58 H510 V70"/>
+    <path d="M510 104 V116 H355 V128 M510 116 V128 M510 116 H635 V128"/>
+  </g>
+  <text x="150" y="128" text-anchor="middle" class="muted">e.g. cathepsin D</text>
+  <text x="150" y="145" text-anchor="middle" class="muted">cannot live apart</text>
+</svg>
+<p class="small">Own simplified tree of the types in syllabus 8.6.3. Syllabus Figure 8.7 shows the same types on a graph of binding strength (weak to strong) against localisation (co-expressed to different places).</p>
+
+<div class="callout warn"><span class="tag">Trap: "permanent" appears twice</span>
+<p>Obligate interactions are <em>usually</em> permanent. But there is also a <strong>non-obligate permanent</strong> type: the partners <em>can</em> live
+apart, yet once bound they stay together for a long time (antigen–antibody). The key question for "obligate" is: <strong>can the proteins be stable and
+functional alone?</strong> If not → obligate.</p></div>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Eiwitten vormen dimeren, oligomeren of grotere complexen; losse subeenheden (<strong>protomeren</strong>) werken soms niet alleen. <strong>Obligate</strong>
+interacties: de eiwitten zijn apart onstabiel of niet-functioneel, meestal permanent (voorbeeld: <strong>cathepsine D</strong>). <strong>Niet-obligate</strong>:
+ze kunnen apart bestaan en binden enkel wanneer nodig, met drie soorten: <strong>permanent</strong> (lang stabiel, antigeen–antilichaam),
+<strong>intermediair</strong> (nodig voor de functie maar omkeerbaar, vaak in membraancomplexen), <strong>transiënt</strong> (tijdelijk, voor signalisatie;
+zwak = gevoelig voor pH e.d., sterk = heeft een trigger nodig zoals GTP).</p></div>
+
+<!-- ============================================================ -->
+<h2>3. Drawing interactions as a network (8.6.4)</h2>
+<p>A network is drawn as a <strong>graph</strong> (Dutch: graaf, a mathematical set of dots and lines):</p>
+<table>
+  <tr><th>Part</th><th>In a PPI network</th></tr>
+  <tr><td><strong>node</strong> (vertex; Dutch: knoop)</td><td>a <strong>protein</strong></td></tr>
+  <tr><td><strong>edge</strong> (Dutch: verbinding)</td><td>an <strong>interaction</strong></td></tr>
+  <tr><td><strong>undirected</strong> edge (a plain line)</td><td>typical for <strong>physical</strong> interactions: A binds B is the same as B binds A</td></tr>
+  <tr><td><strong>directed</strong> edge (an arrow)</td><td>often for <strong>signalling and regulatory</strong> interactions: A acts on B</td></tr>
+  <tr><td><strong>weighted</strong> edge</td><td>carries a number for the <strong>confidence</strong> or <strong>strength</strong> of the interaction</td></tr>
+</table>
+<p>Building the network is only the first step. Biological insight comes from analysing the <strong>network topology</strong> (the pattern of
+connections). Three features matter.</p>
+
+<svg class="fig" viewBox="0 0 720 300" role="img" aria-label="Network with a hub, a bottleneck between two modules">
+  <ellipse cx="190" cy="150" rx="165" ry="120" fill="#eef9ee" stroke="#8b8" stroke-dasharray="6 4"/>
+  <ellipse cx="560" cy="150" rx="140" ry="110" fill="#eef4ff" stroke="#99b" stroke-dasharray="6 4"/>
+  <text x="110" y="45" class="muted">module 1</text><text x="600" y="55" class="muted">module 2</text>
+  <g stroke="#777" stroke-width="1.6">
+    <line x1="170" y1="150" x2="90" y2="100"/><line x1="170" y1="150" x2="80" y2="170"/><line x1="170" y1="150" x2="120" y2="230"/>
+    <line x1="170" y1="150" x2="200" y2="240"/><line x1="170" y1="150" x2="250" y2="210"/><line x1="170" y1="150" x2="150" y2="70"/>
+    <line x1="170" y1="150" x2="230" y2="85"/><line x1="90" y1="100" x2="150" y2="70"/><line x1="80" y1="170" x2="120" y2="230"/>
+    <line x1="250" y1="210" x2="200" y2="240"/><line x1="230" y1="85" x2="300" y2="140"/>
+    <line x1="300" y1="140" x2="370" y2="150"/><line x1="370" y1="150" x2="450" y2="150"/>
+    <line x1="450" y1="150" x2="520" y2="90"/><line x1="450" y1="150" x2="530" y2="210"/><line x1="520" y1="90" x2="600" y2="110"/>
+    <line x1="530" y1="210" x2="610" y2="200"/><line x1="600" y1="110" x2="610" y2="200"/><line x1="600" y1="110" x2="660" y2="150"/><line x1="610" y1="200" x2="660" y2="150"/>
+  </g>
+  <g fill="#ccc" stroke="#555">
+    <circle cx="90" cy="100" r="11"/><circle cx="80" cy="170" r="11"/><circle cx="120" cy="230" r="11"/><circle cx="200" cy="240" r="11"/>
+    <circle cx="250" cy="210" r="11"/><circle cx="150" cy="70" r="11"/><circle cx="230" cy="85" r="11"/><circle cx="300" cy="140" r="11"/>
+    <circle cx="450" cy="150" r="11"/><circle cx="520" cy="90" r="11"/><circle cx="530" cy="210" r="11"/><circle cx="600" cy="110" r="11"/>
+    <circle cx="610" cy="200" r="11"/><circle cx="660" cy="150" r="11"/>
+  </g>
+  <circle cx="170" cy="150" r="20" fill="#e08a1e" stroke="#555"/><text x="170" y="155" text-anchor="middle" class="b" fill="#fff">hub</text>
+  <circle cx="370" cy="150" r="16" fill="#c33" stroke="#555"/><text x="370" y="190" text-anchor="middle" class="b" fill="#c33">bottleneck</text>
+  <text x="370" y="208" text-anchor="middle" class="muted">few partners, but on the only</text>
+  <text x="370" y="224" text-anchor="middle" class="muted">path between the modules</text>
+  <text x="170" y="290" text-anchor="middle" class="muted">hub: many direct partners</text>
+</svg>
+<p class="small">Own drawing. Orange = hub (7 direct partners). Red = bottleneck (only 2 partners, but every shortest path from module 1 to module 2 runs through it). The dashed areas are modules.</p>
+
+<h3>Hubs</h3>
+<p>A <strong>hub</strong> is a protein that interacts with an <strong>unusually large number</strong> of other proteins, so it is highly connected.
+Hubs often play central roles in the cell. Because they are important, hubs tend to be <strong>more evolutionarily conserved</strong> than less connected
+proteins. The observation that highly connected proteins are more likely to be <strong>essential</strong> (the cell dies without them) is called the
+<strong>centrality-lethality principle</strong>. A mutation in a hub can have widespread effects, because it can break many interactions at once.</p>
+
+<h3>Bottlenecks</h3>
+<p>A hub is defined by its <strong>number</strong> of direct interactions. A <strong>bottleneck</strong> is defined by its <strong>position</strong>: it lies on
+many of the <strong>shortest paths</strong> that connect different regions of the network. It therefore has a high <strong>betweenness centrality</strong>
+(a score that counts how many shortest paths pass through a node). Bottlenecks act as communication <strong>bridges</strong> between functional groups or
+pathways and are critical for the flow of biological information. They can have a major impact on the network even <strong>without</strong> many partners.</p>
+
+<h3>Modules</h3>
+<p><strong>Network modules</strong> are groups of proteins that are <strong>more densely connected to each other</strong> than to the rest of the network.
+They often correspond to protein complexes, signalling pathways or other functional units. In disease research they are called <strong>disease
+modules</strong>, because genes linked to the same disorder tend to cluster in the same region of the network. Finding modules can reveal processes that
+are not in the traditional (canonical) pathway databases.</p>
+
+<div class="callout warn"><span class="tag">Hub or bottleneck?</span>
+<p><strong>Hub</strong> = many direct partners (count the lines). <strong>Bottleneck</strong> = sits on many shortest paths, high
+<strong>betweenness</strong> (look at the position), even with few partners. Centrality-lethality is about hubs.</p></div>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Een netwerk is een graaf: <strong>knopen</strong> (nodes) = eiwitten, <strong>verbindingen</strong> (edges) = interacties. Fysieke interacties zijn meestal
+<strong>ongericht</strong>, signalisatie en regulatie vaak <strong>gericht</strong> (pijl); een edge kan een <strong>gewicht</strong> krijgen (betrouwbaarheid of
+sterkte). Inzicht komt uit de topologie. <strong>Hub</strong>: ongewoon veel partners, sterker geconserveerd, vaker essentieel
+(<strong>centrality-lethality</strong>-principe). <strong>Bottleneck</strong>: ligt op veel kortste paden (hoge <strong>betweenness</strong>), brug tussen groepen,
+ook met weinig partners. <strong>Module</strong>: groep eiwitten die onderling dichter verbonden is (complex, route); bij ziekte een <strong>ziektemodule</strong>.</p></div>
+
+<!-- ============================================================ -->
+<h2>4. Public PPI databases and file formats (8.6.5)</h2>
+<p>Large collections of PPI data are public. They contain <strong>experimentally validated</strong> interactions (the highest confidence) and
+<strong>computationally predicted</strong> interactions (which add a lot of coverage).</p>
+<ul>
+  <li><strong>IMEx</strong> (International Molecular Exchange Consortium): several big databases work together here for standardised, high-quality annotation.
+  IMEx provides a <strong>non-redundant</strong> (no duplicates) collection of <strong>manually curated</strong> interaction data from the literature and from direct submissions.</li>
+  <li>Commonly used databases: <strong>IntAct</strong>, <strong>BioGRID</strong>, <strong>MatrixDB</strong> and <strong>InnateDB</strong>, each with a different biological focus.</li>
+  <li><strong>PSICQUIC</strong> (Proteomics Standard Initiative Common Query Interface): a <strong>web service</strong> to query <strong>many interaction databases at the same time</strong>, because the data is spread over many repositories.</li>
+  <li>Many databases combine manual curation with automatic <strong>text mining</strong> (computers reading the scientific literature) to cover more papers.</li>
+</ul>
+
+<h3>File formats</h3>
+<table>
+  <tr><th>Format</th><th>What it stores</th></tr>
+  <tr><td><strong>CSV, XLS, TAB</strong></td><td>simple tables; common for storage</td></tr>
+  <tr><td><strong>SIF</strong> (Simple Interaction Format)</td><td>a <strong>minimal</strong> representation: just which node connects to which</td></tr>
+  <tr><td><strong>PSI-MI XML</strong> and <strong>MITAB</strong></td><td><strong>standardised</strong> formats that store <strong>detailed</strong> interaction metadata (information about each interaction, such as how it was detected)</td></tr>
+  <tr><td><strong>XGMML</strong></td><td>preferred for visualisation and analysis in <strong>Cytoscape</strong> (a program to draw and analyse networks): keeps nodes and edges <strong>plus</strong> biological annotations <strong>and</strong> the network layout</td></tr>
+</table>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>PPI-databanken bevatten experimenteel gevalideerde (meest betrouwbaar) en voorspelde interacties (meer dekking). <strong>IMEx</strong>: consortium dat een
+niet-redundante, handmatig gecureerde verzameling levert. Databanken: <strong>IntAct, BioGRID, MatrixDB, InnateDB</strong>. <strong>PSICQUIC</strong>: webdienst
+om veel databanken tegelijk te bevragen. Vaak curatie + <strong>text mining</strong>. Formaten: CSV/XLS/TAB (tabellen), <strong>SIF</strong> (minimaal),
+<strong>PSI-MI XML</strong> en <strong>MITAB</strong> (gestandaardiseerd, gedetailleerde metadata), <strong>XGMML</strong> (voor <strong>Cytoscape</strong>, met
+annotaties en lay-out).</p></div>
+
+<!-- ============================================================ -->
+<h2>5. Vocabulary</h2>
+<table>
+  <tr><th>Term</th><th>Nederlands</th><th>Meaning</th></tr>
+  <tr><td>protein-protein interaction (PPI)</td><td>eiwit-eiwitinteractie</td><td>physical association of proteins that serves a function</td></tr>
+  <tr><td>protein interaction network</td><td>interactienetwerk</td><td>all interactions of a cell together</td></tr>
+  <tr><td>guilty by association</td><td>schuldig door omgang</td><td>infer function from the partners' functions</td></tr>
+  <tr><td>protomer</td><td>protomeer</td><td>single subunit of a complex</td></tr>
+  <tr><td>obligate / non-obligate</td><td>obligaat / niet-obligaat</td><td>cannot / can exist apart</td></tr>
+  <tr><td>permanent / intermediate / transient</td><td>permanent / intermediair / transiënt</td><td>long-lasting / reversible but needed / temporary</td></tr>
+  <tr><td>trigger</td><td>trigger, aanleiding</td><td>molecule that starts a strong transient interaction (GTP)</td></tr>
+  <tr><td>node (vertex) / edge</td><td>knoop / verbinding</td><td>protein / interaction in a graph</td></tr>
+  <tr><td>directed / undirected / weighted</td><td>gericht / ongericht / gewogen</td><td>arrow / plain line / line with a number</td></tr>
+  <tr><td>topology</td><td>topologie</td><td>pattern of connections</td></tr>
+  <tr><td>hub</td><td>hub</td><td>protein with unusually many partners</td></tr>
+  <tr><td>centrality-lethality principle</td><td>centraliteit-letaliteitsprincipe</td><td>highly connected proteins are more often essential</td></tr>
+  <tr><td>bottleneck</td><td>knelpunt</td><td>protein on many shortest paths</td></tr>
+  <tr><td>betweenness centrality</td><td>tussenliggendheid</td><td>how many shortest paths pass through a node</td></tr>
+  <tr><td>module / disease module</td><td>module / ziektemodule</td><td>densely connected group / such a group linked to a disease</td></tr>
+  <tr><td>text mining</td><td>text mining</td><td>computers extracting facts from the literature</td></tr>
+  <tr><td>non-redundant</td><td>niet-redundant</td><td>without duplicates</td></tr>
+</table>
+
+<h2>6. What the exam expects</h2>
+<ul>
+  <li>The definition of a PPI and the principle "guilty by association".</li>
+  <li>Classify an interaction: obligate (cathepsin D) or non-obligate permanent (antigen–antibody), intermediate (membrane complexes), transient weak (pH) or strong (trigger GTP).</li>
+  <li>Network vocabulary: node, edge, directed/undirected, weighted; which kind of interaction gets which edge.</li>
+  <li>Hub versus bottleneck versus module; centrality-lethality; betweenness centrality; disease modules.</li>
+  <li>IMEx, PSICQUIC, IntAct/BioGRID/MatrixDB/InnateDB; which format for what (SIF minimal, PSI-MI XML/MITAB detailed, XGMML for Cytoscape).</li>
+</ul>
+
+<h2>7. Questions and answers</h2>
+<dl class="qa">
+  <dt>What is a protein-protein interaction?</dt>
+  <dd>A physical association between two or more proteins that contributes to a biological function.</dd>
+  <dt>What does "guilty by association" mean?</dt>
+  <dd>Interacting proteins often have related functions, so the function of an uncharacterised protein can be inferred from its partners.</dd>
+  <dt>Why can a mutation cause disease through a network?</dt>
+  <dd>It can weaken or abolish the protein's interactions with others, disturbing the complexes and pathways it takes part in.</dd>
+  <dt>What is an obligate interaction? Give the syllabus example.</dt>
+  <dd>The proteins are unstable or non-functional when separated and normally exist as a complex, usually permanently. Example: human cathepsin D.</dd>
+  <dt>Name the three kinds of non-obligate interactions.</dt>
+  <dd>Permanent (stable for a long time, antigen–antibody), intermediate (needed for function but reversible, membrane-associated complexes) and transient (temporary, for signalling; weak = sensitive to e.g. pH, strong = needs a trigger such as GTP).</dd>
+  <dt>In a PPI graph, what are nodes and edges?</dt>
+  <dd>Nodes (vertices) are proteins; edges are interactions. Edges can be directed or undirected and can be weighted for confidence or strength.</dd>
+  <dt>Which interactions are usually drawn with directed edges?</dt>
+  <dd>Signalling and regulatory interactions. Physical interactions are typically undirected.</dd>
+  <dt>What is a hub, and what is the centrality-lethality principle?</dt>
+  <dd>A hub interacts with an unusually large number of proteins. Centrality-lethality: highly connected proteins are more likely to be essential.</dd>
+  <dt>How does a bottleneck differ from a hub?</dt>
+  <dd>A bottleneck is defined by its position: it lies on many shortest paths (high betweenness centrality) and bridges network regions, even without many partners.</dd>
+  <dt>What is a network module?</dt>
+  <dd>A group of proteins more densely connected to each other than to the rest of the network, often a complex or pathway; called a disease module when linked to a disorder.</dd>
+  <dt>What do IMEx and PSICQUIC do?</dt>
+  <dd>IMEx is a consortium providing a non-redundant, manually curated interaction collection. PSICQUIC is a web service to query many interaction databases at once.</dd>
+  <dt>Which format is preferred in Cytoscape and why?</dt>
+  <dd>XGMML, because it keeps nodes and edges plus biological annotations and the network layout.</dd>
+</dl>
+
+<h2>8. To memorize</h2>
+<div class="callout memo"><span class="tag">Learn these by heart</span>
+<ul>
+  <li>PPI = physical association of ≥2 proteins contributing to a function. DNA → protein → PPI → function.</li>
+  <li>Guilty by association: function from the partners.</li>
+  <li>Obligate: unstable/non-functional apart, usually permanent (cathepsin D).</li>
+  <li>Non-obligate: permanent (antigen–antibody), intermediate (reversible, membrane), transient weak (pH) / strong (trigger GTP).</li>
+  <li>Graph: node = protein, edge = interaction; physical undirected, signalling/regulation directed; weighted = confidence or strength.</li>
+  <li>Hub = many partners, more conserved, more often essential (centrality-lethality).</li>
+  <li>Bottleneck = many shortest paths, high betweenness centrality, bridge.</li>
+  <li>Module = densely connected group; disease module.</li>
+  <li>IMEx (curated, non-redundant); IntAct, BioGRID, MatrixDB, InnateDB; PSICQUIC queries many at once.</li>
+  <li>Formats: CSV/XLS/TAB; SIF minimal; PSI-MI XML and MITAB detailed; XGMML for Cytoscape.</li>
+</ul></div>
+
+<h2>9. Mini-quiz</h2>
+<p class="small">Written by Claude in the multiple-choice style of the exam; there is no official quiz for this course. Answer in your head, then click to check.</p>
+<div class="mq-tools"><button class="show" type="button">Show all answers</button><button class="hide" type="button">Hide all answers</button></div>
+<ol class="mq">
+  <li>The function of an unknown protein is guessed from the functions of the proteins it binds. This idea is called:
+    <ul class="opts" data-l="a">
+      <li>lock-and-key</li>
+      <li>guilty by association</li>
+      <li>centrality-lethality</li>
+      <li>phylogenetic profiling</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Guilty by association. Centrality-lethality is about hubs being essential.</p></div></details></li>
+  <li>Two proteins are unstable and non-functional when separated and normally exist only as a complex. Which type of interaction is this?
+    <ul class="opts" data-l="a">
+      <li>obligate</li>
+      <li>non-obligate transient</li>
+      <li>non-obligate intermediate</li>
+      <li>weak transient</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> Obligate, e.g. human cathepsin D.</p></div></details></li>
+  <li>An antigen–antibody complex is given in the syllabus as an example of:
+    <ul class="opts" data-l="a">
+      <li>an obligate interaction</li>
+      <li>a non-obligate permanent interaction</li>
+      <li>a weak transient interaction</li>
+      <li>a bottleneck</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Antigen and antibody can exist apart (non-obligate), but once bound they stay together for a long time (permanent).</p></div></details></li>
+  <li>A strong transient interaction needs:
+    <ul class="opts" data-l="a">
+      <li>a change in pH</li>
+      <li>a molecular trigger such as GTP</li>
+      <li>a covalent bond</li>
+      <li>a membrane</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Weak transient interactions react to the environment (e.g. pH); strong transient ones need a trigger such as GTP.</p></div></details></li>
+  <li>In a protein interaction network, what does a node represent?
+    <ul class="opts" data-l="a">
+      <li>an interaction</li>
+      <li>a protein</li>
+      <li>a pathway</li>
+      <li>a database</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Node (vertex) = protein, edge = interaction.</p></div></details></li>
+  <li>Which interactions are typically drawn as directed edges?
+    <ul class="opts" data-l="a">
+      <li>physical binding interactions</li>
+      <li>signalling and regulatory interactions</li>
+      <li>all interactions in STRING</li>
+      <li>interactions inside one protein</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Signalling and regulation have a direction (A acts on B). Physical interactions are typically undirected.</p></div></details></li>
+  <li>What is a hub?
+    <ul class="opts" data-l="a">
+      <li>a protein that lies on many shortest paths but has few partners</li>
+      <li>a protein that interacts with an unusually large number of other proteins</li>
+      <li>a group of densely connected proteins</li>
+      <li>a file format for networks</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Option a is a bottleneck; option c is a module.</p></div></details></li>
+  <li>The centrality-lethality principle says that:
+    <ul class="opts" data-l="a">
+      <li>highly connected proteins are more likely to be essential</li>
+      <li>bottlenecks are never conserved</li>
+      <li>modules cause disease</li>
+      <li>every protein with many partners is a transcription factor</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> Hubs are more likely essential and more conserved; a mutation in a hub can break many interactions at once.</p></div></details></li>
+  <li>A protein has only two partners but connects two large parts of the network. It has a high:
+    <ul class="opts" data-l="a">
+      <li>degree (number of partners)</li>
+      <li>betweenness centrality</li>
+      <li>B-factor</li>
+      <li>sequence identity</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> It lies on many shortest paths: a bottleneck with high betweenness centrality.</p></div></details></li>
+  <li>Genes associated with the same disorder tend to cluster in one region of the network. Such a region is called:
+    <ul class="opts" data-l="a">
+      <li>a hub</li>
+      <li>a disease module</li>
+      <li>a bottleneck</li>
+      <li>a PSICQUIC</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> A disease module, a kind of network module.</p></div></details></li>
+  <li>What is PSICQUIC?
+    <ul class="opts" data-l="a">
+      <li>a docking server</li>
+      <li>a web service to query multiple interaction databases at the same time</li>
+      <li>a file format for Cytoscape</li>
+      <li>a secondary structure predictor</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Proteomics Standard Initiative Common Query Interface.</p></div></details></li>
+  <li>Which format is preferred for Cytoscape because it keeps annotations and layout?
+    <ul class="opts" data-l="a">
+      <li>SIF</li>
+      <li>CSV</li>
+      <li>XGMML</li>
+      <li>FASTA</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> XGMML. SIF is minimal (only connections); PSI-MI XML and MITAB store detailed metadata.</p></div></details></li>
+  <li>What does the IMEx consortium provide?
+    <ul class="opts" data-l="a">
+      <li>predicted 3D structures of all proteins</li>
+      <li>a non-redundant collection of manually curated molecular interaction data</li>
+      <li>a docking program</li>
+      <li>raw mass spectrometry data only</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Curated from the literature and direct submissions, with standardised annotation.</p></div></details></li>
+</ol>
+
+<nav class="nav" style="margin-top:40px"><a href="8.02_partners_and_docking.html">← 8.2 Partners and docking</a><a href="index.html">Chapter 8 index</a><a href="../chapter_9/9.01_casp_and_1d_prediction.html">9.1 CASP and 1D prediction →</a></nav>
+</main>
+</body>
+</html>

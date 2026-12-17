@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7.1 Protein function: definitions, EC numbers, annotation, ProFunc and P2Rank</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/draw.js" defer></script>
+<script src="assets/quiz.js" defer></script>
+<style>
+  svg.fig { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  svg.fig text { font-family: inherit; font-size: 13px; }
+  svg.fig text:not([fill]) { fill: var(--ink, #222); }
+  svg.fig .muted { fill: #666; font-size: 12px; }
+  svg.fig .b { font-weight: 700; }
+</style>
+</head>
+<body>
+<main>
+
+<nav class="nav"><a href="../chapter_6/6.02_structure_validation.html">← 6.2 Structure validation</a><a href="index.html">Chapter 7 index</a><a href="7.02_structure_and_function.html">7.2 Structure and function →</a></nav>
+
+<h1>7.1 What is the function of a protein, and how do tools predict it?</h1>
+<p class="lede">In one sentence: "function" has three meanings (biochemical, biological, phenotypic); enzymes are classified with EC numbers, database annotations can be wrong, and servers like ProFunc and P2Rank predict function from a 3D structure.</p>
+
+<p><strong>Why it matters.</strong> Predicting biological function from structure has become one of the main goals of structural biology and
+bioinformatics. It is a first step to understand what a gene product does in the cell, and it helps to design proteins with new or changed functions.
+This page covers syllabus sections 7.1 and 7.2. <strong>Gene product</strong> = the protein (or RNA) that a gene codes for.</p>
+
+<!-- ============================================================ -->
+<h2>1. Inferring function from similar sequences (7.1)</h2>
+<p><strong>Begin state:</strong> you have a new protein with unknown function. <strong>Goal:</strong> guess its function. The classic route:</p>
+<ol>
+  <li>Find proteins with a <strong>similar amino acid sequence</strong> whose function is known.</li>
+  <li>Assume structure and function can be <strong>transferred</strong> from them, because they have been <strong>conserved</strong> (kept unchanged) over a long evolutionary time.</li>
+</ol>
+<p>This belief has been <strong>confirmed for structure</strong>, but is <strong>harder to support for function</strong>.</p>
+
+<div class="callout key"><span class="tag">The identity rule</span>
+<p><strong>Sequence identity</strong> = the percentage of positions where two aligned sequences have the same amino acid. <strong>Homologous</strong> proteins
+share a common ancestor.</p>
+<ul>
+  <li><strong>Above about 40–50% identity</strong>: homologous proteins frequently share similar molecular functions, so function can often be transferred.</li>
+  <li><strong>Below</strong> that range: functions diverge (grow apart) more and more often. Extra evidence is needed: conserved <strong>domains</strong>, <strong>active-site residues</strong>, <strong>structural similarity</strong> or <strong>experiments</strong>.</li>
+</ul></div>
+
+<p>Why can sequence methods miss function? Protein functions such as an enzyme <strong>active site</strong> (the pocket where the reaction happens) are often
+set by <strong>only a few conserved residues</strong>, which sequence-based methods may not detect. These residues work together <strong>in 3D space</strong>, so
+comparing <strong>structures</strong> can reveal possible functional similarity, <strong>even between non-homologous proteins</strong>.</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Functie voorspellen uit structuur is een hoofddoel van de structurele bioinformatica. Klassiek: zoek gelijkaardige sequenties en neem hun
+structuur en functie over (bevestigd voor structuur, moeilijker voor functie). <strong>Boven ongeveer 40–50% sequentie-identiteit</strong> hebben homologe
+eiwitten vaak dezelfde moleculaire functie; daaronder is extra bewijs nodig (domeinen, residuen in de actieve plaats, structuur, experimenten). Een
+functie hangt vaak af van een paar geconserveerde residuen die samen in 3D zitten: structuurvergelijking kan ze vinden, zelfs bij niet-homologe eiwitten.</p></div>
+
+<!-- ============================================================ -->
+<h2>2. Three meanings of "function" (7.2)</h2>
+<p>The word <strong>function</strong> covers many properties. The syllabus Table 7.1 separates three distinct aspects:</p>
+<table>
+  <tr><th>Aspect</th><th>Meaning</th><th>How you can study it (syllabus examples)</th></tr>
+  <tr><td><strong>Biochemical</strong></td><td>the chemical interactions, e.g. of an enzyme with its substrate</td><td>an <strong>in vitro</strong> reaction (in a test tube) with purified protein</td></tr>
+  <tr><td><strong>Biological</strong></td><td>the role of the protein <strong>within the cell</strong></td><td><strong>microscopy</strong> with the protein carrying a <strong>fluorescent tag</strong> (a glowing label, Figure 7.1)</td></tr>
+  <tr><td><strong>Phenotypic</strong></td><td>the role in the <strong>organism as a whole</strong> (phenotype = the visible traits of the organism)</td><td>(no example in the syllabus)</td></tr>
+</table>
+<p class="small">Memory aid: from small to large, molecule → cell → organism.</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Drie soorten functie: <strong>biochemisch</strong> (chemische interacties, bv. een enzym; te bestuderen met een in-vitroreactie met gezuiverd eiwit),
+<strong>biologisch</strong> (rol in de cel; bv. microscopie met een fluorescent label) en <strong>fenotypisch</strong> (rol in het hele organisme).</p></div>
+
+<!-- ============================================================ -->
+<h2>3. Enzymes and the EC numbers</h2>
+<p><strong>Why start with enzymes?</strong></p>
+<ul>
+  <li>They have a good <strong>hierarchical classification</strong> (a tree of classes and sub-classes) and are a useful starting point for structure–function studies.</li>
+  <li>They are <strong>overrepresented</strong> in the PDB (more of them than you would expect).</li>
+  <li>They are easier to classify than non-enzymes because they catalyse chemical reactions: in fact the <strong>reactions</strong> are classified, not the proteins.</li>
+  <li><strong>Non-enzymes</strong> are harder: they can take part in different protein-protein interactions and different signal transduction networks (chains of signals in the cell) that work independently.</li>
+</ul>
+
+<p>The <strong>Enzyme Commission (EC) scheme</strong> is the best developed and most widely used functional classification. An EC number has
+<strong>4 levels</strong> (4 numbers, e.g. EC 3.x.x.x) that classify aspects of the chemical reaction. The <strong>first digit</strong> is the class of reaction;
+the lower levels classify the substrate (the molecule acted on), the type of bond, cofactors (helper molecules) and other details.</p>
+
+<table>
+  <tr><th>Top level (first number)</th><th>What the reaction does (general explanation)</th><th>Second level describes… (syllabus Table 7.2)</th></tr>
+  <tr><td><strong>EC 1</strong> Oxidoreductases</td><td>move electrons (oxidation-reduction)</td><td>the substrate acted on by the enzyme</td></tr>
+  <tr><td><strong>EC 2</strong> Transferases</td><td>move a chemical group from one molecule to another</td><td>the group transferred</td></tr>
+  <tr><td><strong>EC 3</strong> Hydrolases</td><td>cut a bond using water</td><td>the type of bond</td></tr>
+  <tr><td><strong>EC 4</strong> Lyases</td><td>break a bond without water</td><td>the type of bond</td></tr>
+  <tr><td><strong>EC 5</strong> Isomerases</td><td>rearrange atoms inside one molecule</td><td>the type of reorganization</td></tr>
+  <tr><td><strong>EC 6</strong> Ligases</td><td>join two molecules</td><td>the type of bond formed</td></tr>
+  <tr><td><strong>EC 7</strong> Translocases</td><td>move molecules across membranes</td><td>(not given)</td></tr>
+</table>
+<p class="small">The middle column is general background, not in the syllabus; the first and last columns follow Table 7.2.</p>
+<p>The <strong>ENZYME database</strong> (Bairoch, 2000) is a repository with information on the <strong>nomenclature</strong> (official naming) of enzymes.</p>
+
+<div class="callout warn"><span class="tag">Order trick</span>
+<p>"<strong>O</strong>h <strong>T</strong>he <strong>H</strong>ungry <strong>L</strong>ittle <strong>I</strong>nsects <strong>L</strong>ike <strong>T</strong>ea": Oxidoreductases,
+Transferases, Hydrolases, Lyases, Isomerases, Ligases, Translocases = EC 1 to 7. Do not mix up <strong>lyases</strong> (4, break) and <strong>ligases</strong> (6, join).</p></div>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Enzymen zijn makkelijk te classificeren (je classificeert eigenlijk de reacties) en zijn oververtegenwoordigd in de PDB; niet-enzymen zijn
+moeilijker. Het <strong>EC-schema</strong> heeft <strong>4 niveaus</strong>; het eerste cijfer is de reactieklasse: 1 oxidoreductasen, 2 transferasen,
+3 hydrolasen, 4 lyasen, 5 isomerasen, 6 ligasen, 7 translocasen. Tweede niveau: substraat (1), overgedragen groep (2), type binding (3, 4), soort
+herschikking (5), gevormde binding (6). De <strong>ENZYME-databank</strong> bevat de naamgeving van enzymen.</p></div>
+
+<!-- ============================================================ -->
+<h2>4. Do not trust every annotation</h2>
+<p>An <strong>annotation</strong> (Dutch: annotatie) is a description attached to a sequence in a database, such as its function. Many functions were
+derived <strong>only by sequence similarity</strong>, so they may be wrong. Some annotations are known to be wrong, which lowers the reliability of
+annotations in general.</p>
+<div class="callout key"><span class="tag">The syllabus advice</span><p><strong>Do not always trust the putative function without experimental confirmation.</strong> ("Putative" = assumed, not proven; Dutch: vermoedelijk.)</p></div>
+<table>
+  <tr><th></th><th>TrEMBL</th><th>Swiss-Prot</th></tr>
+  <tr><td>Part of</td><td colspan="2">the <strong>UniProt Knowledgebase</strong> (UniProtKB, the big protein sequence database)</td></tr>
+  <tr><td>Annotation</td><td><strong>automatic</strong>, <strong>not reviewed</strong></td><td><strong>manual</strong>, <strong>reviewed</strong></td></tr>
+  <tr><td>Quality</td><td>lower, use with care</td><td>high-quality resource for sequence and function</td></tr>
+</table>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Veel functies in databanken zijn alleen afgeleid uit sequentiegelijkenis en kunnen fout zijn. Advies: vertrouw een vermoedelijke functie niet
+zonder experimentele bevestiging. In UniProtKB is <strong>TrEMBL</strong> automatisch geannoteerd en niet nagekeken; <strong>Swiss-Prot</strong> is
+manueel geannoteerd en nagekeken, dus van hoge kwaliteit.</p></div>
+
+<!-- ============================================================ -->
+<h2>5. ProFunc: many methods on one server</h2>
+<p>The <strong>ProFunc server</strong> (Laskowski et al., 2005) combines many function prediction methods in one site. You submit a <strong>3D structure</strong>,
+and three groups of methods run on it (syllabus Figure 7.2):</p>
+
+<svg class="fig" viewBox="0 0 680 270" role="img" aria-label="ProFunc three columns of methods">
+  <rect x="270" y="8" width="140" height="34" rx="6" fill="#555"/><text x="340" y="30" text-anchor="middle" fill="#fff" class="b">your structure</text>
+  <line x1="340" y1="42" x2="115" y2="62" stroke="#888"/><line x1="340" y1="42" x2="340" y2="62" stroke="#888"/><line x1="340" y1="42" x2="565" y2="62" stroke="#888"/>
+  <rect x="10" y="62" width="210" height="200" rx="8" fill="#eef4ff" stroke="#99b"/>
+  <text x="115" y="84" text-anchor="middle" class="b">Sequence-based</text>
+  <text x="22" y="110">• BLAST vs UniProtKB</text><text x="22" y="132">• FASTA search vs PDB</text><text x="22" y="154">• InterProScan</text><text x="22" y="176">• Superfamily search</text><text x="22" y="198">• residue conservation</text><text x="34" y="216" class="muted">mapped onto structure</text>
+  <rect x="235" y="62" width="210" height="200" rx="8" fill="#eaf5ea" stroke="#7a7"/>
+  <text x="340" y="84" text-anchor="middle" class="b">Structure-based</text>
+  <text x="247" y="110">• fold matching:</text><text x="259" y="128" class="muted">MSDfold and DALI</text><text x="247" y="152">• helix-turn-helix</text><text x="259" y="170" class="muted">motif search</text><text x="247" y="194">• nest analysis</text><text x="247" y="218">• surface clefts analysis</text>
+  <rect x="460" y="62" width="210" height="200" rx="8" fill="#fbefe0" stroke="#c96"/>
+  <text x="565" y="84" text-anchor="middle" class="b">3D template methods</text>
+  <text x="472" y="110">look for known:</text><text x="472" y="134">• enzyme active sites</text><text x="472" y="158">• ligand binding sites</text><text x="472" y="182">• DNA binding sites</text><text x="472" y="214" class="muted">matched against PDB entries</text>
+</svg>
+
+<ul>
+  <li><strong>Sequence-based methods</strong> use only the sequence of the submitted protein. (BLAST and FASTA are tools that search for similar sequences; InterProScan searches for known protein families and domains.)</li>
+  <li><strong>Structure-based methods</strong> analyse the 3D structure itself. A <strong>nest</strong> is an <strong>anion or cation binding site</strong> (a spot that binds a negative or positive ion) formed by <strong>3 or more amino acids</strong>. A <strong>cleft</strong> is a groove or pocket in the surface (page 7.2). The <strong>helix-turn-helix</strong> motif is the DNA-binding motif of page 2.3.</li>
+  <li><strong>Template methods</strong> compare the structure with <strong>existing PDB entries</strong> to find known active sites, ligand binding sites and DNA binding sites.</li>
+</ul>
+<p>The syllabus suggests exploring the ProFunc results of PDB entry <strong>5p21</strong> as an example.</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p><strong>ProFunc</strong> combineert veel functievoorspellingsmethoden op één server; je dient een 3D-structuur in. Drie groepen:
+<strong>sequentiegebaseerd</strong> (BLAST tegen UniProtKB, FASTA tegen PDB, InterProScan, Superfamily, conservatie op de structuur),
+<strong>structuurgebaseerd</strong> (fold matching met MSDfold en DALI, helix-turn-helixmotief, nest-analyse, kloven in het oppervlak) en
+<strong>3D-templates</strong> (bekende actieve plaatsen, ligandbindings- en DNA-bindingsplaatsen uit de PDB). Een <strong>nest</strong> = anion- of
+kationbindingsplaats gevormd door 3 of meer aminozuren. Voorbeeld: 5p21.</p></div>
+
+<!-- ============================================================ -->
+<h2>6. Ligand-binding sites with P2Rank, and AlphaFold models</h2>
+<p>A <strong>ligand</strong> is a molecule that binds to another (bigger) molecule, here to the protein: a substrate, a cofactor or an inhibitor (a molecule that
+blocks the protein). Many proteins have <strong>surface pockets</strong> or <strong>cavities</strong> (holes) where ligands fit. Where these binding sites are, and
+what they are like chemically, often gives strong clues about function.</p>
+<ul>
+  <li><strong>P2Rank</strong> (Krivák and Hoksza, 2018) is a <strong>machine-learning</strong> method (a program that learned patterns from examples) for
+  <strong>ligand-binding site prediction</strong>. It finds possible binding pockets <strong>directly from the 3D structure</strong>.</li>
+  <li><strong>Unlike template methods</strong>, it does not search for known sites: it analyses the <strong>geometric</strong> (shape) and <strong>physicochemical</strong>
+  (chemical and physical) properties of surface regions and gives each pocket a <strong>probability</strong> that it binds a ligand.</li>
+  <li>Uses: <strong>functional annotation</strong>, <strong>drug target identification</strong> (finding proteins a medicine could act on) and <strong>molecular docking</strong> (chapter 8).</li>
+</ul>
+<p><strong>Modern function prediction</strong> combines sequence-based annotation, structural comparison and AI-based structure prediction. Models from, for
+example, <strong>AlphaFold</strong> (chapter 9) can now be analysed with the same approaches once restricted to experimental structures, so <strong>ProFunc and
+P2Rank</strong> can also be used on <strong>high-confidence computational models</strong>.</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Een <strong>ligand</strong> bindt aan het eiwit (substraat, cofactor, inhibitor), vaak in een zakje of holte aan het oppervlak; die plaats verraadt
+veel over de functie. <strong>P2Rank</strong> is een machine-learningmethode die bindingszakjes rechtstreeks uit de 3D-structuur voorspelt via vorm en
+fysicochemische eigenschappen, met een kans per zakje (geen templates). Gebruikt voor functie-annotatie, het vinden van doelwitten voor geneesmiddelen
+en docking. ProFunc en P2Rank werken ook op betrouwbare AlphaFold-modellen.</p></div>
+
+<!-- ============================================================ -->
+<h2>7. Vocabulary</h2>
+<table>
+  <tr><th>Term</th><th>Nederlands</th><th>Meaning</th></tr>
+  <tr><td>gene product</td><td>genproduct</td><td>the protein (or RNA) a gene codes for</td></tr>
+  <tr><td>sequence identity</td><td>sequentie-identiteit</td><td>% of aligned positions with the same amino acid</td></tr>
+  <tr><td>homologous</td><td>homoloog</td><td>sharing a common ancestor</td></tr>
+  <tr><td>conserved</td><td>geconserveerd</td><td>kept unchanged during evolution</td></tr>
+  <tr><td>active site</td><td>actieve plaats</td><td>pocket of an enzyme where the reaction happens</td></tr>
+  <tr><td>biochemical / biological / phenotypic function</td><td>biochemische / biologische / fenotypische functie</td><td>chemistry / role in the cell / role in the organism</td></tr>
+  <tr><td>in vitro</td><td>in vitro</td><td>in a test tube, outside a living cell</td></tr>
+  <tr><td>fluorescent tag</td><td>fluorescent label</td><td>glowing label attached to a protein to see it under a microscope</td></tr>
+  <tr><td>EC number</td><td>EC-nummer</td><td>4-level enzyme code; first digit = reaction class (1–7)</td></tr>
+  <tr><td>nomenclature</td><td>naamgeving</td><td>system of official names (ENZYME database)</td></tr>
+  <tr><td>annotation</td><td>annotatie</td><td>description, e.g. function, attached to a database entry</td></tr>
+  <tr><td>putative</td><td>vermoedelijk</td><td>assumed, not experimentally confirmed</td></tr>
+  <tr><td>TrEMBL / Swiss-Prot</td><td>TrEMBL / Swiss-Prot</td><td>automatic, unreviewed / manual, reviewed part of UniProtKB</td></tr>
+  <tr><td>nest</td><td>nest</td><td>anion or cation binding site formed by 3 or more amino acids</td></tr>
+  <tr><td>ligand</td><td>ligand</td><td>molecule that binds to the protein</td></tr>
+  <tr><td>machine learning</td><td>machinaal leren</td><td>program that learns patterns from examples</td></tr>
+</table>
+
+<h2>8. What the exam expects</h2>
+<ul>
+  <li>The 40–50% identity rule for transferring function, and why structure can reveal function that sequence misses.</li>
+  <li>The three aspects of function and an experiment for each (in vitro reaction; fluorescent tag + microscopy).</li>
+  <li>EC: 4 levels, 7 classes in order; what the second level describes.</li>
+  <li>TrEMBL (automatic, not reviewed) versus Swiss-Prot (manual, reviewed).</li>
+  <li>ProFunc: assign a given method (e.g. DALI fold matching, InterProScan, nest analysis) to the right column.</li>
+  <li>P2Rank: machine-learning ligand-binding pocket prediction from 3D structure, without templates.</li>
+</ul>
+
+<h2>9. Questions and answers</h2>
+<dl class="qa">
+  <dt>Above which sequence identity do homologous proteins frequently share the same molecular function?</dt>
+  <dd>Above approximately 40–50%. Below that, extra evidence is needed: conserved domains, active-site residues, structural similarity or experiments.</dd>
+  <dt>Why can a structure comparison reveal function that sequence comparison misses?</dt>
+  <dd>Functions often depend on a few conserved residues that act together in 3D space; sequence methods may not detect them, structure comparison can, even between non-homologous proteins.</dd>
+  <dt>Name the three aspects of protein function.</dt>
+  <dd>Biochemical (chemical interactions), biological (role in the cell) and phenotypic (role in the whole organism).</dd>
+  <dt>Why are enzymes easier to classify than non-enzymes?</dt>
+  <dd>They catalyse chemical reactions, and the reactions can be classified. Non-enzymes take part in different interactions and signalling networks.</dd>
+  <dt>How many levels does an EC number have, and what does the first digit mean?</dt>
+  <dd>Four levels; the first digit is the class of reaction (1 oxidoreductases … 7 translocases).</dd>
+  <dt>What does the second EC level describe for transferases and for hydrolases?</dt>
+  <dd>For transferases the group transferred; for hydrolases the type of bond.</dd>
+  <dt>What is the difference between TrEMBL and Swiss-Prot?</dt>
+  <dd>Both are part of UniProtKB. TrEMBL is automatically annotated and not reviewed; Swiss-Prot is manually annotated and reviewed (high quality).</dd>
+  <dt>What are the three groups of methods in ProFunc?</dt>
+  <dd>Sequence-based methods, structure-based methods and 3D template methods.</dd>
+  <dt>What is a "nest" in ProFunc?</dt>
+  <dd>An anion or cation binding site formed by 3 or more amino acids.</dd>
+  <dt>How does P2Rank differ from template methods?</dt>
+  <dd>It does not look for known sites; a machine-learning model scores the shape and physicochemical properties of surface pockets and gives each a probability of binding a ligand.</dd>
+  <dt>Can ProFunc and P2Rank be used on AlphaFold models?</dt>
+  <dd>Yes, on high-confidence computational models, not only on experimental structures.</dd>
+</dl>
+
+<h2>10. To memorize</h2>
+<div class="callout memo"><span class="tag">Learn these by heart</span>
+<ul>
+  <li>Function prediction from structure = main goal; transfer works for structure, harder for function.</li>
+  <li>&gt; ~40–50% identity → often same molecular function; below → extra evidence.</li>
+  <li>Function aspects: biochemical, biological, phenotypic.</li>
+  <li>Enzymes: overrepresented in PDB; reactions are classified.</li>
+  <li>EC: 4 levels; 1 oxidoreductases, 2 transferases, 3 hydrolases, 4 lyases, 5 isomerases, 6 ligases, 7 translocases.</li>
+  <li>ENZYME database = enzyme nomenclature.</li>
+  <li>Do not trust a putative function without experimental confirmation.</li>
+  <li>TrEMBL automatic/unreviewed; Swiss-Prot manual/reviewed.</li>
+  <li>ProFunc: sequence (BLAST, FASTA, InterProScan, Superfamily, conservation), structure (MSDfold, DALI, HTH, nests, clefts), templates (active, ligand, DNA sites).</li>
+  <li>P2Rank: machine learning, ligand pockets from 3D structure, probability per pocket.</li>
+</ul></div>
+
+<h2>11. Mini-quiz</h2>
+<p class="small">Written by Claude in the multiple-choice style of the exam; there is no official quiz for this course. Answer in your head, then click to check.</p>
+<div class="mq-tools"><button class="show" type="button">Show all answers</button><button class="hide" type="button">Hide all answers</button></div>
+<ol class="mq">
+  <li>Two homologous proteins share 25% sequence identity. Can you simply transfer the function?
+    <ul class="opts" data-l="a">
+      <li>Yes, any identity above 20% is enough</li>
+      <li>No, below about 40–50% function diverges more often; extra evidence is needed</li>
+      <li>Yes, because structure is always conserved</li>
+      <li>No, homologous proteins never share function</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Above about 40–50% identity, molecular function is frequently shared. Below, look at conserved domains, active-site residues, structure or experiments.</p></div></details></li>
+  <li>Studying where a protein goes in the cell with a fluorescent tag under a microscope studies which aspect of function?
+    <ul class="opts" data-l="a">
+      <li>biochemical</li><li>biological</li><li>phenotypic</li><li>evolutionary</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Biological function = the role within the cell. Biochemical function is studied with an in vitro reaction on purified protein.</p></div></details></li>
+  <li>An enzyme has EC number 3.4.21.4. To which class does it belong?
+    <ul class="opts" data-l="a">
+      <li>transferases</li><li>hydrolases</li><li>lyases</li><li>ligases</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The first digit gives the class: 3 = hydrolases. (The rest of the number is only an example format here.)</p></div></details></li>
+  <li>For EC class 2 (transferases), what does the second level describe?
+    <ul class="opts" data-l="a">
+      <li>the substrate acted on</li><li>the group transferred</li><li>the type of bond formed</li><li>the type of reorganization</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Table 7.2: transferases → group transferred; oxidoreductases → substrate; ligases → bond formed; isomerases → reorganization.</p></div></details></li>
+  <li>Which EC class number belongs to the ligases?
+    <ul class="opts" data-l="a">
+      <li>4</li><li>5</li><li>6</li><li>7</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> 6 = ligases (join, bond formed). 4 = lyases, 5 = isomerases, 7 = translocases.</p></div></details></li>
+  <li>Why are enzymes easier to classify than non-enzymes?
+    <ul class="opts" data-l="a">
+      <li>They are smaller</li>
+      <li>They catalyse chemical reactions, and the reactions can be classified</li>
+      <li>They never interact with other proteins</li>
+      <li>They are all solved by NMR</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Actually the reactions are being classified. Non-enzymes take part in different protein interactions and signalling networks.</p></div></details></li>
+  <li>Which statement about UniProtKB is correct?
+    <ul class="opts" data-l="a">
+      <li>TrEMBL is manually annotated and reviewed</li>
+      <li>Swiss-Prot is manually annotated and reviewed; TrEMBL is automatic and not reviewed</li>
+      <li>Both are fully automatic</li>
+      <li>Swiss-Prot contains only predicted functions</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Swiss-Prot = high-quality, reviewed. TrEMBL = automatic, unreviewed.</p></div></details></li>
+  <li>In ProFunc, fold matching with DALI belongs to which group?
+    <ul class="opts" data-l="a">
+      <li>sequence-based methods</li><li>structure-based methods</li><li>3D template methods</li><li>it is not part of ProFunc</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Structure-based: fold matching (MSDfold, DALI), helix-turn-helix search, nest analysis, surface clefts.</p></div></details></li>
+  <li>In ProFunc, InterProScan belongs to which group?
+    <ul class="opts" data-l="a">
+      <li>sequence-based methods</li><li>structure-based methods</li><li>3D template methods</li><li>validation methods</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> Sequence-based: BLAST vs UniProtKB, FASTA vs PDB, InterProScan, Superfamily search, residue conservation.</p></div></details></li>
+  <li>What is a "nest" in the ProFunc analysis?
+    <ul class="opts" data-l="a">
+      <li>a cluster of helices</li>
+      <li>an anion or cation binding site formed by 3 or more amino acids</li>
+      <li>a large cleft that binds DNA</li>
+      <li>a disordered loop</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> A nest binds an ion (negative anion or positive cation) and is formed by at least three amino acids.</p></div></details></li>
+  <li>What does P2Rank predict, and how?
+    <ul class="opts" data-l="a">
+      <li>EC numbers, from the sequence alone</li>
+      <li>ligand-binding pockets, by machine learning on geometric and physicochemical properties of the 3D surface</li>
+      <li>protein-protein interaction partners, from genomes</li>
+      <li>secondary structure, from an MSA</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> P2Rank works directly on the 3D structure and gives each pocket a probability of binding a ligand, unlike template-based approaches.</p></div></details></li>
+  <li>Which statement about AlphaFold models is in line with the syllabus?
+    <ul class="opts" data-l="a">
+      <li>They can never be used for function prediction</li>
+      <li>High-confidence models can be analysed with tools like ProFunc and P2Rank</li>
+      <li>They are stored as experimental structures in the PDB</li>
+      <li>They replace the need for any annotation</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Modern function prediction combines sequence annotation, structural comparison and AI-predicted models; ProFunc and P2Rank also work on high-confidence computational models.</p></div></details></li>
+</ol>
+
+<nav class="nav" style="margin-top:40px"><a href="../chapter_6/6.02_structure_validation.html">← 6.2 Structure validation</a><a href="index.html">Chapter 7 index</a><a href="7.02_structure_and_function.html">7.2 Structure and function →</a></nav>
+</main>
+</body>
+</html>

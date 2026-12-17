@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protein structure: chain, helix, sheet and fold</title>
+<link rel="stylesheet" href="anim.css">
+<style>
+:root { --nN: #3f6fd8; --ca: #2fa37a; --cc: #6f6f7a; --oo: #d64541; --rg: #9b59b6; --plate: #8fb3c9; --hb: #e07a3f;
+  --hyd: #e3a33b; --polr: #2fa37a; --plus: #2a6fdb; --minus: #d64541; --cys: #c9b000; --wat: #8fc3e0; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --nN: #8cb4ff; --ca: #45c495; --cc: #9aa0ad; --oo: #ff6b5e; --rg: #b57ad0; --plate: #6f94ad; --hb: #f0a050;
+    --hyd: #f0b752; --polr: #45c495; --plus: #6fa3ff; --minus: #ff6b5e; --cys: #e0cc3a; --wat: #5f8fae; }
+}
+:root[data-theme="dark"] { --nN: #8cb4ff; --ca: #45c495; --cc: #9aa0ad; --oo: #ff6b5e; --rg: #b57ad0; --plate: #6f94ad; --hb: #f0a050;
+  --hyd: #f0b752; --polr: #45c495; --plus: #6fa3ff; --minus: #ff6b5e; --cys: #e0cc3a; --wat: #5f8fae; }
+.nN { fill: var(--nN); } .ca { fill: var(--ca); } .cc { fill: var(--cc); } .oo { fill: var(--oo); } .rg { fill: var(--rg); }
+.hh { fill: var(--card); stroke: var(--muted); stroke-width: 1.5; }
+.at { fill: #fff; font: 700 11px system-ui, sans-serif; text-anchor: middle; }
+.atd { fill: var(--fg); font: 700 10px system-ui, sans-serif; text-anchor: middle; }
+.bond { stroke: var(--fg); stroke-width: 3; }
+.pb { stroke: var(--hl); stroke-width: 7; }
+.plate { fill: var(--plate); fill-opacity: .35; stroke: var(--plate); stroke-width: 1.5; }
+.ring { fill: none; stroke: var(--hl); stroke-width: 3; }
+.greek { fill: var(--hl); font: italic 700 24px Georgia, serif; text-anchor: middle; }
+.water { fill: var(--wat); fill-opacity: .5; stroke: var(--wat); stroke-width: 2; }
+.vdw { fill: var(--oo); fill-opacity: .25; stroke: var(--oo); stroke-width: 2; }
+.xmark { stroke: var(--stop); stroke-width: 4; stroke-linecap: round; }
+.plotbg { fill: var(--card); stroke: var(--muted); stroke-width: 2; }
+.allowed { fill: var(--accent); fill-opacity: .35; stroke: var(--accent); stroke-width: 1.5; }
+.allowed2 { fill: var(--accent); fill-opacity: .18; stroke: var(--accent); stroke-width: 1; stroke-dasharray: 3 3; }
+.axis0 { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 4; }
+.hbb { fill: none; stroke: var(--fg); stroke-width: 3; stroke-linejoin: round; }
+.side { stroke: var(--rg); stroke-width: 3; }
+.back { opacity: .45; }
+.brk { fill: none; stroke: var(--muted); stroke-width: 2; }
+.hbarc { fill: none; stroke: var(--hb); stroke-width: 2.5; stroke-dasharray: 6 4; }
+.hbl { stroke: var(--hb); stroke-width: 2.5; stroke-dasharray: 5 4; }
+.strandA { fill: var(--ca); } .strandB { fill: var(--nN); }
+.arrh { fill: var(--muted); } .arr { fill: none; stroke: var(--muted); stroke-width: 2; }
+.chainw { fill: none; stroke: var(--muted); stroke-width: 4; stroke-linejoin: round; }
+.hyd { fill: var(--hyd); } .polr { fill: var(--polr); } .plus { fill: var(--plus); stroke: #fff; stroke-width: 2; } .minus { fill: var(--minus); stroke: #fff; stroke-width: 2; } .cys { fill: var(--cys); }
+.wat { fill: var(--wat); }
+.sbl { stroke: var(--hl); stroke-width: 5; stroke-dasharray: 2 5; stroke-linecap: round; }
+.ssl { stroke: var(--cys); stroke-width: 7; stroke-linecap: round; }
+.subu { fill: var(--polr); fill-opacity: .25; stroke: var(--polr); stroke-width: 3; }
+.coreF { fill: var(--hyd); fill-opacity: .6; }
+.tbox { fill: var(--card); stroke: var(--line); stroke-width: 1.5; }
+</style>
+</head>
+<body>
+<main>
+<nav class="nav"><a href="../index.html">← All chapters</a><a href="index.html">Animations</a><a href="../chapter_2/2.01_primary_structure.html">Page 2.1 Primary structure</a><a href="../chapter_2/2.02_secondary_structure.html">2.2 Secondary structure</a><a href="../chapter_2/2.03_tertiary_structure_topologies.html">2.3 Tertiary structure</a><a href="../chapter_2/2.04_interactions_and_quaternary.html">2.4 Interactions and quaternary</a><a href="../cheatsheet/cs2_protein.html">Cheatsheet 2</a></nav>
+<h1>Protein structure: from a chain to a folded protein</h1>
+<p class="lede">Two animations of chapter 2. Press <b>▶ Play</b> to watch, or go step by step with <b>◀</b> and <b>▶|</b>. Click <b>🔇 Turn voice on</b> to hear every step. Keys: <span class="keys"><kbd>Space</kbd> play/pause, <kbd>←</kbd> <kbd>→</kbd> step, <kbd>Home</kbd> restart, <kbd>V</kbd> voice</span>.
+<span class="note">Simplified and not to scale: real proteins have hundreds of residues, and the drawings are flat sketches of 3D shapes.</span></p>
+<div class="tabs" role="tablist">
+  <button data-tab="pp" role="tab" class="on"><b>1 · Chain, φ/ψ, helix and sheet</b><small>peptide bond, flat plates, phi and psi, Ramachandran, α helix, β sheet</small></button>
+  <button data-tab="fold" role="tab"><b>2 · What holds the fold</b><small>hydrophobic core, hydrogen bonds, salt bridge, disulfide bond, quaternary structure</small></button>
+</div>
+<section class="player" id="pl-pp" aria-label="Part 1: from a chain of amino acids to helix and sheet"></section>
+<section class="player" id="pl-fold" aria-label="Part 2: the hydrophobic core and the tertiary interactions" hidden></section>
+<p class="note">Exam hooks: φ turns around N–Cα, ψ around Cα–C, the peptide bond itself is flat; α helix 3.6 residues per turn, bond i → i + 4, side chains outward; β strands 5–8 residues, side chains alternate; hydrophobic residues inside; the disulfide bond is the only covalent one of the four interactions.</p>
+</main>
+<script src="audio/manifest.js"></script>
+<script src="player.js"></script>
+<script src="scenes_proteins.js"></script>
+</body>
+</html>

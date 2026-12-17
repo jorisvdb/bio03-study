@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9.5 Intrinsically disordered proteins</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/draw.js" defer></script>
+<script src="assets/quiz.js" defer></script>
+<style>
+  svg.fig { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  svg.fig text { font-family: inherit; font-size: 13px; fill: var(--ink, #222); }
+  svg.fig .muted { fill: #666; font-size: 12px; }
+  svg.fig .b { font-weight: 700; }
+  .steps li { margin-bottom: 10px; }
+  .steps li strong:first-child { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+
+<nav class="nav"><a href="9.04_alphafold_and_ai.html">← 9.4 AlphaFold and other AI</a><a href="index.html">Chapter 9 index</a><a href="../index.html">All chapters →</a></nav>
+
+<h1>9.5 Intrinsically disordered proteins</h1>
+<p class="lede">In one sentence: some proteins, or parts of proteins, have no fixed 3D shape at all, and that floppiness is exactly what lets them do their job.</p>
+
+<p><strong>Why it matters.</strong> The whole course so far assumed "structure leads to function" (page 2.1). Disordered proteins are the big
+exception, and they are common: in humans, almost half of the protein-coding genes contain a long disordered piece. <strong>Sample exam question 12</strong>
+asks exactly this page: explain what intrinsically disordered proteins are, and name a database or predictor for them. This page covers
+syllabus section 9.7, the last section of the course.</p>
+
+<!-- ============================================================ -->
+<h2>1. What "disordered" means</h2>
+<p>For a long time scientists thought a protein had to fold correctly to work. In the last decades it became clear that not all proteins work in a
+folded state: some are (partly) <strong>unfolded, disrupted, unstructured</strong>, and need to be so to carry out their function.</p>
+<table>
+  <tr><th>Name</th><th>Meaning</th></tr>
+  <tr><td><strong>IDP</strong> – intrinsically disordered protein</td><td>a protein with regions that lack a stable tertiary structure ("intrinsically" = by its own nature, not because it was damaged)</td></tr>
+  <tr><td><strong>IUP</strong> – intrinsically unstructured protein</td><td>the same thing, another name</td></tr>
+  <tr><td><strong>IDR</strong> – intrinsically disordered region</td><td>one disordered stretch inside a protein</td></tr>
+</table>
+<p><strong>What "disorder" means precisely:</strong> in a disordered region the <strong>equilibrium position of the backbone</strong> (the average
+position the chain would settle at), together with its <strong>dihedral angles</strong> (φ and ψ, page 2.1), has <strong>no specific values</strong> and
+<strong>varies significantly over time</strong>. Structured domains and IDRs are two different classes of <strong>building blocks</strong> of proteins
+(Figure 9.14).</p>
+
+<svg class="fig" viewBox="0 0 680 175" role="img" aria-label="A protein built from a structured domain and a disordered region">
+  <path d="M40 75 L120 75" stroke="#999" stroke-width="3"/>
+  <circle cx="190" cy="75" r="60" fill="#cfe0f7" stroke="#6b8fc7"/>
+  <path d="M150 60 q15 -20 30 0 t30 0 M150 90 l60 0 l-8 -6 M150 100 l60 0" fill="none" stroke="#36c" stroke-width="2.5"/>
+  <text x="190" y="152" text-anchor="middle" class="b">structured domain</text>
+  <g transform="translate(0,15)"><path d="M250 75 C 280 20, 310 130, 340 70 S 400 10, 430 80 S 490 140, 520 60 S 580 30, 640 75" fill="none" stroke="#e08a1e" stroke-width="3"/>
+  <path d="M250 75 C 280 120, 320 30, 350 85 S 410 140, 440 60 S 500 20, 530 90 S 590 120, 640 75" fill="none" stroke="#e08a1e" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.7"/></g>
+  <text x="445" y="170" text-anchor="middle" class="b">disordered region (IDR)</text>
+  <text x="445" y="18" text-anchor="middle" class="muted">different shape at every moment (solid and dashed = two moments)</text>
+</svg>
+
+<h3>How common is it?</h3>
+<p>Human protein-coding genes have varying amounts of disorder. For example, <strong>44 %</strong> of human protein-coding genes contain disordered
+segments <strong>longer than 30 amino acids</strong>. The syllabus Figure 9.15 shows histograms of the number of human genes (Ensembl release 63) by
+percentage of disordered residues, separately for genes with and without <strong>annotation</strong> (a known, described function).</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Niet elk eiwit moet gevouwen zijn om te werken. <strong>IDP's</strong> (intrinsiek wanordelijke eiwitten), ook <strong>IUP's</strong>
+genoemd, hebben gebieden zonder stabiele tertiaire structuur; zo'n gebied heet een <strong>IDR</strong>. "Wanorde" betekent: de
+evenwichtspositie van de ruggengraat en de torsiehoeken hebben geen vaste waarde en veranderen sterk in de tijd. Gestructureerde domeinen en
+IDR's zijn twee soorten bouwstenen. <strong>44 %</strong> van de menselijke eiwitcoderende genen bevat een wanordelijk stuk van meer dan 30
+aminozuren.</p></div>
+
+<!-- ============================================================ -->
+<h2>2. Three ways to bind: lock-and-key, fold as you bind, shape shifting</h2>
+<p><strong>Begin state:</strong> a protein must bind a partner (a substrate or another protein). The question is: when does it get its shape?</p>
+
+<svg class="fig" viewBox="0 0 720 200" role="img" aria-label="Lock and key, fold as you bind, shape shifting">
+  <rect x="10" y="10" width="225" height="180" rx="10" fill="#f7f7f7" stroke="#bbb"/>
+  <text x="122" y="32" text-anchor="middle" class="b">A  lock-and-key</text>
+  <path d="M40 140 L40 80 L80 80 L80 110 L110 110 L110 80 L150 80 L150 140 Z" fill="#cfe0f7" stroke="#6b8fc7"/>
+  <rect x="80" y="40" width="30" height="30" fill="#f4c9a0" stroke="#b77"/><path d="M95 72 L95 78" stroke="#555" stroke-width="2"/><text x="135" y="62" class="muted">key</text><text x="165" y="125" class="muted">lock</text>
+  <text x="122" y="172" text-anchor="middle" class="muted">folded first; key fits the lock</text>
+
+  <rect x="248" y="10" width="225" height="180" rx="10" fill="#f7f7f7" stroke="#bbb"/>
+  <text x="360" y="32" text-anchor="middle" class="b">B  fold as you bind</text>
+  <path d="M265 70 C 280 40, 300 100, 315 60 S 340 90, 350 60" fill="none" stroke="#e08a1e" stroke-width="3"/>
+  <text x="372" y="72" text-anchor="middle" class="b">→</text>
+  <rect x="395" y="95" width="60" height="40" fill="#cfe0f7" stroke="#6b8fc7"/>
+  <path d="M398 92 q8 -14 16 0 t16 0 t16 0" fill="none" stroke="#e08a1e" stroke-width="3"/>
+  <text x="360" y="160" text-anchor="middle" class="muted">CREB: disordered part takes its</text>
+  <text x="360" y="176" text-anchor="middle" class="muted">shape only on meeting the partner</text>
+
+  <rect x="486" y="10" width="225" height="180" rx="10" fill="#f7f7f7" stroke="#bbb"/>
+  <text x="598" y="32" text-anchor="middle" class="b">C  shape shifting</text>
+  <rect x="570" y="120" width="56" height="30" fill="#cfe0f7" stroke="#6b8fc7"/>
+  <circle cx="598" cy="115" r="7" fill="#c33"/>
+  <path d="M520 60 C 545 30, 560 100, 598 108 S 650 40, 690 70" fill="none" stroke="#e08a1e" stroke-width="3"/>
+  <g fill="#c33"><circle cx="530" cy="52" r="5"/><circle cx="555" cy="80" r="5"/><circle cx="650" cy="58" r="5"/><circle cx="675" cy="66" r="5"/><circle cx="625" cy="90" r="5"/></g>
+  <text x="598" y="172" text-anchor="middle" class="muted">Sic1: stays disordered; 6 phosphates</text>
+  <text x="598" y="186" text-anchor="middle" class="muted">take turns in the binding site</text>
+</svg>
+<p class="small">Own simplified drawing after syllabus Figure 9.16 ("orders of disorder", Chouard 2011). Red dots in C = phosphate groups.</p>
+
+<ol class="steps">
+  <li><strong>Lock-and-key (the conventional view).</strong> An enzyme folds <strong>immediately</strong> into a stable 3D structure. Its substrate fits perfectly in shape, like a key in a lock (the idea of Emil Fischer, page 8.2).</li>
+  <li><strong>Fold as you bind.</strong> A disordered part of the gene-regulatory protein <strong>CREB</strong> (a transcription factor: a protein that switches genes on) uses the "lock" to mould itself into the shape of the "key" <strong>when the two meet</strong>, instead of folding beforehand.</li>
+  <li><strong>Shape shifting.</strong> The signalling protein <strong>Sic1</strong> stays <strong>disordered even when bound</strong>. Each of its <strong>six phosphate groups</strong> occupies the binding site <strong>in turn</strong>. The protein is a mix of different shapes shifting around in a constant <strong>dynamic equilibrium</strong> (a balance that keeps moving).</li>
+</ol>
+<p>These views, with <strong>transient</strong> (temporary) orders of disorder, are now generally accepted next to lock-and-key.</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Drie modellen: (A) <strong>slot-en-sleutel</strong>: eerst vouwen, dan past het substraat perfect; (B) <strong>fold as you bind</strong>:
+het wanordelijke deel van <strong>CREB</strong> neemt pas vorm aan bij het binden; (C) <strong>shape shifting</strong>: <strong>Sic1</strong> blijft
+wanordelijk, ook gebonden; zijn zes fosfaatgroepen bezetten om beurten de bindingsplaats, in een voortdurend bewegend evenwicht.</p></div>
+
+<!-- ============================================================ -->
+<h2>3. Two famous examples: calcineurin and p53</h2>
+<table>
+  <tr><th>Protein</th><th>What it is</th><th>Disorder</th></tr>
+  <tr><td><strong>calcineurin</strong></td><td>a <strong>serine/threonine phosphatase</strong> (an enzyme that removes phosphate groups from Ser or Thr residues), involved in important processes such as <strong>T-cell activation</strong> (switching on immune cells)</td><td>one of the first known examples; contains an unstructured region of <strong>95 residues</strong></td></tr>
+  <tr><td><strong>p53</strong> (gene TP53)</td><td>the <strong>tumour-suppressor protein</strong> (a protein that protects against cancer; BIO02 chapter 2)</td><td>a very well-known, extreme example: an <strong>ordered globular domain</strong> that binds DNA and some proteins, plus <strong>unstructured regions</strong> that can bind <strong>more than 100</strong> signalling partners</td></tr>
+</table>
+<p>A search for human p53 in the <strong>STRING</strong> database (protein interaction database, page 8.1) with a <strong>0.95 confidence cut-off</strong>
+suggests a huge interaction network. Disorder lets one protein bind many different partners.</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p><strong>Calcineurine</strong> (serine/threoninefosfatase, T-celactivatie) was een van de eerste voorbeelden: een ongestructureerd stuk van
+<strong>95 residuen</strong>. <strong>p53</strong> (TP53, tumorsuppressor): een geordend DNA-bindend domein plus ongestructureerde gebieden die met
+<strong>meer dan 100</strong> partners binden; STRING (betrouwbaarheid 0,95) toont een enorm netwerk.</p></div>
+
+<!-- ============================================================ -->
+<h2>4. Predictors and databases</h2>
+<h3>Disorder predictors: know what they were trained on</h3>
+<p>When you use a <strong>disorder predictor</strong> (a program that predicts from the sequence which regions are disordered), you must know
+<strong>how disorder was defined</strong> and how the predictor was <strong>trained</strong>. Two kinds of sequence-based predictors:</p>
+<table>
+  <tr><th>Trained on</th><th>Examples</th><th>Idea</th></tr>
+  <tr><td><strong>missing regions</strong> in X-ray crystal structures</td><td><strong>PONDR</strong>, <strong>DISOPRED</strong></td><td>parts of the chain that are invisible in the electron density (too mobile to see) are counted as disordered</td></tr>
+  <tr><td>a <strong>B-factor threshold</strong> in X-ray crystal structures</td><td><strong>GlobPlot</strong>, <strong>DisEMBL</strong></td><td>atoms with a very high B-factor (very uncertain position, chapter 6) are counted as disordered</td></tr>
+</table>
+<p>The full list of predictors in the syllabus (Table 9.5): <strong>DISOPRED, PONDR, GlobPlot, DisEMBL, IUPred, PrDOS</strong>.</p>
+
+<h3>Databases of disordered proteins</h3>
+<table>
+  <tr><th>Database</th><th>What</th></tr>
+  <tr><td><strong>DisProt</strong></td><td>smaller database of about <strong>1 700</strong> disordered proteins; the disordered regions are <strong>manually curated</strong> (checked by people) from the literature</td></tr>
+  <tr><td><strong>D²P²</strong></td><td>"Database of Disordered Protein Predictions": a community resource of <strong>pre-computed</strong> disorder predictions for about <strong>10 400 000</strong> proteins from more than <strong>1 700 genomes</strong></td></tr>
+  <tr><td><strong>MobiDB</strong></td><td>predictions and annotations for IDPs. <strong>MobiDB 4</strong> integrates results of several tools (e.g. DisEMBL, GlobPlot, IUPred) plus extra information. Its own predictions come from <strong>MobiDB-lite</strong>, available as a Docker container and a Python package on GitHub.</td></tr>
+</table>
+<div class="callout warn"><span class="tag">Do not swap the numbers</span>
+<p><strong>DisProt</strong>: about <strong>1 700 proteins</strong>, curated. <strong>D²P²</strong>: about 10.4 million proteins from more than <strong>1 700 genomes</strong>, predicted.
+The number 1 700 appears in both, for different things.</p></div>
+<p>Also remember from page 9.4: a region with AlphaFold pLDDT below 50 should be read as a <strong>disorder prediction</strong>, not as a structure.</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Bij een <strong>wanordevoorspeller</strong> moet je weten hoe wanorde gedefinieerd werd. <strong>PONDR</strong> en <strong>DISOPRED</strong>
+zijn getraind op <strong>ontbrekende stukken</strong> in röntgenstructuren; <strong>GlobPlot</strong> en <strong>DisEMBL</strong> op een
+<strong>B-factordrempel</strong>. Verder: IUPred, PrDOS. Databanken: <strong>DisProt</strong> (~1 700 eiwitten, manueel uit de literatuur),
+<strong>D²P²</strong> (voorberekende voorspellingen voor ~10,4 miljoen eiwitten uit &gt;1 700 genomen), <strong>MobiDB</strong> (versie 4 bundelt
+DisEMBL, GlobPlot, IUPred e.a.; eigen voorspeller MobiDB-lite).</p></div>
+
+<!-- ============================================================ -->
+<h2>5. Vocabulary</h2>
+<table>
+  <tr><th>Term</th><th>Nederlands</th><th>Meaning</th></tr>
+  <tr><td>intrinsically disordered protein (IDP)</td><td>intrinsiek wanordelijk eiwit</td><td>protein with regions lacking a stable tertiary structure</td></tr>
+  <tr><td>intrinsically unstructured protein (IUP)</td><td>intrinsiek ongestructureerd eiwit</td><td>same as IDP</td></tr>
+  <tr><td>intrinsically disordered region (IDR)</td><td>wanordelijk gebied</td><td>one disordered stretch in a protein</td></tr>
+  <tr><td>backbone equilibrium</td><td>evenwicht van de ruggengraat</td><td>average backbone position; in disorder it has no fixed value</td></tr>
+  <tr><td>annotation</td><td>annotatie</td><td>described, known function of a gene</td></tr>
+  <tr><td>lock-and-key</td><td>slot-en-sleutel</td><td>pre-folded protein, perfectly fitting partner</td></tr>
+  <tr><td>fold as you bind</td><td>vouwen bij binden</td><td>shape forms only on meeting the partner (CREB)</td></tr>
+  <tr><td>shape shifting</td><td>van vorm wisselen</td><td>stays disordered while bound (Sic1)</td></tr>
+  <tr><td>dynamic equilibrium</td><td>dynamisch evenwicht</td><td>balance that keeps moving</td></tr>
+  <tr><td>phosphatase</td><td>fosfatase</td><td>enzyme that removes phosphate groups</td></tr>
+  <tr><td>disorder predictor</td><td>wanordevoorspeller</td><td>program predicting disordered regions from sequence</td></tr>
+  <tr><td>manually curated</td><td>manueel gecureerd</td><td>checked and entered by people</td></tr>
+</table>
+
+<h2>6. What the exam expects</h2>
+<ul>
+  <li><strong>Sample exam 12A</strong>: explain IDPs: proteins (or regions) without a stable tertiary structure, whose backbone and dihedral angles have no fixed values and change over time, and which need this disorder for their function.</li>
+  <li><strong>Sample exam 12B</strong>: name a database or predictor: DisProt, D²P², MobiDB; or DISOPRED, PONDR, GlobPlot, DisEMBL, IUPred, PrDOS.</li>
+  <li>The three binding views and their example proteins (CREB, Sic1); calcineurin (95 residues), p53 (&gt;100 partners).</li>
+  <li>Which predictors are trained on missing X-ray regions versus a B-factor threshold.</li>
+  <li>The 44 % figure (disordered segments &gt;30 aa).</li>
+</ul>
+
+<h2>7. Questions and answers</h2>
+<dl class="qa">
+  <dt>What is an intrinsically disordered protein?</dt>
+  <dd>A protein with regions lacking a stable tertiary structure: the backbone position and dihedral angles have no specific values and vary over time. Such proteins often need this disorder for their function.</dd>
+  <dt>What are IUP and IDR?</dt>
+  <dd>IUP = intrinsically unstructured protein, another name for IDP. IDR = intrinsically disordered region, one disordered stretch.</dd>
+  <dt>How common is disorder in human genes?</dt>
+  <dd>44 % of human protein-coding genes contain disordered segments of more than 30 amino acids.</dd>
+  <dt>Describe "fold as you bind" with its example.</dt>
+  <dd>A disordered part of CREB moulds itself into shape when it meets its partner, instead of folding beforehand.</dd>
+  <dt>Describe "shape shifting" with its example.</dt>
+  <dd>Sic1 stays disordered while bound; its six phosphate groups occupy the binding site in turn, in a constant dynamic equilibrium.</dd>
+  <dt>Why is calcineurin a classic example?</dt>
+  <dd>It was one of the first known disordered proteins: this serine/threonine phosphatase has an unstructured region of 95 residues.</dd>
+  <dt>Why can p53 bind so many partners?</dt>
+  <dd>Next to its ordered DNA-binding domain, it has unstructured regions that can bind more than 100 signalling partners.</dd>
+  <dt>On what were PONDR and DISOPRED trained, and GlobPlot and DisEMBL?</dt>
+  <dd>PONDR and DISOPRED: missing regions in X-ray structures. GlobPlot and DisEMBL: a B-factor threshold in X-ray structures.</dd>
+  <dt>Name three disorder databases.</dt>
+  <dd>DisProt (~1 700 manually curated proteins), D²P² (pre-computed predictions for ~10.4 million proteins from &gt;1 700 genomes) and MobiDB (version 4, with MobiDB-lite).</dd>
+  <dt>How does AlphaFold signal a disordered region?</dt>
+  <dd>By a very low pLDDT (below 50), which should be read as a disorder prediction.</dd>
+</dl>
+
+<h2>8. To memorize</h2>
+<div class="callout memo"><span class="tag">Learn these by heart</span>
+<ul>
+  <li>IDP = IUP: regions without stable tertiary structure; IDR = one disordered region.</li>
+  <li>Disorder: backbone equilibrium and dihedral angles have no specific values, vary over time.</li>
+  <li>Structured domains and IDRs: two classes of protein building blocks.</li>
+  <li>44 % of human protein-coding genes: disordered segments &gt;30 aa.</li>
+  <li>Lock-and-key (folded first) · fold as you bind (CREB) · shape shifting (Sic1, 6 phosphates).</li>
+  <li>Calcineurin: Ser/Thr phosphatase, T-cell activation, 95-residue unstructured region.</li>
+  <li>p53: ordered DNA-binding domain + disordered regions, &gt;100 partners (STRING 0.95).</li>
+  <li>Missing X-ray regions: PONDR, DISOPRED. B-factor threshold: GlobPlot, DisEMBL. Also IUPred, PrDOS.</li>
+  <li>DisProt ~1 700 curated; D²P² ~10.4 M predicted, &gt;1 700 genomes; MobiDB 4 / MobiDB-lite.</li>
+</ul></div>
+
+<h2>9. Mini-quiz</h2>
+<p class="small">Written by Claude in the multiple-choice style of the exam; there is no official quiz for this course. Answer in your head, then click to check.</p>
+<div class="mq-tools"><button class="show" type="button">Show all answers</button><button class="hide" type="button">Hide all answers</button></div>
+<ol class="mq">
+  <li>What characterizes an intrinsically disordered region?
+    <ul class="opts" data-l="a">
+      <li>it is a misfolded region caused by a mutation</li>
+      <li>its backbone position and dihedral angles have no specific values and vary over time</li>
+      <li>it is always a β-strand</li>
+      <li>it is removed after translation</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> "Intrinsically" means by nature, not by damage; the region often needs this flexibility for its function.</p></div></details></li>
+  <li>Which abbreviation means the same as IDP?
+    <ul class="opts" data-l="a"><li>IDR</li><li>IUP</li><li>PAE</li><li>PDB</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> IUP = intrinsically unstructured protein. IDR is one disordered region within a protein.</p></div></details></li>
+  <li>What fraction of human protein-coding genes contain a disordered segment longer than 30 amino acids?
+    <ul class="opts" data-l="a"><li>about 4 %</li><li>about 15 %</li><li>about 44 %</li><li>about 94 %</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> 44 %.</p></div></details></li>
+  <li>A disordered part of CREB takes its shape only when it meets its partner. Which model is this?
+    <ul class="opts" data-l="a"><li>lock-and-key</li><li>fold as you bind</li><li>shape shifting</li><li>homology modelling</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Fold as you bind.</p></div></details></li>
+  <li>Which protein stays disordered even in its bound state, with six phosphate groups taking turns in the binding site?
+    <ul class="opts" data-l="a"><li>CREB</li><li>calcineurin</li><li>Sic1</li><li>myoglobin</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> Sic1, the shape-shifting example.</p></div></details></li>
+  <li>Calcineurin is a classic example because it:
+    <ul class="opts" data-l="a"><li>has no ordered domain at all</li><li>contains an unstructured region of 95 residues</li><li>has more than 100 partners</li><li>was predicted by AlphaFold first</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> 95 residues. The "more than 100 partners" belongs to p53.</p></div></details></li>
+  <li>Why can p53 interact with more than 100 signalling partners?
+    <ul class="opts" data-l="a"><li>because it is a membrane protein</li><li>because of its unstructured regions next to the ordered DNA-binding domain</li><li>because it has 100 domains</li><li>because it is a ribozyme</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Disordered regions can adapt to many partners.</p></div></details></li>
+  <li>Which predictors were trained on <em>missing regions</em> in X-ray crystal structures?
+    <ul class="opts" data-l="a"><li>GlobPlot and DisEMBL</li><li>PONDR and DISOPRED</li><li>Phyre2 and MUSTER</li><li>DisProt and D²P²</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> GlobPlot and DisEMBL use a B-factor threshold; Phyre2 and MUSTER are fold recognition servers; DisProt and D²P² are databases.</p></div></details></li>
+  <li>Why must you know how a disorder predictor was trained?
+    <ul class="opts" data-l="a">
+      <li>because each predictor defines "disorder" in its own way (missing regions or high B-factors)</li>
+      <li>because only one predictor is legal to use</li>
+      <li>because predictors need an X-ray structure as input</li>
+      <li>because they all give identical results</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> The syllabus stresses knowing how the regions are defined and how the predictor was trained.</p></div></details></li>
+  <li>Which database contains about 1 700 disordered proteins with regions manually curated from the literature?
+    <ul class="opts" data-l="a"><li>D²P²</li><li>DisProt</li><li>MODBASE</li><li>CATH</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> DisProt. D²P² holds pre-computed predictions for about 10.4 million proteins from more than 1 700 genomes.</p></div></details></li>
+  <li>Which resource offers MobiDB-lite as a Docker container and Python package?
+    <ul class="opts" data-l="a"><li>MobiDB</li><li>DisProt</li><li>STRING</li><li>SWISS-MODEL</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> MobiDB (version 4) integrates several tools; its own predictions come from MobiDB-lite.</p></div></details></li>
+  <li>Which is <em>not</em> a disorder predictor listed in the syllabus?
+    <ul class="opts" data-l="a"><li>IUPred</li><li>PrDOS</li><li>MODELLER</li><li>DISOPRED</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> MODELLER is a homology modelling program (page 9.2).</p></div></details></li>
+</ol>
+
+<nav class="nav" style="margin-top:40px"><a href="9.04_alphafold_and_ai.html">← 9.4 AlphaFold and other AI</a><a href="index.html">Chapter 9 index</a><a href="../index.html">All chapters →</a></nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5.1 The Protein Data Bank (PDB)</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/quiz.js" defer></script>
+<style>
+  svg.fig { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  svg.fig text { font-family: inherit; font-size: 13px; fill: #222; }
+  svg.fig .muted { fill: #666; font-size: 12px; }
+  svg.fig .b { font-weight: 700; }
+  .steps li { margin-bottom: 10px; }
+  .steps li strong:first-child { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+
+<nav class="nav"><a href="../chapter_4/4.05_structural_genomics.html">← 4.5 Structural genomics</a><a href="index.html">Chapter 5 index</a><a href="5.02_file_formats.html">5.2 File formats →</a></nav>
+
+<h1>5.1 The Protein Data Bank (PDB)</h1>
+<p class="lede">In one sentence: the <strong>PDB</strong> is the one worldwide archive where every experimentally determined 3D structure of a protein, DNA or RNA is deposited, and the RCSB website is the main door to search it.</p>
+
+<p><strong>Why it matters.</strong> Chapter 4 explained how a structure is measured (X-ray, NMR, electron microscopy). This chapter is about
+where that structure goes afterwards and how you find it again. Almost every exercise in this course (and in part two of the sample exam)
+starts with "look up the structure", usually with a four-character <strong>PDB ID</strong> such as 6VXX. This page covers syllabus section 5.1.</p>
+
+<!-- ============================================================ -->
+<h2>1. Who runs the PDB (5.1)</h2>
+<p>A <strong>database</strong> is an organised collection of data that you can search (Dutch: databank). The <strong>Protein Data Bank</strong>
+(PDB) is the database of 3D structures of <strong>macromolecules</strong> (very large molecules: proteins, DNA, RNA and their complexes).
+Section 5.2 tells its early history (founded in 1971); here is who manages it today.</p>
+
+<table>
+  <tr><th>Year</th><th>What happened</th></tr>
+  <tr><td>1998</td><td>The <strong>RCSB</strong> (Research Collaboratory for Structural Bioinformatics, an American group of institutes) became responsible for managing the PDB. Its website: rcsb.org.</td></tr>
+  <tr><td>2003</td><td>The <strong>wwPDB</strong> (worldwide Protein Data Bank) was founded, so that there is <strong>one single PDB archive</strong> for all macromolecular structure data. The PDB became an international organisation (wwpdb.org).</td></tr>
+  <tr><td>2006</td><td><strong>BMRB</strong> (Biological Magnetic Resonance Data Bank, USA) joined: the data bank for NMR data.</td></tr>
+  <tr><td>2022</td><td><strong>EMDB</strong> (Electron Microscopy Data Bank) joined: the data bank for electron-microscopy maps.</td></tr>
+</table>
+
+<p>The <strong>members</strong> of the wwPDB are the places where data can be <strong>deposited</strong> (sent in), <strong>processed</strong> and
+<strong>redistributed</strong> (given out again):</p>
+
+<svg class="fig" viewBox="0 0 720 210" role="img" aria-label="The five members of the wwPDB">
+  <rect x="270" y="10" width="180" height="50" rx="10" fill="#2a6fdb"/>
+  <text x="360" y="32" text-anchor="middle" fill="#fff" class="b" style="fill:#fff">wwPDB (2003)</text>
+  <text x="360" y="50" text-anchor="middle" style="fill:#fff;font-size:12px">one archive for the world</text>
+  <g>
+    <line x1="360" y1="60" x2="75" y2="120" stroke="#99a"/><line x1="360" y1="60" x2="217" y2="120" stroke="#99a"/>
+    <line x1="360" y1="60" x2="360" y2="120" stroke="#99a"/><line x1="360" y1="60" x2="503" y2="120" stroke="#99a"/>
+    <line x1="360" y1="60" x2="645" y2="120" stroke="#99a"/>
+  </g>
+  <rect x="10" y="120" width="130" height="64" rx="8" fill="#eef4ff" stroke="#99b"/>
+  <text x="75" y="142" text-anchor="middle" class="b">RCSB PDB</text><text x="75" y="160" text-anchor="middle" class="muted">USA</text><text x="75" y="176" text-anchor="middle" class="muted">manager since 1998</text>
+  <rect x="152" y="120" width="130" height="64" rx="8" fill="#eef4ff" stroke="#99b"/>
+  <text x="217" y="142" text-anchor="middle" class="b">PDBe</text><text x="217" y="160" text-anchor="middle" class="muted">Europe</text>
+  <rect x="295" y="120" width="130" height="64" rx="8" fill="#eef4ff" stroke="#99b"/>
+  <text x="360" y="142" text-anchor="middle" class="b">PDBj</text><text x="360" y="160" text-anchor="middle" class="muted">Japan</text>
+  <rect x="438" y="120" width="130" height="64" rx="8" fill="#fff4e0" stroke="#c9a15a"/>
+  <text x="503" y="142" text-anchor="middle" class="b">BMRB</text><text x="503" y="160" text-anchor="middle" class="muted">USA, NMR data</text><text x="503" y="176" text-anchor="middle" class="muted">joined 2006</text>
+  <rect x="580" y="120" width="130" height="64" rx="8" fill="#fff4e0" stroke="#c9a15a"/>
+  <text x="645" y="142" text-anchor="middle" class="b">EMDB</text><text x="645" y="160" text-anchor="middle" class="muted">electron microscopy</text><text x="645" y="176" text-anchor="middle" class="muted">joined 2022</text>
+  <text x="360" y="204" text-anchor="middle" class="muted">blue: the three original regional sites; orange: the later members (syllabus Figure 5.1)</text>
+</svg>
+
+<div class="callout warn"><span class="tag">Do not mix up RCSB and wwPDB</span>
+<p><strong>RCSB</strong> (1998) is <em>one</em> member, in the USA, with the research-focused website rcsb.org. <strong>wwPDB</strong> (2003)
+is the <em>international organisation</em> that holds the members together so there is one archive. A question such as "which organisation
+was founded in 2003 to have one PDB archive?" wants <strong>wwPDB</strong>.</p></div>
+
+<h3>Who puts data in, who takes data out</h3>
+<ul>
+  <li><strong>Depositors</strong> (people who send structures in): structural biologists who use macromolecular <strong>crystallography</strong> (X-ray), <strong>NMR</strong> spectroscopy or <strong>3D electron microscopy</strong> (chapter 4).</li>
+  <li><strong>Consumers</strong> (people who use the web portal): researchers, educators and students in fundamental biology, biomedicine, biotechnology, bioengineering and energy sciences.</li>
+</ul>
+<p>Remember the rule from chapter 4: the PDB holds <strong>experimentally determined</strong> structures. It does <strong>not</strong> hold calculated models
+(homology models live elsewhere, chapter 9).</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>De <strong>PDB</strong> is de databank van 3D-structuren van macromoleculen (eiwitten, DNA, RNA). Sinds <strong>1998</strong> beheert de
+<strong>RCSB</strong> (VS) de PDB. In <strong>2003</strong> werd de <strong>wwPDB</strong> opgericht: één internationaal archief. Leden waar je data
+kunt indienen, laten verwerken en terug verspreiden: <strong>RCSB PDB</strong> (VS), <strong>PDBe</strong> (Europa), <strong>PDBj</strong> (Japan),
+<strong>BMRB</strong> (NMR-data, VS, sinds 2006) en <strong>EMDB</strong> (elektronenmicroscopie, sinds 2022). Indieners: structuurbiologen
+(X-straal, NMR, 3D-EM). Gebruikers: onderzoekers, docenten, studenten. De PDB bevat geen berekende modellen.</p></div>
+
+<!-- ============================================================ -->
+<h2>2. The RCSB website and its four services</h2>
+<p>In <strong>2021</strong> the research-focused RCSB PDB web portal got a <strong>complete redesign</strong>. It made searching easier and linked
+PDB data to <strong>more than 40 external biodata resources</strong> (other biological databases).</p>
+<p>The RCSB offers <strong>four user-oriented services</strong>:</p>
+<ol>
+  <li><strong>deposition, validation and biocuration</strong>: receiving new structures, checking them, and having experts (<strong>biocurators</strong>, people who check and annotate data by hand) clean up the information;</li>
+  <li><strong>archive management and access</strong>: keeping the archive and letting people download from it;</li>
+  <li><strong>data exploration</strong>: searching and viewing;</li>
+  <li><strong>outreach and education</strong>: teaching material for the public and students (for example PDB-101, which chapter 1 mentions).</li>
+</ol>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>In <strong>2021</strong> werd de RCSB-website volledig vernieuwd: makkelijker zoeken en koppelingen met <strong>meer dan 40</strong> externe
+biologische databanken. Vier diensten: (1) indienen, valideren en biocuratie (manueel controleren en annoteren), (2) archiefbeheer en toegang,
+(3) data verkennen, (4) outreach en onderwijs.</p></div>
+
+<!-- ============================================================ -->
+<h2>3. Searching: basic search and advanced search</h2>
+<h3>Basic search: the box at the top of every page</h3>
+<p><strong>Begin state:</strong> you are on any page of rcsb.org. <strong>Goal:</strong> find a structure. At the top of every page is the basic search box.
+Behind it is <strong>Elastic Search</strong> (a search engine program, elastic.co) that indexes millions of PDB data items and is <strong>updated weekly</strong>.</p>
+<ol class="steps">
+  <li><strong>Know the ID?</strong> Type the <strong>four-character PDB ID</strong> (for example 6VXX). You go straight to the <strong>Structure Summary Page</strong> of that entry. You can also type <strong>several IDs</strong>, separated by a space or by "comma plus space".</li>
+  <li><strong>Searching a whole phrase?</strong> Put it between <strong>double quotes</strong> and press Enter (or click the magnifying glass). Without quotes, every structure that contains any of the words anywhere is returned, which gives <strong>false positives</strong> (hits that are not really what you wanted).</li>
+  <li><strong>Not sure what to type?</strong> Type a term and <strong>wait for the drop-down menu</strong> (do not press Enter at once). For example "SARS-CoV-2" shows suggested searches by category; choosing <em>Source Organism Taxonomy Name &gt; SARS-CoV-2</em> gives all SARS-CoV-2 protein structures.</li>
+  <li><strong>Too many results?</strong> Results come in a summary view. You can <strong>refine</strong> them by attribute and <strong>sort</strong> them by Score, Release Date, PDB ID or Resolution.</li>
+</ol>
+
+<h3>Advanced search: combining questions</h3>
+<p>The <strong>Advanced Search</strong> link sits just below the top search box on every RCSB page. It opens a <strong>query builder</strong> where you
+combine different kinds of searches with the <strong>boolean operators</strong> AND, OR, NOT (logic words, like in programming):</p>
+<ul>
+  <li><strong>attribute</strong> search (a field such as organism, method, resolution),</li>
+  <li><strong>sequence similarity</strong> search (proteins with a similar amino acid sequence),</li>
+  <li><strong>structural similarity</strong> search (proteins with a similar 3D shape),</li>
+  <li><strong>chemical</strong> search (a small molecule or ligand).</li>
+</ul>
+<p>Example in programmer terms: <code>organism = "Homo sapiens" AND method = "X-ray" AND NOT resolution &gt; 3.0</code>. (This is an illustration, not the exact RCSB syntax: on the site you click the conditions together.)</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p><strong>Basiszoeken</strong> (vak bovenaan elke pagina, Elastic Search, wekelijks bijgewerkt): typ een PDB-code van <strong>vier tekens</strong> →
+meteen de Structure Summary Page; meerdere codes kan (spatie of komma+spatie). Volledige zin zoeken: tussen <strong>dubbele aanhalingstekens</strong>,
+anders vals-positieven. Wacht op het <strong>drop-downmenu</strong> met voorstellen. Resultaten verfijnen per attribuut en sorteren op Score,
+datum, PDB-code of resolutie. <strong>Advanced Search</strong>: zoekopdrachten combineren met <strong>AND/OR/NOT</strong> (attribuut, sequentie,
+structuur, chemisch).</p></div>
+
+<!-- ============================================================ -->
+<h2>4. One entry, several tabs</h2>
+<p>Every PDB entry has a <strong>Structure Summary Page</strong>. The syllabus uses the SARS-CoV-2 <strong>Spike protein</strong> (6VXX) as the
+example. Next to it are tabs with more detail.</p>
+
+<svg class="fig" viewBox="0 0 720 150" role="img" aria-label="Tabs of a PDB entry">
+  <g>
+    <rect x="10" y="10" width="160" height="34" rx="6" fill="#2a6fdb"/><text x="90" y="32" text-anchor="middle" style="fill:#fff" class="b">Structure Summary</text>
+    <rect x="180" y="10" width="130" height="34" rx="6" fill="#dde7f8" stroke="#99b"/><text x="245" y="32" text-anchor="middle" class="b">Annotations</text>
+    <rect x="320" y="10" width="120" height="34" rx="6" fill="#dde7f8" stroke="#99b"/><text x="380" y="32" text-anchor="middle" class="b">Sequence</text>
+    <rect x="450" y="10" width="120" height="34" rx="6" fill="#dde7f8" stroke="#99b"/><text x="510" y="32" text-anchor="middle" class="b">Experiment</text>
+    <rect x="580" y="10" width="130" height="34" rx="6" fill="#f0f0f0" stroke="#bbb"/><text x="645" y="32" text-anchor="middle" class="muted">… other tabs</text>
+  </g>
+  <text x="90" y="66" text-anchor="middle" class="muted">literature, macromolecules,</text>
+  <text x="90" y="82" text-anchor="middle" class="muted">sugars, ligands; at the</text>
+  <text x="90" y="98" text-anchor="middle" class="muted">bottom: experiment, validation,</text>
+  <text x="90" y="114" text-anchor="middle" class="muted">history, funding</text>
+  <text x="245" y="66" text-anchor="middle" class="muted">SCOP (SCOPe) and CATH</text>
+  <text x="245" y="82" text-anchor="middle" class="muted">domains, protein family,</text>
+  <text x="245" y="98" text-anchor="middle" class="muted">gene product</text>
+  <text x="380" y="66" text-anchor="middle" class="muted">each chain aligned to</text>
+  <text x="380" y="82" text-anchor="middle" class="muted">UniProtKB + rows of</text>
+  <text x="380" y="98" text-anchor="middle" class="muted">features (zoomable)</text>
+  <text x="510" y="66" text-anchor="middle" class="muted">experimental data</text>
+  <text x="510" y="82" text-anchor="middle" class="muted">captured at deposition</text>
+  <text x="510" y="98" text-anchor="middle" class="muted">with OneDep</text>
+  <text x="360" y="142" text-anchor="middle" class="muted">What each tab of a PDB entry shows (syllabus section 5.1, Figures 5.4 and 5.5)</text>
+</svg>
+
+<table>
+  <tr><th>Tab</th><th>What you find there</th></tr>
+  <tr><td><strong>Structure Summary</strong></td><td>A top-line summary plus content boxes for <strong>literature</strong>, <strong>macromolecules</strong>, <strong>oligosaccharides</strong> (short sugar chains) and <strong>small molecules (ligands)</strong>. At the bottom: experimental data, validation, entry history and funding information.</td></tr>
+  <tr><td><strong>Annotations</strong></td><td>Extra information about the macromolecules: domain annotation by <strong>SCOP</strong> (from SCOPe) and by <strong>CATH</strong> (both classifications on page 5.4), protein family annotation and gene product annotation.</td></tr>
+  <tr><td><strong>Sequence</strong></td><td>The <strong>Protein Feature View</strong>: the sequence of each chain (each <strong>Entity Instance</strong>) aligned to the <strong>UniProtKB</strong> reference sequence (UniProtKB = the big protein sequence database, chapter 7), with rows for secondary structure, <strong>outliers</strong> from the wwPDB Validation Report (residues with unusual geometry), disulfide bridges and covalent bonds, ligand binding sites, mutations, CATH and SCOP domains, glycosylation sites, genome variants, active-site residues and topological domains. You can zoom in with the mouse wheel down to <strong>one amino acid</strong>, and drag to move along the sequence.</td></tr>
+  <tr><td><strong>Experiment</strong></td><td>A summary of the experimental data captured at deposition with <strong>OneDep</strong>: the single (unified) system for <strong>deposition, biocuration and validation</strong> of experimentally determined structures in the PDB.</td></tr>
+</table>
+
+<div class="callout key"><span class="tag">Two words used here</span>
+<p><strong>Entity</strong>: one distinct molecule type in the entry (for example "Spike glycoprotein"). <strong>Entity instance</strong> or chain: one
+copy of it in the structure. The Spike protein is a trimer (three copies), so one entity has three instances, chains A, B and C.
+(General background, to read the Sequence tab; the syllabus uses the words without defining them.)</p></div>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Elke PDB-entry heeft een <strong>Structure Summary Page</strong> (voorbeeld: Spike-eiwit <strong>6VXX</strong>) met literatuur, macromoleculen,
+oligosachariden en liganden, onderaan experiment, validatie, geschiedenis en financiering. Tab <strong>Annotations</strong>: SCOP- en CATH-domeinen,
+eiwitfamilie, genproduct. Tab <strong>Sequence</strong>: elke keten uitgelijnd op UniProtKB, met rijen voor secundaire structuur, uitschieters uit
+het validatierapport, disulfidebruggen, ligandbindingsplaatsen, mutaties, domeinen, glycosylering, actieve plaats; inzoomen tot één aminozuur.
+Tab <strong>Experiment</strong>: data vastgelegd bij indienen via <strong>OneDep</strong> (één systeem voor indienen, biocuratie en validatie).</p></div>
+
+<!-- ============================================================ -->
+<h2>5. Vocabulary</h2>
+<table>
+  <tr><th>Term</th><th>Nederlands</th><th>Meaning</th></tr>
+  <tr><td>PDB (Protein Data Bank)</td><td>eiwitstructuurdatabank</td><td>archive of experimentally determined 3D structures of macromolecules</td></tr>
+  <tr><td>PDB ID</td><td>PDB-code</td><td>four-character code of an entry, e.g. 6VXX</td></tr>
+  <tr><td>macromolecule</td><td>macromolecuul</td><td>very large molecule: protein, DNA, RNA, complex</td></tr>
+  <tr><td>RCSB</td><td>RCSB</td><td>Research Collaboratory for Structural Bioinformatics; manages the PDB since 1998 (USA)</td></tr>
+  <tr><td>wwPDB</td><td>wwPDB</td><td>worldwide PDB (2003): one international archive</td></tr>
+  <tr><td>PDBe / PDBj</td><td>PDBe / PDBj</td><td>European / Japanese member</td></tr>
+  <tr><td>BMRB</td><td>BMRB</td><td>Biological Magnetic Resonance Data Bank (NMR), member since 2006</td></tr>
+  <tr><td>EMDB</td><td>EMDB</td><td>Electron Microscopy Data Bank, member since 2022</td></tr>
+  <tr><td>deposit</td><td>indienen</td><td>send a new structure to the archive</td></tr>
+  <tr><td>biocuration</td><td>biocuratie</td><td>experts checking and annotating data by hand</td></tr>
+  <tr><td>false positive</td><td>vals-positief</td><td>a hit that does not really match what you wanted</td></tr>
+  <tr><td>boolean operator</td><td>booleaanse operator</td><td>AND, OR, NOT to combine search conditions</td></tr>
+  <tr><td>ligand</td><td>ligand</td><td>small molecule bound to the macromolecule</td></tr>
+  <tr><td>outlier</td><td>uitschieter</td><td>residue flagged as unusual in the validation report</td></tr>
+  <tr><td>OneDep</td><td>OneDep</td><td>unified system for deposition, biocuration and validation</td></tr>
+</table>
+
+<h2>6. What the exam expects</h2>
+<ul>
+  <li>The organisations and years: RCSB manages the PDB since <strong>1998</strong>; wwPDB founded <strong>2003</strong>; members RCSB PDB (USA), PDBe (Europe), PDBj (Japan), BMRB (<strong>2006</strong>, NMR) and EMDB (<strong>2022</strong>, EM).</li>
+  <li>The four services, and what basic versus advanced search can do (four-character ID, double quotes, drop-down, AND/OR/NOT).</li>
+  <li>Which tab shows what: annotations (SCOP, CATH), sequence (alignment to UniProtKB, features), experiment (OneDep).</li>
+  <li>Part two of the sample exam is practical: "search if there is structural information available for these proteins; give the database source and accession code". Here the PDB ID is the accession code for experimental structures; models come from other databases (chapter 9).</li>
+</ul>
+
+<h2>7. Questions and answers</h2>
+<dl class="qa">
+  <dt>Since when does the RCSB manage the PDB?</dt>
+  <dd>Since 1998.</dd>
+  <dt>Why was the wwPDB founded in 2003?</dt>
+  <dd>To have one single PDB archive for all available macromolecular structure data, managed internationally.</dd>
+  <dt>Name the members of the wwPDB.</dt>
+  <dd>RCSB PDB (USA), PDBe (Europe), PDBj (Japan), BMRB (USA, NMR data, joined 2006) and EMDB (electron microscopy, joined 2022).</dd>
+  <dt>Who deposits structures in the PDB?</dt>
+  <dd>Structural biologists using macromolecular crystallography, NMR spectroscopy and 3D electron microscopy.</dd>
+  <dt>What are the four user-oriented services of the RCSB?</dt>
+  <dd>(1) Deposition, validation and biocuration; (2) archive management and access; (3) data exploration; (4) outreach and education.</dd>
+  <dt>What happens when you type a PDB ID in the basic search box?</dt>
+  <dd>You go directly to the Structure Summary Page of that entry.</dd>
+  <dt>How do you search for a whole phrase, and why?</dt>
+  <dd>Put it between double quotes. Otherwise any structure with any of the words is returned, giving false positives.</dd>
+  <dt>What does Advanced Search add?</dt>
+  <dd>A query builder that combines attribute, sequence-similarity, structural-similarity and chemical searches with AND, OR and NOT.</dd>
+  <dt>On which tab do you find the SCOP and CATH domain annotation?</dt>
+  <dd>On the Annotations tab (also shown as rows on the Sequence tab).</dd>
+  <dt>What is OneDep?</dt>
+  <dd>The unified wwPDB system for deposition, biocuration and validation; the Experiment tab summarises data captured with it.</dd>
+</dl>
+
+<h2>8. To memorize</h2>
+<div class="callout memo"><span class="tag">Learn these by heart</span>
+<ul>
+  <li>PDB = archive of experimentally determined macromolecular 3D structures (no calculated models).</li>
+  <li>RCSB manages the PDB since 1998 (rcsb.org).</li>
+  <li>wwPDB 2003 = one international archive (wwpdb.org).</li>
+  <li>Members: RCSB PDB (USA), PDBe (Europe), PDBj (Japan), BMRB 2006 (NMR), EMDB 2022 (EM).</li>
+  <li>2021: complete redesign of the RCSB portal, links to &gt;40 external resources.</li>
+  <li>Four services: deposition/validation/biocuration · archive · data exploration · outreach/education.</li>
+  <li>Basic search: 4-character ID → Structure Summary Page; "double quotes" for phrases; wait for the drop-down.</li>
+  <li>Advanced search: attribute + sequence + structure + chemical, combined with AND/OR/NOT.</li>
+  <li>Tabs: Annotations (SCOP, CATH, family) · Sequence (UniProtKB alignment, features) · Experiment (OneDep).</li>
+</ul></div>
+
+<h2>9. Mini-quiz</h2>
+<p class="small">Written by Claude in the multiple-choice style of the exam; there is no official quiz for this course. Answer in your head, then click to check.</p>
+<div class="mq-tools"><button class="show" type="button">Show all answers</button><button class="hide" type="button">Hide all answers</button></div>
+<ol class="mq">
+  <li>Which organisation was founded in 2003 to have one single PDB archive?
+    <ul class="opts" data-l="a"><li>RCSB</li><li>wwPDB</li><li>NCBI</li><li>EMDB</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The worldwide PDB (wwPDB), 2003. The RCSB has managed the PDB since 1998 and is one of its members; NCBI is not part of the wwPDB; EMDB joined in 2022.</p></div></details></li>
+  <li>Which of these is <strong>not</strong> a wwPDB member?
+    <ul class="opts" data-l="a"><li>PDBe</li><li>PDBj</li><li>BMRB</li><li>CATH</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> CATH is a classification database of protein domains (page 5.4). PDBe (Europe), PDBj (Japan) and BMRB (NMR) are members.</p></div></details></li>
+  <li>Which member holds NMR data and joined in 2006?
+    <ul class="opts" data-l="a"><li>EMDB</li><li>BMRB</li><li>PDBj</li><li>RCSB PDB</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> BMRB = Biological Magnetic Resonance Data Bank. "Magnetic resonance" is the MR of NMR. EMDB (electron microscopy) joined in 2022.</p></div></details></li>
+  <li>Which statement about the content of the PDB is correct?
+    <ul class="opts" data-l="a"><li>It contains experimentally determined structures, not calculated models</li><li>It contains mainly homology models</li><li>It contains only X-ray structures</li><li>It contains only protein sequences</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> Structures come from X-ray crystallography, NMR and 3D electron microscopy. Calculated models are stored in other repositories (chapter 9).</p></div></details></li>
+  <li>You type <code>6VXX</code> in the basic search box. What happens?
+    <ul class="opts" data-l="a"><li>You get all structures that contain the letters V and X</li><li>You go directly to the Structure Summary Page of entry 6VXX</li><li>An advanced query builder opens</li><li>A BLAST search starts</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> A four-character PDB ID takes you straight to the Structure Summary Page of that entry.</p></div></details></li>
+  <li>Why should you put a phrase between double quotes in the basic search?
+    <ul class="opts" data-l="a"><li>Otherwise the search is case-sensitive</li><li>Otherwise every structure with any of the words is returned, which gives false positives</li><li>Quotes start a sequence search</li><li>Quotes are needed for PDB IDs</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Without quotes the words are matched separately, so you get many structures that are not about the phrase.</p></div></details></li>
+  <li>Which kinds of search can be combined in Advanced Search?
+    <ul class="opts" data-l="a"><li>Only PDB IDs</li><li>Attribute, sequence similarity, structural similarity and chemical searches, with AND/OR/NOT</li><li>Only text searches, with no operators</li><li>Only searches in PubMed</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The query builder combines four types of search with boolean operators.</p></div></details></li>
+  <li>On which tab of a PDB entry do you find the CATH and SCOP domain annotations?
+    <ul class="opts" data-l="a"><li>Experiment</li><li>Annotations</li><li>Literature</li><li>Funding</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The Annotations tab gives SCOP (from SCOPe) and CATH domains, protein family and gene product annotation. The Sequence tab also shows CATH and SCOP domains as rows.</p></div></details></li>
+  <li>The Sequence tab aligns each chain to which reference?
+    <ul class="opts" data-l="a"><li>GenBank DNA sequences</li><li>UniProtKB reference sequences</li><li>The CATH S-level</li><li>The PDB format file</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> UniProtKB, the protein sequence knowledgebase. Below it, rows show secondary structure, validation outliers, disulfide bridges, ligand sites, domains and more.</p></div></details></li>
+  <li>What is OneDep?
+    <ul class="opts" data-l="a"><li>A file format replacing PDB</li><li>The unified system for deposition, biocuration and validation of structures</li><li>A structure prediction server</li><li>A member of the wwPDB in Asia</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> OneDep is the single wwPDB system used when a structure is sent in; the Experiment tab summarises the data captured with it.</p></div></details></li>
+  <li>Which is <strong>not</strong> one of the four RCSB services?
+    <ul class="opts" data-l="a"><li>Deposition, validation and biocuration</li><li>Archive management and access</li><li>Experimental structure determination for users</li><li>Outreach and education</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> The RCSB does not measure structures for you. The fourth service missing from the list is data exploration.</p></div></details></li>
+  <li>What did the 2021 redesign of the RCSB PDB portal bring?
+    <ul class="opts" data-l="a"><li>The PDB format was frozen</li><li>Improved searching and easier access to PDB data, integrated with more than 40 external resources</li><li>The founding of the wwPDB</li><li>The first electron-microscopy structures</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The 2021 redesign improved searching and linked over 40 external biodata resources. The PDB format was frozen in 2012 (page 5.2); the wwPDB dates from 2003.</p></div></details></li>
+</ol>
+
+<nav class="nav" style="margin-top:40px"><a href="../chapter_4/4.05_structural_genomics.html">← 4.5 Structural genomics</a><a href="index.html">Chapter 5 index</a><a href="5.02_file_formats.html">5.2 File formats →</a></nav>
+</main>
+</body>
+</html>

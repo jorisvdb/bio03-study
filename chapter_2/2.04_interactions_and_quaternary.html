@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.4 Interactions, modifications, fold classes and quaternary structure</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/draw.js" defer></script>
+<script src="assets/quiz.js" defer></script>
+<style>
+  svg.fig { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  svg.fig text { font-family: inherit; font-size: 13px; fill: var(--ink, #222); }
+  svg.fig .muted { fill: #666; font-size: 12px; }
+  svg.fig .b { font-weight: 700; }
+</style>
+</head>
+<body>
+<main>
+
+<nav class="nav"><a href="2.03_tertiary_structure_topologies.html">← 2.3 Tertiary structure</a><a href="index.html">Chapter 2 index</a><a href="../chapter_3/3.01_history_and_chemistry.html">3.1 DNA history and chemistry →</a></nav>
+
+<h1>2.4 What holds a fold together, and quaternary structure</h1>
+<p class="lede">In one sentence: a folded chain is held together by the <strong>hydrophobic effect</strong>, <strong>hydrogen bonds</strong>, <strong>salt bridges</strong> and <strong>disulfide bonds</strong>, can be helped by modifications and metals, and several folded chains can join into a <strong>quaternary structure</strong>.</p>
+
+<p><strong>Why it matters.</strong> Sample-exam <strong>question 4</strong> asks: "Give four possible interactions that can stabilize the tertiary or global 3D
+structure of a protein." Section 2 gives exactly those four. The page also covers the classification of proteins (three global groups and the four
+structural classes of Levitt and Chothia), which returns in chapter 5 (SCOP and CATH). Syllabus sections 2.4.4 to 2.6.</p>
+
+<!-- ============================================================ -->
+<h2>1. Forces inside and forces with water (2.4.4)</h2>
+<p><strong>Begin state:</strong> a chain with helices, sheets and loops (pages 2.2–2.3). <strong>Question:</strong> what keeps it in its fold?</p>
+<ul>
+  <li><strong>Intramolecular forces</strong> (intra = inside one molecule): attractions between the structural elements and between the side chains of one protein.
+  Because the 20 amino acids differ chemically, several types are possible.</li>
+  <li><strong>Intermolecular interactions</strong> (inter = between molecules): many proteins live in water, so their interaction with the <strong>solvent</strong>
+  (the liquid around them, oplosmiddel; here water) also counts.</li>
+</ul>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>De tertiaire structuur wordt gestabiliseerd door <strong>intramoleculaire krachten</strong> (binnen het eiwit, tussen structuurelementen en zijketens)
+en, omdat de meeste eiwitten in water zitten, ook door <strong>intermoleculaire interacties</strong> met het oplosmiddel (water).</p></div>
+
+<!-- ============================================================ -->
+<h2>2. The four stabilising interactions (sample exam question 4)</h2>
+
+<h3>2a. The hydrophobic effect: oil inside, water-lovers outside</h3>
+<ul>
+  <li>Residues with <strong>hydrophobic</strong> side chains (page 2.1: G A V L I M P F W) are packed into the <strong>core</strong> (the inside) of the protein, <strong>away from the water</strong>.</li>
+  <li><strong>Charged and polar</strong> residues form the <strong>surface</strong> and interact with the polar water molecules and with ions.</li>
+  <li><strong>A problem:</strong> the backbone itself is polar (its N–H and C=O groups). For the backbone of hydrophobic residues to fit inside the core,
+  these hydrogen-bonding groups must be <strong>saturated</strong> (all used in hydrogen bonds) so their polarity is <strong>neutralised</strong>.
+  Helices and sheets do exactly that with their regular hydrogen-bond pattern, which is why they are so important for forming the hydrophobic core.</li>
+  <li><strong>Polar side chains inside the core</strong> are possible, but only if their polarity is neutralised too: they hydrogen-bond to other polar residues or to
+  backbone parts that are not in a helix or sheet.</li>
+  <li>Some proteins have <strong>pockets</strong> where buried polar residues hydrogen-bond to <strong>water molecules</strong>. Those isolated waters are then
+  <strong>part of the structure</strong>.</li>
+</ul>
+
+<h3>2b. Hydrogen bonds</h3>
+<p>Hydrogen bonds (waterstofbruggen: an H on N or O attracted to another O or N) stabilise secondary structures and, as Mirsky and Pauling saw (page 2.3),
+also the tertiary structure: between buried polar residues, with the backbone and with trapped water molecules.</p>
+
+<h3>2c. Salt bridges (ion pairs)</h3>
+<p>A <strong>charged</strong> residue can even sit in the hydrophobic core, if it is <strong>paired with a residue of opposite charge</strong> (for example a
+Lys⁺ next to an Asp⁻), so the net charge is <strong>zero</strong>. This is a <strong>salt bridge</strong> or <strong>ion pair</strong> (zoutbrug),
+proposed by <strong>Eyring and Stearn in 1939</strong>.</p>
+
+<h3>2d. Disulfide bonds: the only covalent link</h3>
+<ul>
+  <li>A <strong>covalent</strong> bond is a strong bond where atoms share electrons (a "line" in a drawing). The other three interactions are weaker, non-covalent attractions.</li>
+  <li>Of the 20 amino acids, only <strong>cysteine</strong> forms such a covalent cross-link. Its side chain ends in a <strong>thiol</strong> group (–SH).</li>
+  <li>Two cysteines join their thiols: –SH + HS– → <strong>–S–S–</strong>. This is a <strong>disulfide bond</strong> or <strong>disulfide bridge</strong> (zwavelbrug).
+  It further stabilises the fold.</li>
+  <li>However, <strong>most cysteines</strong> in proteins are <strong>not</strong> part of a disulfide bond.</li>
+</ul>
+
+<svg class="fig" viewBox="0 -12 680 245" role="img" aria-label="Hydrophobic core, hydrogen bond, salt bridge and disulfide bond in a protein">
+  <ellipse cx="250" cy="115" rx="220" ry="100" fill="#eef4ff" stroke="#6b8fc7" stroke-width="2"/>
+  <ellipse cx="250" cy="115" rx="110" ry="50" fill="#f3e2a0" stroke="#c9a15a"/>
+  <text x="250" y="105" text-anchor="middle" class="b">hydrophobic core</text>
+  <text x="250" y="123" text-anchor="middle" class="muted">L, I, V, F … away from water</text>
+  <g>
+    <circle cx="75" cy="60" r="12" fill="#a8d4a8"/><text x="75" y="64" text-anchor="middle" style="font-size:10px">S</text>
+    <circle cx="430" cy="70" r="12" fill="#a8d4a8"/><text x="430" y="74" text-anchor="middle" style="font-size:10px">N</text>
+    <circle cx="90" cy="175" r="12" fill="#c5d8f5"/><text x="90" y="179" text-anchor="middle" style="font-size:10px">K⁺</text>
+    <circle cx="420" cy="170" r="12" fill="#f5c6cf"/><text x="420" y="174" text-anchor="middle" style="font-size:10px">E⁻</text>
+  </g>
+  <text x="250" y="2" text-anchor="middle" class="muted">surface: polar and charged residues, in contact with water</text>
+  <!-- salt bridge -->
+  <circle cx="300" cy="145" r="11" fill="#c5d8f5"/><text x="300" y="149" text-anchor="middle" style="font-size:10px">K⁺</text>
+  <circle cx="334" cy="145" r="11" fill="#f5c6cf"/><text x="334" y="149" text-anchor="middle" style="font-size:10px">D⁻</text>
+  <!-- disulfide -->
+  <circle cx="175" cy="145" r="11" fill="#fff3a8" stroke="#c9a15a"/><text x="175" y="149" text-anchor="middle" style="font-size:10px">S</text>
+  <circle cx="200" cy="145" r="11" fill="#fff3a8" stroke="#c9a15a"/><text x="200" y="149" text-anchor="middle" style="font-size:10px">S</text>
+  <line x1="186" y1="145" x2="189" y2="145" stroke="#333" stroke-width="3"/>
+  <!-- water outside -->
+  <g fill="#7fb3e6"><circle cx="520" cy="40" r="6"/><circle cx="560" cy="110" r="6"/><circle cx="510" cy="190" r="6"/><circle cx="20" cy="110" r="6"/></g>
+  <g font-size="12">
+    <line x1="340" y1="156" x2="380" y2="215" stroke="#999"/><text x="385" y="222">salt bridge (net charge 0)</text>
+    <line x1="188" y1="157" x2="175" y2="208" stroke="#999"/><text x="40" y="222">disulfide –S–S– (covalent)</text>
+    <text x="575" y="114" class="muted">water</text>
+  </g>
+</svg>
+
+<div class="callout key"><span class="tag">Answer to sample exam question 4</span>
+<p>Four interactions that stabilise the tertiary structure: <strong>(1) the hydrophobic effect</strong>, <strong>(2) hydrogen bonds</strong>,
+<strong>(3) salt bridges / ion pairs</strong>, <strong>(4) disulfide bonds</strong> (the only covalent one, between two cysteines).
+The syllabus Figure 2.20 shows these (A: hydrophobic core and water, B: salt bridge, C: disulfide bridge).</p></div>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Vier stabiliserende interacties. (1) <strong>Hydrofoob effect</strong>: hydrofobe zijketens in de kern, weg van water; polaire en geladen aan het
+oppervlak. De polaire ruggengraat in de kern moet zijn waterstofbruggen "verzadigen", en dat doen helices en bladen; begraven polaire residuen moeten ook
+geneutraliseerd zijn; soms zitten er watermoleculen vast in een holte. (2) <strong>Waterstofbruggen</strong>. (3) <strong>Zoutbrug / ionpaar</strong>:
+een geladen residu in de kern samen met een tegengesteld geladen residu, netto nul (Eyring en Stearn, 1939). (4) <strong>Disulfidebrug</strong>: de
+enige covalente binding, tussen de thiolgroepen (–SH) van twee cysteïnes (–S–S–); de meeste cysteïnes doen niet mee.</p></div>
+
+<!-- ============================================================ -->
+<h2>3. Modifications, sugars, fats and metals (2.4.5)</h2>
+<p>Chemical modifications and interactions with <strong>non-protein</strong> molecules can further shape both structure and function. Side-chain
+modifications extend the chemistry of the 20 amino acids and are sometimes crucial for the tertiary structure.</p>
+
+<h3>Collagen and vitamin C</h3>
+<ul>
+  <li><strong>Collagen</strong>: a major structural element of animal <strong>connective tissue</strong> (bindweefsel: tendons, skin, bone).</li>
+  <li>It contains a modified proline: <strong>hydroxyproline</strong> (proline with an extra –OH), which helps the stability of the tissue.</li>
+  <li>Collagen is <strong>three polypeptide chains twisted together</strong> into a <strong>triple helix</strong>; each chain is made of repeats of
+  <strong>glycine – proline – hydroxyproline</strong>.</li>
+  <li>The enzyme <strong>prolyl hydroxylase</strong> adds the –OH to proline after translation (a PTM, page 2.1). It uses <strong>vitamin C</strong> as a
+  <strong>coenzyme</strong> (a small helper molecule an enzyme needs to work).</li>
+</ul>
+
+<h3>Sugars, fats and metals</h3>
+<ul>
+  <li><strong>Carbohydrates</strong> (sugars) and <strong>lipids</strong> (fats) can be attached by covalent bonds to specific residues.</li>
+  <li>Carbohydrate modifications are <strong>common in extracellular proteins</strong> (proteins outside the cell); the syllabus says they may play a role in protein localization (where in the cell the protein ends up).</li>
+  <li>Lipid modifications can help <strong>anchor</strong> a protein in the cell <strong>membrane</strong>.</li>
+  <li>Proteins can also associate with small molecules such as <strong>metal atoms</strong> (covalently or not). Many enzymes use them as
+  <strong>cofactors</strong> (non-protein helpers) in chemical catalysis; other proteins need them to fold correctly.</li>
+  <li>Example: the <strong>zinc finger</strong> motif, important for some proteins to <strong>interact with DNA</strong>, cannot form without the binding of
+  <strong>zinc</strong> to certain <strong>cysteines</strong>, or <strong>cysteines and histidines</strong>.</li>
+</ul>
+
+<svg class="fig" viewBox="0 0 560 170" role="img" aria-label="Zinc finger: zinc held by two cysteines and two histidines">
+  <path d="M120 140 L120 60 Q150 20 180 60 L180 140" fill="none" stroke="#36c" stroke-width="8"/>
+  <rect x="250" y="40" width="30" height="100" rx="13" fill="#d55"/>
+  <circle cx="215" cy="95" r="16" fill="#9aa" stroke="#555"/><text x="215" y="100" text-anchor="middle" class="b">Zn</text>
+  <g stroke="#555" stroke-width="2"><line x1="128" y1="80" x2="200" y2="90"/><line x1="172" y1="115" x2="202" y2="103"/><line x1="250" y1="70" x2="229" y2="88"/><line x1="250" y1="120" x2="230" y2="102"/></g>
+  <g style="font-size:12px"><text x="75" y="84">Cys</text><text x="155" y="130">Cys</text><text x="288" y="70">His</text><text x="288" y="125">His</text></g>
+  <text x="400" y="80" class="muted">small β hairpin + α helix,</text>
+  <text x="400" y="98" class="muted">held together by one zinc ion;</text>
+  <text x="400" y="116" class="muted">binds DNA</text>
+</svg>
+<p class="small">Simplified sketch of the zinc-finger idea (syllabus Figure 2.21B). The exact shape (hairpin plus helix) is general background; the syllabus states the zinc binding to Cys or Cys and His.</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p><strong>Collageen</strong> (bindweefsel) is een drievoudige helix van drie ketens met herhalingen Gly–Pro–hydroxyproline. <strong>Hydroxyproline</strong>
+ontstaat na de translatie door <strong>prolylhydroxylase</strong>, dat <strong>vitamine C</strong> als co-enzym gebruikt. <strong>Suikers</strong> (vaak bij
+extracellulaire eiwitten) en <strong>vetten</strong> (verankering in het membraan) kunnen covalent gekoppeld worden. <strong>Metaalatomen</strong> werken als
+<strong>cofactor</strong> bij katalyse of helpen vouwen: de <strong>zinkvinger</strong> (DNA-binding) vormt pas met zink gebonden aan cysteïnes of cysteïnes
+en histidines.</p></div>
+
+<!-- ============================================================ -->
+<h2>4. Classifying proteins (2.4.6)</h2>
+<h3>Three global groups (by global biochemical properties)</h3>
+<table>
+  <tr><th>Group</th><th>Example (PDB code)</th><th>In words</th></tr>
+  <tr><td><strong>globular</strong> proteins</td><td>myoglobin (1A6M)</td><td>compact ball, soluble in water</td></tr>
+  <tr><td><strong>membrane</strong> proteins</td><td>rhodopsin (1AT9)</td><td>sit in a membrane (rhodopsin: light sensor in the eye)</td></tr>
+  <tr><td><strong>fibrous</strong> proteins</td><td>collagen (1QSU)</td><td>long fibres (vezelachtig), structural</td></tr>
+</table>
+
+<h3>Four structural classes: Levitt and Chothia (1976)</h3>
+<p>Proteins can also be classified by their <strong>structure</strong>. <strong>Levitt and Chothia</strong> (syllabus spelling: "Chotia") were among the first, in <strong>1976</strong>.
+They grouped proteins by their <strong>predominant secondary structure elements</strong> into <strong>four categories</strong>:</p>
+<table>
+  <tr><th>Class</th><th>What it contains</th></tr>
+  <tr><td><strong>all α</strong></td><td>almost exclusively α helices</td></tr>
+  <tr><td><strong>all β</strong></td><td>almost entirely β sheets</td></tr>
+  <tr><td><strong>α/β</strong> ("alpha slash beta")</td><td>a <strong>mixture</strong> of helices and sheets, often <strong>parallel β strands connected by α helices</strong> (like β-α-β, page 2.3)</td></tr>
+  <tr><td><strong>α+β</strong> ("alpha plus beta")</td><td>helices and sheets as <strong>separate</strong> parts, <strong>not mixed</strong></td></tr>
+</table>
+
+<svg class="fig" viewBox="0 0 640 140" role="img" aria-label="Four structural classes">
+  <g>
+    <rect x="10" y="10" width="145" height="100" rx="8" fill="#fff" stroke="#bbb"/>
+    <g fill="#d55"><rect x="35" y="25" width="18" height="70" rx="8"/><rect x="65" y="25" width="18" height="70" rx="8"/><rect x="95" y="25" width="18" height="70" rx="8"/><rect x="125" y="25" width="18" height="70" rx="8"/></g>
+    <text x="82" y="130" text-anchor="middle" class="b">all α</text>
+    <rect x="170" y="10" width="145" height="100" rx="8" fill="#fff" stroke="#bbb"/>
+    <g fill="#36c"><rect x="190" y="25" width="12" height="70"/><rect x="215" y="25" width="12" height="70"/><rect x="240" y="25" width="12" height="70"/><rect x="265" y="25" width="12" height="70"/><rect x="290" y="25" width="12" height="70"/></g>
+    <text x="242" y="130" text-anchor="middle" class="b">all β</text>
+    <rect x="330" y="10" width="145" height="100" rx="8" fill="#fff" stroke="#bbb"/>
+    <g><rect x="345" y="25" width="12" height="70" fill="#36c"/><rect x="363" y="25" width="16" height="70" rx="7" fill="#d55"/><rect x="385" y="25" width="12" height="70" fill="#36c"/><rect x="403" y="25" width="16" height="70" rx="7" fill="#d55"/><rect x="425" y="25" width="12" height="70" fill="#36c"/><rect x="443" y="25" width="16" height="70" rx="7" fill="#d55"/></g>
+    <text x="402" y="130" text-anchor="middle" class="b">α/β: mixed, alternating</text>
+    <rect x="490" y="10" width="145" height="100" rx="8" fill="#fff" stroke="#bbb"/>
+    <g fill="#d55"><rect x="505" y="25" width="16" height="70" rx="7"/><rect x="527" y="25" width="16" height="70" rx="7"/></g>
+    <g fill="#36c"><rect x="570" y="25" width="12" height="70"/><rect x="588" y="25" width="12" height="70"/><rect x="606" y="25" width="12" height="70"/></g>
+    <line x1="556" y1="20" x2="556" y2="100" stroke="#999" stroke-dasharray="3 3"/>
+    <text x="562" y="130" text-anchor="middle" class="b">α+β: separate parts</text>
+  </g>
+</svg>
+
+<div class="callout warn"><span class="tag">Trap: α/β versus α+β</span>
+<p>The slash means <strong>mixed</strong> (helix, strand, helix, strand, often parallel strands joined by helices). The plus means <strong>side by side,
+not mixed</strong> (a helix region and a separate sheet region).</p></div>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Volgens globale biochemische eigenschappen: <strong>globulaire</strong> (myoglobine), <strong>membraan-</strong> (rodopsine) en <strong>vezelachtige</strong>
+eiwitten (collageen). Volgens structuur (<strong>Levitt en Chothia, 1976</strong>), op basis van de overheersende secundaire structuur: <strong>all α</strong>,
+<strong>all β</strong>, <strong>α/β</strong> (gemengd, vaak parallelle strengen verbonden door helices) en <strong>α+β</strong> (helices en bladen als aparte
+delen, niet gemengd).</p></div>
+
+<!-- ============================================================ -->
+<h2>5. Quaternary structure (2.5) and conclusion (2.6)</h2>
+<p>Tertiary structure describes <strong>one</strong> chain. Many proteins do not work as a single chain (a <strong>monomer</strong>). They consist of
+<strong>two or more independently folded polypeptides</strong> and are called <strong>multimeric</strong> proteins. Such complexes with several
+<strong>subunits</strong> have a <strong>quaternary structure</strong>.</p>
+<ul>
+  <li>The subunits are also called <strong>protomers</strong>.</li>
+  <li><strong>Homomeric</strong> protein: identical subunits (homo = same). Example in the syllabus Figure 2.24: a <strong>homodimer</strong> (two identical chains; di = two).</li>
+  <li><strong>Heteromeric</strong> protein: different subunits (hetero = different).</li>
+  <li>Quaternary structures are stabilised by the <strong>same types of interactions</strong> as tertiary and secondary structure.</li>
+  <li>The contact surfaces between subunits consist of residues with <strong>non-polar</strong> side chains, residues that can form <strong>hydrogen bonds</strong>, or <strong>disulfide bonds</strong>.</li>
+</ul>
+
+<svg class="fig" viewBox="0 0 560 130" role="img" aria-label="Homodimer and heterodimer">
+  <circle cx="80" cy="60" r="38" fill="#a8d4a8" stroke="#555"/><circle cx="150" cy="60" r="38" fill="#a8d4a8" stroke="#555"/>
+  <text x="115" y="120" text-anchor="middle" class="b">homodimer (A + A)</text>
+  <circle cx="380" cy="60" r="38" fill="#a8d4a8" stroke="#555"/><circle cx="450" cy="60" r="38" fill="#f4c9a0" stroke="#555"/>
+  <text x="415" y="120" text-anchor="middle" class="b">heterodimer (A + B)</text>
+  <text x="115" y="14" text-anchor="middle" class="muted">↓ interface</text>
+</svg>
+
+<p><strong>Conclusion of chapter 2.</strong> Protein structure can be complex, yet by the <strong>1970s</strong> scientists had already established most of the basic
+principles. They were confirmed later as more and more structures were determined (syllabus Figure 2.25: the yearly growth of released structures,
+from rcsb.org/stats). These principles are the tools for the rest of the course.</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Veel eiwitten bestaan uit meerdere, apart gevouwen ketens (<strong>subeenheden</strong> of <strong>protomeren</strong>): <strong>multimere</strong> eiwitten
+met een <strong>quaternaire structuur</strong>. Gelijke subeenheden = <strong>homomeer</strong> (bv. homodimeer), verschillende = <strong>heteromeer</strong>.
+Dezelfde interacties houden ze samen; het contactoppervlak bevat apolaire residuen, residuen die waterstofbruggen vormen, of disulfidebruggen. Tegen de jaren
+1970 waren de meeste basisprincipes van eiwitstructuur al bekend.</p></div>
+
+<!-- ============================================================ -->
+<h2>6. Vocabulary</h2>
+<table>
+  <tr><th>Term</th><th>Nederlands</th><th>Meaning</th></tr>
+  <tr><td>intramolecular / intermolecular</td><td>intra- / intermoleculair</td><td>inside one molecule / between molecules</td></tr>
+  <tr><td>solvent</td><td>oplosmiddel</td><td>the liquid around the protein (water)</td></tr>
+  <tr><td>hydrophobic effect</td><td>hydrofoob effect</td><td>water-fearing side chains gather in the core</td></tr>
+  <tr><td>core / surface</td><td>kern / oppervlak</td><td>inside of the protein / outside, in contact with water</td></tr>
+  <tr><td>saturated</td><td>verzadigd</td><td>all hydrogen-bond groups are used</td></tr>
+  <tr><td>salt bridge, ion pair</td><td>zoutbrug, ionpaar</td><td>+ and − residue together, net charge zero</td></tr>
+  <tr><td>covalent bond</td><td>covalente binding</td><td>strong bond with shared electrons</td></tr>
+  <tr><td>thiol (–SH)</td><td>thiolgroep</td><td>sulfur-hydrogen group of cysteine</td></tr>
+  <tr><td>disulfide bond / bridge</td><td>disulfidebrug, zwavelbrug</td><td>–S–S– between two cysteines</td></tr>
+  <tr><td>hydroxyproline</td><td>hydroxyproline</td><td>proline with an extra –OH (in collagen)</td></tr>
+  <tr><td>prolyl hydroxylase</td><td>prolylhydroxylase</td><td>enzyme that makes hydroxyproline; needs vitamin C</td></tr>
+  <tr><td>coenzyme / cofactor</td><td>co-enzym / cofactor</td><td>small non-protein helper an enzyme needs</td></tr>
+  <tr><td>zinc finger</td><td>zinkvinger</td><td>DNA-binding motif held by zinc on Cys (and His)</td></tr>
+  <tr><td>globular / membrane / fibrous</td><td>globulair / membraan- / vezelachtig</td><td>the three global groups of proteins</td></tr>
+  <tr><td>all α, all β, α/β, α+β</td><td>idem</td><td>Levitt &amp; Chothia's four structural classes (1976)</td></tr>
+  <tr><td>quaternary structure</td><td>quaternaire structuur</td><td>arrangement of several folded chains</td></tr>
+  <tr><td>subunit, protomer</td><td>subeenheid, protomeer</td><td>one chain in a multimeric protein</td></tr>
+  <tr><td>homomeric / heteromeric</td><td>homomeer / heteromeer</td><td>identical / different subunits</td></tr>
+</table>
+
+<h2>7. What the exam expects</h2>
+<ul>
+  <li><strong>Sample exam question 4</strong>: four interactions stabilising tertiary structure: hydrophobic effect, hydrogen bonds, salt bridges, disulfide bonds. In multiple choice: recognise that only the disulfide bond is covalent, and that only cysteine forms it.</li>
+  <li>Why helices and sheets matter for the hydrophobic core (they saturate the backbone hydrogen bonds).</li>
+  <li>Collagen: triple helix, Gly–Pro–Hyp, prolyl hydroxylase, vitamin C. Zinc finger: zinc + Cys/His, DNA binding.</li>
+  <li>The three global groups with their examples, and Levitt &amp; Chothia's four classes (α/β mixed vs α+β separate).</li>
+  <li>Homomeric vs heteromeric; same interactions hold quaternary structure.</li>
+</ul>
+
+<h2>8. Questions and answers</h2>
+<dl class="qa">
+  <dt>Give four interactions that stabilise the tertiary structure.</dt>
+  <dd>The hydrophobic effect, hydrogen bonds, salt bridges (ion pairs) and disulfide bonds.</dd>
+  <dt>Where are hydrophobic and polar residues found in a folded protein?</dt>
+  <dd>Hydrophobic residues in the core, away from water; charged and polar residues at the surface, interacting with water and ions.</dd>
+  <dt>Why are helices and sheets important for the hydrophobic core?</dt>
+  <dd>The backbone is polar; its hydrogen-bonding groups must be saturated to neutralise their polarity inside the core. Helices and sheets do that with their regular hydrogen-bond pattern.</dd>
+  <dt>How can a charged residue sit in the hydrophobic core?</dt>
+  <dd>When it is paired with a residue of opposite charge, net charge zero: a salt bridge or ion pair (Eyring and Stearn, 1939).</dd>
+  <dt>Which amino acid forms a covalent cross-link, and how is it called?</dt>
+  <dd>Cysteine; two thiol groups (–SH) form a disulfide bond (–S–S–). Most cysteines are not in a disulfide bond.</dd>
+  <dt>What is special about collagen?</dt>
+  <dd>Three chains twisted into a triple helix, each a repeat of glycine–proline–hydroxyproline. Hydroxyproline is made by prolyl hydroxylase, which uses vitamin C as coenzyme.</dd>
+  <dt>What do lipid modifications do?</dt>
+  <dd>They can help anchor a protein in the cell membrane.</dd>
+  <dt>What does the zinc finger need to form?</dt>
+  <dd>Zinc bound to certain cysteines, or cysteines and histidines. It is important for the interaction of some proteins with DNA.</dd>
+  <dt>Name the three global groups of proteins with an example.</dt>
+  <dd>Globular (myoglobin), membrane (rhodopsin), fibrous (collagen).</dd>
+  <dt>What are the four classes of Levitt and Chothia?</dt>
+  <dd>All α, all β, α/β (mixed, often parallel strands connected by helices) and α+β (helices and sheets as separate parts).</dd>
+  <dt>What is the difference between a homomeric and a heteromeric protein?</dt>
+  <dd>Homomeric: identical subunits (e.g. a homodimer). Heteromeric: different subunits.</dd>
+  <dt>Which residues form the contact surface between subunits?</dt>
+  <dd>Residues with non-polar side chains, residues that can form hydrogen bonds, or disulfide bonds.</dd>
+</dl>
+
+<h2>9. To memorize</h2>
+<div class="callout memo"><span class="tag">Learn these by heart</span>
+<ul>
+  <li>Four stabilisers: hydrophobic effect · hydrogen bonds · salt bridges · disulfide bonds.</li>
+  <li>Hydrophobic inside, polar/charged outside; buried backbone H-bonds saturated by helices and sheets.</li>
+  <li>Trapped water molecules in pockets can be part of the structure.</li>
+  <li>Salt bridge = ion pair, net charge 0 (Eyring &amp; Stearn 1939).</li>
+  <li>Disulfide: only cysteine, –SH + –SH → –S–S–, covalent; most Cys are not in one.</li>
+  <li>Collagen: triple helix, Gly–Pro–Hyp; prolyl hydroxylase needs vitamin C.</li>
+  <li>Sugars: extracellular proteins; lipids: membrane anchor; metals: cofactors or folding.</li>
+  <li>Zinc finger: Zn + Cys (or Cys + His), binds DNA.</li>
+  <li>Globular (myoglobin) · membrane (rhodopsin) · fibrous (collagen).</li>
+  <li>Levitt &amp; Chothia 1976: all α, all β, α/β (mixed), α+β (separate).</li>
+  <li>Quaternary: multimeric; homomeric = identical, heteromeric = different subunits (protomers).</li>
+</ul></div>
+
+<h2>10. Mini-quiz</h2>
+<p class="small">Written by Claude in the multiple-choice style of the exam; there is no official quiz for this course. Answer in your head, then click to check.</p>
+<div class="mq-tools"><button class="show" type="button">Show all answers</button><button class="hide" type="button">Hide all answers</button></div>
+<ol class="mq">
+  <li>Which of these is NOT one of the four interactions that stabilise the tertiary structure in the syllabus?
+    <ul class="opts" data-l="a">
+      <li>hydrophobic effect</li>
+      <li>salt bridge</li>
+      <li>peptide bond between two side chains</li>
+      <li>disulfide bond</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> Peptide bonds link the backbone (primary structure), not side chains. The four are the hydrophobic effect, hydrogen bonds, salt bridges and disulfide bonds.</p></div></details></li>
+  <li>Which interaction is covalent?
+    <ul class="opts" data-l="a">
+      <li>hydrogen bond</li>
+      <li>salt bridge</li>
+      <li>disulfide bond</li>
+      <li>hydrophobic effect</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> The disulfide bond between two cysteine thiols is the only covalent one.</p></div></details></li>
+  <li>Only one amino acid can form a disulfide bond. Which?
+    <ul class="opts" data-l="a">
+      <li>methionine</li>
+      <li>cysteine</li>
+      <li>serine</li>
+      <li>proline</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Cysteine, with its –SH group. Methionine also contains sulfur, but as C–S–C, which cannot form a bridge.</p></div></details></li>
+  <li>A charged residue is found deep in the hydrophobic core. How is that possible?
+    <ul class="opts" data-l="a">
+      <li>It is paired with a residue of opposite charge (salt bridge)</li>
+      <li>It is bound to vitamin C</li>
+      <li>It forms a disulfide bond</li>
+      <li>It cannot happen</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> A salt bridge (ion pair) gives net charge zero, so the pair can be buried.</p></div></details></li>
+  <li>Why are α helices and β sheets important for building a hydrophobic core?
+    <ul class="opts" data-l="a">
+      <li>They contain no backbone</li>
+      <li>They saturate the polar hydrogen-bonding groups of the backbone, neutralising their polarity</li>
+      <li>They are made only of hydrophobic residues</li>
+      <li>They form disulfide bonds</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The backbone's N–H and C=O are polar; inside the core they must be used in hydrogen bonds. The regular H-bond pattern of helices and sheets does that.</p></div></details></li>
+  <li>Prolyl hydroxylase, which makes hydroxyproline for collagen, needs which coenzyme?
+    <ul class="opts" data-l="a">
+      <li>zinc</li>
+      <li>vitamin C</li>
+      <li>ATP</li>
+      <li>selenium</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Vitamin C. Zinc belongs to the zinc finger; selenium to selenocysteine (page 2.1).</p></div></details></li>
+  <li>Collagen consists of:
+    <ul class="opts" data-l="a">
+      <li>one chain folded into a four-helix bundle</li>
+      <li>three chains twisted into a triple helix with Gly–Pro–Hyp repeats</li>
+      <li>two identical chains forming a β sandwich</li>
+      <li>a β barrel in the membrane</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> A triple helix; each chain repeats glycine – proline – hydroxyproline.</p></div></details></li>
+  <li>The zinc finger motif is formed by zinc bound to:
+    <ul class="opts" data-l="a">
+      <li>aspartates and glutamates</li>
+      <li>cysteines, or cysteines and histidines</li>
+      <li>lysines only</li>
+      <li>the DNA backbone</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Cysteines or cysteines and histidines. The motif then binds DNA.</p></div></details></li>
+  <li>Lipid modifications of a protein typically help to:
+    <ul class="opts" data-l="a">
+      <li>bind DNA</li>
+      <li>anchor the protein in the cell membrane</li>
+      <li>form a triple helix</li>
+      <li>break disulfide bonds</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Anchoring in the membrane. Carbohydrate modifications are common in extracellular proteins.</p></div></details></li>
+  <li>Rhodopsin is an example of which global group?
+    <ul class="opts" data-l="a">
+      <li>globular proteins</li>
+      <li>membrane proteins</li>
+      <li>fibrous proteins</li>
+      <li>disordered proteins</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Membrane. Myoglobin = globular; collagen = fibrous.</p></div></details></li>
+  <li>In Levitt and Chothia's classification, a protein with helices and sheets mixed, often parallel strands connected by helices, is:
+    <ul class="opts" data-l="a">
+      <li>all α</li>
+      <li>all β</li>
+      <li>α/β</li>
+      <li>α+β</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> α/β = mixed. α+β has helices and sheets as separate parts.</p></div></details></li>
+  <li>A protein made of two identical, independently folded chains is a:
+    <ul class="opts" data-l="a">
+      <li>heterodimer</li>
+      <li>homodimer</li>
+      <li>monomer</li>
+      <li>domain</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Homo = same, di = two. Different chains would make a heterodimer (heteromeric protein).</p></div></details></li>
+  <li>Which statement about quaternary structure is correct?
+    <ul class="opts" data-l="a">
+      <li>It is held together by completely different forces than tertiary structure</li>
+      <li>It is stabilised by the same types of interactions as tertiary and secondary structure</li>
+      <li>It describes the folding of a single chain</li>
+      <li>Its subunit contacts never involve disulfide bonds</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Same interaction types; the interface has non-polar residues, H-bonding residues or disulfide bonds. One chain is tertiary structure.</p></div></details></li>
+</ol>
+
+<nav class="nav" style="margin-top:40px"><a href="2.03_tertiary_structure_topologies.html">← 2.3 Tertiary structure</a><a href="index.html">Chapter 2 index</a><a href="../chapter_3/3.01_history_and_chemistry.html">3.1 DNA history and chemistry →</a></nav>
+</main>
+</body>
+</html>

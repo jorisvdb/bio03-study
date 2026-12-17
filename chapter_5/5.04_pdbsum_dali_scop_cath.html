@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5.4 PDBsum, DALI, SCOP and CATH</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/quiz.js" defer></script>
+<style>
+  svg.fig { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  svg.fig text { font-family: inherit; font-size: 13px; fill: #222; }
+  svg.fig .muted { fill: #666; font-size: 12px; }
+  svg.fig .b { font-weight: 700; }
+  .steps li { margin-bottom: 10px; }
+  .steps li strong:first-child { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+
+<nav class="nav"><a href="5.03_ncbi_structure_tools.html">← 5.3 NCBI structure tools</a><a href="index.html">Chapter 5 index</a><a href="../chapter_6/6.01_structure_quality.html">6.1 Structure quality →</a></nav>
+
+<h1>5.4 PDBsum, DALI, SCOP and CATH</h1>
+<p class="lede">In one sentence: <strong>PDBsum</strong> gives a picture-summary of one PDB entry, <strong>DALI</strong> compares 3D structures with each other, and <strong>SCOP</strong> and <strong>CATH</strong> sort all protein domains into a family tree of levels.</p>
+
+<p><strong>Why it matters.</strong> Sample exam question 8C asks "explain how the CATH database is organized", and question 14 asks you to name
+folds such as a β-barrel. Classification levels (SCOP: family, superfamily, fold, class; CATH: class, architecture, topology, homologous superfamily)
+are easy multiple-choice material, and the two orders are easy to mix up. This page covers syllabus sections 5.4 to 5.7.</p>
+
+<!-- ============================================================ -->
+<h2>1. PDBsum: a picture summary of every PDB entry (5.4)</h2>
+<p><strong>PDBsum</strong> is a <strong>pictorial database</strong> (a database of pictures and diagrams) that gives an overview of the contents of every 3D
+structure in the PDB. It is maintained by <strong>Laskowski</strong> and colleagues at the <strong>European Bioinformatics Institute (EBI)</strong>. For each structure
+it shows: an image, the components of the complex, functional assignments, domain assignments, schematic diagrams of protein–protein interactions,
+an analysis of <strong>clefts</strong> (grooves or pockets in the surface, Dutch: spleten) and links to external databases.</p>
+<p>The information is spread over <strong>tabs</strong> at the top; only the tabs that make sense for that entry are shown (syllabus Table 5.2):</p>
+<table>
+  <tr><th>Tab</th><th>What it shows</th></tr>
+  <tr><td><strong>Top page</strong></td><td>summary: thumbnail image, the molecules, enzyme reaction diagram (if relevant), <strong>GO</strong> functional assignments (Gene Ontology: standard words for function), selected figures from the key reference</td></tr>
+  <tr><td><strong>Protein</strong></td><td><strong>wiring diagram</strong> (a flat scheme of the secondary structure: strands, helices, motifs), <strong>topology diagram</strong> per CATH domain, residue conservation</td></tr>
+  <tr><td><strong>DNA/RNA</strong></td><td>the DNA/RNA sequence and <strong>NUCPLOT</strong>: the interactions it makes with the protein</td></tr>
+  <tr><td><strong>Ligands</strong></td><td>description of each bound molecule and <strong>LIGPLOT</strong>: a 2D diagram of the protein residues touching the ligand (hydrogen bonds as green dashed lines, non-bonded contacts as brown "rays")</td></tr>
+  <tr><td><strong>Prot-prot</strong></td><td>schematic diagrams of each protein–protein interface and the residue–residue interactions across it (hydrogen bonds, non-bonded contacts, salt bridges)</td></tr>
+  <tr><td><strong>Clefts</strong></td><td>the top ten clefts in the protein surface, listed by <strong>volume</strong>, with any bound ligands</td></tr>
+  <tr><td><strong>Links</strong></td><td>links to external databases</td></tr>
+</table>
+
+<h3>PROCHECK inside PDBsum</h3>
+<p><strong>PROCHECK</strong> checks the <strong>stereochemical quality</strong> of a protein structure (whether bond lengths and angles look normal; chapter 6). It makes
+plots of the overall and per-residue geometry, including a <strong>Ramachandran plot</strong> (page 2.2) that shows quickly how many residues are in
+disallowed conformations, which gives an idea of overall quality. It includes <strong>PROCHECK-NMR</strong> for structures solved by NMR.</p>
+<p>Your own structure (for example a model you built) can be <strong>uploaded</strong> to PDBsum with the <strong>Generate</strong> option in the left-hand menu.
+You then get the full set of PDBsum analyses, PROCHECK plots included.</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p><strong>PDBsum</strong> (Laskowski, EBI) is een databank met afbeeldingen en schema's die per PDB-structuur een overzicht geeft. Tabbladen: Top page
+(samenvatting, GO-functie), Protein (wiring diagram, topologie per CATH-domein, conservering), DNA/RNA (<strong>NUCPLOT</strong>), Ligands
+(<strong>LIGPLOT</strong>: residuen rond het ligand), Prot-prot (interfaces), Clefts (top tien spleten volgens volume), Links. <strong>PROCHECK</strong> controleert
+de stereochemische kwaliteit, met een Ramachandranplot; PROCHECK-NMR voor NMR-structuren. Eigen structuur uploaden via <strong>Generate</strong>.</p></div>
+
+<!-- ============================================================ -->
+<h2>2. DALI: comparing 3D structures (5.5)</h2>
+<p><strong>Begin state:</strong> a scientist has just solved a new structure. <strong>Question:</strong> does it look like anything already known? Comparing 3D structures can reveal
+biologically interesting similarities that are <strong>not detectable by comparing sequences</strong>. <strong>DALI</strong> is the classic resource for this;
+structural biologists routinely use it to compare a new structure with the PDB. The name comes from the method it is based on: the
+<strong>Distance Alignment Matrix Method</strong>. The web server has run continuously for about <strong>25 years</strong> (Holm, 2020).</p>
+<p>DALI can do <strong>four types</strong> of comparison:</p>
+<table>
+  <tr><th>Type</th><th>Compares</th><th>Gives</th></tr>
+  <tr><td>1. <strong>PDB search</strong> (heuristic)</td><td>one query structure against the PDB</td><td>a list of similar structures. "Heuristic" = with shortcuts, fast but not every comparison is done fully.</td></tr>
+  <tr><td>2. <strong>PDB25 search</strong> (exhaustive)</td><td>one query structure against a <strong>representative subset</strong> of the PDB</td><td>a complete comparison ("exhaustive" = everything is checked) against fewer, representative structures</td></tr>
+  <tr><td>3. <strong>Pairwise</strong></td><td>one query structure against a <strong>list you choose</strong></td><td>the comparisons with those structures</td></tr>
+  <tr><td>4. <strong>All against all</strong></td><td>every structure in a set you choose with every other one</td><td>a <strong>structural similarity matrix</strong>, a <strong>dendrogram</strong> (a tree diagram) and a <strong>multidimensional scaling</strong> projection (a 2D map where similar structures lie close together)</td></tr>
+</table>
+<p>The syllabus example (Figure 5.19): the blue copper domain superfamily of SCOP was compared all against all; a tree built from the distance matrix showed that the SCOP families
+cluster together.</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p><strong>DALI</strong> (Distance Alignment Matrix Method, ~25 jaar online, Holm 2020) vergelijkt 3D-structuren en vindt zo gelijkenissen die je in de
+sequentie niet ziet. Vier types: (1) heuristische <strong>PDB-zoektocht</strong>, (2) exhaustieve <strong>PDB25</strong>-zoektocht tegen een representatieve
+subset, (3) <strong>paarsgewijs</strong> tegen een eigen lijst, (4) <strong>alle tegen alle</strong> → gelijkenismatrix, dendrogram en multidimensionale
+schaling.</p></div>
+
+<!-- ============================================================ -->
+<h2>3. SCOP: Structural Classification of Proteins (5.6)</h2>
+<p><strong>SCOP</strong> was built in <strong>1995</strong> by <strong>Murzin</strong> and co-workers. It describes the <strong>structural and evolutionary relationships</strong> of all
+proteins of known structure. Its idea rests on a few rules about evidence for <strong>common ancestry</strong> (Dutch: gemeenschappelijke voorouder):</p>
+<ul>
+  <li>Proteins that descend from the same ancestor keep a "memory" of it in their <strong>sequence, structure and function</strong>.</li>
+  <li><strong>Strong sequence similarity alone</strong> is sufficient evidence for common ancestry.</li>
+  <li><strong>Close structural and functional similarity together</strong> are also sufficient evidence, even without sequence similarity (a <strong>distant homology</strong>).</li>
+  <li><strong>Structural similarity alone</strong>, or <strong>functional similarity alone</strong>, is <strong>not</strong> strong evidence.</li>
+  <li>In distantly related proteins, <strong>structure is more conserved than sequence</strong>: proteins that have changed beyond recognisable sequence similarity still keep the architecture and topology of the ancestral fold.</li>
+</ul>
+<p>The classification is done <strong>manually</strong>, by visual inspection and comparison of structures, helped by automatic tools for the harder tasks.</p>
+
+<h3>The four levels (top = most general)</h3>
+<svg class="fig" viewBox="0 0 700 250" role="img" aria-label="The four SCOP levels">
+  <rect x="200" y="10" width="300" height="44" rx="8" fill="#2a6fdb"/><text x="350" y="30" text-anchor="middle" style="fill:#fff" class="b">Class</text><text x="350" y="46" text-anchor="middle" style="fill:#fff;font-size:12px">type and arrangement of secondary structure</text>
+  <rect x="160" y="66" width="380" height="44" rx="8" fill="#5b8fe0"/><text x="350" y="86" text-anchor="middle" style="fill:#fff" class="b">Fold</text><text x="350" y="102" text-anchor="middle" style="fill:#fff;font-size:12px">same core: same elements, same arrangement, same connections</text>
+  <rect x="120" y="122" width="460" height="44" rx="8" fill="#9dbbee"/><text x="350" y="142" text-anchor="middle" class="b">Superfamily</text><text x="350" y="158" text-anchor="middle" style="font-size:12px">low sequence identity, but structure and function say: related</text>
+  <rect x="80" y="178" width="540" height="44" rx="8" fill="#d6e3f8"/><text x="350" y="198" text-anchor="middle" class="b">Family</text><text x="350" y="214" text-anchor="middle" style="font-size:12px">clear common origin: sequence identity or extremely similar structure and function</text>
+  <text x="350" y="242" text-anchor="middle" class="muted">Read bottom-up: family → superfamily → fold → class (most specific to most general)</text>
+</svg>
+<table>
+  <tr><th>Level</th><th>Definition (syllabus)</th></tr>
+  <tr><td><strong>Family</strong></td><td>domains that share a <strong>clear common evolutionary origin</strong>, shown by sequence identity or by extremely similar structure and function.</td></tr>
+  <tr><td><strong>Superfamily</strong></td><td>families whose proteins share very common structure and function despite <strong>low sequence identity</strong>, with reason to believe the families are evolutionarily related.</td></tr>
+  <tr><td><strong>Fold</strong></td><td>one or more superfamilies that share a <strong>common core structure</strong>: the same secondary structure elements, in the same arrangement, with the same topological connections.</td></tr>
+  <tr><td><strong>Class</strong></td><td>folds grouped by the <strong>type and organisation of secondary structure elements</strong>: four major classes plus several classes of atypical proteins.</td></tr>
+</table>
+<p>The four major classes in Figure 5.21 (March 2001) are the same four categories as in chapter 2 (Levitt and Chothia): <strong>all α</strong> (138 folds),
+<strong>all β</strong> (93 folds), <strong>α/β</strong> (97 folds) and <strong>α+β</strong> (184 folds). The "other proteins" include multi-domain proteins, membrane and cell-surface proteins,
+small disulfide-stabilised proteins, coiled coils, low-resolution structures, small peptides and designed proteins.</p>
+<p><strong>Domains, not whole proteins.</strong> Small and medium proteins usually have one domain and are treated as one unit. Domains of larger proteins
+are classified <strong>individually</strong>, so one protein can appear in several places in SCOP, under different folds (or several times under the same fold if it has repeated domains).</p>
+<p><strong>SCOP2</strong> is the successor. Instead of a simple tree, the relationships form a <strong>network of nodes</strong>; each node is a relationship of a particular
+type, shown by a region of protein structure and sequence.</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p><strong>SCOP</strong> (Murzin e.a., <strong>1995</strong>) beschrijft structurele en evolutionaire verwantschap. Bewijs voor gemeenschappelijke voorouder:
+sterke sequentiegelijkenis alleen volstaat; nauwe structurele <em>én</em> functionele gelijkenis samen volstaan ook; structuur alleen of functie alleen niet.
+Bij verre verwanten is <strong>structuur beter bewaard dan sequentie</strong>. Indeling <strong>manueel</strong>. Vier niveaus: <strong>family</strong> (duidelijke
+gemeenschappelijke oorsprong), <strong>superfamily</strong> (lage sequentie-identiteit maar verwant), <strong>fold</strong> (zelfde kern, schikking en verbindingen),
+<strong>class</strong> (soort secundaire structuur: all α, all β, α/β, α+β + atypische). Domeinen worden apart ingedeeld. <strong>SCOP2</strong>: een netwerk van
+knopen in plaats van een boom.</p></div>
+
+<!-- ============================================================ -->
+<h2>4. CATH (5.7)</h2>
+<p>The <strong>CATH</strong> domain structure database (cathdb.info) was first published in <strong>1997</strong> (Orengo et al.), when about <strong>5000</strong> protein structures
+were known. It uses a <strong>semi-automated</strong> procedure (partly by computer, partly by people) and clusters domains both on <strong>structural similarity</strong>
+and <strong>phylogenetically</strong> (on apparent evolutionary relatedness). The name is the list of its four main levels, top to bottom:</p>
+
+<svg class="fig" viewBox="0 0 700 300" role="img" aria-label="The CATH levels as a tree">
+  <g>
+    <rect x="20" y="14" width="56" height="40" rx="8" fill="#2a6fdb"/><text x="48" y="40" text-anchor="middle" style="fill:#fff;font-size:20px" class="b">C</text>
+    <rect x="20" y="78" width="56" height="40" rx="8" fill="#4a85e3"/><text x="48" y="104" text-anchor="middle" style="fill:#fff;font-size:20px" class="b">A</text>
+    <rect x="20" y="142" width="56" height="40" rx="8" fill="#7aa5ea"/><text x="48" y="168" text-anchor="middle" style="fill:#fff;font-size:20px" class="b">T</text>
+    <rect x="20" y="206" width="56" height="40" rx="8" fill="#a9c5f2"/><text x="48" y="232" text-anchor="middle" style="font-size:20px" class="b">H</text>
+    <rect x="20" y="258" width="56" height="34" rx="8" fill="#e6eefb" stroke="#99b"/><text x="48" y="281" text-anchor="middle" style="font-size:16px" class="b">S</text>
+  </g>
+  <text x="92" y="32" class="b">Class</text><text x="92" y="48" class="muted">secondary structure content</text>
+  <text x="92" y="96" class="b">Architecture</text><text x="92" y="112" class="muted">orientation in 3D, ignoring connections</text>
+  <text x="92" y="160" class="b">Topology</text><text x="92" y="176" class="muted">orientation + connections = the fold</text>
+  <text x="92" y="224" class="b">Homologous superfamily</text><text x="92" y="240" class="muted">evidence of common ancestor</text>
+  <text x="92" y="276" class="b">S-level: sequence family</text><text x="92" y="290" class="muted">&gt;35% sequence identity</text>
+  <g>
+    <rect x="370" y="18" width="70" height="30" rx="6" fill="#eef4ff" stroke="#99b"/><text x="405" y="38" text-anchor="middle">α</text>
+    <rect x="470" y="18" width="70" height="30" rx="6" fill="#d6e3f8" stroke="#2a6fdb" stroke-width="2"/><text x="505" y="38" text-anchor="middle">α &amp; β</text>
+    <rect x="570" y="18" width="70" height="30" rx="6" fill="#eef4ff" stroke="#99b"/><text x="605" y="38" text-anchor="middle">β</text>
+    <line x1="505" y1="48" x2="405" y2="82" stroke="#555"/><line x1="505" y1="48" x2="505" y2="82" stroke="#555"/><line x1="505" y1="48" x2="605" y2="82" stroke="#555"/>
+    <rect x="360" y="82" width="90" height="30" rx="6" fill="#eef4ff" stroke="#99b"/><text x="405" y="102" text-anchor="middle">TIM barrel</text>
+    <rect x="460" y="82" width="90" height="30" rx="6" fill="#d6e3f8" stroke="#2a6fdb" stroke-width="2"/><text x="505" y="102" text-anchor="middle">Sandwich</text>
+    <rect x="560" y="82" width="90" height="30" rx="6" fill="#eef4ff" stroke="#99b"/><text x="605" y="102" text-anchor="middle">Roll</text>
+    <line x1="505" y1="112" x2="440" y2="146" stroke="#555"/><line x1="505" y1="112" x2="570" y2="146" stroke="#555"/>
+    <rect x="380" y="146" width="120" height="38" rx="6" fill="#eef4ff" stroke="#99b"/><text x="440" y="163" text-anchor="middle">flavodoxin</text><text x="440" y="178" text-anchor="middle" class="muted">4fxn</text>
+    <rect x="510" y="146" width="120" height="38" rx="6" fill="#eef4ff" stroke="#99b"/><text x="570" y="163" text-anchor="middle">β-lactamase</text><text x="570" y="178" text-anchor="middle" class="muted">1mblA1</text>
+    <text x="505" y="214" text-anchor="middle" class="muted">example path from syllabus Figure 5.22</text>
+    <text x="505" y="230" text-anchor="middle" class="muted">(first three levels only)</text>
+  </g>
+</svg>
+
+<table>
+  <tr><th>Level</th><th>What decides it</th></tr>
+  <tr><td><strong>C – Class</strong></td><td>the simplest level: the <strong>secondary structure composition</strong> (mainly α, mainly β, or α and β).</td></tr>
+  <tr><td><strong>A – Architecture</strong></td><td>the <strong>orientation of the secondary structures in 3D space</strong>, <strong>regardless of their connectivity</strong> (how they are connected does not matter here). Examples: TIM barrel, sandwich, roll.</td></tr>
+  <tr><td><strong>T – Topology</strong></td><td>orientation <strong>and</strong> the connections between the secondary structures: this describes the <strong>fold</strong>.</td></tr>
+  <tr><td><strong>H – Homologous superfamily</strong></td><td>the <strong>biologically most relevant</strong> level: grouped when there is sufficient evidence for an <strong>evolutionary relationship</strong>.</td></tr>
+  <tr><td><strong>S – sequence family</strong> (5th level)</td><td>significant <strong>sequence similarity</strong>: members with the same CATHS number have <strong>&gt;35% sequence identity</strong> and are presumed to have very similar structures and functions.</td></tr>
+</table>
+
+<div class="callout warn"><span class="tag">The difference between Architecture and Topology</span>
+<p>Both look at how the helices and strands lie in space. <strong>Architecture ignores the connections</strong>: two domains with the same overall shape are in the same
+architecture even if the chain runs through them in a different order. <strong>Topology adds the connections</strong>: now the order in which the chain visits the elements
+must also match. That is why topology = fold.</p></div>
+
+<h3>Data sets and numbers</h3>
+<ul>
+  <li><strong>CATH-B</strong>: a <strong>daily snapshot</strong> of the latest domain structures and superfamily assignments.</li>
+  <li><strong>CATH+</strong>: with additional <strong>derived data</strong>, such as predicted sequence domains and functionally coherent sequence subsets called <strong>Functional Families (FunFams)</strong>.</li>
+  <li>CATH+ release <strong>4.3 (2021)</strong>: +65 351 fully classified domain structures (+15%), in total <strong>500 238 structural domains</strong>, and <strong>151 million predicted sequence domains</strong> (+59%), assigned to <strong>5481 superfamilies</strong>.</li>
+</ul>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p><strong>CATH</strong> (Orengo e.a., <strong>1997</strong>, ~5000 structuren) deelt domeinen <strong>semi-automatisch</strong> in, op structuur en op evolutionaire
+verwantschap. Niveaus: <strong>C</strong>lass (samenstelling secundaire structuur), <strong>A</strong>rchitecture (oriëntatie in 3D, verbindingen tellen niet),
+<strong>T</strong>opology (oriëntatie + verbindingen = de fold), <strong>H</strong>omologous superfamily (bewijs van verwantschap, biologisch het belangrijkst), plus het
+5e <strong>S</strong>-niveau (sequentiefamilie, &gt;35% identiteit). <strong>CATH-B</strong> = dagelijkse momentopname; <strong>CATH+</strong> = met afgeleide data zoals
+<strong>FunFams</strong>. Versie 4.3 (2021): 500 238 structurele domeinen, 151 miljoen voorspelde sequentiedomeinen, 5481 superfamilies.</p></div>
+
+<!-- ============================================================ -->
+<h2>5. SCOP and CATH side by side</h2>
+<table>
+  <tr><th></th><th>SCOP</th><th>CATH</th></tr>
+  <tr><td>Started</td><td>1995, Murzin</td><td>1997, Orengo, ~5000 structures</td></tr>
+  <tr><td>Method</td><td><strong>manual</strong> (visual inspection) with help of automatic tools</td><td><strong>semi-automated</strong></td></tr>
+  <tr><td>Levels, general → specific</td><td>class → fold → superfamily → family</td><td>class → architecture → topology → homologous superfamily (→ S sequence family)</td></tr>
+  <tr><td>Number of levels</td><td>4</td><td>4 main + 5th S-level</td></tr>
+  <tr><td>Level with no SCOP equivalent</td><td>–</td><td><strong>Architecture</strong> (shape without connections)</td></tr>
+  <tr><td>"Fold" is called</td><td>fold</td><td>topology</td></tr>
+  <tr><td>Unit that is classified</td><td>domains</td><td>domains</td></tr>
+  <tr><td>Successor / data sets</td><td>SCOP2: network of nodes instead of a tree</td><td>CATH-B (daily), CATH+ (FunFams, predicted domains)</td></tr>
+</table>
+<p class="small">The rows "Level with no SCOP equivalent" and "'Fold' is called" are a comparison drawn from the two sets of definitions (SCOP fold = same elements, arrangement and connections; CATH topology = orientation plus connectivity, "the fold"); the syllabus does not put it side by side like this.</p>
+<p>Chapter 9 adds a sobering fact (Hadley and Jones, 1999): SCOP, CATH and Dali/FSSP agree only about <strong>60%</strong> of the time.</p>
+
+<div class="callout key"><span class="tag">Memory trick for the order</span>
+<p>SCOP is usually listed <strong>bottom-up</strong> in the syllabus: "family, superfamily, fold and class". CATH is listed <strong>top-down</strong>, and the name itself is the order:
+<strong>C-A-T-H</strong>. In both, <strong>class</strong> is the most general level.</p></div>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>SCOP: 1995, manueel, class → fold → superfamily → family. CATH: 1997, semi-automatisch, class → architecture → topology → homologous superfamily (+ S).
+CATH heeft een extra niveau <strong>architecture</strong>; wat SCOP "fold" noemt, heet in CATH "topology". Beide delen domeinen in. In beide is class het meest
+algemene niveau.</p></div>
+
+<!-- ============================================================ -->
+<h2>6. Vocabulary</h2>
+<table>
+  <tr><th>Term</th><th>Nederlands</th><th>Meaning</th></tr>
+  <tr><td>PDBsum</td><td>PDBsum</td><td>pictorial summary database of PDB entries (Laskowski, EBI)</td></tr>
+  <tr><td>EBI</td><td>EBI</td><td>European Bioinformatics Institute</td></tr>
+  <tr><td>cleft</td><td>spleet</td><td>groove or pocket in the protein surface</td></tr>
+  <tr><td>wiring diagram</td><td>bedradingsschema</td><td>flat scheme of a protein's secondary structure</td></tr>
+  <tr><td>LIGPLOT / NUCPLOT</td><td>LIGPLOT / NUCPLOT</td><td>2D plot of contacts with a ligand / with DNA or RNA</td></tr>
+  <tr><td>PROCHECK</td><td>PROCHECK</td><td>checks stereochemical quality; makes a Ramachandran plot</td></tr>
+  <tr><td>stereochemistry</td><td>stereochemie</td><td>the 3D arrangement of atoms: bond lengths, angles</td></tr>
+  <tr><td>DALI</td><td>DALI</td><td>Distance Alignment Matrix method: 3D structure comparison</td></tr>
+  <tr><td>heuristic / exhaustive</td><td>heuristisch / exhaustief</td><td>with shortcuts / checking everything</td></tr>
+  <tr><td>dendrogram</td><td>dendrogram</td><td>tree diagram of similarities</td></tr>
+  <tr><td>SCOP / SCOP2</td><td>SCOP</td><td>Structural Classification of Proteins (1995) / network successor</td></tr>
+  <tr><td>common ancestry</td><td>gemeenschappelijke afstamming</td><td>descending from the same ancestor protein</td></tr>
+  <tr><td>family / superfamily / fold / class</td><td>familie / superfamilie / vouwing / klasse</td><td>the four SCOP levels</td></tr>
+  <tr><td>CATH</td><td>CATH</td><td>Class, Architecture, Topology, Homologous superfamily (1997)</td></tr>
+  <tr><td>architecture</td><td>architectuur</td><td>3D orientation of secondary structures, ignoring connections</td></tr>
+  <tr><td>topology</td><td>topologie</td><td>orientation plus connections: the fold</td></tr>
+  <tr><td>semi-automated</td><td>semi-automatisch</td><td>partly by computer, partly by people</td></tr>
+  <tr><td>FunFam</td><td>FunFam</td><td>Functional Family: functionally coherent subset in CATH+</td></tr>
+</table>
+
+<h2>7. What the exam expects</h2>
+<ul>
+  <li><strong>Sample exam question 8C</strong>: "Explain how the CATH database is organized." → four main levels C, A, T, H (what each level is based on) plus the fifth S-level (&gt;35% identity). In MC: "Which CATH level ignores connectivity?" (architecture).</li>
+  <li>SCOP levels and their definitions, the evidence rules for homology, and "structure is more conserved than sequence".</li>
+  <li>The four DALI comparison types; what PDBsum shows per tab (LIGPLOT for ligands, clefts by volume, PROCHECK).</li>
+  <li><strong>Sample exam question 14</strong> shows folds (horseshoe, β-barrel, four-helix bundle): the shapes themselves are on page 2.3; CATH architectures (barrel, sandwich, roll) use the same kind of names.</li>
+</ul>
+
+<h2>8. Questions and answers</h2>
+<dl class="qa">
+  <dt>What is PDBsum and who maintains it?</dt>
+  <dd>A pictorial database with an overview of every PDB structure, maintained by Laskowski and colleagues at the EBI.</dd>
+  <dt>Which PDBsum tab shows the residues that touch a bound small molecule?</dt>
+  <dd>The Ligands tab, with a LIGPLOT diagram (hydrogen bonds as green dashed lines, non-bonded contacts as brown rays).</dd>
+  <dt>What does the Clefts tab show?</dt>
+  <dd>The top ten clefts in the protein surface, listed by volume, with any bound ligands.</dd>
+  <dt>How can you get PDBsum analyses for your own model?</dt>
+  <dd>Upload it with the Generate option in the left-hand menu; you get all analyses including PROCHECK plots.</dd>
+  <dt>What does DALI stand for, and why compare structures instead of sequences?</dt>
+  <dd>Distance Alignment Matrix method. 3D comparison can reveal biologically interesting similarities that sequence comparison cannot detect.</dd>
+  <dt>Name the four DALI comparison types.</dt>
+  <dd>Heuristic PDB search, exhaustive PDB25 search, pairwise comparison, and all-against-all (similarity matrix, dendrogram, multidimensional scaling).</dd>
+  <dt>Which evidence is sufficient for common ancestry according to SCOP?</dt>
+  <dd>Strong sequence similarity alone, or close structural and functional similarity together. Structure alone or function alone is not strong evidence.</dd>
+  <dt>Give the four SCOP levels with a short definition.</dt>
+  <dd>Family: clear common origin (sequence identity or extremely similar structure and function). Superfamily: related families with low sequence identity but common structure and function. Fold: same core structure (same elements, arrangement and connections). Class: type and organisation of secondary structure.</dd>
+  <dt>How does SCOP2 differ from SCOP?</dt>
+  <dd>Relationships form a complex network of nodes instead of a simple tree.</dd>
+  <dt>Explain how CATH is organised.</dt>
+  <dd>Class (secondary structure composition), Architecture (3D orientation of secondary structures, regardless of connectivity), Topology (orientation and connectivity: the fold), Homologous superfamily (evidence of evolutionary relationship), plus a fifth S-level (sequence family, &gt;35% identity).</dd>
+  <dt>What are CATH-B and CATH+?</dt>
+  <dd>CATH-B is a daily snapshot of the latest domains and superfamily assignments; CATH+ adds derived data such as predicted sequence domains and FunFams.</dd>
+  <dt>Which level does CATH have that SCOP does not?</dt>
+  <dd>Architecture.</dd>
+</dl>
+
+<h2>9. To memorize</h2>
+<div class="callout memo"><span class="tag">Learn these by heart</span>
+<ul>
+  <li>PDBsum = pictorial summary per PDB entry; Laskowski, EBI; tabs Top, Protein, DNA/RNA (NUCPLOT), Ligands (LIGPLOT), Prot-prot, Clefts, Links.</li>
+  <li>PROCHECK (also -NMR) = stereochemical quality + Ramachandran plot; own structure via Generate.</li>
+  <li>DALI = Distance Alignment Matrix method; PDB search, PDB25 search, pairwise, all-against-all.</li>
+  <li>SCOP 1995 Murzin; manual; family → superfamily → fold → class.</li>
+  <li>Homology evidence: sequence alone OK; structure + function together OK; structure or function alone not.</li>
+  <li>Distant relatives: structure is more conserved than sequence.</li>
+  <li>SCOP classes: all α, all β, α/β, α+β (+ atypical); SCOP2 = network.</li>
+  <li>CATH 1997 Orengo; semi-automated; Class, Architecture (no connections), Topology (= fold), Homologous superfamily.</li>
+  <li>CATH S-level: sequence family, &gt;35% identity.</li>
+  <li>CATH-B daily snapshot; CATH+ with FunFams; v4.3 (2021): 500 238 domains, 5481 superfamilies.</li>
+</ul></div>
+
+<h2>10. Mini-quiz</h2>
+<p class="small">Written by Claude in the multiple-choice style of the exam; there is no official quiz for this course. Answer in your head, then click to check.</p>
+<div class="mq-tools"><button class="show" type="button">Show all answers</button><button class="hide" type="button">Hide all answers</button></div>
+<ol class="mq">
+  <li>What is the correct order of the four main CATH levels, from general to specific?
+    <ul class="opts" data-l="a"><li>Class, Topology, Architecture, Homologous superfamily</li><li>Class, Architecture, Topology, Homologous superfamily</li><li>Family, Superfamily, Fold, Class</li><li>Homologous superfamily, Topology, Architecture, Class</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The name itself gives the order: C-A-T-H. Option c is SCOP (bottom-up); option d is CATH upside down.</p></div></details></li>
+  <li>Which CATH level describes the orientation of secondary structures in 3D <strong>regardless of their connectivity</strong>?
+    <ul class="opts" data-l="a"><li>Class</li><li>Architecture</li><li>Topology</li><li>Homologous superfamily</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Architecture ignores connections; Topology adds the connections and so describes the fold.</p></div></details></li>
+  <li>Members of the same CATH S-level (sequence family) have:
+    <ul class="opts" data-l="a"><li>&gt;35% sequence identity</li><li>&gt;90% sequence identity</li><li>no sequence similarity</li><li>the same architecture but different topology</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> More than 35% identity, so they are presumed to have very similar structures and functions.</p></div></details></li>
+  <li>Which SCOP level groups domains with a clear common evolutionary origin shown by sequence identity?
+    <ul class="opts" data-l="a"><li>Class</li><li>Fold</li><li>Superfamily</li><li>Family</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> Family. A superfamily groups families with <em>low</em> sequence identity but common structure and function.</p></div></details></li>
+  <li>According to SCOP, which is <strong>not</strong> sufficient evidence for common ancestry?
+    <ul class="opts" data-l="a"><li>strong sequence similarity</li><li>close structural and functional similarity together</li><li>structural similarity alone</li><li>none of these; all are sufficient</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> Neither structural nor functional similarity alone is strong evidence. Only together, or with strong sequence similarity, do they prove homology.</p></div></details></li>
+  <li>How is SCOP classification mainly done?
+    <ul class="opts" data-l="a"><li>fully automatically by VAST</li><li>manually, by visual inspection and comparison, helped by automatic tools</li><li>by AlphaFold predictions</li><li>by sequence identity only</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> SCOP is manual. CATH is semi-automated.</p></div></details></li>
+  <li>What changed in SCOP2?
+    <ul class="opts" data-l="a"><li>it dropped the class level</li><li>relationships form a network of nodes instead of a simple tree</li><li>it became fully automatic</li><li>it now classifies DNA</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> SCOP2 replaces the tree with a network; each node is a relationship of a particular type.</p></div></details></li>
+  <li>In distantly related proteins, which is more conserved?
+    <ul class="opts" data-l="a"><li>the sequence</li><li>the structure</li><li>both equally</li><li>neither</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Structure. Proteins that lost detectable sequence similarity still keep the architecture and topology of the ancestral fold. That is why VAST and DALI can find distant homologs.</p></div></details></li>
+  <li>Which DALI comparison gives a similarity matrix, a dendrogram and a multidimensional scaling projection?
+    <ul class="opts" data-l="a"><li>heuristic PDB search</li><li>PDB25 search</li><li>pairwise comparison</li><li>all-against-all comparison</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> All-against-all compares every structure in your set with every other one.</p></div></details></li>
+  <li>Which PDBsum tab would you open to see the residues around a bound inhibitor?
+    <ul class="opts" data-l="a"><li>Clefts</li><li>Ligands (LIGPLOT)</li><li>DNA/RNA (NUCPLOT)</li><li>Links</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> LIGPLOT draws the protein residues that interact with the ligand: hydrogen bonds and non-bonded contacts.</p></div></details></li>
+  <li>What does PROCHECK check?
+    <ul class="opts" data-l="a"><li>the sequence identity to the template</li><li>the stereochemical quality of a protein structure</li><li>the domain architecture</li><li>the PDB file syntax</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Overall and per-residue geometry, with a Ramachandran plot showing residues in disallowed regions. PROCHECK-NMR does this for NMR structures.</p></div></details></li>
+  <li>What is the difference between CATH-B and CATH+?
+    <ul class="opts" data-l="a"><li>CATH-B covers β proteins, CATH+ covers α proteins</li><li>CATH-B is a daily snapshot; CATH+ adds derived data such as FunFams and predicted sequence domains</li><li>CATH-B is manual, CATH+ is automatic</li><li>there is no difference</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The B is not β: CATH-B is the daily snapshot of the latest domain structures and superfamily assignments.</p></div></details></li>
+  <li>Who started SCOP and in which year?
+    <ul class="opts" data-l="a"><li>Orengo, 1997</li><li>Murzin, 1995</li><li>Laskowski, 2018</li><li>Holm, 2020</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Murzin and co-workers, 1995. Orengo published CATH in 1997; Laskowski is PDBsum; Holm is DALI.</p></div></details></li>
+</ol>
+
+<nav class="nav" style="margin-top:40px"><a href="5.03_ncbi_structure_tools.html">← 5.3 NCBI structure tools</a><a href="index.html">Chapter 5 index</a><a href="../chapter_6/6.01_structure_quality.html">6.1 Structure quality →</a></nav>
+</main>
+</body>
+</html>

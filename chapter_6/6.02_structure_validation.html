@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6.2 Structure validation: errors, Ramachandran, PROCHECK and ProSa</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/draw.js" defer></script>
+<script src="assets/quiz.js" defer></script>
+<style>
+  svg.fig { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  svg.fig text { font-family: inherit; font-size: 13px; }
+  svg.fig text:not([fill]) { fill: var(--ink, #222); }
+  svg.fig .muted { fill: #666; font-size: 12px; }
+  svg.fig .b { font-weight: 700; }
+  .steps li { margin-bottom: 10px; }
+  .steps li strong:first-child { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+
+<nav class="nav"><a href="6.01_structure_quality.html">← 6.1 Structure quality</a><a href="index.html">Chapter 6 index</a><a href="../chapter_7/7.01_protein_function.html">7.1 Protein function →</a></nav>
+
+<h1>6.2 Structure validation: finding errors in a model</h1>
+<p class="lede">In one sentence: besides the global numbers of page 6.1, you can check a model by comparing its geometry with what is "normal" in good structures, using the Ramachandran plot, side-chain angles, and tools such as PROCHECK and ProSa-web.</p>
+
+<p><strong>Why it matters.</strong> Some structures in the PDB were seriously wrong, and the same checks are used later in the course to judge
+homology models (chapter 9). <strong>Validation</strong> (Dutch: validatie, controle) means: testing whether a model can be trusted. This page covers
+syllabus sections 6.2 and 6.3.</p>
+
+<!-- ============================================================ -->
+<h2>1. Errors in deposited structures (6.2.1)</h2>
+<p>To <strong>deposit</strong> (Dutch: indienen) a structure means to submit it to the PDB. A number of serious errors in deposited X-ray and NMR
+structures have been documented.</p>
+<ul>
+  <li><strong>A famous retraction.</strong> A <strong>retraction</strong> (Dutch: intrekking) is when authors officially withdraw a published paper.
+  The retraction by <strong>Chang et al. (2006)</strong> caused a stir: <strong>three Science papers</strong> and <strong>five PDB entries</strong> were withdrawn.</li>
+  <li><strong>Many wrong models are retracted</strong> by the original authors <strong>or replaced</strong> by improved versions.</li>
+  <li><strong>Old versions do not disappear.</strong> Since <strong>October 2017</strong> the latest and the earlier versions of each entry are distributed
+  through a <strong>versioned FTP archive</strong> (FTP = a way to download files from a server). For an entry such as <strong>9PAP</strong>, the history of
+  earlier versions is on its PDB summary page.</li>
+</ul>
+
+<h3>Four types of error, from most to least serious</h3>
+<svg class="fig" viewBox="0 0 680 230" role="img" aria-label="Four error types from most to least serious">
+  <defs><marker id="ar" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker></defs>
+  <rect x="20" y="10" width="560" height="44" rx="6" fill="#f5c2c2" stroke="#c33"/>
+  <text x="34" y="30" class="b">1 Completely wrong model</text><text x="34" y="47" class="muted">chain follows the wrong path through the density → wrong fold (1PHY → 2PHY)</text>
+  <rect x="20" y="64" width="560" height="44" rx="6" fill="#f8d9b8" stroke="#d07a1e"/>
+  <text x="34" y="84" class="b">2 Incorrect chain connectivity</text><text x="34" y="101" class="muted">helices/strands placed right, but connected wrongly (1PTE → 3PTE)</text>
+  <rect x="20" y="118" width="560" height="44" rx="6" fill="#f8efb8" stroke="#c9a91e"/>
+  <text x="34" y="138" class="b">3 Frame-shift error</text><text x="34" y="155" class="muted">residue placed in the density of the next one, until a compensating error</text>
+  <rect x="20" y="172" width="560" height="44" rx="6" fill="#d8efd0" stroke="#5a9a4a"/>
+  <text x="34" y="192" class="b">4 Wrong main-chain or side-chain conformation</text><text x="34" y="209" class="muted">least serious, but can still matter where it occurs</text>
+  <line x1="620" y1="20" x2="620" y2="205" stroke="#888" stroke-width="3" marker-end="url(#ar)"/>
+  <text x="640" y="40" class="muted">most</text><text x="640" y="200" class="muted">least</text>
+</svg>
+
+<ol class="steps">
+  <li><strong>Completely wrong model.</strong> The most serious error. It can happen when the protein chain follows the <strong>wrong path through the
+  electron density</strong>, so the model gets a completely incorrect <strong>fold</strong> (overall 3D arrangement). Example: <strong>photoactive yellow
+  protein</strong>, the incorrect model <strong>1PHY</strong> and the corrected model <strong>2PHY</strong>.</li>
+  <li><strong>Incorrect chain connectivity.</strong> The second serious type: the secondary-structure elements (helices, strands) are placed correctly,
+  but the <strong>connections between them</strong> are wrong. Example: <strong>D-alanyl-D-alanine peptidase</strong> (an enzyme), incorrect <strong>1PTE</strong>,
+  corrected <strong>3PTE</strong>.</li>
+  <li><strong>Frame-shift errors.</strong> Less serious, but a large part of the structure can still be wrong. A residue is placed on the density of the
+  <strong>next</strong> residue; everything after it is shifted by one, like a row of buttons in the wrong buttonholes, until a compensating error is made
+  (for example two residues squeezed into the density of one).</li>
+  <li><strong>Incorrect main-chain or side-chain conformations.</strong> The least serious: a wrong shape is fitted into the density. Depending on where it
+  occurs (for example in the active site) it can still change the biological interpretation.</li>
+</ol>
+<p><strong>Good news:</strong> the majority of models in the PDB are essentially correct. Apart from these serious errors, the remaining typical errors are
+the <strong>random errors</strong> that come with any measurement (page 6.1).</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Er zitten ernstige fouten in sommige PDB-structuren. De intrekking van <strong>Chang et al. (2006)</strong>: 3 Science-artikels en 5 PDB-entries
+teruggetrokken. Veel foute modellen worden door de auteurs ingetrokken of vervangen; sinds oktober 2017 blijven oude versies beschikbaar in een archief met versies (bv. 9PAP). Vier
+fouttypes van ernstig naar minder ernstig: (1) <strong>volledig fout model</strong> (verkeerd pad door de densiteit, foute vouwing, 1PHY → 2PHY), (2)
+<strong>verkeerde ketenverbindingen</strong> (1PTE → 3PTE), (3) <strong>frameshift</strong> (residu in de densiteit van het volgende), (4) <strong>verkeerde
+conformatie</strong> van hoofd- of zijketen. De meeste modellen zijn in essentie correct.</p></div>
+
+<!-- ============================================================ -->
+<h2>2. Checking geometry: the Ramachandran plot (6.2.2)</h2>
+<p><strong>Stereochemistry</strong> (Dutch: stereochemie) is the spatial arrangement of atoms: bond lengths, angles, which shapes are possible. A
+powerful class of checks compares the geometry of a model with what is <strong>"normal"</strong>. Important: that norm is itself derived from existing
+<strong>high-resolution</strong> structures.</p>
+
+<p>For proteins, the best known and most powerful check is the <strong>Ramachandran plot</strong> (Ramachandran et al., 1963). Reminder from page 2.1:
+each residue has two backbone rotation angles, <strong>φ</strong> (phi, around N–Cα) and <strong>ψ</strong> (psi, around Cα–C).</p>
+<ol class="steps">
+  <li><strong>Plot.</strong> For every residue, put one point at (φ, ψ): φ on the horizontal axis, ψ on the vertical axis, both from −180° to +180°.</li>
+  <li><strong>Look at the clusters.</strong> The points tend to gather in certain <strong>favourable</strong> regions.</li>
+  <li><strong>Look at the empty areas.</strong> Some regions are <strong>"disallowed"</strong>: there, steric hindrance (atoms bumping into each other) makes
+  that φ–ψ combination difficult or impossible.</li>
+  <li><strong>Judge.</strong> Many points in disallowed regions = something may be wrong in the model.</li>
+</ol>
+
+<svg class="fig" viewBox="0 0 440 330" style="max-width:480px" role="img" aria-label="Schematic Ramachandran plot">
+  <rect x="60" y="20" width="300" height="260" fill="#fff" stroke="#555"/>
+  <path d="M75 35 L170 35 L175 90 L150 120 L80 120 Z" fill="#9cc79c" stroke="#4a8a4a"/>
+  <path d="M85 150 L160 140 L170 185 L130 210 L90 195 Z" fill="#9cc79c" stroke="#4a8a4a"/>
+  <path d="M245 95 L275 92 L278 125 L250 128 Z" fill="#cfe5cf" stroke="#4a8a4a"/>
+  <line x1="210" y1="20" x2="210" y2="280" stroke="#bbb" stroke-dasharray="4 4"/>
+  <line x1="60" y1="150" x2="360" y2="150" stroke="#bbb" stroke-dasharray="4 4"/>
+  <text x="122" y="80" text-anchor="middle" class="b">β</text>
+  <text x="128" y="180" text-anchor="middle" class="b">α</text>
+  <text x="263" y="88" text-anchor="middle" class="muted">L</text>
+  <g fill="#36c"><circle cx="110" cy="70" r="3"/><circle cx="130" cy="60" r="3"/><circle cx="100" cy="95" r="3"/><circle cx="120" cy="175" r="3"/><circle cx="135" cy="168" r="3"/><circle cx="110" cy="185" r="3"/><circle cx="145" cy="180" r="3"/><circle cx="262" cy="110" r="3"/></g>
+  <circle cx="300" cy="240" r="4" fill="#c33"/><text x="310" y="244" fill="#c33" style="font-size:12px">outlier?</text>
+  <text x="210" y="300" text-anchor="middle">φ (phi) from −180° to +180°</text>
+  <text x="30" y="150" text-anchor="middle" transform="rotate(-90 30 150)">ψ (psi) −180° … +180°</text>
+  <text x="210" y="322" text-anchor="middle" class="muted">green = favourable, white = disallowed</text>
+</svg>
+<p class="small">Schematic only. The β region (strands) is top left, the α region (right-handed helices) middle left, and a small left-handed region (L)
+lies right of the centre; these positions are general knowledge. Page 2.2 explains helices and strands.</p>
+
+<div class="callout key"><span class="tag">Two special amino acids</span>
+<p><strong>Glycine</strong> has no side chain (only an H), so it has <strong>much more freedom</strong>: its points may lie outside the usual regions without
+being an error. <strong>Proline</strong> is <strong>more restricted</strong> than the others (its ring, page 2.1): it occupies only a <strong>narrow range</strong>.</p></div>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p><strong>Stereochemie</strong> = de ruimtelijke schikking van atomen. Je vergelijkt de geometrie van een model met de "norm", die zelf uit
+hoge-resolutiestructuren komt. De bekendste controle is de <strong>Ramachandran-plot</strong>: per residu een punt (φ, ψ). Punten clusteren in
+gunstige gebieden; sommige gebieden zijn "verboden" door sterische hindering. Veel punten daar wijst op fouten. <strong>Glycine</strong> heeft veel meer
+vrijheid, <strong>proline</strong> zit in een smal gebied.</p></div>
+
+<!-- ============================================================ -->
+<h2>3. Side-chain angles: chi (χ) and rotamers</h2>
+<p>The backbone has φ and ψ; the <strong>side chain</strong> has its own torsion angles, called <strong>chi</strong>, written <strong>χ</strong> (Greek letter,
+say "kai"). They are numbered from the backbone outwards: χ1, χ2, χ3 …</p>
+<ul>
+  <li><strong>χ1</strong> is the torsion angle defined by four atoms: <strong>N – Cα – Cβ – Aγ</strong>. Here <strong>Cβ</strong> ("C-beta") is the first carbon
+  of the side chain, and <strong>Aγ</strong> ("A-gamma") is the <strong>next atom along the side chain</strong>, whatever element it is (A = any atom).</li>
+  <li>Side-chain angles also have <strong>preferred conformations</strong>, called <strong>rotamers</strong> (short for "rotational isomers": the few
+  favourite rotation states of a side chain).</li>
+  <li>Like the Ramachandran plot, a <strong>χ1–χ2 plot</strong> (χ1 on one axis, χ2 on the other) shows points clustering in favourable regions, and points
+  outside them can indicate problems in a model. Glutamate, for example, has three χ angles (syllabus Figure 6.7).</li>
+</ul>
+
+<svg class="fig" viewBox="0 0 560 120" role="img" aria-label="Chi1 defined by N, C-alpha, C-beta, A-gamma">
+  <g stroke="#333" stroke-width="2.5"><line x1="60" y1="80" x2="170" y2="50"/><line x1="170" y1="50" x2="280" y2="80"/><line x1="280" y1="80" x2="390" y2="50"/><line x1="390" y1="50" x2="500" y2="80"/></g>
+  <g font-weight="700">
+    <circle cx="60" cy="80" r="15" fill="#fff" stroke="#36c"/><text x="60" y="85" text-anchor="middle" fill="#36c">N</text>
+    <circle cx="170" cy="50" r="15" fill="#555"/><text x="170" y="55" text-anchor="middle" fill="#fff" style="font-size:12px">Cα</text>
+    <circle cx="280" cy="80" r="15" fill="#fff" stroke="#333"/><text x="280" y="85" text-anchor="middle" style="font-size:12px">Cβ</text>
+    <circle cx="390" cy="50" r="15" fill="#fff" stroke="#c33"/><text x="390" y="55" text-anchor="middle" fill="#c33" style="font-size:12px">Aγ</text>
+    <circle cx="500" cy="80" r="15" fill="#fff" stroke="#999"/><text x="500" y="85" text-anchor="middle" fill="#777" style="font-size:12px">…</text>
+  </g>
+  <ellipse cx="225" cy="65" rx="7" ry="22" transform="rotate(-15 225 65)" fill="none" stroke="#e08a1e" stroke-width="2.5"/>
+  <text x="222" y="30" class="b" fill="#e08a1e" style="font-size:16px">χ1</text>
+  <ellipse cx="335" cy="65" rx="7" ry="22" transform="rotate(15 335 65)" fill="none" stroke="#e08a1e" stroke-width="2.5"/>
+  <text x="332" y="30" class="b" fill="#e08a1e" style="font-size:16px">χ2</text>
+  <text x="280" y="112" text-anchor="middle" class="muted">χ1 = twist around Cα–Cβ (atoms N, Cα, Cβ, Aγ); χ2 = the next bond outwards</text>
+</svg>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Zijketens hebben hun eigen torsiehoeken, <strong>chi (χ)</strong>. <strong>χ1</strong> wordt bepaald door de atomen N–Cα–Cβ–Aγ (Aγ = het volgende atoom
+in de zijketen). Ook zijketens hebben voorkeurstanden: <strong>rotameren</strong>. Een <strong>χ1–χ2-plot</strong> werkt zoals een Ramachandran-plot: punten
+buiten de gunstige gebieden wijzen op problemen.</p></div>
+
+<!-- ============================================================ -->
+<h2>4. Tools: PROCHECK and ProSa-web (6.2.3)</h2>
+<h3>PROCHECK</h3>
+<ul>
+  <li>Calculates <strong>stereochemical parameters</strong> of a protein model and makes plots to check its quality (Laskowski et al., 1993).</li>
+  <li>Reports <strong>significant deviations</strong> from standard values, which come from a set of high-resolution protein structures.</li>
+  <li>Produces: a <strong>Ramachandran plot</strong> for the whole protein and for individual amino acid types, <strong>χ1–χ2 plots</strong> per amino acid type, bond lengths, and more. Residues in unfavourable conformations are labelled; shading shows favourable regions (syllabus Figure 6.8, PDB 2BE7).</li>
+  <li>Includes <strong>PROCHECK-NMR</strong> for structures solved by NMR.</li>
+  <li>Free to install, but the <strong>easiest way</strong>: upload your structure to <strong>PDBsum</strong> with the <strong>"Generate"</strong> option in the left-hand menu, and you get the full set of PDBsum analyses including PROCHECK plots.</li>
+</ul>
+
+<h3>ProSa-web</h3>
+<p><strong>ProSa-web</strong> (<strong>Pro</strong>tein <strong>S</strong>tructure <strong>a</strong>nalysis; Wiederstein and Sippl, 2007) is an interactive web application
+that shows scores and energy plots highlighting possible problems. <strong>Input:</strong> upload a PDB file, or give a PDB code plus a chain identifier
+(the letter of the chain). It shows three things:</p>
+<table>
+  <tr><th>Output</th><th>What it shows</th><th>How to read it</th></tr>
+  <tr><td><strong>z-score</strong></td><td><strong>overall</strong> model quality: how much the total energy of the structure deviates</td><td>shown as a point on a plot of the z-scores of <strong>all experimentally determined protein chains</strong> in the PDB; a model far outside the cloud is suspicious</td></tr>
+  <tr><td><strong>energy plot</strong></td><td><strong>local</strong> model quality: energy as a function of residue position <em>i</em> in the sequence</td><td><strong>positive values</strong> = problematic or erroneous parts. The curve is <strong>smoothed</strong> by averaging over each <strong>40-residue</strong> fragment, to limit large jumps</td></tr>
+  <tr><td><strong>3D view (Jmol)</strong></td><td>the <strong>Cα trace</strong> (only the Cα atoms joined in a line)</td><td>residues coloured from <strong>blue</strong> to <strong>red</strong> in order of <strong>increasing</strong> residue energy: red = worst</td></tr>
+</table>
+
+<svg class="fig" viewBox="0 0 620 170" role="img" aria-label="Schematic ProSa energy plot">
+  <line x1="50" y1="90" x2="590" y2="90" stroke="#555"/>
+  <line x1="50" y1="20" x2="50" y2="150" stroke="#555"/>
+  <rect x="300" y="20" width="110" height="70" fill="#f5c2c2" opacity="0.6"/>
+  <path d="M50 120 C100 110 150 130 200 115 S280 95 320 60 S380 40 410 80 S480 125 530 118 S580 110 590 115" fill="none" stroke="#36c" stroke-width="2.5"/>
+  <text x="58" y="34" class="muted">energy +</text><text x="58" y="146" class="muted">energy −</text>
+  <text x="355" y="15" text-anchor="middle" fill="#c33" class="b">positive = problem region</text>
+  <text x="320" y="166" text-anchor="middle">sequence position i (average over 40-residue windows)</text>
+</svg>
+<p class="small">Schematic of a ProSa energy plot (compare syllabus Figure 6.9C).</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p><strong>PROCHECK</strong> berekent stereochemische parameters (Ramachandran-plot, χ1–χ2-plots, bindingslengtes) en meldt afwijkingen van de norm uit
+hoge-resolutiestructuren; met <strong>PROCHECK-NMR</strong> voor NMR. Makkelijkst via <strong>PDBsum → Generate</strong>. <strong>ProSa-web</strong>: invoer PDB-bestand of
+PDB-code + keten. De <strong>z-score</strong> = globale kwaliteit, vergeleken met alle experimentele ketens in de PDB. De <strong>energieplot</strong> = lokale
+kwaliteit per positie, gemiddeld over vensters van <strong>40 residuen</strong>; <strong>positieve waarden = probleem</strong>. In Jmol kleurt de Cα-keten van
+<strong>blauw naar rood</strong> naarmate de energie stijgt.</p></div>
+
+<!-- ============================================================ -->
+<h2>5. Conclusion of chapter 6 (6.3)</h2>
+<ul>
+  <li>Macromolecular structures are <strong>not all of the same quality</strong>; careful selection is needed for structural analyses.</li>
+  <li>All structures are <strong>models</strong> of experimental data, so they contain errors, both systematic and typical (random) ones.</li>
+  <li>Some models are <strong>incorrect</strong>, but most of those have been <strong>replaced</strong> by more accurate models.</li>
+  <li><strong>Most</strong> structural models are reasonably accurate and may contain some typical errors.</li>
+</ul>
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Niet alle structuren zijn even goed: kies zorgvuldig. Het zijn modellen met systematische en toevallige fouten. Sommige zijn fout, maar meestal
+vervangen; de meeste zijn redelijk juist.</p></div>
+
+<!-- ============================================================ -->
+<h2>6. Vocabulary</h2>
+<table>
+  <tr><th>Term</th><th>Nederlands</th><th>Meaning</th></tr>
+  <tr><td>validation</td><td>validatie</td><td>testing whether a model can be trusted</td></tr>
+  <tr><td>deposit</td><td>indienen</td><td>submit a structure to the PDB</td></tr>
+  <tr><td>retraction</td><td>intrekking</td><td>official withdrawal of a paper (Chang 2006: 3 papers, 5 PDB entries)</td></tr>
+  <tr><td>versioned archive</td><td>archief met versies</td><td>since Oct 2017, latest and earlier versions of each entry are kept</td></tr>
+  <tr><td>chain connectivity</td><td>ketenverbinding</td><td>which structural element is connected to which</td></tr>
+  <tr><td>frame-shift error</td><td>verschuivingsfout</td><td>residues shifted by one position until a compensating error</td></tr>
+  <tr><td>stereochemistry</td><td>stereochemie</td><td>spatial arrangement of atoms</td></tr>
+  <tr><td>Ramachandran plot</td><td>Ramachandran-plot</td><td>scatter plot of φ versus ψ for every residue</td></tr>
+  <tr><td>disallowed region</td><td>verboden gebied</td><td>φ–ψ area made impossible by steric hindrance</td></tr>
+  <tr><td>chi angle (χ)</td><td>chi-hoek</td><td>side-chain torsion angle; χ1 = N–Cα–Cβ–Aγ</td></tr>
+  <tr><td>rotamer</td><td>rotameer</td><td>preferred conformation of a side chain</td></tr>
+  <tr><td>PROCHECK</td><td>PROCHECK</td><td>tool for stereochemical quality plots (also via PDBsum Generate)</td></tr>
+  <tr><td>ProSa-web</td><td>ProSa-web</td><td>web tool giving z-score, energy plot and coloured 3D view</td></tr>
+  <tr><td>z-score</td><td>z-score</td><td>overall model quality compared with all PDB chains</td></tr>
+  <tr><td>Cα trace</td><td>Cα-spoor</td><td>line through the Cα atoms only</td></tr>
+</table>
+
+<h2>7. What the exam expects</h2>
+<ul>
+  <li>The four error types in order of seriousness, with the examples (1PHY/2PHY wrong fold; 1PTE/3PTE wrong connectivity).</li>
+  <li>What a Ramachandran plot shows, and why glycine and proline behave differently.</li>
+  <li>χ angles and rotamers; χ1 = N–Cα–Cβ–Aγ.</li>
+  <li>Which tool does what: PROCHECK (stereochemistry plots, PDBsum Generate, PROCHECK-NMR) versus ProSa-web (z-score, energy plot, 40-residue window, blue→red).</li>
+  <li>A typical multiple-choice question: "In a ProSa energy plot, what do positive values indicate?" or "Which error is the most serious?".</li>
+</ul>
+
+<h2>8. Questions and answers</h2>
+<dl class="qa">
+  <dt>What happened with the retraction by Chang et al. in 2006?</dt>
+  <dd>Three Science papers and five corresponding PDB entries were withdrawn; it caused a stir in the structural biology community.</dd>
+  <dt>Do replaced PDB models disappear?</dt>
+  <dd>No. Since October 2017 the latest and earlier versions are distributed via a versioned FTP archive; the history is on the summary page (e.g. 9PAP).</dd>
+  <dt>Which error is the most serious, and how can it arise?</dt>
+  <dd>A completely wrong model, for example when the chain follows the wrong path through the electron density, giving an incorrect fold (photoactive yellow protein, 1PHY corrected as 2PHY).</dd>
+  <dt>What is an incorrect chain connectivity?</dt>
+  <dd>Secondary elements are placed correctly, but the connections between them are wrong (D-alanyl-D-alanine peptidase, 1PTE corrected as 3PTE).</dd>
+  <dt>What is a frame-shift error?</dt>
+  <dd>A residue is placed on the density of the next residue; the shift continues until a compensating error, such as two residues in the density of one.</dd>
+  <dt>What does a Ramachandran plot show?</dt>
+  <dd>The φ and ψ angles of every residue as a scatter plot. Points cluster in favourable regions; disallowed regions are blocked by steric hindrance.</dd>
+  <dt>Why may glycine lie outside the usual regions?</dt>
+  <dd>It has no side chain, so it has much more freedom of movement. Proline is the opposite: a narrow range.</dd>
+  <dt>What is χ1 and what are rotamers?</dt>
+  <dd>χ1 is the side-chain torsion angle N–Cα–Cβ–Aγ. Rotamers are the preferred conformations of side chains.</dd>
+  <dt>What is the easiest way to run PROCHECK on your own structure?</dt>
+  <dd>Upload it to PDBsum with the "Generate" option; you get all PDBsum analyses including PROCHECK plots.</dd>
+  <dt>What do the z-score and the energy plot of ProSa-web tell you?</dt>
+  <dd>The z-score gives overall quality compared with all experimental PDB chains; the energy plot gives local quality per residue position, averaged over 40-residue windows, where positive values mark problems.</dd>
+  <dt>What do the colours in the ProSa 3D view mean?</dt>
+  <dd>The Cα trace is coloured from blue to red in order of increasing residue energy; red parts are the most suspicious.</dd>
+</dl>
+
+<h2>9. To memorize</h2>
+<div class="callout memo"><span class="tag">Learn these by heart</span>
+<ul>
+  <li>Chang et al. 2006: 3 Science papers, 5 PDB entries retracted.</li>
+  <li>Since Oct 2017: versioned archive; history on summary page (9PAP).</li>
+  <li>Errors, most → least serious: wrong model → wrong connectivity → frame shift → wrong conformation.</li>
+  <li>1PHY → 2PHY (wrong fold); 1PTE → 3PTE (wrong connectivity).</li>
+  <li>Most PDB models are essentially correct; the rest are random errors.</li>
+  <li>Ramachandran plot = φ vs ψ per residue; favourable vs disallowed (steric hindrance).</li>
+  <li>Glycine: much more freedom. Proline: narrow range.</li>
+  <li>χ1 = N–Cα–Cβ–Aγ; preferred side-chain states = rotamers; χ1–χ2 plot.</li>
+  <li>PROCHECK: stereochemistry plots, PROCHECK-NMR, easiest via PDBsum "Generate".</li>
+  <li>ProSa-web: z-score (global, vs all PDB chains), energy plot (local, 40-residue average, positive = bad), Jmol blue → red.</li>
+</ul></div>
+
+<h2>10. Mini-quiz</h2>
+<p class="small">Written by Claude in the multiple-choice style of the exam; there is no official quiz for this course. Answer in your head, then click to check.</p>
+<div class="mq-tools"><button class="show" type="button">Show all answers</button><button class="hide" type="button">Hide all answers</button></div>
+<ol class="mq">
+  <li>Which error type is the most serious?
+    <ul class="opts" data-l="a">
+      <li>a wrong side-chain conformation</li>
+      <li>a frame-shift error</li>
+      <li>a completely wrong model with an incorrect fold</li>
+      <li>incorrect chain connectivity</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> Order: wrong model, then wrong connectivity, then frame shift, then wrong conformations (least serious).</p></div></details></li>
+  <li>The helices and strands of a model are in the right place, but connected in the wrong order. This is…
+    <ul class="opts" data-l="a">
+      <li>a frame-shift error</li>
+      <li>incorrect chain connectivity</li>
+      <li>a random error</li>
+      <li>a rotamer error</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The syllabus example is D-alanyl-D-alanine peptidase, 1PTE corrected as 3PTE.</p></div></details></li>
+  <li>A residue is placed in the electron density of the next residue, and the error carries on until two residues are squeezed into one density. This is…
+    <ul class="opts" data-l="a">
+      <li>a frame-shift error</li><li>a completely wrong model</li><li>a disallowed Ramachandran region</li><li>a retraction</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> The shift by one position continues until a compensating error. Less serious than a wrong fold, but a large part can still be wrong.</p></div></details></li>
+  <li>Which pair of PDB codes illustrates a completely wrong model and its correction?
+    <ul class="opts" data-l="a">
+      <li>1PTE → 3PTE</li><li>1PHY → 2PHY</li><li>1VAL → 1JBC</li><li>2BE7 → 2K2G</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Photoactive yellow protein: 1PHY incorrect, 2PHY corrected. 1PTE/3PTE is the connectivity example.</p></div></details></li>
+  <li>What is plotted in a Ramachandran plot?
+    <ul class="opts" data-l="a">
+      <li>B-factor versus residue number</li>
+      <li>φ versus ψ for every residue</li>
+      <li>χ1 versus χ2 for every residue</li>
+      <li>energy versus sequence position</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The backbone torsion angles φ and ψ. χ1–χ2 plots (c) are for side chains; energy versus position (d) is the ProSa energy plot.</p></div></details></li>
+  <li>Several glycine residues lie outside the usual Ramachandran regions. What is the best interpretation?
+    <ul class="opts" data-l="a">
+      <li>The model is certainly wrong</li>
+      <li>This is less worrying: glycine has no side chain and much more freedom of movement</li>
+      <li>Glycine should always lie in the narrowest region</li>
+      <li>Glycine has no φ angle</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Glycine has a much greater freedom of movement. Proline is the one with a narrow range.</p></div></details></li>
+  <li>The torsion angle χ1 is defined by which four atoms?
+    <ul class="opts" data-l="a">
+      <li>C–N–Cα–C</li><li>N–Cα–Cβ–Aγ</li><li>Cα–C–N–Cα</li><li>O–C–N–H</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> N–Cα–Cβ–Aγ, where Aγ is the next atom along the side chain.</p></div></details></li>
+  <li>What are rotamers?
+    <ul class="opts" data-l="a">
+      <li>proteins that rotate in a magnetic field</li>
+      <li>preferred conformations of side-chain torsion angles</li>
+      <li>the two mirror forms of an amino acid</li>
+      <li>errors in the backbone</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Side-chain χ angles prefer certain values; those preferred states are rotamers. Mirror forms (c) are L and D.</p></div></details></li>
+  <li>You want PROCHECK plots of your own model with the least effort. What do you do?
+    <ul class="opts" data-l="a">
+      <li>Submit it to ProSa-web</li>
+      <li>Upload it to PDBsum using the "Generate" option</li>
+      <li>Deposit it in the PDB first</li>
+      <li>Calculate the R-factor</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> PDBsum's Generate option produces the full set of PDBsum analyses, including PROCHECK.</p></div></details></li>
+  <li>In a ProSa-web energy plot, what do positive values mean?
+    <ul class="opts" data-l="a">
+      <li>very stable, well-modelled regions</li>
+      <li>problematic or erroneous parts of the model</li>
+      <li>regions that bind ligands</li>
+      <li>regions with high resolution</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Positive energies mark problem regions. The curve is smoothed over 40-residue fragments.</p></div></details></li>
+  <li>What does the ProSa z-score tell you?
+    <ul class="opts" data-l="a">
+      <li>local quality of each residue</li>
+      <li>overall model quality, compared with the z-scores of all experimentally determined chains in the PDB</li>
+      <li>the number of disulfide bonds</li>
+      <li>the resolution in Å</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Global quality (deviation of total energy), plotted against all experimental PDB chains. Local quality is the energy plot.</p></div></details></li>
+  <li>In the ProSa Jmol view a stretch of the Cα trace is red. This means:
+    <ul class="opts" data-l="a">
+      <li>lowest residue energy, best part</li>
+      <li>highest residue energy, most suspicious part</li>
+      <li>an α-helix</li>
+      <li>the N-terminus</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Colours go from blue to red in order of increasing residue energy.</p></div></details></li>
+  <li>Which statement matches the conclusion of chapter 6?
+    <ul class="opts" data-l="a">
+      <li>Most PDB structures are wrong and should not be used</li>
+      <li>Most structures are reasonably accurate, but careful selection is needed because not all are of the same quality</li>
+      <li>NMR structures never contain errors</li>
+      <li>Wrong models stay in the PDB without correction</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Some models are incorrect, but most of those were replaced; most models are reasonably accurate with some typical errors.</p></div></details></li>
+</ol>
+
+<nav class="nav" style="margin-top:40px"><a href="6.01_structure_quality.html">← 6.1 Structure quality</a><a href="index.html">Chapter 6 index</a><a href="../chapter_7/7.01_protein_function.html">7.1 Protein function →</a></nav>
+</main>
+</body>
+</html>

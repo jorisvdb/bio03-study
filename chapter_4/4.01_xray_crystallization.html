@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.1 X-rays, crystals and how to grow a protein crystal</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/draw.js" defer></script>
+<script src="assets/quiz.js" defer></script>
+<style>
+  svg.fig { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  svg.fig text { font-family: inherit; font-size: 13px; fill: var(--ink, #222); }
+  svg.fig .muted { fill: #666; font-size: 12px; }
+  svg.fig .b { font-weight: 700; }
+  .steps li { margin-bottom: 10px; }
+  .steps li strong:first-child { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+
+<nav class="nav"><a href="../chapter_3/3.04_rna_structures.html">← 3.4 RNA structures</a><a href="index.html">Chapter 4 index</a><a href="4.02_diffraction_and_model.html">4.2 Diffraction and the model →</a></nav>
+
+<h1>4.1 X-rays, crystals and how to grow a protein crystal</h1>
+<p class="lede">In one sentence: to see where the atoms of a protein are, you first have to pack millions of copies of it into a neat <strong>crystal</strong>, because X-rays bounce off a regular crystal in a pattern you can measure.</p>
+
+<p><strong>Why it matters.</strong> Every 3D structure in this course comes from an experiment. Most of them come from <strong>X-ray
+crystallography</strong>, and its first and often hardest step is growing a good crystal. This page covers syllabus 4.1, 4.2.1 and 4.2.2:
+which methods exist, what X-rays and crystals are, Bragg's law, and the crystallization recipes. Page 4.2 continues with what happens
+once the crystal is in the X-ray beam.</p>
+
+<!-- ============================================================ -->
+<h2>1. Three experimental methods, and AI (4.1)</h2>
+<p>The syllabus names <strong>three experimental methods</strong> to determine the structure of a <strong>macromolecule</strong> (a very big
+molecule such as a protein, DNA or RNA, Dutch: macromolecuul):</p>
+<table>
+  <tr><th>#</th><th>Method</th><th>Page</th></tr>
+  <tr><td>1</td><td><strong>X-ray crystallography</strong>: shoot X-rays at a crystal of the molecule</td><td>4.1, 4.2</td></tr>
+  <tr><td>2</td><td><strong>NMR spectroscopy</strong> (nuclear magnetic resonance): measure tiny magnets in the atomic nuclei, in solution</td><td>4.3</td></tr>
+  <tr><td>3</td><td><strong>Electron microscopy</strong> (EM): image the molecule with a beam of electrons</td><td>4.4</td></tr>
+</table>
+<p>The website <strong>rcsb.org/stats</strong> shows how many structures each method adds per year (syllabus Figure 4.1).</p>
+<div class="callout key"><span class="tag">And AI?</span>
+<p>Recently, structures <strong>predicted</strong> by AI tools such as <strong>AlphaFold</strong> and <strong>ESMFold</strong> have transformed the field:
+they make an atomic model from the <strong>sequence alone</strong>. That is prediction, not an experiment; it is covered in chapter 9.</p></div>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Er zijn drie <strong>experimentele</strong> methodes om de 3D-structuur van een macromolecuul te bepalen: <strong>röntgenkristallografie</strong>
+(X-ray), <strong>NMR-spectroscopie</strong> en <strong>elektronenmicroscopie</strong> (EM). AI-tools zoals AlphaFold en ESMFold <strong>voorspellen</strong>
+een structuur uit alleen de sequentie; dat komt in hoofdstuk 9.</p></div>
+
+<!-- ============================================================ -->
+<h2>2. X-rays, crystals and Bragg's law (4.2.1)</h2>
+<h3>X-rays</h3>
+<p><strong>Wilhelm Röntgen</strong> discovered X-rays in <strong>1895</strong>, which is why they are also called <strong>röntgen rays</strong> (Dutch:
+röntgenstralen). The first medical X-ray picture, in December 1895, showed his wife's hand. In <strong>1901</strong> he received the very first
+<strong>Nobel Prize in Physics</strong>.</p>
+<p>X-rays are <strong>electromagnetic radiation</strong> (EM radiation), the same kind of thing as visible light, only with a different
+<strong>wavelength</strong> and frequency. In plain words:</p>
+<ul>
+  <li>Light and X-rays travel as <strong>waves</strong>, like ripples on water.</li>
+  <li>The <strong>wavelength</strong>, written <strong>λ</strong> (Greek letter lambda, say "lambda"), is the distance from one wave top to the next.</li>
+  <li>The <strong>frequency</strong> is how many wave tops pass per second. Short wavelength = high frequency.</li>
+  <li>The <strong>electromagnetic spectrum</strong> is the whole range, from long radio waves through visible light to very short X-rays (syllabus Figure 4.3).</li>
+</ul>
+<svg class="fig" viewBox="0 0 700 120" role="img" aria-label="Electromagnetic spectrum from radio waves to X-rays">
+  <defs><linearGradient id="sp" x1="0" x2="1"><stop offset="0" stop-color="#d8e6f7"/><stop offset="0.45" stop-color="#f4f0c6"/><stop offset="0.55" stop-color="#f7d0c6"/><stop offset="1" stop-color="#e0c8f0"/></linearGradient></defs>
+  <rect x="20" y="30" width="660" height="40" fill="url(#sp)" stroke="#999"/>
+  <text x="80" y="55" text-anchor="middle">radio</text>
+  <text x="210" y="55" text-anchor="middle">microwave</text>
+  <text x="330" y="55" text-anchor="middle">infrared</text>
+  <text x="420" y="55" text-anchor="middle" class="b">visible light</text>
+  <text x="510" y="55" text-anchor="middle">UV</text>
+  <text x="610" y="55" text-anchor="middle" class="b">X-rays</text>
+  <path d="M30 95 q20 -16 40 0 t40 0 t40 0 t40 0" fill="none" stroke="#36c" stroke-width="2"/>
+  <path d="M520 95 q4 -10 8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0" fill="none" stroke="#83c" stroke-width="2"/>
+  <text x="100" y="20" text-anchor="middle" class="muted">long wavelength λ</text>
+  <text x="600" y="20" text-anchor="middle" class="muted">short wavelength λ</text>
+</svg>
+<p class="small">Sketch after syllabus Figure 4.3. X-rays have a much shorter wavelength than visible light.</p>
+
+<h3>What a crystal is</h3>
+<p>A <strong>crystal</strong> (Dutch: kristal) is solid material in which the atoms, molecules or ions are arranged in an <strong>orderly</strong>
+way. The order <strong>repeats in the three directions</strong> of space (x, y and z). The complete repeating pattern is called the
+<strong>crystal lattice</strong> (Dutch: kristalrooster). Example: table salt, NaCl, is a cube pattern of sodium and chloride ions
+(syllabus Figure 4.4).</p>
+
+<h3>Von Laue and the Braggs</h3>
+<table>
+  <tr><th>When</th><th>Who</th><th>What</th></tr>
+  <tr><td>1912</td><td>Max <strong>von Laue</strong></td><td>Realized that a crystal, with its regular 3D repeats, can act as a natural grid for radiation, and that you need radiation with a <strong>shorter wavelength than visible light</strong> to see the tiny distances in a crystal. He shot X-rays at a crystal of zinc sulphide (ZnS, sphalerite) and caught the <strong>diffraction pattern</strong> on a photographic plate.</td></tr>
+  <tr><td>1913</td><td>father and son <strong>Bragg</strong></td><td>Inspired by von Laue, they solved the structure of <strong>NaCl</strong> (salt) and wrote <strong>Bragg's law</strong>.</td></tr>
+  <tr><td>1914</td><td>von Laue</td><td>Nobel Prize in Physics for the diffraction of X-rays by crystals.</td></tr>
+</table>
+<p><strong>Diffraction</strong> (Dutch: diffractie, buiging) is what happens when a wave meets a regular pattern of obstacles: the wave is
+scattered in many directions, and the scattered waves add up or cancel each other. The result is a pattern of bright <strong>spots</strong>.</p>
+
+<h3>Bragg's law, step by step</h3>
+<p><strong>Begin state.</strong> X-rays hit a crystal. The atoms in the crystal lie in parallel layers (planes). <strong>Goal:</strong> use the
+reflections to calculate the distance between those layers.</p>
+<ol class="steps">
+  <li><strong>Most X-rays pass straight through.</strong> Only a small part is reflected by the layers of atoms.</li>
+  <li><strong>Two layers reflect two waves.</strong> A wave reflected by the second layer travels a little further than the wave reflected by the first layer.</li>
+  <li><strong>Interference.</strong> When the two waves leave with their tops together ("in step"), they <strong>reinforce</strong> each other and you see a bright spot. When the top of one meets the bottom of the other, they <strong>cancel</strong> and you see nothing. This adding and cancelling is called <strong>interference</strong>.</li>
+  <li><strong>The rule.</strong> A bright spot appears only when the extra distance is a whole number of wavelengths. That is <strong>Bragg's law</strong>: <strong>nλ = 2d sin θ</strong>.</li>
+  <li><strong>Use it.</strong> You know λ (you chose the X-rays) and you measure θ (where the spot is). So you can calculate <strong>d</strong>, a distance inside the crystal.</li>
+</ol>
+<table>
+  <tr><th>Symbol</th><th>How to read it</th><th>Meaning</th></tr>
+  <tr><td><strong>n</strong></td><td>"n"</td><td>a whole number (1, 2, 3, …): how many wavelengths fit in the extra distance (the "reflection order")</td></tr>
+  <tr><td><strong>λ</strong></td><td>"lambda"</td><td>the wavelength of the X-rays</td></tr>
+  <tr><td><strong>d</strong></td><td>"d"</td><td>the distance between two planes (atomic layers) in the lattice</td></tr>
+  <tr><td><strong>θ</strong></td><td>"theta"</td><td>the angle between the incoming X-rays and the planes</td></tr>
+  <tr><td><strong>sin</strong></td><td>"sine"</td><td>the sine function from school maths; 2d sin θ is the extra distance travelled by the deeper wave</td></tr>
+</table>
+
+<svg class="fig" viewBox="0 0 640 220" role="img" aria-label="Bragg's law: two waves reflected by two atomic layers">
+  <g fill="#555">
+    <circle cx="140" cy="120" r="6"/><circle cx="240" cy="120" r="6"/><circle cx="340" cy="120" r="6"/><circle cx="440" cy="120" r="6"/><circle cx="540" cy="120" r="6"/>
+    <circle cx="140" cy="180" r="6"/><circle cx="240" cy="180" r="6"/><circle cx="340" cy="180" r="6"/><circle cx="440" cy="180" r="6"/><circle cx="540" cy="180" r="6"/>
+  </g>
+  <line x1="100" y1="120" x2="580" y2="120" stroke="#aaa" stroke-dasharray="4 4"/>
+  <line x1="100" y1="180" x2="580" y2="180" stroke="#aaa" stroke-dasharray="4 4"/>
+  <text x="590" y="124" class="muted">plane 1</text><text x="590" y="184" class="muted">plane 2</text>
+  <line x1="120" y1="20" x2="300" y2="120" stroke="#c33" stroke-width="2.5"/><line x1="300" y1="120" x2="480" y2="20" stroke="#c33" stroke-width="2.5"/>
+  <line x1="80" y1="60" x2="300" y2="180" stroke="#e08a1e" stroke-width="2.5"/><line x1="300" y1="180" x2="520" y2="60" stroke="#e08a1e" stroke-width="2.5"/>
+  <line x1="300" y1="120" x2="300" y2="180" stroke="#36c" stroke-width="2"/>
+  <text x="308" y="156" fill="#36c" class="b">d</text>
+  <path d="M245 120 a55 55 0 0 0 -8 -28" fill="none" stroke="#333"/>
+  <text x="222" y="110" class="b">θ</text>
+  <text x="190" y="30" class="muted">incoming X-rays</text>
+  <text x="470" y="40" class="muted">reflected X-rays</text>
+  <text x="320" y="210" text-anchor="middle" class="muted">the orange wave travels 2d sin θ further; a spot appears when that equals nλ</text>
+</svg>
+<p class="small">Sketch after syllabus Figure 4.5B (principle of Bragg's law).</p>
+
+<h3>X-ray crystallography in one line</h3>
+<p><strong>X-ray crystallography</strong> is a method to find the positions and arrangement of atoms in a crystal using beams of X-rays.
+The best-known form is <strong>single-crystal X-ray diffraction</strong>; others are <strong>powder diffraction</strong> and <strong>fiber
+diffraction</strong>. The steps (syllabus Figure 4.6):</p>
+<svg class="fig" viewBox="0 0 720 90" role="img" aria-label="Steps from protein to structure">
+  <g>
+    <rect x="5" y="20" width="120" height="50" rx="8" fill="#eef4ff" stroke="#99b"/><text x="65" y="42" text-anchor="middle" class="b">1 Crystal</text><text x="65" y="60" text-anchor="middle" class="muted">grow it (this page)</text>
+    <rect x="150" y="20" width="130" height="50" rx="8" fill="#eef4ff" stroke="#99b"/><text x="215" y="42" text-anchor="middle" class="b">2 Diffraction</text><text x="215" y="60" text-anchor="middle" class="muted">X-ray beam → spots</text>
+    <rect x="305" y="20" width="130" height="50" rx="8" fill="#eef4ff" stroke="#99b"/><text x="370" y="42" text-anchor="middle" class="b">3 Electron density</text><text x="370" y="60" text-anchor="middle" class="muted">maths: spots → map</text>
+    <rect x="460" y="20" width="120" height="50" rx="8" fill="#eef4ff" stroke="#99b"/><text x="520" y="42" text-anchor="middle" class="b">4 Model</text><text x="520" y="60" text-anchor="middle" class="muted">fit atoms in map</text>
+    <rect x="605" y="20" width="110" height="50" rx="8" fill="#eef4ff" stroke="#99b"/><text x="660" y="42" text-anchor="middle" class="b">5 Refine</text><text x="660" y="60" text-anchor="middle" class="muted">best fit + rules</text>
+    <path d="M127 45 l20 0 M282 45 l20 0 M437 45 l20 0 M582 45 l20 0" stroke="#333" stroke-width="2" marker-end="url(#a1)"/>
+  </g>
+  <defs><marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#333"/></marker></defs>
+</svg>
+<p class="small">Steps 2 to 5 are on page 4.2.</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p><strong>Röntgen</strong> ontdekte röntgenstralen in <strong>1895</strong> (eerste Nobelprijs Fysica, 1901). Het zijn elektromagnetische golven zoals
+licht, maar met een veel kortere golflengte <strong>λ</strong>. Een <strong>kristal</strong> is vaste stof met een ordelijk patroon dat zich in x, y en z herhaalt:
+het <strong>kristalrooster</strong>. <strong>Von Laue</strong> (1912) liet röntgenstralen buigen op een ZnS-kristal (Nobel 1914); vader en zoon
+<strong>Bragg</strong> losten in 1913 de structuur van NaCl op. <strong>Wet van Bragg: nλ = 2d sin θ</strong>: een heldere vlek ontstaat als het extra
+afgelegde stuk een geheel aantal golflengtes is; zo bereken je de afstand <strong>d</strong> tussen atoomlagen. Stappen: kristal → diffractie → elektronendichtheid → model → verfijnen.</p></div>
+
+<!-- ============================================================ -->
+<h2>3. Growing a protein crystal (4.2.2)</h2>
+<p>For single-crystal X-ray diffraction, getting a good crystal is the first step and often the <strong>most difficult</strong> one. The crystal must be:</p>
+<ul>
+  <li><strong>large enough</strong>: more than <strong>100 µm = 0.1 mm</strong> in all directions (µm, "micrometre", is a thousandth of a millimetre);</li>
+  <li><strong>pure</strong> and <strong>homogeneous</strong> in composition (every molecule the same, Dutch: homogeen);</li>
+  <li><strong>regular</strong> in structure.</li>
+</ul>
+<p><strong>Factors</strong> that decide whether crystals grow: purity of the protein, concentration of the protein, <strong>pH</strong> (how acidic
+the solution is), temperature, and the <strong>precipitant</strong> (a chemical, often a salt, that makes the protein come out of solution,
+Dutch: neerslagmiddel).</p>
+
+<h3>Four general methods</h3>
+<ol>
+  <li><strong>vapor diffusion</strong> or evaporation (vapor = damp, Dutch: damp; diffusion = slowly spreading out),</li>
+  <li><strong>free interface diffusion</strong> or liquid–liquid diffusion,</li>
+  <li><strong>batch</strong> (simply mixing),</li>
+  <li><strong>dialysis</strong> (membrane diffusion: exchange through a thin membrane).</li>
+</ol>
+<p>The <strong>most used</strong> is vapor diffusion. It has two variants: the <strong>hanging drop</strong> and the <strong>sitting drop</strong>.</p>
+
+<h3>Vapor diffusion, step by step</h3>
+<p><strong>Begin state.</strong> You have a pure, concentrated protein solution and a <strong>mother liquor</strong> (the reservoir solution with
+the precipitant, Dutch: moederloog). <strong>Goal:</strong> slowly take water out of a small drop of protein, so the protein gets just concentrated
+enough to crystallize.</p>
+<ol class="steps">
+  <li><strong>Plate.</strong> Take a <strong>24-well</strong> crystal box. Fill each well (reservoir) with mother liquor, <strong>1 ml or 500 µl</strong>.</li>
+  <li><strong>Drop.</strong> Put a <strong>1 µl</strong> drop of mother liquor on a cover slip (a small glass plate) and add <strong>1 µl</strong> of protein solution. In this 1:1 drop of 2 µl, the precipitant concentration is <strong>half</strong> of that in the reservoir.</li>
+  <li><strong>Close.</strong> Hanging drop: turn the cover slip upside down over the well and seal it airtight with grease. Sitting drop: the drop sits on a small raised platform ("table") inside the well; the box is sealed with clear tape.</li>
+  <li><strong>Water moves.</strong> Because the reservoir is more concentrated than the drop, water slowly <strong>diffuses out of the drop</strong> (as vapor) into the reservoir.</li>
+  <li><strong>Supersaturation.</strong> The drop shrinks and protein and precipitant become more concentrated, until the drop reaches the <strong>supersaturated</strong> state (section 4) and crystals can form.</li>
+</ol>
+<svg class="fig" viewBox="0 0 600 190" role="img" aria-label="Hanging drop and sitting drop">
+  <g>
+    <rect x="40" y="60" width="200" height="110" fill="none" stroke="#555" stroke-width="2"/>
+    <rect x="42" y="120" width="196" height="48" fill="#cfe0f7"/>
+    <rect x="30" y="52" width="220" height="8" fill="#ccc" stroke="#555"/>
+    <path d="M120 60 q20 28 40 0" fill="#f4c9a0" stroke="#a75"/>
+    <path d="M140 95 l0 18" stroke="#36c" stroke-width="2" marker-end="url(#a2)"/>
+    <text x="140" y="40" text-anchor="middle" class="b">hanging drop</text>
+    <text x="140" y="150" text-anchor="middle" class="muted">reservoir (mother liquor)</text>
+    <text x="185" y="80" class="muted">drop</text>
+  </g>
+  <g>
+    <rect x="360" y="60" width="200" height="110" fill="none" stroke="#555" stroke-width="2"/>
+    <rect x="362" y="120" width="196" height="48" fill="#cfe0f7"/>
+    <rect x="350" y="52" width="220" height="8" fill="#ccc" stroke="#555"/>
+    <rect x="430" y="90" width="60" height="30" fill="#ddd" stroke="#555"/>
+    <path d="M440 90 q20 -24 40 0" fill="#f4c9a0" stroke="#a75"/>
+    <path d="M505 80 q20 10 20 35" fill="none" stroke="#36c" stroke-width="2" marker-end="url(#a2)"/>
+    <text x="460" y="40" text-anchor="middle" class="b">sitting drop</text>
+    <text x="460" y="150" text-anchor="middle" class="muted">reservoir (mother liquor)</text>
+  </g>
+  <text x="300" y="186" text-anchor="middle" class="muted">blue arrow: water vapour leaves the drop and goes to the reservoir</text>
+  <defs><marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#36c"/></marker></defs>
+</svg>
+<p>Vapor diffusion is ideal for <strong>screening</strong> (testing many conditions side by side) because it needs only <strong>small amounts
+of protein</strong>. Each well of the 24-well plate can hold a slightly different mother liquor, for example a different salt concentration
+or pH (syllabus Figure 4.8).</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Een goed kristal is vaak de moeilijkste stap: groter dan <strong>0,1 mm</strong> (100 µm) in alle richtingen, zuiver, homogeen en regelmatig.
+Belangrijke factoren: zuiverheid, eiwitconcentratie, pH, temperatuur en het neerslagmiddel (precipitant). Vier methodes: <strong>dampdiffusie</strong>,
+vrije-grensvlakdiffusie, batch (mengen) en dialyse. Meest gebruikt: dampdiffusie, als <strong>hanging drop</strong> of <strong>sitting drop</strong>:
+een druppel van 1 µl eiwit + 1 µl moederloog boven een reservoir; water verdampt uit de druppel tot die oververzadigd raakt. Ideaal om veel
+condities te testen met weinig eiwit (24-wells-plaat).</p></div>
+
+<!-- ============================================================ -->
+<h2>4. The solubility diagram: where crystals are born and grow</h2>
+<p>The <strong>solubility diagram</strong> (syllabus Figure 4.9) explains when crystal <strong>nuclei</strong> (the first tiny seed crystals,
+Dutch: kiemen) form and when they grow. On the vertical axis: the <strong>protein concentration</strong>. On the horizontal axis: the
+<strong>precipitant</strong> concentration.</p>
+<svg class="fig" viewBox="0 0 620 330" role="img" aria-label="Protein solubility diagram with zones">
+  <line x1="70" y1="290" x2="590" y2="290" stroke="#333" stroke-width="2"/>
+  <line x1="70" y1="290" x2="70" y2="20" stroke="#333" stroke-width="2"/>
+  <text x="330" y="320" text-anchor="middle">concentration of precipitant →</text>
+  <text x="25" y="160" text-anchor="middle" transform="rotate(-90 25 160)">concentration of protein →</text>
+  <path d="M90 30 C140 210 300 250 580 265" fill="none" stroke="#36c" stroke-width="3"/>
+  <path d="M150 25 C200 150 340 190 580 205" fill="none" stroke="#e08a1e" stroke-width="2.5"/>
+  <path d="M260 25 C300 100 420 130 580 140" fill="none" stroke="#c33" stroke-width="2.5"/>
+  <text x="120" y="270" class="b" fill="#36c">undersaturated</text>
+  <text x="120" y="285" class="muted">crystals never grow</text>
+  <text x="250" y="192" class="b">metastable</text>
+  <text x="250" y="207" class="muted">only growth</text>
+  <text x="380" y="160" class="b">labile = nucleation</text>
+  <text x="380" y="175" class="muted">nuclei form and grow</text>
+  <text x="430" y="80" class="b">precipitation</text>
+  <text x="430" y="95" class="muted">protein falls out as a clump</text>
+  <text x="460" y="283" fill="#36c" class="muted">solubility curve</text>
+  <text x="440" y="214" fill="#e08a1e" class="muted">metastable / labile border</text>
+</svg>
+<p class="small">Sketch after syllabus Figure 4.9. Lines from bottom to top: blue = solubility (saturation) curve, orange = border between metastable and labile zone, red = border with the precipitation zone.</p>
+
+<ul>
+  <li><strong>Saturated</strong>: dissolved and undissolved protein are in balance (equilibrium). The bottom line, the <strong>solubility</strong> or
+  <strong>saturation curve</strong>, is the maximum amount that can dissolve.</li>
+  <li>Below that line: the <strong>undersaturated</strong> zone (A). <strong>Crystals never grow here.</strong></li>
+  <li>Above it: the <strong>supersaturated</strong> zone (C), more protein than can normally stay dissolved. Crystals only grow here. It has three sub-zones,
+  from bottom to top: <strong>metastable</strong>, <strong>labile</strong> (= nucleation zone), and <strong>precipitation</strong>.</li>
+  <li>In the <strong>labile</strong> zone, nuclei <strong>form and grow</strong>. In the <strong>metastable</strong> zone, existing nuclei only
+  <strong>grow</strong>; no new nuclei form.</li>
+</ul>
+<div class="callout key"><span class="tag">Where is the ideal spot?</span>
+<p>Far into the labile zone, crystals form fast: you get <strong>huge numbers of small crystals</strong> that do not diffract X-rays well and,
+because they grew fast, contain <strong>many errors</strong> in their lattice. Close to the metastable zone they grow slowly and mature slowly.
+<strong>Ideal growth</strong>: nuclei form <strong>just above the metastable region</strong>. Few nuclei form, they grow slowly but get bigger with fewer
+defects, and the drop quickly falls back into the metastable state so no extra nuclei form.</p></div>
+
+<h3>Seeding: skip the nucleation step</h3>
+<p>Advanced methods start from (small) crystals instead of a protein solution. You bring nuclei from earlier crystals into a solution in the
+<strong>metastable zone</strong>, where only growth is possible. Because you "sow" nuclei, this is called <strong>seeding</strong> (Dutch: enten, zaaien).</p>
+<table>
+  <tr><th>Kind</th><th>What you put in</th></tr>
+  <tr><td><strong>macroseeding</strong></td><td>larger crystals as seeds</td></tr>
+  <tr><td><strong>microseeding</strong></td><td>microcrystals: crystals crushed into tiny particles by <strong>sonication</strong> (sound waves), vortexing (fast shaking), seed beads or glass rods (e.g. the Seed Bead kit from Hampton Research)</td></tr>
+  <tr><td><strong>streak seeding</strong></td><td>crystals are picked up with a <strong>cat whisker</strong> or <strong>horse tail hair</strong> and drawn through new drops in a line (a streak)</td></tr>
+</table>
+<p>Seeding <em>can</em> give nicer, better diffracting crystals, but that is <strong>not certain</strong>: you can also get worse crystals.</p>
+
+<h3>What you may see in a drop (syllabus Figure 4.11)</h3>
+<p>Light precipitate, heavy precipitate, precipitate with crystals, needle-like crystals, microcrystals, the good protein crystals you want, mold
+contamination (fungi) or a dried-out (dehydrated) drop. Only the good, single crystals are useful.</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Het <strong>oplosbaarheidsdiagram</strong> zet eiwitconcentratie uit tegen precipitantconcentratie. Onder de <strong>oplosbaarheidscurve</strong>: onverzadigd,
+daar groeien nooit kristallen. Erboven: <strong>oververzadigd</strong>, met drie zones van onder naar boven: <strong>metastabiel</strong> (alleen groei, geen
+nieuwe kiemen), <strong>labiel</strong> of nucleatie (kiemen ontstaan en groeien) en <strong>precipitatie</strong>. Diep in de labiele zone: veel kleine, foutieve
+kristallen. Ideaal: kiemen net boven de metastabiele zone. <strong>Seeding</strong> (enten) slaat de kiemvorming over door kiemen in een metastabiele oplossing te
+brengen: <strong>macroseeding</strong> (grote kristallen), <strong>microseeding</strong> (verbrijzelde microkristallen) en <strong>streak seeding</strong>
+(met een kattensnorhaar of paardenhaar door druppels strijken). Niet altijd beter.</p></div>
+
+<!-- ============================================================ -->
+<h2>5. Vocabulary</h2>
+<table>
+  <tr><th>Term</th><th>Nederlands</th><th>Meaning</th></tr>
+  <tr><td>macromolecule</td><td>macromolecuul</td><td>very large molecule: protein, DNA, RNA</td></tr>
+  <tr><td>X-rays (röntgen rays)</td><td>röntgenstralen</td><td>electromagnetic radiation with a very short wavelength</td></tr>
+  <tr><td>wavelength λ</td><td>golflengte</td><td>distance from one wave top to the next</td></tr>
+  <tr><td>electromagnetic spectrum</td><td>elektromagnetisch spectrum</td><td>range from radio waves via light to X-rays</td></tr>
+  <tr><td>crystal / crystal lattice</td><td>kristal / kristalrooster</td><td>solid with an orderly pattern repeating in x, y, z</td></tr>
+  <tr><td>diffraction</td><td>diffractie, buiging</td><td>scattering of waves by a regular pattern, giving spots</td></tr>
+  <tr><td>interference</td><td>interferentie</td><td>waves adding up (in step) or cancelling (out of step)</td></tr>
+  <tr><td>Bragg's law</td><td>wet van Bragg</td><td>nλ = 2d sin θ; gives the distance d between layers</td></tr>
+  <tr><td>precipitant</td><td>precipitant, neerslagmiddel</td><td>chemical that makes the protein come out of solution</td></tr>
+  <tr><td>mother liquor</td><td>moederloog</td><td>reservoir solution with the precipitant</td></tr>
+  <tr><td>vapor diffusion</td><td>dampdiffusie</td><td>water leaves a drop as vapour towards the reservoir</td></tr>
+  <tr><td>hanging / sitting drop</td><td>hangende / zittende druppel</td><td>drop under an upside-down cover slip / on a small platform</td></tr>
+  <tr><td>supersaturated</td><td>oververzadigd</td><td>more dissolved than the normal maximum</td></tr>
+  <tr><td>nucleus (crystal)</td><td>kiem</td><td>first tiny seed of a crystal</td></tr>
+  <tr><td>metastable / labile zone</td><td>metastabiele / labiele zone</td><td>only growth / nuclei form and grow</td></tr>
+  <tr><td>seeding</td><td>enten</td><td>adding nuclei from earlier crystals</td></tr>
+</table>
+
+<h2>6. What the exam expects</h2>
+<ul>
+  <li>The three experimental methods (X-ray, NMR, EM) and that AI prediction is something else.</li>
+  <li>Bragg's law nλ = 2d sin θ and the meaning of each symbol.</li>
+  <li>Requirements for a crystal (>0.1 mm, pure, homogeneous, regular) and the factors that influence crystallization.</li>
+  <li>The four crystallization methods, with vapor diffusion (hanging and sitting drop) as the most used.</li>
+  <li>The zones of the solubility diagram and where crystals ideally grow; the three kinds of seeding.</li>
+  <li>Names and years: Röntgen 1895 (Nobel 1901), von Laue 1912 (Nobel 1914), the Braggs 1913 (NaCl).</li>
+</ul>
+
+<h2>7. Questions and answers</h2>
+<dl class="qa">
+  <dt>Name the three experimental methods to determine a macromolecular structure.</dt>
+  <dd>X-ray crystallography, NMR spectroscopy and electron microscopy.</dd>
+  <dt>Why did von Laue need X-rays instead of visible light?</dt>
+  <dd>The distances in a crystal are tiny; only radiation with a shorter wavelength than visible light can show them.</dd>
+  <dt>Write Bragg's law and say what each symbol means.</dt>
+  <dd>nλ = 2d sin θ: n a whole number (reflection order), λ the X-ray wavelength, d the distance between planes in the lattice, θ the angle between incoming X-rays and the planes.</dd>
+  <dt>What did the Braggs solve first?</dt>
+  <dd>The structure of NaCl (salt), in 1913.</dd>
+  <dt>What must a good crystal look like?</dt>
+  <dd>Larger than 0.1 mm (100 µm) in all directions, pure, homogeneous in composition and regular in structure.</dd>
+  <dt>Name the four general crystallization methods.</dt>
+  <dd>Vapor diffusion (evaporation), free interface (liquid–liquid) diffusion, batch (mixing) and dialysis (membrane diffusion).</dd>
+  <dt>Why does water leave a hanging drop?</dt>
+  <dd>The drop has half the precipitant concentration of the reservoir, so water diffuses out of the drop until it becomes supersaturated.</dd>
+  <dt>Why is vapor diffusion good for screening?</dt>
+  <dd>It needs only small amounts of protein, so many conditions can be tested.</dd>
+  <dt>In which zone do nuclei form, and in which do they only grow?</dt>
+  <dd>Nuclei form (and grow) in the labile or nucleation zone; in the metastable zone they only grow.</dd>
+  <dt>Why are crystals from far inside the labile zone bad?</dt>
+  <dd>Too many nuclei form, so you get many small crystals that diffract poorly and that contain many lattice errors because they grew fast.</dd>
+  <dt>What is seeding, and name the three kinds.</dt>
+  <dd>Adding nuclei from earlier crystals into a metastable solution so only growth happens: macroseeding, microseeding and streak seeding.</dd>
+</dl>
+
+<h2>8. To memorize</h2>
+<div class="callout memo"><span class="tag">Learn these by heart</span>
+<ul>
+  <li>Three experimental methods: X-ray crystallography, NMR, EM. AlphaFold/ESMFold = prediction (chapter 9).</li>
+  <li>Röntgen 1895 (first Nobel Physics 1901); von Laue 1912 ZnS (Nobel 1914); Braggs 1913 NaCl.</li>
+  <li>Bragg: <strong>nλ = 2d sin θ</strong> → d = distance between atomic planes.</li>
+  <li>Steps: crystal → diffraction → electron density → model → refinement.</li>
+  <li>Crystal: > 0.1 mm, pure, homogeneous, regular; factors: purity, concentration, pH, temperature, precipitant.</li>
+  <li>Four methods: vapor diffusion, free interface diffusion, batch, dialysis.</li>
+  <li>Vapor diffusion = most used: hanging drop and sitting drop; 1 µl + 1 µl over 0.5–1 ml reservoir; 24-well plate.</li>
+  <li>Zones: undersaturated (no crystals) | supersaturated: metastable (growth only) → labile/nucleation → precipitation.</li>
+  <li>Ideal: nuclei just above the metastable region.</li>
+  <li>Seeding: macro, micro (crushed), streak (cat whisker / horse hair); not guaranteed better.</li>
+</ul></div>
+
+<h2>9. Mini-quiz</h2>
+<p class="small">Written by Claude in the multiple-choice style of the exam; there is no official quiz for this course.</p>
+<div class="mq-tools"><button class="show" type="button">Show all answers</button><button class="hide" type="button">Hide all answers</button></div>
+<ol class="mq">
+  <li>Which of these is <strong>not</strong> one of the three experimental methods for structure determination in the syllabus?
+    <ul class="opts" data-l="a"><li>X-ray crystallography</li><li>NMR spectroscopy</li><li>electron microscopy</li><li>AlphaFold</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> AlphaFold predicts a structure from the sequence with AI; it is not an experiment.</p></div></details></li>
+  <li>In Bragg's law nλ = 2d sin θ, what is <strong>d</strong>?
+    <ul class="opts" data-l="a"><li>the wavelength of the X-rays</li><li>the distance between atomic planes in the crystal lattice</li><li>the diameter of the crystal</li><li>the angle of the incoming beam</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> d is the distance between planes. λ is the wavelength, θ the angle; the crystal size does not appear in the formula.</p></div></details></li>
+  <li>Why did von Laue use X-rays?
+    <ul class="opts" data-l="a"><li>They are cheaper than visible light</li><li>Their wavelength is shorter than that of visible light, short enough to see the small distances in a crystal</li><li>They have a longer wavelength than radio waves</li><li>They do not interact with crystals</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> You need radiation with a shorter wavelength than visible light to resolve the tiny distances in a crystal.</p></div></details></li>
+  <li>Which structure did father and son Bragg solve in 1913?
+    <ul class="opts" data-l="a"><li>myoglobin</li><li>DNA</li><li>NaCl (salt)</li><li>ZnS</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> NaCl. ZnS was the crystal von Laue used for his diffraction experiment.</p></div></details></li>
+  <li>What is the minimal size of a good crystal for single-crystal diffraction?
+    <ul class="opts" data-l="a"><li>about 1 nm</li><li>more than 0.1 mm (100 µm) in all directions</li><li>at least 1 cm</li><li>size does not matter</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> More than 100 µm in all directions, and also pure, homogeneous and regular.</p></div></details></li>
+  <li>Which crystallization method is used most?
+    <ul class="opts" data-l="a"><li>dialysis</li><li>batch</li><li>vapor diffusion</li><li>free interface diffusion</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> Vapor diffusion, as hanging or sitting drop: it needs little protein and allows screening of many conditions.</p></div></details></li>
+  <li>In a hanging drop of 1 µl protein + 1 µl mother liquor, the precipitant concentration in the drop is…
+    <ul class="opts" data-l="a"><li>double that of the reservoir</li><li>equal to the reservoir</li><li>half of the reservoir</li><li>zero</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> Half, because the mother liquor is diluted 1:1. That difference makes water leave the drop until it is supersaturated.</p></div></details></li>
+  <li>In which zone of the solubility diagram do crystals <strong>never</strong> grow?
+    <ul class="opts" data-l="a"><li>undersaturated</li><li>metastable</li><li>labile</li><li>supersaturated</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> Below the solubility curve the solution is undersaturated; crystals grow only in supersaturated solutions.</p></div></details></li>
+  <li>In the metastable zone…
+    <ul class="opts" data-l="a"><li>new nuclei form quickly</li><li>existing nuclei grow, but no new nuclei form</li><li>the protein precipitates as a clump</li><li>crystals dissolve</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Only growth. Nuclei form in the labile (nucleation) zone above it.</p></div></details></li>
+  <li>Why do crystals from far into the labile zone usually diffract badly?
+    <ul class="opts" data-l="a"><li>They are too big</li><li>Many small crystals form fast and build up many lattice errors</li><li>They contain no protein</li><li>They are always undersaturated</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Uncontrolled nucleation gives many small, fast-grown crystals full of defects.</p></div></details></li>
+  <li>Seeding works by putting nuclei into a solution in which zone?
+    <ul class="opts" data-l="a"><li>undersaturated</li><li>metastable</li><li>precipitation</li><li>labile, far from the border</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> In the metastable zone nuclei are stable and only growth is possible, so seeding skips the nucleation step.</p></div></details></li>
+  <li>Picking up crystals with a cat whisker or horse tail hair and passing it through new drops is called…
+    <ul class="opts" data-l="a"><li>macroseeding</li><li>microseeding</li><li>streak seeding</li><li>dialysis</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> Streak seeding. Microseeding uses crushed microcrystals; macroseeding uses larger crystals.</p></div></details></li>
+</ol>
+
+<nav class="nav" style="margin-top:40px"><a href="../chapter_3/3.04_rna_structures.html">← 3.4 RNA structures</a><a href="index.html">Chapter 4 index</a><a href="4.02_diffraction_and_model.html">4.2 Diffraction and the model →</a></nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.3 DNA duplexes (A, B, Z), drug complexes and quadruplexes</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/draw.js" defer></script>
+<script src="assets/quiz.js" defer></script>
+<style>
+  svg.fig { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  svg.fig text { font-family: inherit; font-size: 13px; fill: #222; }
+  svg.fig .muted { fill: #666; font-size: 12px; }
+  svg.fig .b { font-weight: 700; }
+  .steps li { margin-bottom: 10px; }
+  .steps li strong:first-child { color: var(--accent); }
+  table.cmp td:first-child { font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+
+<nav class="nav"><a href="3.02_base_pairs_and_backbone.html">← 3.2 Base pairs and backbone</a><a href="index.html">Chapter 3 index</a><a href="3.04_rna_structures.html">3.4 RNA structures →</a></nav>
+
+<h1>3.3 DNA duplexes (A, B and Z), DNA–drug complexes and quadruplexes</h1>
+<p class="lede">In one sentence: double-stranded DNA comes in a right-handed B-form (Watson and Crick), a wider right-handed A-form and a zigzag left-handed Z-form; drugs bind it by slipping between base pairs, sitting in a groove or bonding to a base; and G-rich DNA can form four-stranded quadruplexes.</p>
+
+<p><strong>Why it matters.</strong> <strong>Sample exam question 6</strong> asks exactly this: the name of the Watson–Crick form, two other forms, and
+the features typical of the Watson–Crick form. This page uses the words from page 3.2 (C2'-endo, C3'-endo, anti, major and minor groove). It covers
+syllabus sections 3.5.1 to 3.5.3.</p>
+
+<!-- ============================================================ -->
+<h2>1. B-DNA: the classical Watson–Crick form (3.5.1)</h2>
+<p><strong>B-DNA</strong> is the classical structure first described by Watson and Crick in 1953. Its features, as listed in the syllabus:</p>
+<ul>
+  <li><strong>right-handed</strong> double helix;</li>
+  <li>backbone with <strong>C2'-endo</strong> sugar puckers (page 3.2);</li>
+  <li><strong>high anti</strong> glycosidic angles (about <strong>−100°</strong>; "high anti" = an anti value at the far end of the anti range);</li>
+  <li><strong>10 base pairs per complete turn</strong>;</li>
+  <li>the two chains run <strong>antiparallel</strong>, linked by Watson–Crick <strong>A-T</strong> and <strong>G-C</strong> pairs;</li>
+  <li>a consequence of base pairing: the two sugars are attached <strong>asymmetrically</strong>, on the same side of the pair (→ major and minor groove).</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2>2. A-DNA: wider, 11 bp per turn (3.5.1)</h2>
+<p>Start from B-DNA and change <strong>one thing</strong>: the sugar pucker becomes <strong>C3'-endo</strong>. Follow the consequences step by step:</p>
+<ol class="steps">
+  <li><strong>Phosphates closer.</strong> C3'-endo brings consecutive phosphate groups on a chain closer together: <strong>5.9 Å</strong> instead of <strong>7.0 Å</strong> in B-DNA.</li>
+  <li><strong>Glycosidic angle changes</strong> from high anti to (ordinary) <strong>anti</strong>.</li>
+  <li><strong>Base pairs twisted and tilted</strong> (compared with B, where they lie flatter across the axis).</li>
+  <li><strong>Wider helix</strong> with <strong>11 bp per turn</strong>.</li>
+  <li><strong>Very different grooves</strong>: the centre of the helix is a <strong>hollow cylinder</strong>; the <strong>major groove is deep and narrow</strong>; the <strong>minor groove is wide and very shallow</strong> (little depth).</li>
+</ol>
+
+<!-- ============================================================ -->
+<h2>3. Z-DNA: left-handed and zigzag (3.5.1)</h2>
+<p>Around the same time as the B-DNA crystal structure, a <strong>left-handed</strong> form called <strong>Z-DNA</strong> was discovered (1979).</p>
+<ul>
+  <li>Its <strong>zigzag phosphate backbone</strong> gives it the name Z.</li>
+  <li>The <strong>major groove</strong> has a <strong>convex</strong> outer surface (bulging outward, Dutch: bol) and the <strong>minor groove is deep</strong>.</li>
+  <li>Sequence: Z-type structures are an <strong>alternation of cytosine and guanine</strong>, with a <strong>C at the first position</strong> (CGCGCG…). Very few examples were found where A replaces G and T replaces C.</li>
+</ul>
+
+<svg class="fig" viewBox="0 0 700 260" role="img" aria-label="Schematic side views of A-DNA, B-DNA and Z-DNA">
+  <g>
+    <text x="115" y="20" text-anchor="middle" class="b">A-DNA</text>
+    <path d="M60 40 C170 70 170 100 60 130 C170 160 170 190 60 220" fill="none" stroke="#4a6fa5" stroke-width="4"/>
+    <path d="M170 40 C60 70 60 100 170 130 C60 160 60 190 170 220" fill="none" stroke="#c07a3a" stroke-width="4"/>
+    <g stroke="#5a9a4a" stroke-width="3"><line x1="80" y1="60" x2="150" y2="75"/><line x1="80" y1="95" x2="150" y2="110"/><line x1="80" y1="150" x2="150" y2="165"/><line x1="80" y1="185" x2="150" y2="200"/></g>
+    <text x="115" y="240" text-anchor="middle" class="muted">right-handed, wide, 11 bp/turn</text>
+    <text x="115" y="255" text-anchor="middle" class="muted">C3'-endo, pairs tilted</text>
+  </g>
+  <g>
+    <text x="350" y="20" text-anchor="middle" class="b">B-DNA (Watson–Crick)</text>
+    <path d="M315 40 C405 75 405 105 315 140 C405 175 405 205 315 240" fill="none" stroke="#4a6fa5" stroke-width="4"/>
+    <path d="M385 40 C295 75 295 105 385 140 C295 175 295 205 385 240" fill="none" stroke="#c07a3a" stroke-width="4"/>
+    <g stroke="#5a9a4a" stroke-width="3"><line x1="325" y1="62" x2="375" y2="62"/><line x1="322" y1="118" x2="378" y2="118"/><line x1="325" y1="162" x2="375" y2="162"/><line x1="322" y1="218" x2="378" y2="218"/></g>
+    <text x="350" y="255" text-anchor="middle" class="muted">right-handed, 10 bp/turn, C2'-endo, high anti</text>
+  </g>
+  <g>
+    <text x="585" y="20" text-anchor="middle" class="b">Z-DNA</text>
+    <polyline points="560,40 610,60 560,80 610,100 560,120 610,140 560,160 610,180 560,200 610,220" fill="none" stroke="#4a6fa5" stroke-width="4"/>
+    <polyline points="620,45 570,65 620,85 570,105 620,125 570,145 620,165 570,185 620,205 570,225" fill="none" stroke="#c07a3a" stroke-width="4"/>
+    <text x="585" y="240" text-anchor="middle" class="muted">left-handed, zigzag backbone</text>
+    <text x="585" y="255" text-anchor="middle" class="muted">alternating C and G (CGCG…)</text>
+  </g>
+</svg>
+<p class="small">Schematic only; compare syllabus Figures 3.4, 3.16 and 3.17 for the real 3D models. The strands are drawn as ribbons, the base pairs as green rungs.</p>
+
+<h3>The three forms side by side</h3>
+<table class="cmp">
+  <tr><th>Feature</th><th>A-DNA</th><th>B-DNA</th><th>Z-DNA</th></tr>
+  <tr><td>Handedness</td><td>right</td><td><strong>right</strong></td><td><strong>left</strong></td></tr>
+  <tr><td>Base pairs per turn</td><td><strong>11</strong></td><td><strong>10</strong></td><td>(not given in the syllabus)</td></tr>
+  <tr><td>Sugar pucker</td><td><strong>C3'-endo</strong></td><td><strong>C2'-endo</strong></td><td>(not given)</td></tr>
+  <tr><td>Glycosidic angle</td><td>anti</td><td><strong>high anti</strong> (about −100°)</td><td>(not given)</td></tr>
+  <tr><td>Phosphate–phosphate distance on a chain</td><td>5.9 Å</td><td>7.0 Å</td><td>(not given)</td></tr>
+  <tr><td>Width</td><td>wider than B</td><td>classical</td><td>–</td></tr>
+  <tr><td>Major groove</td><td>deep and narrow</td><td>–</td><td>convex outer surface</td></tr>
+  <tr><td>Minor groove</td><td>wide and very shallow</td><td>–</td><td>deep</td></tr>
+  <tr><td>Special</td><td>hollow centre; pairs twisted and tilted</td><td>Watson and Crick 1953; crystal 1980</td><td>zigzag backbone; alternating C/G, C first; 1979</td></tr>
+</table>
+
+<div class="callout key"><span class="tag">Model answer for sample exam question 6</span>
+<p>(A) <strong>B-DNA</strong>. (B) <strong>A-DNA</strong> and <strong>Z-DNA</strong>. (C) Typical for B-DNA: right-handed double helix,
+<strong>C2'-endo</strong> sugar puckers, <strong>high anti</strong> glycosidic angles (about −100°), <strong>10 bp per turn</strong>, antiparallel chains with
+Watson–Crick pairs, sugars asymmetrically attached (major and minor groove). Contrast: A-DNA is C3'-endo, wider, 11 bp per turn; Z-DNA is left-handed and zigzag.</p></div>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p><strong>B-DNA</strong> (Watson en Crick, 1953): rechtsdraaiend, <strong>C2'-endo</strong>-suikers, <strong>hoge anti</strong>-glycosidische hoek (ongeveer
+−100°), <strong>10 bp per winding</strong>, antiparallelle strengen met A-T en G-C, suikers asymmetrisch aan hetzelfde kant van het paar.
+<strong>A-DNA</strong>: <strong>C3'-endo</strong>, fosfaten dichter bij elkaar (5,9 Å i.p.v. 7,0 Å), anti, basenparen gedraaid en gekanteld,
+<strong>breder</strong>, <strong>11 bp per winding</strong>, holle kern, grote groeve diep en smal, kleine groeve breed en ondiep. <strong>Z-DNA</strong> (1979):
+<strong>linksdraaiend</strong>, <strong>zigzag</strong>-ruggengraat, grote groeve bol, kleine groeve diep; afwisseling van C en G met C op de eerste plaats.</p></div>
+
+<!-- ============================================================ -->
+<h2>4. Three ways a drug can bind DNA (3.5.2)</h2>
+<p><strong>Begin state.</strong> A B-DNA double helix: base pairs stacked in the middle, a major and a minor groove on the outside. <strong>Question:</strong> where
+can a small molecule (a drug) attach? The syllabus describes <strong>three major types</strong> of drug interaction.</p>
+
+<svg class="fig" viewBox="0 0 700 230" role="img" aria-label="Three drug binding modes: intercalation, minor groove binding, alkylation">
+  <g>
+    <text x="115" y="20" text-anchor="middle" class="b">1 Intercalation</text>
+    <line x1="60" y1="35" x2="60" y2="200" stroke="#4a6fa5" stroke-width="4"/><line x1="170" y1="35" x2="170" y2="200" stroke="#c07a3a" stroke-width="4"/>
+    <g stroke="#5a9a4a" stroke-width="5"><line x1="60" y1="55" x2="170" y2="55"/><line x1="60" y1="80" x2="170" y2="80"/><line x1="60" y1="155" x2="170" y2="155"/><line x1="60" y1="180" x2="170" y2="180"/></g>
+    <rect x="80" y="108" width="70" height="20" rx="4" fill="#e04a4a"/>
+    <text x="115" y="215" text-anchor="middle" class="muted">flat drug slides between pairs</text>
+  </g>
+  <g>
+    <text x="350" y="20" text-anchor="middle" class="b">2 Groove binding</text>
+    <path d="M300 35 C390 75 390 105 300 140 C390 175 390 200 330 210" fill="none" stroke="#4a6fa5" stroke-width="4"/>
+    <path d="M400 35 C310 75 310 105 400 140 C310 175 310 200 370 210" fill="none" stroke="#c07a3a" stroke-width="4"/>
+    <path d="M330 95 q20 -10 40 0 q20 10 30 0" fill="none" stroke="#e04a4a" stroke-width="7" stroke-linecap="round"/>
+    <text x="350" y="225" text-anchor="middle" class="muted">fits in the minor groove (netropsin)</text>
+  </g>
+  <g>
+    <text x="585" y="20" text-anchor="middle" class="b">3 Alkylation</text>
+    <line x1="530" y1="35" x2="530" y2="200" stroke="#4a6fa5" stroke-width="4"/><line x1="640" y1="35" x2="640" y2="200" stroke="#c07a3a" stroke-width="4"/>
+    <g stroke="#5a9a4a" stroke-width="5"><line x1="530" y1="70" x2="640" y2="70"/><line x1="530" y1="100" x2="640" y2="100"/><line x1="530" y1="130" x2="640" y2="130"/><line x1="530" y1="160" x2="640" y2="160"/></g>
+    <circle cx="600" cy="115" r="11" fill="#e04a4a"/><text x="600" y="119" text-anchor="middle" fill="#fff" style="font-size:10px" class="b">Pt</text>
+    <line x1="600" y1="104" x2="590" y2="101" stroke="#e04a4a" stroke-width="3"/><line x1="600" y1="126" x2="590" y2="130" stroke="#e04a4a" stroke-width="3"/>
+    <text x="585" y="215" text-anchor="middle" class="muted">covalent bond to bases (cisplatin)</text>
+  </g>
+</svg>
+
+<table>
+  <tr><th>Type</th><th>How it binds</th><th>Examples from the syllabus</th></tr>
+  <tr><td><strong>1. Intercalation</strong> (Dutch: intercalatie, "inschuiven")</td><td>A <strong>planar, aromatic</strong> (flat ring) molecule slides <strong>between the base pairs</strong> in the centre of the DNA.</td>
+      <td>First seen in <strong>1975</strong> in a co-crystal of UpA with <strong>ethidium bromide</strong> (the dye used to see DNA in gels, BIO02). <strong>Daunomycin</strong>, a chemotherapy drug used against certain cancers, also intercalates.</td></tr>
+  <tr><td><strong>2. Groove binding</strong></td><td>The molecule lies in a <strong>groove</strong>. <strong>Minor-groove binders</strong> show strong <strong>sequence specificity</strong>, through a mix of hydrophobic and hydrogen-bonding interactions. <strong>Major-groove</strong> binders are <strong>less common</strong>.</td>
+      <td>First structure <strong>1985</strong>: <strong>netropsin</strong> in the <strong>minor groove</strong> of the <strong>Dickerson dodecamer</strong> (a famous 12-base-pair B-DNA, "dodeca" = 12; PDB 6BNA). Major groove: another oligonucleotide strand complementary to the sequence can wrap into it and form <strong>triple-helical DNA</strong> (PDB 1D3R).</td></tr>
+  <tr><td><strong>3. Alkylation</strong> (with metal binding)</td><td>The drug forms <strong>direct covalent bonds</strong> with the bases that carry the genetic information, which <strong>disturbs</strong> the structure. Unless the damage is repaired, this leads to <strong>cell death</strong>.</td>
+      <td>The <strong>platinum drugs</strong>, widely used against <strong>cancer</strong>. The original one, <strong>cisplatin</strong> (platinol), was discovered in the mid-1960s and reached hospitals in the 1970s.</td></tr>
+</table>
+
+<div class="callout warn"><span class="tag">Do not mix up</span>
+<p>Intercalation = <strong>between</strong> base pairs, no covalent bond (ethidium bromide, daunomycin). Alkylation = <strong>covalent</strong> bond to a
+base (cisplatin). Groove binder = <strong>outside</strong>, in a groove (netropsin, minor groove). An extra strand in the <strong>major</strong> groove makes a <strong>triple helix</strong>.</p></div>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Drie manieren waarop een geneesmiddel aan DNA bindt. (1) <strong>Intercalatie</strong>: een vlakke aromatische molecule schuift
+<strong>tussen de basenparen</strong> (eerst gezien in 1975: <strong>ethidiumbromide</strong> met UpA; ook <strong>daunomycine</strong>, een
+kankermiddel). (2) <strong>Groefbinding</strong>: vooral in de <strong>kleine groeve</strong>, sterk sequentiespecifiek (eerste structuur 1985:
+<strong>netropsine</strong> in de Dickerson-dodecameer); in de grote groeve minder vaak, bv. een extra streng die een <strong>triple helix</strong> vormt.
+(3) <strong>Alkylering</strong>: directe <strong>covalente</strong> bindingen met de basen, verstoort de structuur en doodt de cel als het niet hersteld
+wordt; bv. <strong>cisplatine</strong> (platinamiddelen tegen kanker, midden jaren 1960 ontdekt, sinds de jaren 1970 in ziekenhuizen).</p></div>
+
+<!-- ============================================================ -->
+<h2>5. DNA quadruplexes: four strands at the chromosome ends (3.5.3)</h2>
+<ul>
+  <li><strong>Tetrameric helices</strong> (four-stranded, "tetra" = four) of DNA and RNA were first shown in <strong>poly(dG)</strong>, a long chain of only deoxyguanosine nucleotides.</li>
+  <li>Their <strong>biological relevance</strong> came later, when this conformation was found in <strong>telomeres</strong> (the protective ends of chromosomes, Dutch: telomeren).</li>
+  <li><strong>Why guanine?</strong> <strong>Guanine-rich</strong> sequences can form four strands because <strong>two sides</strong> of each guanine base can make hydrogen bonds at the same time. Four G's then form a flat square (a "G-quartet").</li>
+  <li>In the middle of this plane sits a <strong>sodium (Na⁺)</strong> or <strong>potassium (K⁺)</strong> ion.</li>
+</ul>
+
+<svg class="fig" viewBox="0 0 400 220" role="img" aria-label="Top view of a G-quartet: four guanines around a central metal ion">
+  <g>
+    <rect x="160" y="20" width="80" height="45" rx="8" fill="#d8efd0" stroke="#5a9a4a"/><text x="200" y="48" text-anchor="middle" class="b">G</text>
+    <rect x="160" y="150" width="80" height="45" rx="8" fill="#d8efd0" stroke="#5a9a4a"/><text x="200" y="178" text-anchor="middle" class="b">G</text>
+    <rect x="70" y="85" width="45" height="80" rx="8" fill="#d8efd0" stroke="#5a9a4a" transform="translate(0,-17)"/><text x="92" y="112" text-anchor="middle" class="b">G</text>
+    <rect x="285" y="85" width="45" height="80" rx="8" fill="#d8efd0" stroke="#5a9a4a" transform="translate(0,-17)"/><text x="307" y="112" text-anchor="middle" class="b">G</text>
+    <g stroke="#36c" stroke-width="2" stroke-dasharray="4 3"><line x1="160" y1="45" x2="115" y2="75"/><line x1="240" y1="45" x2="285" y2="75"/><line x1="160" y1="172" x2="115" y2="140"/><line x1="240" y1="172" x2="285" y2="140"/></g>
+    <circle cx="200" cy="108" r="18" fill="#c79bd9" stroke="#6b3d85"/><text x="200" y="113" text-anchor="middle" class="b">K⁺</text>
+    <text x="200" y="212" text-anchor="middle" class="muted">top view: each G bonds to two neighbours; Na⁺ or K⁺ in the centre</text>
+  </g>
+</svg>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p><strong>Quadruplexen</strong> zijn vierstrengige helices, eerst aangetoond in <strong>poly(dG)</strong>. Biologisch belangrijk omdat ze voorkomen in
+<strong>telomeren</strong> (de uiteinden van chromosomen). Guaninerijke sequenties kunnen ze vormen omdat <strong>twee kanten</strong> van elke guanine
+tegelijk waterstofbruggen maken. In het midden van het vlak zit een <strong>natrium- (Na⁺) of kalium- (K⁺)</strong>ion.</p></div>
+
+<!-- ============================================================ -->
+<h2>6. Vocabulary</h2>
+<table>
+  <tr><th>Term</th><th>Nederlands</th><th>Meaning</th></tr>
+  <tr><td>duplex</td><td>duplex, dubbelstrengs</td><td>double-stranded helix</td></tr>
+  <tr><td>B-DNA</td><td>B-DNA</td><td>classical Watson–Crick form: right-handed, 10 bp/turn, C2'-endo, high anti</td></tr>
+  <tr><td>A-DNA</td><td>A-DNA</td><td>wider right-handed form: 11 bp/turn, C3'-endo</td></tr>
+  <tr><td>Z-DNA</td><td>Z-DNA</td><td>left-handed zigzag form, alternating C and G</td></tr>
+  <tr><td>right-/left-handed</td><td>rechts-/linksdraaiend</td><td>turning like a normal screw / the opposite way</td></tr>
+  <tr><td>high anti</td><td>hoge anti</td><td>glycosidic angle near −100° (B-DNA)</td></tr>
+  <tr><td>convex</td><td>bol</td><td>bulging outward</td></tr>
+  <tr><td>intercalation</td><td>intercalatie</td><td>flat molecule slides between base pairs</td></tr>
+  <tr><td>groove binder</td><td>groefbinder</td><td>molecule that binds in the minor or major groove</td></tr>
+  <tr><td>Dickerson dodecamer</td><td>Dickerson-dodecameer</td><td>classic 12-bp B-DNA used in crystal studies</td></tr>
+  <tr><td>triple helix</td><td>triple helix</td><td>third strand wrapped in the major groove</td></tr>
+  <tr><td>alkylation</td><td>alkylering</td><td>drug forms covalent bonds with bases (platinum drugs)</td></tr>
+  <tr><td>cisplatin</td><td>cisplatine</td><td>original platinum anticancer drug</td></tr>
+  <tr><td>quadruplex</td><td>quadruplex</td><td>four-stranded helix of G-rich DNA/RNA</td></tr>
+  <tr><td>telomere</td><td>telomeer</td><td>protective end of a chromosome</td></tr>
+</table>
+
+<h2>7. What the exam expects</h2>
+<ul>
+  <li><strong>Sample exam question 6</strong> (3.5 points): name of the Watson–Crick form (B-DNA), two other forms (A-DNA, Z-DNA), and the features typical of B-DNA. See the model answer in section 3. In multiple choice, expect "Which feature belongs to B-DNA?" or "Which form is left-handed?".</li>
+  <li>The numbers: 10 bp/turn (B), 11 bp/turn (A); 7.0 versus 5.9 Å phosphate spacing; high anti −100°.</li>
+  <li>The grooves of A-DNA (major deep and narrow, minor wide and shallow) and Z-DNA (major convex, minor deep).</li>
+  <li>The three drug-binding modes with one example each.</li>
+  <li>Quadruplexes: G-rich, telomeres, Na⁺/K⁺ in the centre.</li>
+</ul>
+
+<h2>8. Questions and answers</h2>
+<dl class="qa">
+  <dt>What is the name of the DNA form described by Watson and Crick in 1953?</dt>
+  <dd>B-DNA.</dd>
+  <dt>Name the conformational features of B-DNA.</dt>
+  <dd>Right-handed, C2'-endo sugar puckers, high anti glycosidic angles (about −100°), 10 base pairs per turn, antiparallel chains with Watson–Crick A-T and G-C pairs, sugars asymmetrically attached.</dd>
+  <dt>What is the first change in A-DNA, and what follows from it?</dt>
+  <dd>C3'-endo puckers. Phosphates come closer (5.9 Å instead of 7.0 Å), the glycosidic angle goes from high anti to anti, the base pairs twist and tilt, and the helix becomes wider with 11 bp per turn.</dd>
+  <dt>Describe the grooves of A-DNA.</dt>
+  <dd>Major groove deep and narrow; minor groove wide and very shallow; the centre is a hollow cylinder.</dd>
+  <dt>What is special about Z-DNA?</dt>
+  <dd>It is left-handed, with a zigzag phosphate backbone, a convex major groove and a deep minor groove; it forms in alternating C-G sequences starting with C.</dd>
+  <dt>What is intercalation? Give two examples.</dt>
+  <dd>A flat aromatic molecule slides between the base pairs: ethidium bromide (first seen in 1975 with UpA) and daunomycin.</dd>
+  <dt>Which drug was the first structure of a minor-groove binder?</dt>
+  <dd>Netropsin, in the minor groove of the Dickerson dodecamer (1985).</dd>
+  <dt>What can bind in the major groove?</dt>
+  <dd>Less common; for example a complementary oligonucleotide strand that wraps in the major groove and forms triple-helical DNA.</dd>
+  <dt>How do platinum drugs such as cisplatin act?</dt>
+  <dd>By alkylation: they form covalent bonds with the bases, disturb the DNA structure and cause cell death unless the damage is repaired.</dd>
+  <dt>Where do DNA quadruplexes occur and why can guanine form them?</dt>
+  <dd>In telomeres. Two sides of each guanine can form hydrogen bonds at the same time; a Na⁺ or K⁺ ion sits in the centre.</dd>
+</dl>
+
+<h2>9. To memorize</h2>
+<div class="callout memo"><span class="tag">Learn these by heart</span>
+<ul>
+  <li>B-DNA = Watson–Crick form: right-handed, C2'-endo, high anti (−100°), 10 bp/turn.</li>
+  <li>A-DNA: C3'-endo, phosphates 5.9 Å (B: 7.0 Å), anti, wider, 11 bp/turn.</li>
+  <li>A-DNA grooves: major deep and narrow, minor wide and shallow, hollow centre.</li>
+  <li>Z-DNA (1979): left-handed, zigzag backbone, alternating C/G (C first).</li>
+  <li>Z-DNA grooves: major convex, minor deep.</li>
+  <li>Intercalation: flat molecule between base pairs: ethidium bromide (1975), daunomycin.</li>
+  <li>Minor-groove binder: netropsin in the Dickerson dodecamer (1985); sequence-specific.</li>
+  <li>Major groove: rarer; extra strand → triple helix.</li>
+  <li>Alkylation: covalent bonds to bases; platinum drugs, cisplatin (1960s/1970s).</li>
+  <li>Quadruplex: G-rich, telomeres, Na⁺ or K⁺ in the centre.</li>
+</ul></div>
+
+<h2>10. Mini-quiz</h2>
+<p class="small">Written by Claude in the multiple-choice style of the exam; there is no official quiz for this course. Answer in your head, then click to check.</p>
+<div class="mq-tools"><button class="show" type="button">Show all answers</button><button class="hide" type="button">Hide all answers</button></div>
+<ol class="mq">
+  <li>Which form of DNA was described by Watson and Crick in 1953?
+    <ul class="opts" data-l="a"><li>A-DNA</li><li>B-DNA</li><li>Z-DNA</li><li>A-RNA</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> B-DNA, the classical form. A and Z are the two other DNA forms; A-RNA is the RNA duplex (page 3.4).</p></div></details></li>
+  <li>Which combination is typical for B-DNA?
+    <ul class="opts" data-l="a">
+      <li>C3'-endo, 11 bp per turn</li>
+      <li>C2'-endo, high anti, 10 bp per turn</li>
+      <li>left-handed, zigzag backbone</li>
+      <li>C3'-endo, syn</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> a is A-DNA, c is Z-DNA. Syn is not a B-DNA feature.</p></div></details></li>
+  <li>Which DNA form is left-handed?
+    <ul class="opts" data-l="a"><li>A-DNA</li><li>B-DNA</li><li>Z-DNA</li><li>all three</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> Z-DNA. A and B are right-handed.</p></div></details></li>
+  <li>In A-DNA compared with B-DNA, consecutive phosphates on a chain are:
+    <ul class="opts" data-l="a">
+      <li>further apart (7.0 Å instead of 5.9 Å)</li>
+      <li>closer together (5.9 Å instead of 7.0 Å)</li>
+      <li>at the same distance</li>
+      <li>not connected</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The C3'-endo pucker brings them closer: 5.9 Å in A-DNA, 7.0 Å in B-DNA.</p></div></details></li>
+  <li>Which description fits the grooves of A-DNA?
+    <ul class="opts" data-l="a">
+      <li>major groove convex, minor groove deep</li>
+      <li>major groove deep and narrow, minor groove wide and very shallow</li>
+      <li>both grooves equal</li>
+      <li>major groove shallow, minor groove deep and narrow</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Option a describes Z-DNA.</p></div></details></li>
+  <li>Which sequence most easily forms Z-DNA?
+    <ul class="opts" data-l="a"><li>AAAAAA</li><li>CGCGCG</li><li>ATATAT</li><li>GGGGGG</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Alternating C and G with C first. Runs of G are what form quadruplexes.</p></div></details></li>
+  <li>Ethidium bromide binds DNA by:
+    <ul class="opts" data-l="a"><li>alkylation</li><li>minor-groove binding</li><li>intercalation between base pairs</li><li>forming a triple helix</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> It is flat and aromatic and slides between base pairs; first seen in 1975 with UpA.</p></div></details></li>
+  <li>Netropsin is an example of:
+    <ul class="opts" data-l="a"><li>an intercalator</li><li>a minor-groove binder</li><li>a platinum drug</li><li>a major-groove triple-helix strand</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Netropsin in the minor groove of the Dickerson dodecamer (1985) was the first structure of this type.</p></div></details></li>
+  <li>How does cisplatin act on DNA?
+    <ul class="opts" data-l="a">
+      <li>it slides between base pairs without bonding</li>
+      <li>it forms covalent bonds with the bases (alkylation), disturbing the structure</li>
+      <li>it binds only in the minor groove without contact with the bases</li>
+      <li>it unwinds the helix into Z-DNA</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Alkylation with metal binding; if not repaired, the damage leads to cell death, which is used against cancer.</p></div></details></li>
+  <li>Binding of an extra complementary oligonucleotide strand in the major groove produces:
+    <ul class="opts" data-l="a"><li>a quadruplex</li><li>a triple-helical DNA</li><li>Z-DNA</li><li>an intercalation complex</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Triple helix (PDB 1D3R). Major-groove binders are less common than minor-groove binders.</p></div></details></li>
+  <li>Where were DNA quadruplexes found to be biologically relevant?
+    <ul class="opts" data-l="a"><li>in ribosomes</li><li>in telomeres</li><li>in tRNA</li><li>in the minor groove of B-DNA</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Telomeres, the G-rich ends of chromosomes. They were first shown in poly(dG).</p></div></details></li>
+  <li>What sits in the middle of a guanine quadruplex plane?
+    <ul class="opts" data-l="a"><li>a platinum atom</li><li>a Na⁺ or K⁺ ion</li><li>a water molecule only</li><li>a thymine</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> A sodium or potassium ion.</p></div></details></li>
+</ol>
+
+<nav class="nav" style="margin-top:40px"><a href="3.02_base_pairs_and_backbone.html">← 3.2 Base pairs and backbone</a><a href="index.html">Chapter 3 index</a><a href="3.04_rna_structures.html">3.4 RNA structures →</a></nav>
+</main>
+</body>
+</html>

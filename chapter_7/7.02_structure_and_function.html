@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7.2 Structure and function: divergence, convergence, and tools to infer function</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/draw.js" defer></script>
+<script src="assets/quiz.js" defer></script>
+<style>
+  svg.fig { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  svg.fig text { font-family: inherit; font-size: 13px; }
+  svg.fig text:not([fill]) { fill: var(--ink, #222); }
+  svg.fig .muted { fill: #666; font-size: 12px; }
+  svg.fig .b { font-weight: 700; }
+</style>
+</head>
+<body>
+<main>
+
+<nav class="nav"><a href="7.01_protein_function.html">← 7.1 Protein function</a><a href="index.html">Chapter 7 index</a><a href="../chapter_8/8.01_evolution_and_interacting_regions.html">8.1 Evolution and interacting regions →</a></nav>
+
+<h1>7.2 How structure relates to function, and how to infer function</h1>
+<p class="lede">In one sentence: the same fold can carry different functions (divergence), different folds can reach the same function (convergence), so you combine sequence, 3D comparison, motif search and cleft analysis to infer what a protein does.</p>
+
+<p><strong>Why it matters.</strong> The exam likes the classic examples: lysozyme versus α-lactalbumin, the globins, subtilisin versus chymotrypsin, and
+δ-crystallin. Each one shows a trap in "same sequence/structure = same function". This page covers syllabus sections 7.3 and 7.4, plus the online tools
+of 7.4.</p>
+
+<!-- ============================================================ -->
+<h2>1. A limited number of folds (7.3)</h2>
+<p>A <strong>fold</strong> is the overall 3D arrangement of the helices and strands of a protein (page 2.3). Analysis of the PDB suggests that only a
+<strong>limited number of folds and families</strong> exist in nature. Probable reasons:</p>
+<ul>
+  <li><strong>physical-chemical limits</strong> of protein folding, which favour certain spatial arrangements;</li>
+  <li>combined with <strong>evolutionary selection</strong>.</li>
+</ul>
+<table>
+  <tr><th>Fold type (classes from page 2.4)</th><th>Typically found in</th></tr>
+  <tr><td><strong>α/β</strong> folds</td><td><strong>overrepresented in enzymes</strong></td></tr>
+  <tr><td><strong>all-α</strong> and <strong>small</strong> folds</td><td>usually <strong>non-enzymes</strong></td></tr>
+  <tr><td>the <strong>top 5 most versatile</strong> folds (versatile = used for many functions)</td><td>are <strong>α/β</strong> or <strong>α+β</strong></td></tr>
+</table>
+<p>Most folds have an associated <strong>homologous family</strong>. Inside such a family you <em>expect</em> related functions, but this is not always
+the case: great diversity has been seen within homologous superfamilies.</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>De PDB toont een beperkt aantal folds en families, door fysisch-chemische grenzen van het vouwen plus evolutionaire selectie. <strong>α/β-folds</strong>
+komen veel voor bij enzymen; <strong>all-α</strong> en kleine folds meestal bij niet-enzymen; de 5 meest veelzijdige folds zijn α/β of α+β. Binnen een
+homologe familie verwacht je verwante functies, maar er is soms grote diversiteit.</p></div>
+
+<!-- ============================================================ -->
+<h2>2. Divergence: same family, different function</h2>
+<p><strong>Divergent evolution</strong> (Dutch: divergente evolutie, "growing apart"): proteins that share an ancestor drift apart and can end up with
+different functions.</p>
+<table>
+  <tr><th></th><th>Lysozyme</th><th>α-Lactalbumin</th></tr>
+  <tr><td>What it is (one line)</td><td>an enzyme that cuts sugar chains (an <strong>O-glycosyl hydrolase</strong>: a hydrolase, EC 3, page 7.1)</td><td>a protein that helps make milk sugar (general background)</td></tr>
+  <tr><td>Sequence identity</td><td colspan="2"><strong>40%</strong>, and a similar structure</td></tr>
+  <tr><td>Catalytic residues (that do the cutting)</td><td><strong>conserved</strong> → it is an enzyme</td><td><strong>altered</strong> → <strong>no longer an enzyme</strong></td></tr>
+  <tr><td>Sugar binding site</td><td>conserved</td><td>kept, and used to <strong>regulate</strong> the substrate specificity of the enzyme <strong>galactosyl transferase</strong></td></tr>
+</table>
+<p>Same family, similar shape, but one is an enzyme and the other a regulator. Sequence + structure similarity did <strong>not</strong> guarantee the same function.</p>
+
+<h3>The opposite case: the globins</h3>
+<p>The <strong>globin</strong> family (oxygen-binding proteins such as hemoglobin) underwent many amino acid changes during evolution, yet the function
+stayed the same. The bacterial <strong>Vitreoscilla stercoraria hemoglobin</strong> and the eukaryotic <strong>Petromyzon marinus hemoglobin</strong> (from the sea
+lamprey, a jawless fish) share only <strong>8% sequence identity</strong>, but their <strong>overall fold and function are identical</strong>.</p>
+
+<svg class="fig" viewBox="0 0 680 190" role="img" aria-label="Sequence identity versus function examples">
+  <line x1="40" y1="120" x2="640" y2="120" stroke="#555" stroke-width="2"/>
+  <text x="40" y="145" text-anchor="middle">0%</text><text x="640" y="145" text-anchor="middle">100%</text>
+  <text x="340" y="175" text-anchor="middle" class="muted">sequence identity →</text>
+  <circle cx="88" cy="120" r="8" fill="#5a9a4a"/><text x="88" y="98" text-anchor="middle" class="b">globins 8%</text><text x="88" y="80" text-anchor="middle" class="muted">same function</text>
+  <circle cx="280" cy="120" r="8" fill="#c33"/><text x="280" y="98" text-anchor="middle" class="b">lysozyme / α-lactalbumin 40%</text><text x="280" y="80" text-anchor="middle" class="muted">different function</text>
+  <circle cx="604" cy="120" r="8" fill="#c33"/><text x="580" y="98" text-anchor="middle" class="b">δ-I / δ-II crystallin 94%</text><text x="580" y="80" text-anchor="middle" class="muted">different function</text>
+  <text x="340" y="30" text-anchor="middle" class="b">Identity alone does not decide function</text>
+</svg>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p><strong>Divergentie</strong>: <strong>lysozym</strong> (enzym, O-glycosylhydrolase) en <strong>α-lactalbumine</strong> hebben 40% identiteit en een gelijkaardige
+structuur, maar bij α-lactalbumine zijn de katalytische residuen veranderd: geen enzym meer. Zijn suikerbindingsplaats regelt de substraatspecificiteit
+van galactosyltransferase. Omgekeerd: <strong>globines</strong> van <em>Vitreoscilla</em> (bacterie) en <em>Petromyzon</em> (zeeprik) hebben maar <strong>8%</strong>
+identiteit en toch dezelfde vouwing en functie.</p></div>
+
+<!-- ============================================================ -->
+<h2>3. Convergence: different fold, same function</h2>
+<p>Some functions have different structural solutions. Proteins that do the same job without a shared ancestor are <strong>analogues</strong> (Dutch:
+analoge eiwitten). They are examples of <strong>convergent evolution</strong> (Dutch: convergente evolutie, "coming together"): nature found the same answer twice.</p>
+<ul>
+  <li><strong>Subtilisin</strong> and <strong>chymotrypsin</strong> are both <strong>endopeptidases</strong> (enzymes that cut peptide bonds inside a protein chain).</li>
+  <li>They share <strong>no sequence identity</strong>, and their <strong>folds are not related</strong>.</li>
+  <li>Yet both have an <strong>identical 3D catalytic triad</strong>: three residues <strong>Ser-His-Asp</strong> (serine, histidine, aspartic acid) arranged in the
+  same way in space, which catalyses the hydrolysis (cutting with water) of the peptide bond.</li>
+</ul>
+
+<svg class="fig" viewBox="0 0 640 190" role="img" aria-label="Two different folds with the same Ser-His-Asp triad">
+  <path d="M60 140 C40 60 140 30 190 70 S240 160 150 160 S80 120 120 100" fill="none" stroke="#6b8fc7" stroke-width="5"/>
+  <path d="M410 60 L470 140 L520 60 L570 140 M420 150 C460 170 540 170 580 150" fill="none" stroke="#7aa56f" stroke-width="5"/>
+  <g font-weight="700">
+    <circle cx="140" cy="80" r="11" fill="#f0c040"/><text x="140" y="85" text-anchor="middle" style="font-size:10px">S</text>
+    <circle cx="163" cy="98" r="11" fill="#e08a1e"/><text x="163" y="103" text-anchor="middle" style="font-size:10px">H</text>
+    <circle cx="150" cy="122" r="11" fill="#c33"/><text x="150" y="127" text-anchor="middle" fill="#fff" style="font-size:10px">D</text>
+    <circle cx="480" cy="95" r="11" fill="#f0c040"/><text x="480" y="100" text-anchor="middle" style="font-size:10px">S</text>
+    <circle cx="503" cy="113" r="11" fill="#e08a1e"/><text x="503" y="118" text-anchor="middle" style="font-size:10px">H</text>
+    <circle cx="490" cy="137" r="11" fill="#c33"/><text x="490" y="142" text-anchor="middle" fill="#fff" style="font-size:10px">D</text>
+  </g>
+  <text x="130" y="185" text-anchor="middle" class="b">subtilisin (one fold)</text>
+  <text x="495" y="185" text-anchor="middle" class="b">chymotrypsin (another fold)</text>
+  <text x="320" y="20" text-anchor="middle" class="muted">different backbones, same Ser–His–Asp triangle in 3D</text>
+</svg>
+
+<div class="callout warn"><span class="tag">Syllabus slip: trypsin or chymotrypsin?</span>
+<p>The syllabus first calls the classic example "<strong>trypsin and subtilisin</strong>" and then compares "<strong>subtilisin and chymotrypsin</strong>".
+Trypsin and chymotrypsin are close relatives from the same family (general knowledge), so the point is the same. On the exam, recognise both
+pairs: <strong>subtilisin vs trypsin/chymotrypsin = convergent evolution, Ser-His-Asp triad</strong>.</p></div>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p><strong>Convergentie</strong>: dezelfde functie via verschillende structuren. Zulke eiwitten heten <strong>analogen</strong>. Klassiek voorbeeld:
+<strong>subtilisine</strong> en <strong>chymotrypsine</strong> (het syllabus noemt ook trypsine): beide endopeptidasen, geen sequentie-identiteit, geen verwante
+vouwing, maar een identieke 3D <strong>katalytische triade Ser-His-Asp</strong> die peptidebindingen hydrolyseert.</p></div>
+
+<!-- ============================================================ -->
+<h2>4. Inferring function: sequence or structure (7.4)</h2>
+<p>There are two main types of computational methods to infer the function of a protein:</p>
+<ol>
+  <li><strong>Sequence-based methods</strong>: proteins with <strong>&gt; 40% identity</strong> tend to have the same function.</li>
+  <li><strong>Structure-based methods</strong>, in three ways:
+    <ol type="a">
+      <li><strong>compare</strong> with proteins of known structure (and known function), using structural databases such as <strong>CATH</strong> and <strong>SCOP</strong> (chapter 5);</li>
+      <li>search for <strong>structural motifs</strong> with an essential biochemical function: use known motifs to search for function in a new structure;</li>
+      <li><strong>ab initio</strong> ("from the beginning"): use only the solved structure itself, without comparing to others (section 6).</li>
+    </ol></li>
+</ol>
+
+<div class="callout key"><span class="tag">The remarkable exception: δ-crystallin</span>
+<p><strong>δ-I crystallin</strong> (a <strong>non-enzyme</strong>; crystallins are proteins of the eye lens, general background) and <strong>δ-II crystallin</strong>
+(a <strong>lyase enzyme</strong>, EC 4) share <strong>94% sequence identity</strong>, yet they have a <strong>different function</strong>. So even very high identity
+is no guarantee.</p></div>
+
+<h3>Online tools to compare proteins in 3D</h3>
+<table>
+  <tr><th>Tool</th><th>What it does</th></tr>
+  <tr><td><strong>PDBeFold</strong></td><td>uses <strong>Secondary Structure Matching (SSM)</strong> to compare protein structures; pairwise and multiple comparisons and 3D alignments</td></tr>
+  <tr><td><strong>VAST</strong></td><td><strong>V</strong>ector <strong>A</strong>lignment <strong>S</strong>earch <strong>T</strong>ool: compares the spatial coordinates of 3D structures</td></tr>
+</table>
+<div class="callout warn"><span class="tag">Syllabus slip</span>
+<p>Section 7.4 says VAST was "previously discussed in <strong>5.4.4</strong>". That section does not exist: VAST is in <strong>5.3.3</strong> (see page 5.3).</p></div>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Twee soorten methoden om functie af te leiden: <strong>sequentiegebaseerd</strong> (&gt; 40% identiteit → meestal zelfde functie) en
+<strong>structuurgebaseerd</strong> op drie manieren: (a) vergelijken met bekende structuren via CATH en SCOP, (b) zoeken naar structurele motieven,
+(c) <strong>ab initio</strong> met alleen de structuur zelf. Uitzondering: <strong>δ-I crystalline</strong> (geen enzym) en <strong>δ-II crystalline</strong>
+(lyase) hebben 94% identiteit maar een andere functie. 3D-vergelijking: <strong>PDBeFold</strong> (SSM) en <strong>VAST</strong> (staat in 5.3.3, niet 5.4.4).</p></div>
+
+<!-- ============================================================ -->
+<h2>5. Searching with structural motifs</h2>
+<p>A <strong>motif</strong> here is a small recurring arrangement of residues with a known job (such as an active site). Local structural motifs can find
+ancestors, proteins with the same global fold and activity, and also proteins with <strong>similar functions but different folds</strong> (like the triad
+of section 3). The catch: you need <strong>detailed knowledge of the active site</strong>. Active-site residues of enzymes are often <strong>more conserved</strong>
+than the residues of the global fold (the subtilisin/chymotrypsin example).</p>
+<table>
+  <tr><th>Tool</th><th>What it is</th></tr>
+  <tr><td><strong>PROSITE</strong></td><td>motifs as <strong>profiles</strong> and <strong>patterns</strong>, used to identify protein domains, families and functional sites</td></tr>
+  <tr><td><strong>ELM</strong></td><td><strong>E</strong>ukaryotic <strong>L</strong>inear <strong>M</strong>otif resource (Kumar et al., 2020); eukaryotic = organisms whose cells have a nucleus</td></tr>
+  <tr><td><strong>ConSurf</strong></td><td>server that finds <strong>functional regions</strong> by mapping <strong>phylogenetic</strong> (evolutionary) information onto the <strong>surface</strong> of the protein (Yariv et al., 2023)</td></tr>
+</table>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Structurele motieven vinden voorouders, eiwitten met dezelfde vouwing en activiteit, maar ook eiwitten met gelijkaardige functie en andere vouwing.
+Je hebt wel gedetailleerde kennis van de actieve plaats nodig; die residuen zijn vaak meer geconserveerd dan de rest van de vouwing. Tools:
+<strong>PROSITE</strong> (profielen en patronen), <strong>ELM</strong> (lineaire motieven bij eukaryoten), <strong>ConSurf</strong> (evolutionaire info op het oppervlak).</p></div>
+
+<!-- ============================================================ -->
+<h2>6. Clefts: where the ligand binds (ab initio)</h2>
+<p><strong>Begin state:</strong> a protein surface with grooves. <strong>Question:</strong> where will a small molecule bind? One of the main factors that decides
+how a protein interacts with other molecules is the <strong>size of the clefts</strong> (Dutch: kloven, spleten) on its surface.</p>
+<ul>
+  <li>A cleft gives <strong>more surface area</strong> from which the solvent (water) can be kept out, so more chance for the protein to make contacts with small <strong>ligands</strong>.</li>
+  <li>The <strong>ligand binding site (active site)</strong> is <strong>often the largest cleft</strong>, and often <strong>significantly larger</strong> than any other cleft (Laskowski et al., 1996).</li>
+  <li>Example (syllabus Figure 7.4, PDB <strong>1MMR</strong>): the ligand <strong>sulfodiimine (SRS)</strong>, shown as red spheres, fits in the large, deep cleft of human <strong>matrix metallopeptidase 7 (MMP7)</strong>, an enzyme that cuts proteins, shown as a green surface in PyMOL.</li>
+</ul>
+
+<div class="callout key"><span class="tag">Two advantages of an active site in a cleft</span>
+<ol>
+  <li><strong>Accurate positioning</strong> of the substrate makes catalysis easier and faster.</li>
+  <li><strong>Hiding the substrate</strong> in a cleft <strong>shields it from the solvent</strong>, which is also good for catalysis.</li>
+</ol></div>
+
+<h3>Ab initio tools</h3>
+<table>
+  <tr><th>Tool</th><th>How it works</th></tr>
+  <tr><td><strong>SURFNET</strong></td><td>detects gaps in the protein by <strong>fitting spheres</strong> of a range of sizes between protein atoms. Found clefts and pockets can be compared with a database of known clefts. <strong>PDBsum</strong> uses SURFNET for its <strong>Clefts</strong> page, colouring clefts by relative volume.</td></tr>
+  <tr><td><strong>PDBePISA</strong></td><td>an interactive tool on the PDBe site (EMBL-EBI) to explore <strong>macromolecular interfaces</strong> (the contact surfaces between molecules)</td></tr>
+</table>
+
+<svg class="fig" viewBox="0 0 600 170" role="img" aria-label="Spheres fitted into a cleft">
+  <path d="M30 140 L30 60 C80 40 140 50 180 70 L230 120 C260 140 320 140 350 120 L410 70 C450 45 520 40 570 60 L570 140 Z" fill="#a8d4a8" stroke="#4a8a4a" stroke-width="2"/>
+  <g fill="#f6c0c0" stroke="#c33"><circle cx="270" cy="105" r="16"/><circle cx="300" cy="108" r="14"/><circle cx="245" cy="92" r="11"/><circle cx="330" cy="95" r="12"/><circle cx="290" cy="80" r="12"/></g>
+  <text x="290" y="40" text-anchor="middle" class="b">largest cleft = probable active site</text>
+  <text x="100" y="105" text-anchor="middle" class="muted">protein</text>
+  <text x="300" y="160" text-anchor="middle" class="muted">SURFNET idea: fill gaps between atoms with spheres</text>
+</svg>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>De grootte van <strong>kloven</strong> aan het oppervlak bepaalt mee hoe een eiwit met andere moleculen interageert. De ligandbindingsplaats
+(actieve plaats) is <strong>vaak de grootste kloof</strong>, vaak veel groter dan de rest. Voorbeeld: ligand SRS in de diepe kloof van MMP7 (1MMR). Twee
+voordelen: <strong>nauwkeurige positionering</strong> van het substraat en <strong>afscherming van het oplosmiddel</strong>. Ab-initiotools: <strong>SURFNET</strong>
+(bollen passen tussen atomen; gebruikt door PDBsum, pagina Clefts) en <strong>PDBePISA</strong> (interfaces tussen macromoleculen).</p></div>
+
+<!-- ============================================================ -->
+<h2>7. Vocabulary</h2>
+<table>
+  <tr><th>Term</th><th>Nederlands</th><th>Meaning</th></tr>
+  <tr><td>fold</td><td>vouwing</td><td>overall 3D arrangement of helices and strands</td></tr>
+  <tr><td>versatile</td><td>veelzijdig</td><td>used for many different functions</td></tr>
+  <tr><td>divergent evolution</td><td>divergente evolutie</td><td>related proteins grow apart, function may change</td></tr>
+  <tr><td>convergent evolution</td><td>convergente evolutie</td><td>unrelated proteins reach the same function</td></tr>
+  <tr><td>analogues</td><td>analogen</td><td>proteins with the same function but no common ancestor</td></tr>
+  <tr><td>catalytic residues</td><td>katalytische residuen</td><td>the residues that carry out the reaction</td></tr>
+  <tr><td>endopeptidase</td><td>endopeptidase</td><td>enzyme that cuts peptide bonds inside a chain</td></tr>
+  <tr><td>catalytic triad</td><td>katalytische triade</td><td>three residues (here Ser-His-Asp) working together in the active site</td></tr>
+  <tr><td>ab initio</td><td>ab initio</td><td>"from the beginning": using only the structure itself</td></tr>
+  <tr><td>SSM</td><td>SSM</td><td>Secondary Structure Matching (PDBeFold)</td></tr>
+  <tr><td>motif</td><td>motief</td><td>small recurring arrangement of residues with a known job</td></tr>
+  <tr><td>cleft</td><td>kloof, spleet</td><td>groove or pocket in the protein surface</td></tr>
+  <tr><td>solvent</td><td>oplosmiddel</td><td>the surrounding liquid, water</td></tr>
+  <tr><td>interface</td><td>contactvlak</td><td>surface where two molecules touch</td></tr>
+</table>
+
+<h2>8. What the exam expects</h2>
+<ul>
+  <li>Recognise the examples and what they prove: lysozyme/α-lactalbumin (40%, divergence of function), globins (8%, same function), subtilisin/chymotrypsin (convergence, Ser-His-Asp), δ-I/δ-II crystallin (94%, different function).</li>
+  <li>α/β folds are overrepresented in enzymes; all-α and small folds in non-enzymes; the top 5 versatile folds are α/β or α+β.</li>
+  <li>The three structure-based ways (compare via CATH/SCOP, motifs, ab initio).</li>
+  <li>Match tool to purpose: PDBeFold (SSM), VAST, PROSITE, ELM, ConSurf, SURFNET, PDBePISA.</li>
+  <li>The largest cleft is often the active site; the two advantages.</li>
+</ul>
+
+<h2>9. Questions and answers</h2>
+<dl class="qa">
+  <dt>Why do only a limited number of folds exist?</dt>
+  <dd>Probably physical-chemical limits of folding, which favour certain conformations, combined with evolutionary selection.</dd>
+  <dt>Which fold type is overrepresented in enzymes?</dt>
+  <dd>α/β folds. All-α and small folds are usually non-enzymes; the top 5 most versatile folds are α/β or α+β.</dd>
+  <dt>What does the lysozyme / α-lactalbumin pair show?</dt>
+  <dd>Divergence of function: 40% identity and a similar structure, but α-lactalbumin lost its catalytic residues and now regulates galactosyl transferase.</dd>
+  <dt>What does the globin example show?</dt>
+  <dd>Vitreoscilla and Petromyzon hemoglobins share only 8% identity but have an identical fold and function.</dd>
+  <dt>What are analogues, and give the classic example.</dt>
+  <dd>Proteins with structural (functional) similarity but no sequence similarity, from convergent evolution: subtilisin and chymotrypsin, with the same Ser-His-Asp catalytic triad on unrelated folds.</dd>
+  <dt>Name the three structure-based ways to infer function.</dt>
+  <dd>Compare with known structures (CATH, SCOP), search for structural motifs, or ab initio using only the solved structure.</dd>
+  <dt>Why is δ-crystallin a remarkable example?</dt>
+  <dd>δ-I (non-enzyme) and δ-II (lyase) share 94% identity but have different functions.</dd>
+  <dt>What does PDBeFold use to compare structures?</dt>
+  <dd>Secondary Structure Matching (SSM); it does pairwise and multiple comparisons and 3D alignments.</dd>
+  <dt>What do PROSITE, ELM and ConSurf do?</dt>
+  <dd>PROSITE: profiles and patterns for domains, families and functional sites. ELM: eukaryotic linear motifs. ConSurf: maps evolutionary information onto the surface to find functional regions.</dd>
+  <dt>Where is the ligand binding site usually found, and why is that useful?</dt>
+  <dd>In the largest cleft. It positions the substrate accurately (faster catalysis) and shields it from the solvent.</dd>
+  <dt>How does SURFNET find clefts?</dt>
+  <dd>By fitting spheres of a range of sizes between protein atoms; PDBsum uses it for its Clefts page.</dd>
+</dl>
+
+<h2>10. To memorize</h2>
+<div class="callout memo"><span class="tag">Learn these by heart</span>
+<ul>
+  <li>Limited folds: physical-chemical limits + evolutionary selection.</li>
+  <li>α/β → enzymes; all-α and small → non-enzymes; top 5 versatile = α/β or α+β.</li>
+  <li>Lysozyme vs α-lactalbumin: 40%, similar structure, different function (divergence).</li>
+  <li>Globins Vitreoscilla vs Petromyzon: 8%, same fold and function.</li>
+  <li>Subtilisin vs chymotrypsin (trypsin): no sequence identity, unrelated folds, same Ser-His-Asp triad (convergence, analogues).</li>
+  <li>δ-I (non-enzyme) vs δ-II crystallin (lyase): 94%, different function.</li>
+  <li>Sequence-based: &gt; 40% → same function. Structure-based: CATH/SCOP, motifs, ab initio.</li>
+  <li>PDBeFold = SSM; VAST = compares coordinates (5.3.3, not 5.4.4).</li>
+  <li>PROSITE, ELM, ConSurf = motif/functional-region tools.</li>
+  <li>Largest cleft = active site; positioning + shielding; SURFNET (spheres), PDBePISA (interfaces).</li>
+</ul></div>
+
+<h2>11. Mini-quiz</h2>
+<p class="small">Written by Claude in the multiple-choice style of the exam; there is no official quiz for this course. Answer in your head, then click to check.</p>
+<div class="mq-tools"><button class="show" type="button">Show all answers</button><button class="hide" type="button">Hide all answers</button></div>
+<ol class="mq">
+  <li>Which fold class is overrepresented among enzymes?
+    <ul class="opts" data-l="a"><li>all-α</li><li>all-β</li><li>α/β</li><li>small folds</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> α/β folds are overrepresented in enzymes; all-α and small folds are usually non-enzymes.</p></div></details></li>
+  <li>Lysozyme and α-lactalbumin share 40% identity and a similar structure. What is true?
+    <ul class="opts" data-l="a">
+      <li>Both are O-glycosyl hydrolases</li>
+      <li>α-Lactalbumin lost its catalytic residues and is no longer an enzyme</li>
+      <li>They are analogues from convergent evolution</li>
+      <li>They have unrelated folds</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Divergence of function within a homologous family: α-lactalbumin instead regulates galactosyl transferase via its sugar binding site.</p></div></details></li>
+  <li>Two hemoglobins share only 8% sequence identity. According to the syllabus:
+    <ul class="opts" data-l="a">
+      <li>they must have different folds</li>
+      <li>their fold and function are identical</li>
+      <li>one of them is an enzyme</li>
+      <li>8% is enough to transfer function automatically</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Vitreoscilla (bacterial) and Petromyzon (eukaryotic) hemoglobin: very low identity, same fold and function. Structure is more conserved than sequence.</p></div></details></li>
+  <li>Subtilisin and chymotrypsin are an example of…
+    <ul class="opts" data-l="a">
+      <li>divergent evolution within one family</li>
+      <li>convergent evolution: unrelated folds with the same Ser-His-Asp triad</li>
+      <li>two proteins with 94% identity</li>
+      <li>a frame-shift error</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> No sequence identity, unrelated folds, identical 3D catalytic triad. Such proteins are called analogues.</p></div></details></li>
+  <li>Which residues form the catalytic triad of subtilisin and chymotrypsin?
+    <ul class="opts" data-l="a"><li>Cys-His-Glu</li><li>Ser-His-Asp</li><li>Lys-Arg-His</li><li>Gly-Pro-Hyp</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Serine, histidine, aspartic acid. (Gly-Pro-Hyp is the collagen repeat of chapter 2.)</p></div></details></li>
+  <li>δ-I crystallin and δ-II crystallin share 94% identity. What is remarkable?
+    <ul class="opts" data-l="a">
+      <li>They have different folds</li>
+      <li>One is a non-enzyme, the other a lyase enzyme: different function despite 94% identity</li>
+      <li>They are both hydrolases</li>
+      <li>They have no structure</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Even very high sequence identity does not guarantee the same function.</p></div></details></li>
+  <li>Which is NOT one of the three structure-based ways to infer function in the syllabus?
+    <ul class="opts" data-l="a">
+      <li>comparing with known structures via CATH and SCOP</li>
+      <li>searching for structural motifs</li>
+      <li>ab initio, using only the solved structure</li>
+      <li>counting the number of decimals in the PDB file</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> The three ways are comparison, motifs and ab initio.</p></div></details></li>
+  <li>PDBeFold compares protein structures using…
+    <ul class="opts" data-l="a"><li>BLAST</li><li>Secondary Structure Matching (SSM)</li><li>the R-factor</li><li>phylogenetic profiling</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> SSM, for pairwise and multiple comparisons and 3D alignments. VAST compares spatial coordinates.</p></div></details></li>
+  <li>Which tool maps evolutionary (phylogenetic) information onto the protein surface to find functional regions?
+    <ul class="opts" data-l="a"><li>PROSITE</li><li>ELM</li><li>ConSurf</li><li>SURFNET</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> ConSurf. PROSITE uses profiles and patterns; ELM covers eukaryotic linear motifs; SURFNET finds clefts with spheres.</p></div></details></li>
+  <li>To use local structural motifs on a new structure, you need…
+    <ul class="opts" data-l="a">
+      <li>an NMR structure</li>
+      <li>detailed knowledge of the active site</li>
+      <li>more than 40% sequence identity</li>
+      <li>a resolution better than 1 Å</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Active-site residues are often more conserved than the global fold, but you must know which residues they are.</p></div></details></li>
+  <li>Where is the ligand binding site most often found?
+    <ul class="opts" data-l="a">
+      <li>at the N-terminus</li>
+      <li>in the largest cleft of the protein</li>
+      <li>in the most disordered loop</li>
+      <li>on the flattest part of the surface</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Often the largest cleft, and often much larger than the other clefts (Laskowski et al., 1996), as in MMP7 with ligand SRS (1MMR).</p></div></details></li>
+  <li>Which two advantages does an active site in a cleft give?
+    <ul class="opts" data-l="a">
+      <li>faster folding and higher resolution</li>
+      <li>accurate positioning of the substrate and shielding it from the solvent</li>
+      <li>more disulfide bonds and lower B-factors</li>
+      <li>binding more water and more ions</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Both help catalysis: the substrate is held in the right place and kept away from water.</p></div></details></li>
+  <li>How does SURFNET detect clefts?
+    <ul class="opts" data-l="a">
+      <li>by aligning sequences</li>
+      <li>by fitting spheres of a range of sizes between protein atoms</li>
+      <li>by measuring X-ray diffraction</li>
+      <li>by docking known drugs</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> PDBsum uses SURFNET for its Clefts page, colouring clefts by relative volume. PDBePISA explores interfaces.</p></div></details></li>
+</ol>
+
+<nav class="nav" style="margin-top:40px"><a href="7.01_protein_function.html">← 7.1 Protein function</a><a href="index.html">Chapter 7 index</a><a href="../chapter_8/8.01_evolution_and_interacting_regions.html">8.1 Evolution and interacting regions →</a></nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9.4 AlphaFold and other AI methods</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/draw.js" defer></script>
+<script src="assets/quiz.js" defer></script>
+<style>
+  svg.fig { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  svg.fig text { font-family: inherit; font-size: 13px; fill: var(--ink, #222); }
+  svg.fig .muted { fill: #666; font-size: 12px; }
+  svg.fig .b { font-weight: 700; }
+  .steps li { margin-bottom: 10px; }
+  .steps li strong:first-child { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+
+<nav class="nav"><a href="9.03_fold_recognition_ab_initio.html">← 9.3 Fold recognition and ab initio</a><a href="index.html">Chapter 9 index</a><a href="9.05_disordered_proteins.html">9.5 Disordered proteins →</a></nav>
+
+<h1>9.4 AlphaFold and other AI methods</h1>
+<p class="lede">In one sentence: AlphaFold is a deep-learning network that turns an amino acid sequence plus related sequences into a 3D structure, and it tells you with two scores (pLDDT and PAE) how much to trust each part.</p>
+
+<p><strong>Why it matters.</strong> Machine learning has advanced protein structure prediction further than any earlier method; predicted
+models (e.g. in the AlphaFold database) are now everywhere, and you must know how to read their confidence scores. This page covers syllabus
+section 9.6 (9.6.1–9.6.3).</p>
+
+<div class="callout key"><span class="tag">Words from computing, in one line each</span>
+<p><strong>Artificial intelligence (AI) / machine learning</strong>: programs that learn patterns from examples instead of following hand-written
+rules. <strong>Neural network</strong>: such a program built from many layers of simple calculations; <strong>deep learning</strong> = a network with
+many layers. <strong>Training</strong>: adjusting the network on known examples (here: experimental structures in the PDB). <strong>Language
+model</strong>: a network trained to predict missing or next "words" in text; for proteins, the "words" are amino acids. <strong>Transformer</strong>:
+the network design behind modern language models (also behind ChatGPT).</p></div>
+
+<!-- ============================================================ -->
+<h2>1. AlphaFold and CASP</h2>
+<table>
+  <tr><th>When</th><th>What</th></tr>
+  <tr><td>2014</td><td><strong>DeepMind</strong> is acquired by <strong>Google</strong>. DeepMind develops <strong>AlphaFold</strong>, which uses an AI network to predict 3D structure from the amino acid sequence.</td></tr>
+  <tr><td>2018 and 2020</td><td>In the <strong>CASP</strong> challenges (the blind prediction contest, page 9.1) AlphaFold outperformed all other teams. In 2020 it was "head-and-shoulders above" the rest (Figure 9.10).</td></tr>
+  <tr><td>2020</td><td>AlphaFold released predictions for <strong>SARS-CoV-2</strong> proteins not yet determined by experiment. The prediction for <strong>Orf3a</strong> turned out similar to the structure later determined by <strong>cryo-EM</strong> (electron microscopy on frozen samples, page 4.4). Orf3a forms an <strong>ion channel</strong> (a pore that lets charged atoms through a membrane). It was a very hard case: few related sequences, and a <strong>new fold</strong> not found in the PDB.</td></tr>
+</table>
+<p>Versions: the network in <strong>CASP14</strong> (May–July 2020), team name <strong>"AlphaFold2" (AF2)</strong>, was a completely different model from
+the original AlphaFold in <strong>CASP13</strong> (2018). The description below is AF2.</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>DeepMind (sinds 2014 van Google) maakte <strong>AlphaFold</strong>, een AI-netwerk dat de 3D-structuur voorspelt uit de aminozuursequentie.
+Het won <strong>CASP</strong> in 2018 en 2020 met grote voorsprong. In 2020 voorspelde het SARS-CoV-2-eiwitten; <strong>Orf3a</strong> (een
+ionkanaal met een nieuwe vouwing en weinig verwante sequenties) bleek later te kloppen met de cryo-EM-structuur. CASP14 (2020) = AlphaFold2,
+een totaal ander model dan AlphaFold in CASP13 (2018).</p></div>
+
+<!-- ============================================================ -->
+<h2>2. How AlphaFold (AF2) works</h2>
+<p><strong>Begin state:</strong> one amino acid sequence, the <strong>target</strong>. <strong>Goal:</strong> 3D coordinates for every residue,
+including side chains, without stereochemical errors. The network design is based on <strong>evolutionary, physical and geometric
+constraints</strong> of protein structures (Figure 9.11).</p>
+
+<svg class="fig" viewBox="0 0 720 230" role="img" aria-label="AlphaFold2 pipeline: three inputs, Evoformer, structure module, relaxation, recycling">
+  <g font-size="12">
+    <rect x="5" y="15" width="150" height="50" rx="8" fill="#fde2e2" stroke="#c99"/><text x="80" y="36" text-anchor="middle" class="b">MSA (key input)</text><text x="80" y="54" text-anchor="middle" class="muted">related sequences</text>
+    <rect x="5" y="80" width="150" height="50" rx="8" fill="#fff3c4" stroke="#cb9"/><text x="80" y="101" text-anchor="middle" class="b">input sequence</text><text x="80" y="119" text-anchor="middle" class="muted">→ all residue pairs</text>
+    <rect x="5" y="145" width="150" height="50" rx="8" fill="#eef4ff" stroke="#99b"/><text x="80" y="166" text-anchor="middle" class="b">templates (optional)</text><text x="80" y="184" text-anchor="middle" class="muted">from the PDB</text>
+    <rect x="200" y="50" width="150" height="110" rx="10" fill="#dfeadb" stroke="#7aa56f"/><text x="275" y="92" text-anchor="middle" class="b">Evoformer</text><text x="275" y="112" text-anchor="middle">× 48 blocks</text><text x="275" y="132" text-anchor="middle" class="muted">MSA ⇄ pairs</text>
+    <rect x="395" y="50" width="150" height="110" rx="10" fill="#e6e0f5" stroke="#97c"/><text x="470" y="85" text-anchor="middle" class="b">Structure module</text><text x="470" y="105" text-anchor="middle">rotation + translation</text><text x="470" y="122" text-anchor="middle">per residue</text><text x="470" y="140" text-anchor="middle" class="muted">+ side-chain χ angles</text>
+    <rect x="590" y="70" width="125" height="70" rx="10" fill="#f2f2f2" stroke="#999"/><text x="652" y="98" text-anchor="middle" class="b">Relaxation</text><text x="652" y="118" text-anchor="middle" class="muted">energy minimization</text>
+  </g>
+  <g stroke="#555" stroke-width="2" fill="none">
+    <path d="M155 40 L200 80"/><path d="M155 105 L200 105"/><path d="M155 170 L200 130"/>
+    <path d="M350 105 L395 105"/><path d="M545 105 L590 105"/>
+    <path d="M470 160 C470 215 275 215 275 160" stroke="#e08a1e" stroke-dasharray="5 4"/>
+  </g>
+  <text x="372" y="224" text-anchor="middle" fill="#e08a1e" class="b">recycling: outputs fed back in</text>
+</svg>
+<p class="small">Own simplified drawing after syllabus Figure 9.11 (Jumper et al., 2021).</p>
+
+<ol class="steps">
+  <li><strong>Three inputs.</strong> (1) A <strong>multiple sequence alignment</strong> (MSA) of sequences evolutionarily related to the target; this is the <strong>key</strong> input, found with standard tools and public databases. (2) The <strong>input sequence</strong>, used to build an array of numbers representing <strong>all residue pairs</strong> (for every pair i, j: how do these two residues relate?). (3) <strong>Template structures</strong> from the PDB, although accurate predictions are often produced <strong>without</strong> a template.</li>
+  <li><strong>Evoformer, repeated 48 times.</strong> The core network. Each of its 48 blocks updates the MSA representation and the pair representation, letting each inform the other. After all layers there is an informative picture of how residues relate to each other. (Informatics analogy: 48 rounds of message passing between two data structures.)</li>
+  <li><strong>Structure module.</strong> Uses the Evoformer output to predict, for every residue, a <strong>rotation and translation</strong> (a turn and a shift) that places it in 3D space.</li>
+  <li><strong>Side chains.</strong> A small extra network predicts the side-chain <strong>χ (chi) angles</strong> (page 6.2).</li>
+  <li><strong>Relaxation.</strong> The final structure goes through <strong>energy minimization</strong> to fix any remaining stereochemical violations (impossible bond lengths, clashes).</li>
+  <li><strong>Recycling.</strong> Feeding certain outputs back into the network improves accuracy further.</li>
+</ol>
+<div class="callout key"><span class="tag">What a user can change</span>
+<p>The syllabus lists the common changes to experiment with: the <strong>MSA</strong>, the <strong>templates</strong>, and the <strong>number of recyclings</strong>.</p></div>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Drie invoeren: de <strong>MSA</strong> (de belangrijkste), de <strong>inputsequentie</strong> (omgezet naar een tabel van alle
+residuparen) en optioneel <strong>templates</strong> uit de PDB. Het hart is de <strong>Evoformer</strong>, 48 keer herhaald: MSA- en
+paarvoorstelling verbeteren elkaar. De <strong>structuurmodule</strong> geeft per residu een rotatie en translatie in 3D; een klein netwerk
+voorspelt de χ-hoeken van de zijketens; <strong>relaxatie</strong> (energieminimalisatie) verwijdert stereochemische fouten;
+<strong>recycling</strong> stuurt uitvoer terug als invoer. Als gebruiker kun je de MSA, de templates en het aantal recyclings aanpassen.</p></div>
+
+<!-- ============================================================ -->
+<h2>3. Reading an AlphaFold prediction: pLDDT and PAE</h2>
+<p>AlphaFold produces <strong>two metrics</strong> to judge its own output.</p>
+
+<h3>pLDDT: local confidence, per residue</h3>
+<ul>
+  <li>The <strong>pLDDT</strong> (the name stands for "predicted local distance difference test"; general background, not in the syllabus) is a <strong>per-residue</strong> confidence score, computed for its Cα, on a scale of <strong>0–100</strong>; higher is better.</li>
+  <li>It measures <strong>local, intra-domain</strong> confidence: is this part locally correct, e.g. is an individual domain correct?</li>
+  <li>Prediction files store the pLDDT values in the <strong>B-factor column</strong> (the column that in experimental files holds the atom's position uncertainty, chapter 6). So "colour by B-factor" in a viewer shows the pLDDT.</li>
+</ul>
+<svg class="fig" viewBox="0 0 640 80" role="img" aria-label="pLDDT colour bands">
+  <rect x="10" y="15" width="150" height="34" fill="#0b53c1"/><text x="85" y="37" text-anchor="middle" fill="#fff" class="b">very high &gt; 90</text>
+  <rect x="160" y="15" width="150" height="34" fill="#5ec8f2"/><text x="235" y="37" text-anchor="middle" class="b">confident 70–90</text>
+  <rect x="310" y="15" width="150" height="34" fill="#ffd94a"/><text x="385" y="37" text-anchor="middle" class="b">low 50–70</text>
+  <rect x="460" y="15" width="170" height="34" fill="#f08a4b"/><text x="545" y="37" text-anchor="middle" class="b">very low &lt; 50</text>
+  <text x="320" y="72" text-anchor="middle" class="muted">Colour bands from syllabus Figure 9.12. Below 50: read it as a disorder prediction, not as a structure (page 9.5).</text>
+</svg>
+
+<h3>PAE: confidence in relative positions, per pair</h3>
+<ul>
+  <li><strong>PAE</strong> = <strong>predicted aligned error</strong>. It is used to judge the <strong>relative position of domains</strong>.</li>
+  <li>It measures confidence in the relative position of a <strong>pair of residues</strong>: AlphaFold's predicted position error at residue x if the predicted and the true structure were aligned (superimposed) on residue y.</li>
+  <li>It is shown as a square <strong>matrix</strong> (residue × residue) with a colour scale in ångström. Low error (dark) = confident about how the two residues lie relative to each other.</li>
+</ul>
+<svg class="fig" viewBox="0 0 560 250" role="img" aria-label="PAE matrix with two confident domain blocks">
+  <rect x="60" y="20" width="200" height="200" fill="#eef7ec" stroke="#555"/>
+  <rect x="60" y="20" width="105" height="105" fill="#2e7d32"/>
+  <rect x="165" y="125" width="95" height="95" fill="#2e7d32"/>
+  <text x="112" y="76" text-anchor="middle" fill="#fff" class="b">domain 1</text>
+  <text x="212" y="176" text-anchor="middle" fill="#fff" class="b">domain 2</text>
+  <text x="212" y="76" text-anchor="middle" class="muted">high error</text>
+  <text x="112" y="176" text-anchor="middle" class="muted">high error</text>
+  <text x="160" y="242" text-anchor="middle" class="muted">scored residue →</text>
+  <text x="30" y="120" text-anchor="middle" class="muted" transform="rotate(-90 30 120)">aligned residue →</text>
+  <text x="285" y="60">Dark blocks on the diagonal:</text>
+  <text x="285" y="80">each domain is confident on its own.</text>
+  <text x="285" y="120">Light off-diagonal blocks:</text>
+  <text x="285" y="140">AlphaFold is unsure how the</text>
+  <text x="285" y="160">two domains are placed</text>
+  <text x="285" y="180">relative to each other.</text>
+</svg>
+<p class="small">Own simplified drawing after syllabus Figure 9.13 (a protein with two domains, residues 1–375 and 400–722).</p>
+
+<div class="callout warn"><span class="tag">Do not mix them up</span>
+<p><strong>pLDDT</strong> = one number <strong>per residue</strong>, <strong>local</strong> (is this domain right?), 0–100, higher is better, in the B-factor column.
+<strong>PAE</strong> = one number <strong>per pair</strong> of residues, <strong>relative positions</strong> (are the domains placed right?), an error in Å, lower is better.</p></div>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p><strong>pLDDT</strong>: lokale betrouwbaarheid per residu (op de Cα), 0–100, hoger is beter, staat in de <strong>B-factorkolom</strong>; zegt of
+bijvoorbeeld een domein lokaal juist is. Kleuren: &gt;90 zeer hoog, 70–90 betrouwbaar, 50–70 laag, &lt;50 zeer laag (lees als wanorde).
+<strong>PAE</strong> (predicted aligned error): fout per paar residuen, de verwachte positiefout op x als je voorspelling en echte structuur op y
+uitlijnt; toont of de <strong>domeinen ten opzichte van elkaar</strong> goed liggen. Lager is beter.</p></div>
+
+<!-- ============================================================ -->
+<h2>4. AlphaFold 3 (2024)</h2>
+<p>AlphaFold 3 has another substantially updated design. Three differences with AF2:</p>
+<table>
+  <tr><th></th><th>AlphaFold2</th><th>AlphaFold 3</th></tr>
+  <tr><td>What it predicts</td><td>protein structures (the syllabus does not mention complexes for AF2)</td><td>the <strong>joint structure of complexes</strong>: proteins, nucleic acids (DNA/RNA), small molecules and modified residues</td></tr>
+  <tr><td>Core network</td><td><strong>Evoformer</strong>, heavy MSA processing</td><td>a simpler <strong>pairformer</strong> module; less MSA processing</td></tr>
+  <tr><td>Building 3D</td><td><strong>structure module</strong> working on per-amino-acid frames and side-chain torsion angles</td><td>a <strong>diffusion module</strong> that directly predicts <strong>raw atom coordinates</strong></td></tr>
+</table>
+<p class="small"><strong>Diffusion</strong>, in computing terms (general background): a generative method that starts from random noise and removes the noise step by step until a clean result appears; image generators work the same way. Here the "image" is the set of atom positions.</p>
+<p>Because AlphaFold 3 predicts complexes, it can predict <strong>interactions</strong> (chapter 8 mentions it next to docking). It is available
+through the <strong>AlphaFold Server</strong>.</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p><strong>AlphaFold 3</strong> (2024) voorspelt <strong>complexen</strong>: eiwitten, nucleïnezuren, kleine moleculen en gemodificeerde residuen.
+De Evoformer is vervangen door een eenvoudigere <strong>pairformer</strong> (minder MSA-verwerking), en de structuurmodule door een
+<strong>diffusiemodule</strong> die rechtstreeks atoomcoördinaten voorspelt.</p></div>
+
+<!-- ============================================================ -->
+<h2>5. Other AI methods: ESMFold, RoseTTAFold, OmegaFold, Cfold</h2>
+<h3>ESM and ESMFold: a language model, no MSA</h3>
+<ul>
+  <li><strong>ESM</strong> = <strong>Evolutionary Scale Modeling</strong>, a method to create <strong>language models for proteins</strong>, developed by the Fundamental AI Research Protein Team of <strong>Meta</strong>.</li>
+  <li><strong>ESMFold</strong> uses the <strong>ESM-2</strong> language model. It is a sequence-to-structure predictor, <strong>nearly as accurate</strong> as alignment-based methods and <strong>considerably faster</strong>.</li>
+  <li>The key difference: AlphaFold relies on an <strong>MSA</strong>; ESMFold is a trained <strong>transformer</strong> protein language model that predicts directly from <strong>one sequence</strong>.</li>
+  <li>The syllabus stresses: <strong>AlphaFold was not built using large language models</strong>. ChatGPT (OpenAI) is a large-language-model chatbot; it shares the "language model" idea with ESM but is used for generating human-like text.</li>
+  <li><strong>ESM Metagenomic Atlas</strong> (November 2022): an open atlas of about <strong>600 million</strong> predicted structures of <strong>metagenomic</strong> proteins (proteins from DNA sampled directly from the environment, e.g. soil or sea water, without growing the organisms), of which over <strong>225 million</strong> with high confidence. Updated in March 2023 with another <strong>150 million</strong>.</li>
+</ul>
+
+<h3>Other networks</h3>
+<ul>
+  <li><strong>RoseTTAFold</strong> and <strong>OmegaFold</strong>: other machine-learning methods for highly accurate structure prediction of <strong>single-chain</strong> proteins.</li>
+  <li><strong>Alternative conformations.</strong> One sequence can take more than one shape, and that can inform function. It is unclear whether such networks can really predict alternative conformations. <strong>Cfold</strong> is a recent network, a new version of AlphaFold trained on a <strong>conformational split</strong> of the PDB (the PDB divided into groups by conformation, so it learns from one shape and is tested on another; this explanation is general background), to generate alternative conformations.</li>
+</ul>
+
+<h3>Where to access them (Table 9.4)</h3>
+<table>
+  <tr><th>Method</th><th>Access</th></tr>
+  <tr><td>AlphaFold</td><td><strong>AlphaFold Protein Structure Database at EMBL-EBI</strong>; AlphaFold Colab; AlphaFold v2 model on GitHub; <strong>AlphaFold Server</strong> (newest, AlphaFold 3)</td></tr>
+  <tr><td>ESMFold</td><td><strong>ESM Metagenomic Atlas</strong>; Evolutionary Scale Modeling (ESM) on GitHub</td></tr>
+  <tr><td>RoseTTAFold</td><td>RoseTTAFold on GitHub</td></tr>
+  <tr><td>Cfold</td><td>Cfold on GitHub</td></tr>
+</table>
+<p class="small">EMBL-EBI = the European Bioinformatics Institute (also home of PDBsum and PDBe, chapter 5). Colab = Google's online notebook service. GitHub = website where program code is shared.</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p><strong>ESM</strong> (Meta) maakt taalmodellen voor eiwitten; <strong>ESMFold</strong> (met ESM-2) is een transformer die uit één sequentie
+voorspelt, <strong>zonder MSA</strong>, bijna even nauwkeurig en veel sneller. AlphaFold is <strong>niet</strong> gebouwd met grote taalmodellen.
+<strong>ESM Metagenomic Atlas</strong> (nov. 2022): ~600 miljoen voorspelde structuren, waarvan &gt;225 miljoen met hoge betrouwbaarheid; +150
+miljoen in maart 2023. <strong>RoseTTAFold</strong> en <strong>OmegaFold</strong>: andere nauwkeurige methoden voor enkelvoudige ketens.
+<strong>Cfold</strong>: AlphaFold-versie getraind op een conformationele opsplitsing van de PDB, om alternatieve vormen te voorspellen. Toegang:
+AlphaFold-database (EMBL-EBI), Colab, GitHub, AlphaFold Server (AF3); ESM Metagenomic Atlas.</p></div>
+
+<!-- ============================================================ -->
+<h2>6. Vocabulary</h2>
+<table>
+  <tr><th>Term</th><th>Nederlands</th><th>Meaning</th></tr>
+  <tr><td>neural network / deep learning</td><td>neuraal netwerk / diep leren</td><td>layered learning program / one with many layers</td></tr>
+  <tr><td>MSA</td><td>meervoudige alignering</td><td>related sequences aligned together; key AlphaFold input</td></tr>
+  <tr><td>pair representation</td><td>paarvoorstelling</td><td>array of numbers for all residue pairs</td></tr>
+  <tr><td>Evoformer</td><td>Evoformer</td><td>AF2 core network, 48 blocks, MSA and pairs inform each other</td></tr>
+  <tr><td>structure module</td><td>structuurmodule</td><td>places each residue by a rotation and translation</td></tr>
+  <tr><td>relaxation</td><td>relaxatie</td><td>final energy minimization to fix violations</td></tr>
+  <tr><td>recycling</td><td>recycling</td><td>feeding outputs back in to improve accuracy</td></tr>
+  <tr><td>pLDDT</td><td>pLDDT</td><td>per-residue local confidence 0–100, in the B-factor column</td></tr>
+  <tr><td>PAE</td><td>voorspelde uitlijningsfout</td><td>predicted aligned error: confidence in relative position of residue pairs</td></tr>
+  <tr><td>pairformer / diffusion module</td><td>pairformer / diffusiemodule</td><td>AlphaFold 3 replacements for Evoformer / structure module</td></tr>
+  <tr><td>protein language model</td><td>eiwittaalmodel</td><td>network trained on sequences as "text" (ESM)</td></tr>
+  <tr><td>transformer</td><td>transformer</td><td>network design behind language models</td></tr>
+  <tr><td>metagenomic</td><td>metagenomisch</td><td>from DNA sampled directly from the environment</td></tr>
+  <tr><td>alternative conformation</td><td>alternatieve conformatie</td><td>a second possible shape of the same sequence</td></tr>
+</table>
+
+<h2>7. What the exam expects</h2>
+<ul>
+  <li>Who made AlphaFold, and its CASP results (2018, 2020); the Orf3a story.</li>
+  <li>The three inputs (MSA is key), Evoformer ×48, structure module, χ angles, relaxation, recycling; what a user can change.</li>
+  <li><strong>pLDDT versus PAE</strong>: what each measures, scale, where pLDDT is stored. A typical MC question: "Which metric tells you whether two domains are placed correctly relative to each other?" → PAE.</li>
+  <li>AlphaFold 3: complexes, pairformer, diffusion.</li>
+  <li>ESMFold: language model, no MSA, faster; ESM Metagenomic Atlas; AlphaFold is not a large language model.</li>
+</ul>
+
+<h2>8. Questions and answers</h2>
+<dl class="qa">
+  <dt>Who developed AlphaFold and how did it do in CASP?</dt>
+  <dd>DeepMind (acquired by Google in 2014). It outperformed all other teams in CASP 2018 and 2020.</dd>
+  <dt>Why was the Orf3a prediction impressive?</dt>
+  <dd>Few related sequences and a new fold not in the PDB, yet the prediction matched the later cryo-EM structure of this ion channel.</dd>
+  <dt>Which input of AlphaFold is the key one?</dt>
+  <dd>The multiple sequence alignment of evolutionarily related sequences. The other inputs are the sequence (as all residue pairs) and optional PDB templates.</dd>
+  <dt>What does the Evoformer do?</dt>
+  <dd>Repeated 48 times, it updates the MSA representation and the pair representation so that each informs the other, giving a picture of how residues relate.</dd>
+  <dt>What does the structure module predict?</dt>
+  <dd>A rotation and translation for each residue that places it in 3D; a small extra network predicts side-chain χ angles.</dd>
+  <dt>What happens in relaxation and recycling?</dt>
+  <dd>Relaxation: energy minimization fixes remaining stereochemical violations. Recycling: outputs are fed back in to improve accuracy.</dd>
+  <dt>What does pLDDT measure and where is it stored?</dt>
+  <dd>Per-residue local (intra-domain) confidence on a 0–100 scale, higher is better; stored in the B-factor column of prediction files.</dd>
+  <dt>What does PAE measure?</dt>
+  <dd>The expected position error at residue x when predicted and true structures are aligned on residue y; it shows whether domains are correctly placed relative to each other.</dd>
+  <dt>How does AlphaFold 3 differ from AlphaFold2?</dt>
+  <dd>It predicts complexes (proteins, nucleic acids, small molecules, modified residues), uses a simpler pairformer instead of the Evoformer, and a diffusion module that predicts raw atom coordinates.</dd>
+  <dt>How does ESMFold differ from AlphaFold?</dt>
+  <dd>ESMFold is a transformer protein language model (ESM-2) that predicts from a single sequence without an MSA; nearly as accurate and much faster.</dd>
+  <dt>What is the ESM Metagenomic Atlas?</dt>
+  <dd>An open atlas (Nov 2022) of about 600 million predicted metagenomic protein structures, over 225 million with high confidence; 150 million added in March 2023.</dd>
+  <dt>What is Cfold for?</dt>
+  <dd>Generating alternative conformations of one sequence; it is an AlphaFold version trained on a conformational split of the PDB.</dd>
+</dl>
+
+<h2>9. To memorize</h2>
+<div class="callout memo"><span class="tag">Learn these by heart</span>
+<ul>
+  <li>AlphaFold: DeepMind (Google, 2014); best in CASP 2018 and 2020; Orf3a ion channel, new fold, confirmed by cryo-EM.</li>
+  <li>CASP13 = AlphaFold; CASP14 (2020) = AlphaFold2, a completely different model.</li>
+  <li>Inputs: MSA (key) + sequence → all residue pairs + optional templates.</li>
+  <li>Evoformer × 48 → structure module (rotation + translation) → χ angles → relaxation; recycling.</li>
+  <li>User can change: MSA, templates, number of recyclings.</li>
+  <li>pLDDT: per residue, local, 0–100, higher better, in B-factor column; &lt;50 ≈ disorder.</li>
+  <li>PAE: per residue pair, relative domain positions, error in Å, lower better.</li>
+  <li>AlphaFold 3 (2024): complexes; pairformer; diffusion → raw atom coordinates; AlphaFold Server.</li>
+  <li>ESMFold (Meta, ESM-2): language model, no MSA, faster; AlphaFold is not an LLM.</li>
+  <li>ESM Metagenomic Atlas: ~600 M structures, &gt;225 M high confidence, +150 M (2023).</li>
+  <li>RoseTTAFold, OmegaFold: single chains; Cfold: alternative conformations.</li>
+</ul></div>
+
+<h2>10. Mini-quiz</h2>
+<p class="small">Written by Claude in the multiple-choice style of the exam; there is no official quiz for this course. Answer in your head, then click to check.</p>
+<div class="mq-tools"><button class="show" type="button">Show all answers</button><button class="hide" type="button">Hide all answers</button></div>
+<ol class="mq">
+  <li>Which input is described as <em>key</em> for AlphaFold2?
+    <ul class="opts" data-l="a"><li>a template structure from the PDB</li><li>the multiple sequence alignment of related sequences</li><li>an NMR spectrum</li><li>the electron density map</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The MSA is key; templates are optional, since accurate predictions are often made without one.</p></div></details></li>
+  <li>How many times is the Evoformer block repeated in AlphaFold2?
+    <ul class="opts" data-l="a"><li>3</li><li>9</li><li>48</li><li>100</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> 48 times. (9 is the fragment length in Rosetta, page 9.3.)</p></div></details></li>
+  <li>What does the structure module of AlphaFold2 predict for each residue?
+    <ul class="opts" data-l="a"><li>a pLDDT value only</li><li>a rotation and a translation placing it in 3D</li><li>its secondary structure letter H or E</li><li>its solvent accessibility</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> A rotation and translation; a small network on top predicts side-chain χ angles.</p></div></details></li>
+  <li>What is "recycling" in AlphaFold?
+    <ul class="opts" data-l="a"><li>reusing old PDB entries as templates</li><li>feeding certain network outputs back in to improve accuracy</li><li>deleting low-confidence residues</li><li>retraining the network for each protein</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Outputs are fed back in; the number of recyclings is one of the settings a user can change.</p></div></details></li>
+  <li>Which metric tells you whether two domains are positioned correctly relative to each other?
+    <ul class="opts" data-l="a"><li>pLDDT</li><li>PAE</li><li>R-factor</li><li>z-score</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> PAE (predicted aligned error) is pairwise and judges relative positions. pLDDT is local, per residue.</p></div></details></li>
+  <li>Where are pLDDT values stored in an AlphaFold prediction file?
+    <ul class="opts" data-l="a"><li>in the occupancy column</li><li>in the B-factor column</li><li>in the HEADER record</li><li>in a separate PAE file</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> In the B-factor column; colouring by B-factor in a viewer shows the confidence.</p></div></details></li>
+  <li>A region has pLDDT below 50. How should you interpret it?
+    <ul class="opts" data-l="a"><li>as a very confident helix</li><li>as a disorder prediction rather than a structure prediction</li><li>as an experimental error</li><li>as a ligand</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Syllabus Figure 9.12: very low pLDDT (&lt;50) is best read as a prediction of disorder (page 9.5).</p></div></details></li>
+  <li>Which is true for pLDDT?
+    <ul class="opts" data-l="a"><li>scale 0–100, higher is better, local confidence</li><li>scale in Å, lower is better, pairwise</li><li>only computed for side chains</li><li>measures agreement with X-ray data</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> Option b describes PAE.</p></div></details></li>
+  <li>What is new in AlphaFold 3 compared to AlphaFold2?
+    <ul class="opts" data-l="a"><li>it no longer uses any sequence</li><li>it predicts complexes and uses a pairformer plus a diffusion module</li><li>it only predicts secondary structure</li><li>it uses the Evoformer 96 times</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Joint structures of proteins, nucleic acids, small molecules and modified residues; pairformer replaces the Evoformer; diffusion predicts raw atom coordinates.</p></div></details></li>
+  <li>What is the main difference between ESMFold and AlphaFold2?
+    <ul class="opts" data-l="a"><li>ESMFold needs an MSA, AlphaFold does not</li><li>ESMFold is a protein language model that predicts from one sequence without an MSA</li><li>ESMFold is an experimental method</li><li>ESMFold only works for DNA</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> ESMFold (ESM-2, Meta) needs no MSA; it is nearly as accurate and considerably faster.</p></div></details></li>
+  <li>Which statement does the syllabus make about AlphaFold and language models?
+    <ul class="opts" data-l="a"><li>AlphaFold is based on ChatGPT</li><li>AlphaFold was not built using large language models</li><li>AlphaFold and ESMFold are the same model</li><li>AlphaFold uses ESM-2</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> AlphaFold is not a large language model; ESM is a protein language model.</p></div></details></li>
+  <li>Roughly how many predicted structures did the ESM Metagenomic Atlas contain at its release in November 2022?
+    <ul class="opts" data-l="a"><li>200 000</li><li>6 million</li><li>600 million</li><li>6 billion</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> About 600 million, over 225 million with high confidence; 150 million more were added in March 2023.</p></div></details></li>
+  <li>Which network was built specifically to generate alternative conformations?
+    <ul class="opts" data-l="a"><li>OmegaFold</li><li>RoseTTAFold</li><li>Cfold</li><li>MODELLER</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> Cfold, a new AlphaFold version trained on a conformational split of the PDB.</p></div></details></li>
+</ol>
+
+<nav class="nav" style="margin-top:40px"><a href="9.03_fold_recognition_ab_initio.html">← 9.3 Fold recognition and ab initio</a><a href="index.html">Chapter 9 index</a><a href="9.05_disordered_proteins.html">9.5 Disordered proteins →</a></nav>
+</main>
+</body>
+</html>

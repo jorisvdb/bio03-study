@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5.2 PDB, PDBx/mmCIF and PDBML/XML file formats</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/quiz.js" defer></script>
+<style>
+  svg.fig { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  svg.fig text { font-family: inherit; font-size: 13px; fill: #222; }
+  svg.fig .muted { fill: #666; font-size: 12px; }
+  svg.fig .b { font-weight: 700; }
+  pre.rec { font-size: 12.5px; line-height: 1.45; overflow-x: auto; }
+  .steps li { margin-bottom: 10px; }
+  .steps li strong:first-child { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+
+<nav class="nav"><a href="5.01_pdb.html">← 5.1 The PDB</a><a href="index.html">Chapter 5 index</a><a href="5.03_ncbi_structure_tools.html">5.3 NCBI structure tools →</a></nav>
+
+<h1>5.2 File formats: PDB, PDBx/mmCIF and PDBML/XML</h1>
+<p class="lede">In one sentence: a structure is stored as a text file listing every atom with its x, y, z position; the old <strong>PDB format</strong> uses fixed columns, the current official <strong>PDBx/mmCIF</strong> format uses named data items and tables, and <strong>PDBML</strong> puts the same data in XML.</p>
+
+<p><strong>Why it matters.</strong> When you download a structure, or open one in PyMOL, you are reading one of these files. Sample exam
+question 8A shows two pieces of text and asks you to <strong>name the two formats</strong>: you must recognise PDB format and PDBx/mmCIF at a glance.
+You know programming, so this page shows small example files. The examples are <strong>made up for this page</strong> (realistic, not copied from
+the syllabus). This page covers syllabus section 5.2.</p>
+
+<!-- ============================================================ -->
+<h2>1. The PDB format (5.2.1)</h2>
+<h3>History in four lines</h3>
+<table>
+  <tr><th>When</th><th>What</th></tr>
+  <tr><td>1971</td><td>The Protein Data Bank was <strong>founded by Walter Hamilton</strong> at <strong>Brookhaven National Laboratory</strong> (USA), because scientists asked for one central information system on macromolecular structures. At the start it held only <strong>7 structures</strong>.</td></tr>
+  <tr><td>since then</td><td>The essential elements of the format used for those first structures are <strong>still the core</strong> of the format today. Because it is simple and used consistently, the PDB format is still one of the <strong>most popular</strong> formats to exchange structures.</td></tr>
+  <tr><td>1996</td><td>Full details are described in the legacy PDB file format guide (Callaway et al., 1996).</td></tr>
+  <tr><td>2012</td><td>The last version, <strong>3.30</strong>. The format is now <strong>frozen</strong>: it will not be changed or extended to support new content after 2012.</td></tr>
+</table>
+
+<h3>What a PDB file describes</h3>
+<p>A PDB file is a collection of <strong>fixed-format records</strong>. "Fixed format" means every piece of data sits at fixed <strong>column positions</strong>
+(character positions) on the line. The records describe:</p>
+<ul>
+  <li>the <strong>atomic coordinates</strong> (the x, y, z position of each atom);</li>
+  <li>chemical and biochemical features;</li>
+  <li>experimental details of the structure determination;</li>
+  <li>some structural features: <strong>secondary structure</strong> assignments, <strong>hydrogen bonding</strong>, biological assemblies and <strong>active sites</strong>.</li>
+</ul>
+<p>Each kind of data goes into one of many <strong>record types</strong>, such as <code>HEADER</code>, <code>SOURCE</code>, <code>REMARK</code> and <code>ATOM</code>.
+A PDB file is a collection of record types; one record can take several lines.</p>
+
+<h3>The line rules</h3>
+<ol class="steps">
+  <li><strong>At most 80 characters per line.</strong> The last character must be an end-of-line. (The 80 comes from old punched cards; general background, not in the syllabus.)</li>
+  <li><strong>The first 6 columns name the record</strong>, left-aligned and padded with spaces: <code>ATOM&nbsp;&nbsp;</code>, <code>HEADER</code>, <code>REMARK</code>. So every line is <strong>self-identifying</strong>: you know what it is by reading its first 6 characters.</li>
+  <li><strong>End-of-line</strong> depends on the system: either <strong>CR LF</strong> (carriage return <code>\r</code> followed by line feed <code>\n</code>, Windows style) or only <strong>LF</strong> (<code>\n</code>, Unix style).</li>
+  <li><strong>Allowed characters</strong> are a fixed set (syllabus Figure 5.7) plus space. <strong>Greek letters are written in full</strong>: "alpha", not α.</li>
+</ol>
+
+<h3>The ATOM record, column by column</h3>
+<p>The <code>ATOM</code> record gives the coordinates. The syllabus lists its fields: record name, atom number, atom name, residue name, chain letter,
+residue number and the x, y, z coordinates. Here are three made-up lines (the first atoms of a methionine) with a ruler above them:</p>
+<pre class="rec"><code>         1         2         3         4         5         6         7         8
+12345678901234567890123456789012345678901234567890123456789012345678901234567890
+ATOM      1  N   MET A   1      11.104  13.207   2.100  1.00 20.31           N
+ATOM      2  CA  MET A   1      12.560  13.300   2.350  1.00 18.75           C
+ATOM      3  C   MET A   1      13.011  14.732   2.630  1.00 17.02           C</code></pre>
+<table>
+  <tr><th>Columns</th><th>Field</th><th>In the first line</th></tr>
+  <tr><td>1–6</td><td>record name</td><td><code>ATOM</code></td></tr>
+  <tr><td>7–11</td><td>atom (serial) number</td><td><code>1</code></td></tr>
+  <tr><td>13–16</td><td>atom name</td><td><code>N</code> (the backbone nitrogen); <code>CA</code> is Cα, written in letters</td></tr>
+  <tr><td>18–20</td><td>residue name (3-letter code, page 2.1)</td><td><code>MET</code></td></tr>
+  <tr><td>22</td><td>chain letter</td><td><code>A</code></td></tr>
+  <tr><td>23–26</td><td>residue number</td><td><code>1</code></td></tr>
+  <tr><td>31–38, 39–46, 47–54</td><td>x, y, z coordinates in Å (ångström, 10⁻¹⁰ m), 3 decimals</td><td><code>11.104 13.207 2.100</code></td></tr>
+  <tr><td>55–60, 61–66</td><td><strong>occupancy</strong> (how often the atom sits at this position, 1.00 = always; general background) and <strong>B-factor</strong> (2 decimals)</td><td><code>1.00 20.31</code>; the B-factor (last number column) is explained on page 6.1</td></tr>
+  <tr><td>77–78</td><td>element symbol</td><td><code>N</code></td></tr>
+</table>
+<p class="small">The exact column numbers come from the PDB format guide (general background); the syllabus itself names the fields and says they are "at well-defined column positions".</p>
+
+<div class="callout key"><span class="tag">Why this matters for a programmer</span>
+<p>Because positions are fixed, a parser reads <code>line[30:38]</code> for x, not "the 7th word". Fields can touch each other when numbers get large,
+so splitting on spaces is a classic bug. The fixed width is also the format's <strong>limit</strong>: an atom number has only 5 columns
+(at most 99 999 atoms) and a chain only 1 letter. Very large structures therefore had to be <strong>split</strong> over several PDB entries. That is one reason the
+wwPDB moved to mmCIF (section 2). (The column-limit explanation is general background; the syllabus says mmCIF has "no limitations… no split entries!".)</p></div>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>De PDB werd in <strong>1971</strong> opgericht door <strong>Walter Hamilton</strong> in <strong>Brookhaven</strong>, met <strong>7 structuren</strong>.
+Het PDB-formaat is eenvoudig en nog steeds populair, maar sinds versie <strong>3.30 (2012)</strong> <strong>bevroren</strong>. Het bestaat uit records met
+<strong>vaste kolommen</strong>: max. <strong>80 tekens</strong> per regel, de eerste <strong>6 kolommen</strong> geven de recordnaam (HEADER, SOURCE, REMARK,
+ATOM), regeleinde CR+LF of alleen LF, Griekse letters voluit ("alpha"). Een ATOM-regel bevat: recordnaam, atoomnummer, atoomnaam, residunaam, ketenletter,
+residunummer en x, y, z (3 decimalen), daarna bezetting en B-factor.</p></div>
+
+<!-- ============================================================ -->
+<h2>2. The PDBx/mmCIF format (5.2.2)</h2>
+<h3>Where it comes from</h3>
+<ol class="steps">
+  <li><strong>CIF</strong> (Crystallographic Information File) was created to archive crystallographic experiments and their results (Hall et al., <strong>1991</strong>). It was made by the <strong>IUCr</strong> (International Union of Crystallography) for <strong>small</strong> organic molecules. All structures in articles sent to the IUCr journal family <strong>Acta Crystallographica</strong> are submitted as CIF.</li>
+  <li>The CIF dictionary follows a restricted version of <strong>STAR</strong> (Self-Defining Text Archive and Retrieval), developed by Hall. STAR organises data in a way you can compare to a spoken language: names and values.</li>
+  <li><strong>mmCIF</strong> (macromolecular CIF) extends CIF to <strong>macromolecules</strong> and their diffraction experiments, also under the IUCr.</li>
+  <li><strong>PDBx/mmCIF</strong> is the PDB's version of it. It is now the <strong>official wwPDB working format</strong> and the <strong>standard PDB archive format since 2014</strong>. All PDB processing and annotation is done in PDBx/mmCIF, and every item of the old PDB format has a matching item in PDBx/mmCIF. As mmCIF keeps evolving, PDB-format files will become outdated.</li>
+</ol>
+<p>Two big advantages: every data item is precisely defined in the <strong>PDBx Exchange Data Dictionary</strong>, and there are <strong>no limits</strong>
+on the number of atoms, residues or chains in one entry (<strong>no split entries</strong>). PDBx/mmCIF files are on the download (ftp) sites of the
+wwPDB partners RCSB, PDBe and PDBj.</p>
+
+<h3>The syntax rules, with an example</h3>
+<p>PDBx/mmCIF stores <strong>categories</strong> of information, shown as <strong>tables</strong> and as <strong>key–value pairs</strong>. A made-up example:</p>
+<pre class="rec"><code>data_1ABC
+#
+_audit_conform.dict_name       mmcif_pdbx.dic
+_audit_conform.dict_version    5.3
+#
+_struct.title    'Example kinase bound to an inhibitor'
+_struct.pdbx_descriptor
+;A description that is too long
+for one line
+;
+#
+loop_
+_atom_site.group_PDB
+_atom_site.id
+_atom_site.type_symbol
+_atom_site.label_atom_id
+_atom_site.label_comp_id
+_atom_site.label_asym_id
+_atom_site.label_seq_id
+_atom_site.Cartn_x
+_atom_site.Cartn_y
+_atom_site.Cartn_z
+ATOM 1 N N  MET A 1 11.104 13.207 2.100
+ATOM 2 C CA MET A 1 12.560 13.300 2.350
+ATOM 3 C C  MET A 1 13.011 14.732 2.630
+#</code></pre>
+<ol class="steps">
+  <li><strong>Every data item has a name that starts with an underscore</strong> <code>_</code>.</li>
+  <li><strong>The name = category + period + attribute.</strong> In <code>_audit_conform.dict_name</code>, the category is <code>_audit_conform</code> and the attribute is <code>dict_name</code>. (Like <code>table.column</code> in SQL.)</li>
+  <li><strong>Two styles.</strong> <strong>Key–value</strong>: one name, one value on the same line (the <code>_audit_conform</code> lines). <strong>Tabular</strong>: the reserved word <code>loop_</code>, then the column names one per line, then the rows of values (the <code>_atom_site</code> block).</li>
+  <li><strong>Comments</strong> are lines starting with <code>#</code>.</li>
+  <li><strong>Quotes.</strong> Any text value may be put between single or double quotes; a value that contains spaces <strong>must</strong> be quoted (<code>'Example kinase …'</code>).</li>
+  <li><strong>Multi-line text</strong> is enclosed by two lines that start with a <strong>semicolon</strong> <code>;</code> in the first column.</li>
+  <li><strong>Coordinates</strong> are in the <code>ATOM_SITE</code> category (<code>_atom_site</code>), column by column, similar to the PDB format, but separated by spaces instead of fixed positions.</li>
+</ol>
+
+<div class="callout key"><span class="tag">How to recognise them at a glance (sample exam 8A)</span>
+<p><strong>Lines starting with HEADER / REMARK / ATOM in fixed columns</strong> → <strong>PDB format</strong>.<br>
+<strong>Lines starting with <code>_category.attribute</code>, <code>loop_</code>, <code>data_</code> and <code>#</code></strong> → <strong>PDBx/mmCIF</strong>.<br>
+<strong>Tags in angle brackets</strong> <code>&lt;PDBx:…&gt;</code> → <strong>PDBML/XML</strong>.</p></div>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p><strong>CIF</strong> (Hall, 1991, IUCr) was gemaakt voor kleine moleculen (Acta Crystallographica), gebaseerd op <strong>STAR</strong>.
+<strong>mmCIF</strong> breidt dat uit naar macromoleculen. <strong>PDBx/mmCIF</strong> is het officiële werkformaat van de wwPDB en sinds
+<strong>2014</strong> het standaard archiefformaat; geen limieten op atomen of ketens (geen gesplitste entries), elk item gedefinieerd in het
+PDBx Exchange Data Dictionary. Syntax: namen beginnen met <strong>_</strong>, opgesplitst in <strong>categorie.attribuut</strong>; twee stijlen:
+<strong>sleutel-waarde</strong> en <strong>tabel</strong> na <code>loop_</code>; <strong>#</strong> = commentaar; waarden met spaties tussen aanhalingstekens;
+meerdere regels tussen <strong>puntkomma's</strong>; coördinaten in <strong>ATOM_SITE</strong>.</p></div>
+
+<!-- ============================================================ -->
+<h2>3. The PDBML/XML format (5.2.3)</h2>
+<p><strong>PDBML</strong> (Protein Data Bank Markup Language) is the same PDB data written in <strong>XML</strong> (Extensible Markup Language: data
+between named tags, like HTML). The format is defined by the <strong>XML schema</strong> of the <strong>PDB Exchange Data Dictionary</strong> (the syllabus name; it describes the same PDB data as mmCIF).
+A shortened, made-up example of one atom:</p>
+<pre class="rec"><code>&lt;PDBx:datablock datablockName="1ABC"&gt;
+  &lt;PDBx:atom_siteCategory&gt;
+    &lt;PDBx:atom_site id="1"&gt;
+      &lt;PDBx:group_PDB&gt;ATOM&lt;/PDBx:group_PDB&gt;
+      &lt;PDBx:label_atom_id&gt;N&lt;/PDBx:label_atom_id&gt;
+      &lt;PDBx:label_comp_id&gt;MET&lt;/PDBx:label_comp_id&gt;
+      &lt;PDBx:Cartn_x&gt;11.104&lt;/PDBx:Cartn_x&gt;
+      &lt;PDBx:Cartn_y&gt;13.207&lt;/PDBx:Cartn_y&gt;
+      &lt;PDBx:Cartn_z&gt;2.100&lt;/PDBx:Cartn_z&gt;
+    &lt;/PDBx:atom_site&gt;
+  &lt;/PDBx:atom_siteCategory&gt;
+&lt;/PDBx:datablock&gt;</code></pre>
+<p>You can see the problem: one atom takes many lines. That is why PDBML files come in <strong>three forms</strong> (Westbrook et al., 2005):</p>
+<ol>
+  <li><strong>fully marked-up</strong> files (every value in its own tag, as above);</li>
+  <li>files <strong>without atom records</strong> (all the information except the coordinates);</li>
+  <li>files with a <strong>more space-efficient encoding</strong> of the atom records.</li>
+</ol>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p><strong>PDBML</strong> zet dezelfde PDB-gegevens in <strong>XML</strong> (data tussen tags), beschreven door het XML-schema van het PDB Exchange
+Data Dictionary. Drie vormen: (1) volledig gemarkeerd, (2) zonder atoomrecords, (3) met een compactere codering van de atoomrecords.</p></div>
+
+<!-- ============================================================ -->
+<h2>4. The three formats side by side</h2>
+<table>
+  <tr><th></th><th>PDB format</th><th>PDBx/mmCIF</th><th>PDBML/XML</th></tr>
+  <tr><td>Origin</td><td>1971, Hamilton, Brookhaven</td><td>CIF (Hall 1991, IUCr) → mmCIF</td><td>XML version of the PDB data (2005)</td></tr>
+  <tr><td>Status</td><td><strong>frozen</strong> since v3.30 (2012); still popular</td><td><strong>official</strong> wwPDB working format; standard archive format since 2014</td><td>alternative representation</td></tr>
+  <tr><td>Structure of the text</td><td>fixed columns, max 80 characters, record name in columns 1–6</td><td><code>_category.attribute</code> names, key–value or <code>loop_</code> tables</td><td>nested XML tags</td></tr>
+  <tr><td>Coordinates in</td><td><code>ATOM</code> records</td><td><code>ATOM_SITE</code> category</td><td><code>atom_site</code> elements</td></tr>
+  <tr><td>Size limits</td><td>yes (fixed widths) → large structures split</td><td><strong>none</strong>, no split entries</td><td>none, but verbose</td></tr>
+  <tr><td>Defined by</td><td>PDB file format guide</td><td>PDBx Exchange Data Dictionary</td><td>XML schema of the PDB Exchange Data Dictionary</td></tr>
+</table>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>PDB-formaat: oud (1971), vaste kolommen, bevroren sinds 2012, nog populair, groottelimieten. PDBx/mmCIF: officieel en standaard sinds 2014,
+benoemde items en tabellen, geen limieten. PDBML: dezelfde data in XML, drie vormen. Herkennen: ATOM/HEADER in kolommen = PDB; <code>_x.y</code> en
+<code>loop_</code> = mmCIF; tags = PDBML.</p></div>
+
+<!-- ============================================================ -->
+<h2>5. Vocabulary</h2>
+<table>
+  <tr><th>Term</th><th>Nederlands</th><th>Meaning</th></tr>
+  <tr><td>record (type)</td><td>record(type)</td><td>kind of line in a PDB file: HEADER, SOURCE, REMARK, ATOM…</td></tr>
+  <tr><td>fixed format</td><td>vast formaat</td><td>each field at fixed column positions</td></tr>
+  <tr><td>column</td><td>kolom</td><td>one character position on a line</td></tr>
+  <tr><td>coordinates</td><td>coördinaten</td><td>x, y, z position of an atom, in Å</td></tr>
+  <tr><td>CR / LF</td><td>CR / LF</td><td>carriage return <code>\r</code> / line feed <code>\n</code>, end-of-line characters</td></tr>
+  <tr><td>frozen</td><td>bevroren</td><td>no longer changed or extended</td></tr>
+  <tr><td>CIF</td><td>CIF</td><td>Crystallographic Information File (Hall 1991)</td></tr>
+  <tr><td>IUCr</td><td>IUCr</td><td>International Union of Crystallography</td></tr>
+  <tr><td>STAR</td><td>STAR</td><td>Self-Defining Text Archive and Retrieval: the representation CIF is based on</td></tr>
+  <tr><td>mmCIF / PDBx/mmCIF</td><td>mmCIF</td><td>macromolecular CIF / the PDB version, official since 2014</td></tr>
+  <tr><td>category.attribute</td><td>categorie.attribuut</td><td>the two parts of an mmCIF data name</td></tr>
+  <tr><td>loop_</td><td>loop_</td><td>reserved word that starts a table in mmCIF</td></tr>
+  <tr><td>data dictionary</td><td>datawoordenboek</td><td>document that defines every data item precisely</td></tr>
+  <tr><td>XML / schema</td><td>XML / schema</td><td>tag-based text format / the definition of allowed tags</td></tr>
+  <tr><td>PDBML</td><td>PDBML</td><td>Protein Data Bank Markup Language: PDB data in XML</td></tr>
+</table>
+
+<h2>6. What the exam expects</h2>
+<ul>
+  <li><strong>Sample exam question 8A</strong>: two text fragments, name the formats. Recognise <strong>PDB format</strong> (record names in columns 1–6, fixed columns) and <strong>PDBx/mmCIF</strong> (<code>_category.attribute</code>, <code>loop_</code>, <code>#</code>). An MC version: "Which format uses <code>loop_</code>?"</li>
+  <li>Facts: PDB founded 1971 by Hamilton at Brookhaven with 7 structures; PDB format frozen (3.30, 2012); PDBx/mmCIF official/standard since 2014, no size limits; CIF by Hall 1991 for the IUCr, based on STAR.</li>
+  <li>The PDB line rules (80 characters, 6-column record name, CR LF or LF, Greek letters in full) and the ATOM fields.</li>
+  <li>The mmCIF syntax rules and the three PDBML forms.</li>
+</ul>
+
+<h2>7. Questions and answers</h2>
+<dl class="qa">
+  <dt>Who founded the PDB, where and when, and how many structures did it hold?</dt>
+  <dd>Walter Hamilton, at Brookhaven National Laboratory, in 1971; 7 structures.</dd>
+  <dt>What does "the PDB format is frozen" mean?</dt>
+  <dd>It will not be modified or extended to support new content after 2012 (last version 3.30).</dd>
+  <dt>What are the line rules of a PDB file?</dt>
+  <dd>At most 80 characters per line, ending with an end-of-line (CR LF or LF); the first 6 columns hold the left-aligned record name; Greek letters are written in full.</dd>
+  <dt>Which fields does an ATOM record contain?</dt>
+  <dd>Record name, atom number, atom name, residue name, chain letter, residue number and x, y, z coordinates (followed by occupancy and B-factor).</dd>
+  <dt>What is CIF and for what was it first made?</dt>
+  <dd>The Crystallographic Information File (Hall et al. 1991, IUCr), to archive crystallographic experiments and results of small organic molecules; used for Acta Crystallographica.</dd>
+  <dt>Since when is PDBx/mmCIF the standard PDB archive format?</dt>
+  <dd>Since 2014. It is also the official wwPDB working format.</dd>
+  <dt>Name two advantages of PDBx/mmCIF over the PDB format.</dt>
+  <dd>No limits on the number of atoms, residues or chains (no split entries), and every item is precisely defined in the PDBx Exchange Data Dictionary.</dd>
+  <dt>How is an mmCIF data name built?</dt>
+  <dd>It starts with an underscore and consists of a category name and an attribute name separated by a period, e.g. <code>_audit_conform.dict_name</code>.</dd>
+  <dt>What are the two styles of data categories in mmCIF?</dt>
+  <dd>Key–value (name and value on one line) and tabular (after the reserved word <code>loop_</code>, column names then rows).</dd>
+  <dt>How are multi-line values written in mmCIF?</dt>
+  <dd>Between two lines that start with a semicolon in the first position.</dd>
+  <dt>Where are the coordinates in an mmCIF file?</dt>
+  <dd>In the ATOM_SITE category, column-wise like the PDB format.</dd>
+  <dt>In which three forms are PDBML files provided?</dt>
+  <dd>Fully marked-up; without atom records; with a more space-efficient encoding of the atom records.</dd>
+</dl>
+
+<h2>8. To memorize</h2>
+<div class="callout memo"><span class="tag">Learn these by heart</span>
+<ul>
+  <li>PDB founded 1971, Walter Hamilton, Brookhaven, 7 structures.</li>
+  <li>PDB format: fixed columns, max 80 characters, record name in columns 1–6 (HEADER, SOURCE, REMARK, ATOM).</li>
+  <li>End-of-line CR LF or LF; Greek letters written in full.</li>
+  <li>ATOM: record, atom number, atom name, residue name, chain, residue number, x y z.</li>
+  <li>PDB format frozen: version 3.30, 2012.</li>
+  <li>CIF: Hall 1991, IUCr, small molecules, Acta Crystallographica; based on STAR.</li>
+  <li>PDBx/mmCIF: official wwPDB working format, standard archive format since 2014; no limits, no split entries.</li>
+  <li>mmCIF syntax: <code>_category.attribute</code>; key–value or <code>loop_</code> table; <code>#</code> comment; quotes for spaces; <code>;</code> for multi-line.</li>
+  <li>Coordinates: ATOM records (PDB) · ATOM_SITE (mmCIF).</li>
+  <li>PDBML = XML; three forms: full, without atoms, space-efficient atoms.</li>
+</ul></div>
+
+<h2>9. Mini-quiz</h2>
+<p class="small">Written by Claude in the multiple-choice style of the exam; there is no official quiz for this course. Answer in your head, then click to check.</p>
+<div class="mq-tools"><button class="show" type="button">Show all answers</button><button class="hide" type="button">Hide all answers</button></div>
+<ol class="mq">
+  <li>A file fragment starts with <code>loop_</code> followed by lines like <code>_atom_site.Cartn_x</code>. Which format is it?
+    <ul class="opts" data-l="a"><li>PDB format</li><li>PDBx/mmCIF</li><li>PDBML/XML</li><li>FASTA</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> <code>loop_</code> and names of the form <code>_category.attribute</code> are mmCIF syntax. The PDB format has record names such as ATOM in columns 1–6; PDBML has XML tags.</p></div></details></li>
+  <li>A file has lines starting with <code>HEADER</code>, <code>REMARK</code> and <code>ATOM</code>, with data at fixed positions. Which format?
+    <ul class="opts" data-l="a"><li>PDB format</li><li>PDBx/mmCIF</li><li>PDBML/XML</li><li>STAR</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> Fixed-format records with the record name in the first 6 columns are the PDB format.</p></div></details></li>
+  <li>Which statement about the PDB format is correct?
+    <ul class="opts" data-l="a"><li>It is the official wwPDB archive format since 2014</li><li>It is frozen since version 3.30 (2012) but still popular</li><li>It has no limit on the number of atoms</li><li>It is written in XML</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The PDB format is frozen but still one of the most popular exchange formats. Options a and c describe PDBx/mmCIF; d describes PDBML.</p></div></details></li>
+  <li>What is the maximum length of a line in a PDB file?
+    <ul class="opts" data-l="a"><li>60 characters</li><li>72 characters</li><li>80 characters</li><li>no maximum</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> Each line has at most 80 columns, and the last character must be an end-of-line.</p></div></details></li>
+  <li>In the mmCIF name <code>_audit_conform.dict_name</code>, what is <code>dict_name</code>?
+    <ul class="opts" data-l="a"><li>the category</li><li>the attribute</li><li>the value</li><li>a comment</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The part before the period (<code>_audit_conform</code>) is the category; the part after it is the attribute.</p></div></details></li>
+  <li>How is a text value that runs over several lines written in mmCIF?
+    <ul class="opts" data-l="a"><li>between two lines that start with a semicolon</li><li>after a # sign</li><li>between angle brackets</li><li>after the word loop_</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> Semicolons in the first position of the surrounding lines. <code>#</code> starts a comment; <code>loop_</code> starts a table.</p></div></details></li>
+  <li>In which mmCIF category are the atomic coordinates stored?
+    <ul class="opts" data-l="a"><li>AUDIT_CONFORM</li><li>ATOM_SITE</li><li>STRUCT</li><li>HEADER</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> ATOM_SITE, column-wise like the PDB format. HEADER is a PDB-format record type, not an mmCIF category.</p></div></details></li>
+  <li>Who founded the PDB in 1971, and where?
+    <ul class="opts" data-l="a"><li>Kendrew, Cambridge</li><li>Walter Hamilton, Brookhaven National Laboratory</li><li>Hall, IUCr</li><li>Murzin, EBI</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Walter Hamilton at Brookhaven, with only 7 structures. Hall made CIF (1991); Murzin made SCOP (page 5.4).</p></div></details></li>
+  <li>CIF was originally developed for:
+    <ul class="opts" data-l="a"><li>NMR structures of proteins</li><li>small-molecule organic structures and the crystallographic experiment</li><li>electron microscopy maps</li><li>DNA sequences</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> CIF (Hall 1991, IUCr) describes small-molecule structures; mmCIF extended it to macromolecules.</p></div></details></li>
+  <li>Why does PDBx/mmCIF have "no split entries"?
+    <ul class="opts" data-l="a"><li>Because it compresses the coordinates</li><li>Because it puts no limit on the number of atoms, residues or chains in one entry</li><li>Because it only stores one chain per file</li><li>Because it is written in XML</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Without fixed column widths there is no maximum, so a very large complex fits in one entry.</p></div></details></li>
+  <li>Which is <strong>not</strong> one of the three forms of PDBML files?
+    <ul class="opts" data-l="a"><li>fully marked-up files</li><li>files without atom records</li><li>files with a more space-efficient encoding of atom records</li><li>files with only the HEADER record</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> The three forms are full markup, no atom records, and space-efficient atom records.</p></div></details></li>
+  <li>How are Greek letters written in a PDB file?
+    <ul class="opts" data-l="a"><li>as the Greek symbol (α)</li><li>in full ("alpha")</li><li>as a number code</li><li>they are not allowed at all</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The PDB character set has no Greek symbols, so they are spelled out: alpha, beta.</p></div></details></li>
+</ol>
+
+<nav class="nav" style="margin-top:40px"><a href="5.01_pdb.html">← 5.1 The PDB</a><a href="index.html">Chapter 5 index</a><a href="5.03_ncbi_structure_tools.html">5.3 NCBI structure tools →</a></nav>
+</main>
+</body>
+</html>

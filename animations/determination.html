@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Structure determination: X-ray, NMR and cryo-EM</title>
+<link rel="stylesheet" href="anim.css">
+<style>
+:root { --prot: #9b59b6; --liq: #8fc3e0; --xtal: #2fa37a; --xray: #d64541; --dens: #3f6fd8; --nuc: #e07a3f; --field: #3f6fd8; --radio: #d64541; --work: #3f6fd8; --test: #e3a33b; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --prot: #b57ad0; --liq: #5f8fae; --xtal: #45c495; --xray: #ff6b5e; --dens: #8cb4ff; --nuc: #f0a050; --field: #8cb4ff; --radio: #ff6b5e; --work: #8cb4ff; --test: #f0b752; }
+}
+:root[data-theme="dark"] { --prot: #b57ad0; --liq: #5f8fae; --xtal: #45c495; --xray: #ff6b5e; --dens: #8cb4ff; --nuc: #f0a050; --field: #8cb4ff; --radio: #ff6b5e; --work: #8cb4ff; --test: #f0b752; }
+.prot { fill: var(--prot); fill-opacity: .8; }
+.protw { fill: var(--prot); fill-opacity: .25; stroke: var(--prot); stroke-width: 3; }
+.prot3d { fill: var(--prot); fill-opacity: .55; stroke: var(--prot); stroke-width: 3; }
+.liq { fill: var(--liq); fill-opacity: .55; }
+.tubew, .wellw { fill: none; stroke: var(--muted); stroke-width: 3; }
+.tbox { fill: var(--card); stroke: var(--line); stroke-width: 1.5; }
+.boxhl { fill: var(--card); stroke: var(--hl); stroke-width: 2.5; }
+.glass { stroke: var(--muted); stroke-width: 6; }
+.grease { fill: var(--muted); }
+.drop { fill: var(--liq); stroke: var(--dens); stroke-width: 1.5; }
+.vapw { fill: none; stroke: var(--dens); stroke-width: 2; stroke-dasharray: 5 4; }
+.xtal { fill: var(--xtal); stroke: #0d5c40; stroke-width: 1; }
+.cellw { fill: none; stroke: var(--line); stroke-width: 1.5; }
+.cellhl { fill: none; stroke: var(--stop); stroke-width: 3.5; }
+.stickw { stroke: var(--muted); stroke-width: 4; }
+.loopw { fill: none; stroke: var(--muted); stroke-width: 2; }
+.ln2l { fill: var(--liq); fill-opacity: .35; }
+.ringw { fill: none; stroke: var(--muted); stroke-width: 10; stroke-opacity: .5; }
+.xbeam { stroke: var(--xray); stroke-width: 6; }
+.rayw { stroke: var(--xray); stroke-width: 1.5; stroke-opacity: .45; }
+.detw { fill: var(--stage); stroke: var(--fg); stroke-width: 2; }
+.spot { fill: var(--fg); }
+.plane { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.atomd { fill: var(--fg); }
+.xin { fill: none; stroke: var(--xray); stroke-width: 3; } .xin2 { fill: none; stroke: var(--xray); stroke-width: 3; stroke-dasharray: 8 5; }
+.dim { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.rotw { fill: none; stroke: var(--hl); stroke-width: 3; }
+.tiny { fill: var(--muted); font: 9px ui-monospace, Consolas, monospace; text-anchor: middle; }
+.arrb { fill: none; stroke: var(--muted); stroke-width: 3; }
+.densw { fill: var(--dens); fill-opacity: .12; stroke: var(--dens); stroke-width: 1.5; }
+.wv1 { fill: none; stroke: var(--dens); stroke-width: 3; } .wv2 { fill: none; stroke: var(--xray); stroke-width: 3; }
+.stickm { fill: none; stroke: var(--fg); stroke-width: 3; stroke-linejoin: round; }
+.workc { fill: var(--work); } .testc { fill: var(--test); }
+.resobar { fill: var(--card); stroke: var(--line); stroke-width: 1.5; }
+.nuc { fill: var(--nuc); }
+.at { fill: #fff; font: 700 13px system-ui, sans-serif; text-anchor: middle; }
+.axisw { stroke: var(--fg); stroke-width: 2; }
+.spinw { fill: none; stroke: var(--hl); stroke-width: 3; }
+.needle { fill: none; stroke: var(--fg); stroke-width: 3; }
+.needle.up { stroke: var(--field); } .needle.down { stroke: var(--nuc); }
+.fieldbg { fill: var(--field); fill-opacity: .06; stroke: var(--field); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.bfield { fill: none; stroke: var(--field); stroke-width: 6; }
+.level { stroke: var(--fg); stroke-width: 3; }
+.radiow { fill: none; stroke: var(--radio); stroke-width: 3; }
+.specw { fill: none; stroke: var(--dens); stroke-width: 2.5; }
+.magw { fill: var(--card); stroke: var(--muted); stroke-width: 4; }
+.limw { stroke: var(--hl); stroke-width: 2; stroke-dasharray: 6 4; }
+.tracef { fill: none; stroke: var(--prot); stroke-width: 1.2; stroke-opacity: .35; }
+.tracee { fill: none; stroke: var(--prot); stroke-width: 2; stroke-opacity: .6; }
+.icew { fill: var(--liq); fill-opacity: .45; stroke: var(--dens); stroke-width: 1.5; }
+.projw { fill: var(--prot); fill-opacity: .45; }
+.back { opacity: .7; }
+.arrh { fill: var(--muted); } .arr { fill: none; stroke: var(--muted); stroke-width: 2; }
+</style>
+</head>
+<body>
+<main>
+<nav class="nav"><a href="../index.html">← All chapters</a><a href="index.html">Animations</a><a href="../chapter_4/4.01_xray_crystallization.html">Page 4.1 X-rays and crystals</a><a href="../chapter_4/4.02_diffraction_and_model.html">4.2 Diffraction and model</a><a href="../chapter_4/4.03_nmr.html">4.3 NMR</a><a href="../chapter_4/4.04_electron_microscopy.html">4.4 Electron microscopy</a><a href="../chapter_6/6.01_structure_quality.html">6.1 R, Rfree, resolution</a><a href="../cheatsheet/cs4_determination.html">Cheatsheet 4</a></nav>
+<h1>Structure determination: X-ray, NMR and cryo-EM</h1>
+<p class="lede">Two animations of chapter 4 (with Rfree from chapter 6). Press <b>▶ Play</b> to watch, or go step by step with <b>◀</b> and <b>▶|</b>. Click <b>🔇 Turn voice on</b> to hear every step. Keys: <span class="keys"><kbd>Space</kbd> play/pause, <kbd>←</kbd> <kbd>→</kbd> step, <kbd>Home</kbd> restart, <kbd>V</kbd> voice</span>.
+<span class="note">Simplified and not to scale: a real crystal holds millions of molecules, and a data set has many thousands of spots.</span></p>
+<div class="tabs" role="tablist">
+  <button data-tab="xray" role="tab" class="on"><b>1 · X-ray crystallography</b><small>crystal, hanging drop, synchrotron, spots, phase problem, model, R and Rfree, resolution</small></button>
+  <button data-tab="nmr" role="tab"><b>2 · NMR and cryo-EM</b><small>spin, field B₀, resonance, spectrum, conformers and RMSD; vitrification and 3D reconstruction</small></button>
+</div>
+<section class="player" id="pl-xray" aria-label="Part 1: X-ray crystallography"></section>
+<section class="player" id="pl-nmr" aria-label="Part 2: NMR spectroscopy and cryo-electron microscopy" hidden></section>
+<p class="note">Exam hooks: crystal larger than 0.1 mm; the phase is lost (MIR, SAD/MAD, molecular replacement); R below 0.25, Rfree on a 5–10 % test set; resolution in Å, smaller is better; NMR keeps 10–20 of about 100 conformers, RMSD measures their spread; cryo-EM = vitrification + many 2D images → 3D.</p>
+</main>
+<script src="audio/manifest.js"></script>
+<script src="player.js"></script>
+<script src="scenes_determination.js"></script>
+</body>
+</html>

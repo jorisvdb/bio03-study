@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6.1 Structure quality: resolution, R-factor, Rfree and B-factor</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/draw.js" defer></script>
+<script src="assets/quiz.js" defer></script>
+<style>
+  svg.fig { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  svg.fig text { font-family: inherit; font-size: 13px; }
+  svg.fig text:not([fill]) { fill: var(--ink, #222); }
+  svg.fig .muted { fill: #666; font-size: 12px; }
+  svg.fig .b { font-weight: 700; }
+  .steps li { margin-bottom: 10px; }
+  .steps li strong:first-child { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+
+<nav class="nav"><a href="../chapter_5/5.04_pdbsum_dali_scop_cath.html">← 5.4 PDBsum, DALI, SCOP, CATH</a><a href="index.html">Chapter 6 index</a><a href="6.02_structure_validation.html">6.2 Structure validation →</a></nav>
+
+<h1>6.1 Structure quality: how good is a structure?</h1>
+<p class="lede">In one sentence: every structure in the PDB is a <strong>model</strong> that tries to explain measured data, and four numbers (resolution, R-factor, free R-factor and B-factor) tell you how far you can trust it.</p>
+
+<p><strong>Why it matters.</strong> All structural bioinformatics (comparing folds, docking, homology modelling) starts from experimentally
+determined structures. If you pick a bad structure, every analysis built on it is wrong. This page covers syllabus section 6.1. The sample exam
+(question 9) asks you to explain the standard R-factor, Brünger's free R-factor and B-factors: those are sections 4 to 6 below.</p>
+
+<div class="callout key"><span class="tag">Words from chapter 4 you need here</span>
+<p><strong>X-ray crystallography</strong>: X-rays are shot at a protein crystal; the spots of the <strong>diffraction pattern</strong> (the pattern of
+scattered rays) are turned into an <strong>electron density map</strong> (a 3D cloud showing where the electrons, and so the atoms, are). The
+crystallographer then <strong>fits</strong> (places) the atoms into that cloud. <strong>Refinement</strong> (Dutch: verfijning) is the step where the
+model is adjusted again and again so it matches the data better. <strong>NMR</strong> is the other method, done in solution. <strong>Å</strong>
+(say "ångström") is a length unit: 1 Å = 10⁻¹⁰ m, about the size of one atom.</p></div>
+
+<!-- ============================================================ -->
+<h2>1. A structure is a model (6.1, 6.1.1)</h2>
+<p>We always say "the structure of protein X", but the syllabus asks you to read <strong>structure</strong> as <strong>model</strong>. The result of
+any experiment is only a model that aims to give the best possible explanation and representation of the measured data. Two facts follow from that:</p>
+<ol>
+  <li>the structure you look at on screen is a <strong>model</strong>;</li>
+  <li>every experiment is subject to <strong>errors</strong>.</li>
+</ol>
+<p>A model can be an accurate, meaningful picture of the molecule, or a poor one. Which of the two it is depends on the quality of the data and on
+how the experiment was done. When <strong>independent</strong> experiments give very similar models of the same molecule, that suggests both are
+accurate, so both are good models.</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Een structuur in de PDB is een <strong>model</strong>: de best mogelijke verklaring van de meetgegevens. Lees "structuur" dus als "model".
+Twee feiten: (1) wat je ziet is een model, (2) elk experiment bevat fouten. Een model kan goed of slecht zijn, afhankelijk van de kwaliteit van de
+data en van het experiment. Geven onafhankelijke experimenten bijna hetzelfde model, dan zijn beide waarschijnlijk goed.</p></div>
+
+<!-- ============================================================ -->
+<h2>2. Two kinds of error: systematic and random</h2>
+<p>No experiment is free of errors, however carefully it is done. The syllabus distinguishes two kinds:</p>
+<table>
+  <tr><th></th><th>Systematic error</th><th>Random error</th></tr>
+  <tr><td>Dutch</td><td>systematische fout</td><td>toevallige fout</td></tr>
+  <tr><td>What it is about</td><td><strong>Accuracy</strong> (Dutch: juistheid): how well the model corresponds to the <em>real</em> structure of the molecule.</td><td><strong>Precision</strong> (Dutch: precisie): how precisely one measurement can be done; how much repeated measurements give the same result (precision ≈ <strong>reproducibility</strong>).</td></tr>
+  <tr><td>Typical example</td><td>An <strong>error of interpretation</strong>: in X-ray crystallography the molecule must be fitted into the electron density, and the crystallographer can fit it wrongly.</td><td>The small spread on any measured number, like a standard deviation: 23.5 ± 0.5 (read "23.5 plus or minus 0.5").</td></tr>
+  <tr><td>Greater precision means…</td><td colspan="2">a smaller random error, and a smaller total error.</td></tr>
+</table>
+
+<svg class="fig" viewBox="0 0 640 200" role="img" aria-label="Target pictures for accuracy and precision">
+  <g>
+    <circle cx="110" cy="90" r="60" fill="#fff" stroke="#999"/><circle cx="110" cy="90" r="38" fill="none" stroke="#bbb"/><circle cx="110" cy="90" r="16" fill="#f6d6d6" stroke="#c33"/>
+    <g fill="#36c"><circle cx="104" cy="86" r="4"/><circle cx="114" cy="94" r="4"/><circle cx="108" cy="97" r="4"/><circle cx="116" cy="85" r="4"/></g>
+    <text x="110" y="172" text-anchor="middle" class="b">accurate + precise</text>
+    <text x="110" y="190" text-anchor="middle" class="muted">the model you want</text>
+  </g>
+  <g>
+    <circle cx="320" cy="90" r="60" fill="#fff" stroke="#999"/><circle cx="320" cy="90" r="38" fill="none" stroke="#bbb"/><circle cx="320" cy="90" r="16" fill="#f6d6d6" stroke="#c33"/>
+    <g fill="#36c"><circle cx="346" cy="56" r="4"/><circle cx="352" cy="62" r="4"/><circle cx="344" cy="64" r="4"/><circle cx="354" cy="54" r="4"/></g>
+    <text x="320" y="172" text-anchor="middle" class="b">precise, not accurate</text>
+    <text x="320" y="190" text-anchor="middle" class="muted">small random error, systematic error</text>
+  </g>
+  <g>
+    <circle cx="530" cy="90" r="60" fill="#fff" stroke="#999"/><circle cx="530" cy="90" r="38" fill="none" stroke="#bbb"/><circle cx="530" cy="90" r="16" fill="#f6d6d6" stroke="#c33"/>
+    <g fill="#36c"><circle cx="500" cy="70" r="4"/><circle cx="560" cy="80" r="4"/><circle cx="520" cy="125" r="4"/><circle cx="548" cy="112" r="4"/></g>
+    <text x="530" y="172" text-anchor="middle" class="b">accurate on average, not precise</text>
+    <text x="530" y="190" text-anchor="middle" class="muted">large random error</text>
+  </g>
+</svg>
+<p class="small">General illustration (not from the syllabus): the red centre is the real structure, the blue dots are repeated measurements.</p>
+
+<p><strong>The message of the chapter:</strong> <em>not all structures are of the same high quality</em>. Be careful when drawing biological
+conclusions from any structure, and when you build a data set, filter out the structures that could lead to misleading results.</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p><strong>Systematische fouten</strong> gaan over <strong>juistheid</strong> (accuracy): hoe goed past het model bij de echte structuur? Voorbeeld:
+een interpretatiefout bij het passen van het molecuul in de elektronendichtheid. <strong>Toevallige fouten</strong> gaan over <strong>precisie</strong>:
+hoe goed geven herhaalde metingen hetzelfde resultaat (reproduceerbaarheid), zoals 23,5 ± 0,5. Hoe groter de precisie, hoe kleiner de toevallige
+fout. Niet alle structuren zijn even goed: kies zorgvuldig.</p></div>
+
+<!-- ============================================================ -->
+<h2>3. Decimals in a PDB file, and resolution (6.1.2)</h2>
+<p><strong>Begin state:</strong> you open a PDB file (the text file that holds a structure, chapter 5). For every atom there is one ATOM line. For a
+leucine residue (LEU) the syllabus Figure 6.2 shows: the <strong>x, y, z coordinates</strong> with <strong>3 decimals</strong>, and in the last
+column the <strong>B-factor</strong> with <strong>2 decimals</strong>.</p>
+
+<div class="callout warn"><span class="tag">Trap: decimals are not precision</span>
+<p>No measurement is infinitely precise: after a certain number of decimal places a value becomes unreliable. Three decimals in a coordinate
+(0.001 Å) do not mean the atom position is known to 0.001 Å. The file format simply prints that many digits. To know how reliable the numbers are,
+you look at the <strong>global quality parameters</strong> in the header of the file (the <strong>REMARK</strong> lines, syllabus Figure 6.3, PDB 1YDV).</p></div>
+
+<h3>Resolution</h3>
+<p>The <strong>resolution</strong> (Dutch: resolutie, scheidend vermogen) of a structure measures <strong>how much detail</strong> can be seen in the
+computed electron density. It is given in Å, and a <strong>smaller number is better</strong>: 1.2 Å shows more detail than 3.0 Å.</p>
+<p>The syllabus example (Figure 6.4A): the same residue, <strong>Tyr100 of concanavalin A</strong> (a plant protein), in three PDB entries:</p>
+
+<svg class="fig" viewBox="0 0 660 190" role="img" aria-label="Same residue at three resolutions">
+  <g>
+    <ellipse cx="110" cy="85" rx="70" ry="55" fill="#c9daf5" stroke="#6b8fc7"/>
+    <text x="110" y="90" text-anchor="middle" class="muted">one vague blob</text>
+    <text x="110" y="162" text-anchor="middle" class="b">1VAL · 3.0 Å</text>
+  </g>
+  <g>
+    <ellipse cx="330" cy="70" rx="42" ry="30" fill="#c9daf5" stroke="#6b8fc7"/>
+    <ellipse cx="330" cy="118" rx="22" ry="20" fill="#c9daf5" stroke="#6b8fc7"/>
+    <text x="330" y="74" text-anchor="middle" class="muted">ring</text>
+    <text x="330" y="122" text-anchor="middle" class="muted">stalk</text>
+    <text x="330" y="162" text-anchor="middle" class="b">1CON · 2.0 Å</text>
+  </g>
+  <g>
+    <g fill="#c9daf5" stroke="#6b8fc7">
+      <circle cx="550" cy="40" r="9"/><circle cx="530" cy="55" r="9"/><circle cx="570" cy="55" r="9"/><circle cx="530" cy="80" r="9"/><circle cx="570" cy="80" r="9"/><circle cx="550" cy="95" r="9"/><circle cx="550" cy="122" r="9"/><circle cx="550" cy="18" r="8"/>
+    </g>
+    <text x="515" y="125" text-anchor="end" class="muted">separate atoms</text>
+    <text x="550" y="162" text-anchor="middle" class="b">1JBC · 1.2 Å</text>
+  </g>
+  <text x="330" y="185" text-anchor="middle" class="muted">smaller number in Å = better resolution = individual atoms come into focus</text>
+</svg>
+<p class="small">Schematic of syllabus Figure 6.4A (the real figure shows the electron density of the residue).</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>In een PDB-bestand staan x, y, z met 3 decimalen en de B-factor met 2 decimalen, maar zoveel decimalen betekenen niet dat het zo precies is.
+Kijk naar de globale kwaliteitsparameters in de REMARK-regels. De <strong>resolutie</strong> (in Å) zegt hoeveel detail de elektronendichtheid toont:
+<strong>kleiner getal = beter</strong>. Voorbeeld Tyr100 van concanavaline A: 1VAL (3,0 Å, vlek), 1CON (2,0 Å), 1JBC (1,2 Å, losse atomen zichtbaar).</p></div>
+
+<!-- ============================================================ -->
+<h2>4. The R-factor: does the model explain the data?</h2>
+<p><strong>Begin state:</strong> we have the <strong>observed</strong> diffraction spots from the experiment, and an atomic model. <strong>Goal:</strong>
+a number that says how well they agree.</p>
+<ol class="steps">
+  <li><strong>Calculate.</strong> From the model you can compute the diffraction pattern it <em>would</em> give (the calculated pattern).</li>
+  <li><strong>Compare.</strong> Put the calculated pattern next to the observed reflections (syllabus Figure 6.4B). The difference between the two is summed into one number: the <strong>R-factor</strong>.</li>
+  <li><strong>Read it.</strong> Lower = better agreement, higher = poorer agreement.
+    <ul>
+      <li>a well-refined structure: <strong>R &lt; 0.25</strong>;</li>
+      <li>a <strong>totally random</strong> structure already gives <strong>0.40–0.60</strong>.</li>
+    </ul></li>
+  <li><strong>The weakness.</strong> The R-factor alone is somewhat unreliable, because it can be <strong>easily manipulated</strong> during refinement,
+  on purpose or by accident: you keep adjusting the model until it fits these very data, and the number goes down even when the model is not better.</li>
+</ol>
+
+<svg class="fig" viewBox="0 0 640 90" role="img" aria-label="R-factor scale">
+  <defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#7bc47b"/><stop offset="0.45" stop-color="#f0d060"/><stop offset="1" stop-color="#e07070"/></linearGradient></defs>
+  <rect x="40" y="25" width="560" height="22" fill="url(#rg)" stroke="#888"/>
+  <line x1="40" y1="20" x2="40" y2="52" stroke="#333"/><text x="40" y="70" text-anchor="middle">0</text>
+  <line x1="152" y1="20" x2="152" y2="52" stroke="#333"/><text x="152" y="70" text-anchor="middle">0.20</text>
+  <line x1="180" y1="20" x2="180" y2="52" stroke="#333" stroke-width="2"/><text x="190" y="15" text-anchor="middle" class="b">0.25</text>
+  <line x1="264" y1="20" x2="264" y2="52" stroke="#333"/><text x="264" y="70" text-anchor="middle">0.40</text>
+  <line x1="376" y1="20" x2="376" y2="52" stroke="#333"/><text x="376" y="70" text-anchor="middle">0.60</text>
+  <text x="100" y="86" text-anchor="middle" class="muted">well refined</text>
+  <text x="320" y="86" text-anchor="middle" class="muted">random structure range</text>
+</svg>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>De <strong>R-factor</strong> meet hoe goed het kristallografische model overeenkomt met de gemeten röntgendiffractiedata: het berekende
+diffractiepatroon wordt vergeleken met de waargenomen reflecties. <strong>Lager = beter</strong>. Goed verfijnd: R &lt; 0,25. Een volledig willekeurige
+structuur geeft al 0,40–0,60. Nadeel: de R-factor is gemakkelijk te manipuleren tijdens de verfijning (bewust of onbewust).</p></div>
+
+<!-- ============================================================ -->
+<h2>5. Brünger's free R-factor (R<sub>free</sub>): the honest test</h2>
+<p><strong>R<sub>free</sub></strong> (say "R-free", Brünger's free R-factor, named after the scientist Brünger) is <strong>more reliable</strong>
+because it is <strong>less susceptible to manipulation</strong>. It is calculated <strong>in the same way</strong> as the standard R-factor and measures the
+same thing: agreement between model and data. The difference is <em>which</em> data are used.</p>
+<ol class="steps">
+  <li><strong>Split the data before refinement.</strong> Set aside a small part of the measured reflections: <strong>5–10%</strong>. This is the <strong>test set</strong>.</li>
+  <li><strong>Refine on the rest.</strong> The model is refined only against the remaining <strong>90–95%</strong>, the <strong>working set</strong>. The test set is never used during refinement.</li>
+  <li><strong>Check on the hidden part.</strong> R<sub>free</sub> is calculated with the test set only. Because the model never "saw" these data, this is an <strong>independent measurement</strong> of how well the model fits.</li>
+</ol>
+
+<svg class="fig" viewBox="0 0 640 120" role="img" aria-label="Working set and test set">
+  <rect x="40" y="30" width="500" height="34" fill="#cfe0f7" stroke="#6b8fc7"/>
+  <rect x="540" y="30" width="55" height="34" fill="#f8d9a8" stroke="#d08a1e"/>
+  <text x="290" y="52" text-anchor="middle" class="b">working set 90–95% → refinement + R-factor</text>
+  <text x="567" y="52" text-anchor="middle" class="b">test</text>
+  <text x="567" y="88" text-anchor="middle">5–10%</text>
+  <text x="567" y="106" text-anchor="middle" class="muted">→ R-free only</text>
+  <text x="40" y="20" class="muted">all measured reflections</text>
+</svg>
+
+<div class="callout key"><span class="tag">An everyday comparison (not from the syllabus)</span>
+<p>A student who practises on last year's exam can learn its answers by heart and score 100% on it. Whether they really understand the subject
+shows only on <em>new</em> questions they never saw. The R-factor is the score on the practised exam; R<sub>free</sub> is the score on the unseen
+questions. (In machine learning this is the training set versus the test set.)</p></div>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p><strong>Brüngers vrije R-factor (R<sub>free</sub>)</strong> wordt op dezelfde manier berekend als de gewone R-factor, maar alleen op een klein
+stuk van de data (<strong>5–10%, de testset</strong>) dat niet gebruikt wordt bij de verfijning. De verfijning gebeurt op de rest (<strong>90–95%,
+de werkset</strong>). Zo is R<sub>free</sub> een onafhankelijke meting en veel minder te manipuleren.</p></div>
+
+<!-- ============================================================ -->
+<h2>6. B-factors: how sure is the position of each atom?</h2>
+<p>Resolution, R and R<sub>free</sub> describe the <strong>whole</strong> structure. The <strong>B-factor</strong> is given <strong>per atom</strong>,
+in the <strong>last column</strong> of each ATOM line. It is a more direct way to judge the precision of the coordinates.</p>
+<ul>
+  <li><strong>B-factors are a measure of the positional errors of atoms</strong>: how uncertain the position of that atom is.</li>
+  <li>Atoms with the <strong>largest B values</strong> have the <strong>largest positional uncertainty</strong>.</li>
+  <li>Rule of thumb: atoms with <strong>B &gt; 40.0</strong> are considered <strong>unreliable</strong>.</li>
+  <li>If your analysis needs high precision, <strong>leave out</strong> the atoms with the largest B-factors.</li>
+</ul>
+<p class="small">Preview of chapter 9: AlphaFold prediction files put their confidence score pLDDT in this same B-factor column, but there a <em>higher</em> value is better.</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>De <strong>B-factor</strong> staat per atoom in de laatste kolom van de ATOM-regel en is een maat voor de <strong>positiefout</strong> van dat atoom.
+Hoe hoger B, hoe onzekerder de positie. Vuistregel: <strong>B &gt; 40</strong> = onbetrouwbaar. Heb je hoge precisie nodig, laat die atomen weg.</p></div>
+
+<!-- ============================================================ -->
+<h2>7. Rules of thumb for choosing a structure, and NMR</h2>
+<h3>X-ray structures: three rules of thumb</h3>
+<ol>
+  <li><strong>Resolution 2.0 Å or better</strong> (so 2.0 or a smaller number);</li>
+  <li><strong>R-factor 0.2 or less</strong>;</li>
+  <li>the <strong>year</strong> the structure was determined: prefer the <strong>most recent</strong>.</li>
+</ol>
+
+<h3>NMR structures</h3>
+<ul>
+  <li><strong>Historically</strong> the rule was simply to <strong>exclude all NMR structures</strong> from structural analysis, because they were generally of lower quality than X-ray structures.</li>
+  <li><strong>Today</strong> they give valuable information on protein and DNA structures that X-ray cannot give. For many unique and important proteins, NMR is the only method that can solve the structure.</li>
+  <li>The header of an NMR PDB file has <strong>no standard quality information</strong> (no resolution, no R-factor). So you should read the original paper and, more practically, rely on <strong>stereochemical quality</strong> checks (page 6.2), for example a <strong>PROCHECK-NMR</strong> analysis. Such results are also on <strong>PDBsum</strong>, for example for entry <strong>2K2G</strong>.</li>
+</ul>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Vuistregels voor X-raystructuren: <strong>resolutie 2,0 Å of beter</strong>, <strong>R-factor ≤ 0,2</strong>, en liefst de <strong>meest recente</strong>.
+NMR-structuren werden vroeger gewoon uitgesloten (lagere kwaliteit), maar vandaag zijn ze waardevol en voor sommige eiwitten de enige optie. Hun
+header bevat geen standaard kwaliteitsinfo: lees het artikel en gebruik stereochemische controles zoals <strong>PROCHECK-NMR</strong> (ook op PDBsum, bv. 2K2G).</p></div>
+
+<!-- ============================================================ -->
+<h2>8. Vocabulary</h2>
+<table>
+  <tr><th>Term</th><th>Nederlands</th><th>Meaning</th></tr>
+  <tr><td>model</td><td>model</td><td>the best explanation of the experimental data; what a "structure" really is</td></tr>
+  <tr><td>systematic error</td><td>systematische fout</td><td>error in accuracy: model differs from the real structure (e.g. interpretation error)</td></tr>
+  <tr><td>random error</td><td>toevallige fout</td><td>error in precision: spread of repeated measurements</td></tr>
+  <tr><td>accuracy</td><td>juistheid</td><td>how close the model is to the real structure</td></tr>
+  <tr><td>precision / reproducibility</td><td>precisie / reproduceerbaarheid</td><td>how much repeated measurements agree</td></tr>
+  <tr><td>electron density map</td><td>elektronendichtheidskaart</td><td>3D cloud of electrons computed from X-ray data</td></tr>
+  <tr><td>refinement</td><td>verfijning</td><td>repeatedly adjusting the model to fit the data better</td></tr>
+  <tr><td>resolution (Å)</td><td>resolutie</td><td>amount of detail in the density; smaller number = better</td></tr>
+  <tr><td>R-factor</td><td>R-factor</td><td>agreement between model and X-ray data; &lt; 0.25 good, 0.40–0.60 random</td></tr>
+  <tr><td>free R-factor (R<sub>free</sub>)</td><td>vrije R-factor</td><td>R calculated on a 5–10% test set left out of refinement</td></tr>
+  <tr><td>test set / working set</td><td>testset / werkset</td><td>5–10% hidden data / 90–95% data used for refinement</td></tr>
+  <tr><td>B-factor</td><td>B-factor</td><td>per-atom measure of positional error; &gt; 40 unreliable</td></tr>
+  <tr><td>REMARK lines</td><td>REMARK-regels</td><td>header lines of a PDB file holding global quality parameters</td></tr>
+  <tr><td>PROCHECK-NMR</td><td>PROCHECK-NMR</td><td>quality check for structures solved by NMR</td></tr>
+</table>
+
+<h2>9. What the exam expects</h2>
+<ul>
+  <li><strong>Sample exam question 9</strong>: (A) explain the standard R-factor and Brünger's free R-factor; (B) explain B-factors. In multiple choice expect
+  "Which value indicates a well-refined structure?", "What is the test set used for?", "An atom has B = 65; what does that mean?".</li>
+  <li>The difference between systematic (accuracy) and random (precision) errors.</li>
+  <li>The numbers: R &lt; 0.25 good, 0.40–0.60 random; test set 5–10%, working set 90–95%; B &gt; 40 unreliable; rules of thumb 2.0 Å, R ≤ 0.2, recent.</li>
+  <li>That resolution is better when the number is smaller.</li>
+  <li>Why NMR files lack these numbers and what to use instead (stereochemistry, PROCHECK-NMR).</li>
+</ul>
+
+<h2>10. Questions and answers</h2>
+<dl class="qa">
+  <dt>Why does the syllabus say a structure should be read as a model?</dt>
+  <dd>Because the result of any experiment is only the best possible explanation of the data, and every experiment contains errors.</dd>
+  <dt>What is the difference between systematic and random errors?</dt>
+  <dd>Systematic errors concern accuracy, how well the model matches the real structure (e.g. a wrong interpretation of the density). Random errors concern precision, how reproducible the measurements are.</dd>
+  <dt>Coordinates in a PDB file have 3 decimals. Are positions known to 0.001 Å?</dt>
+  <dd>No. After a certain number of decimals a value becomes unreliable; use the global quality parameters and B-factors to judge.</dd>
+  <dt>What does resolution tell you, and which is better: 1.2 Å or 3.0 Å?</dt>
+  <dd>The amount of detail visible in the electron density. 1.2 Å is better: individual atoms come into focus.</dd>
+  <dt>What does the R-factor measure?</dt>
+  <dd>The agreement between the crystallographic model and the experimental X-ray diffraction data. Below 0.25 is a well-refined structure; 0.40–0.60 is what a random structure gives.</dd>
+  <dt>Why is the R-factor alone somewhat unreliable?</dt>
+  <dd>It can easily be manipulated, intentionally or not, during refinement.</dd>
+  <dt>How is Brünger's free R-factor different?</dt>
+  <dd>It is calculated the same way, but only on a test set of 5–10% of the data that is excluded from refinement; refinement uses the working set (90–95%). So it is an independent check, less open to manipulation.</dd>
+  <dt>What is a B-factor and where do you find it?</dt>
+  <dd>A per-atom measure of positional error, in the last column of each ATOM line. B above 40 is considered unreliable.</dd>
+  <dt>Give the three rules of thumb for choosing an X-ray structure.</dt>
+  <dd>Resolution 2.0 Å or better, R-factor 0.2 or less, and the most recent structure.</dd>
+  <dt>How do you judge the quality of an NMR structure?</dt>
+  <dd>Its header has no standard quality information, so read the paper and use stereochemical quality checks such as PROCHECK-NMR (also on PDBsum, e.g. 2K2G).</dd>
+</dl>
+
+<h2>11. To memorize</h2>
+<div class="callout memo"><span class="tag">Learn these by heart</span>
+<ul>
+  <li>Structure = model; every experiment has errors.</li>
+  <li>Systematic error = accuracy (vs real structure); random error = precision (reproducibility).</li>
+  <li>Decimals in a PDB file (3 for x,y,z; 2 for B) do not mean that precision.</li>
+  <li>Resolution in Å: smaller = more detail (1JBC 1.2 Å vs 1VAL 3.0 Å).</li>
+  <li>R-factor: model vs X-ray data; &lt; 0.25 good; 0.40–0.60 = random.</li>
+  <li>R-factor can be manipulated during refinement.</li>
+  <li>R<sub>free</sub> (Brünger): test set 5–10% not used in refinement; working set 90–95%.</li>
+  <li>B-factor: per atom, last column, positional error; &gt; 40 unreliable.</li>
+  <li>X-ray rules of thumb: ≤ 2.0 Å, R ≤ 0.2, most recent.</li>
+  <li>NMR: no standard quality info in header → paper + PROCHECK-NMR.</li>
+</ul></div>
+
+<h2>12. Mini-quiz</h2>
+<p class="small">Written by Claude in the multiple-choice style of the exam; there is no official quiz for this course. Answer in your head, then click to check.</p>
+<div class="mq-tools"><button class="show" type="button">Show all answers</button><button class="hide" type="button">Hide all answers</button></div>
+<ol class="mq">
+  <li>A crystallographer fits a side chain into the wrong part of the electron density. Which kind of error is this?
+    <ul class="opts" data-l="a">
+      <li>a random error</li>
+      <li>a systematic error (accuracy)</li>
+      <li>a precision error</li>
+      <li>no error, because the R-factor will correct it</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> An error of interpretation while fitting into the density is the syllabus example of a systematic error: the model does not correspond to the real structure.</p></div></details></li>
+  <li>Random errors relate to…
+    <ul class="opts" data-l="a">
+      <li>how close the model is to the real molecule</li>
+      <li>how reproducible repeated measurements are (precision)</li>
+      <li>the year the structure was deposited</li>
+      <li>the number of chains in the crystal</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Random error ≈ precision ≈ reproducibility, like a standard deviation (23.5 ± 0.5). Option a describes accuracy, which belongs to systematic errors.</p></div></details></li>
+  <li>Which resolution shows the most detail?
+    <ul class="opts" data-l="a">
+      <li>3.0 Å</li><li>2.5 Å</li><li>2.0 Å</li><li>1.2 Å</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> The smaller the number, the better the resolution. At 1.2 Å (1JBC) individual atoms of Tyr100 are visible; at 3.0 Å (1VAL) it is one blob.</p></div></details></li>
+  <li>A model has an R-factor of 0.50. What can you conclude?
+    <ul class="opts" data-l="a">
+      <li>It is very well refined</li>
+      <li>It agrees no better with the data than a totally random structure</li>
+      <li>It has a resolution of 0.50 Å</li>
+      <li>Half of its atoms have B &gt; 40</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Values of 0.40–0.60 can be obtained from a totally random structure. A well-refined structure is below 0.25.</p></div></details></li>
+  <li>Why is R<sub>free</sub> more reliable than the standard R-factor?
+    <ul class="opts" data-l="a">
+      <li>It uses all the data twice</li>
+      <li>It is calculated on a test set that was excluded from refinement</li>
+      <li>It is calculated from NMR data instead of X-ray data</li>
+      <li>It uses a different formula that ignores the model</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Same formula, but on data the refinement never used, so it is an independent measurement and much harder to manipulate.</p></div></details></li>
+  <li>How large is the test set used for R<sub>free</sub>?
+    <ul class="opts" data-l="a">
+      <li>about 50%</li><li>5–10%</li><li>90–95%</li><li>100%, but measured twice</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> 5–10% is the test set. The other 90–95% is the working set, used for refinement.</p></div></details></li>
+  <li>What does a B-factor measure?
+    <ul class="opts" data-l="a">
+      <li>the resolution of the whole structure</li>
+      <li>the positional error (uncertainty) of one atom</li>
+      <li>the number of bonds of an atom</li>
+      <li>the agreement between model and diffraction data</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> B-factors are per-atom measures of positional error, in the last column of the ATOM line. Option d is the R-factor.</p></div></details></li>
+  <li>An atom has B = 65. What should you do if your analysis needs high precision?
+    <ul class="opts" data-l="a">
+      <li>Keep it: high B means a well-placed atom</li>
+      <li>Leave it out: B above 40 is considered unreliable</li>
+      <li>Multiply its coordinates by 0.65</li>
+      <li>Replace the whole structure by an NMR model</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Higher B = larger positional uncertainty; above 40.0 is the rule-of-thumb limit.</p></div></details></li>
+  <li>Which set of values matches the syllabus rules of thumb for selecting X-ray structures?
+    <ul class="opts" data-l="a">
+      <li>resolution ≥ 3.0 Å, R ≥ 0.4, oldest structure</li>
+      <li>resolution ≤ 2.0 Å, R ≤ 0.2, most recent</li>
+      <li>resolution ≤ 2.0 Å, R ≥ 0.5, any year</li>
+      <li>B &gt; 40 for all atoms</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> 2.0 Å or better, R-factor 0.2 or less, most recent preferred.</p></div></details></li>
+  <li>Why can't you check an NMR structure the same way as an X-ray structure?
+    <ul class="opts" data-l="a">
+      <li>NMR files have no coordinates</li>
+      <li>NMR file headers contain no standard quality information such as resolution or R-factor</li>
+      <li>NMR structures are always wrong</li>
+      <li>NMR structures cannot be stored in the PDB</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Use the paper and stereochemical checks like PROCHECK-NMR instead. Historically NMR structures were simply excluded, but today they are valuable, sometimes the only structure available.</p></div></details></li>
+  <li>Coordinates in a PDB file are written with three decimals. This means:
+    <ul class="opts" data-l="a">
+      <li>each atom is known to within 0.001 Å</li>
+      <li>nothing about precision by itself: after some decimals a value becomes unreliable</li>
+      <li>the resolution is 0.001 Å</li>
+      <li>the structure was solved by NMR</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> No measurement is infinitely precise. Judge reliability with resolution, R, R<sub>free</sub> and B-factors, not with the number of printed digits.</p></div></details></li>
+  <li>During refinement the R-factor keeps dropping. Which statement is correct?
+    <ul class="opts" data-l="a">
+      <li>The model is certainly getting better</li>
+      <li>The R-factor can be lowered by over-adjusting the model to these data; check R<sub>free</sub></li>
+      <li>R<sub>free</sub> will always drop by exactly the same amount</li>
+      <li>The resolution improves at the same time</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The R-factor can be manipulated, intentionally or unintentionally, during refinement. R<sub>free</sub>, computed on data not used in refinement, shows whether the model really improved.</p></div></details></li>
+</ol>
+
+<nav class="nav" style="margin-top:40px"><a href="../chapter_5/5.04_pdbsum_dali_scop_cath.html">← 5.4 PDBsum, DALI, SCOP, CATH</a><a href="index.html">Chapter 6 index</a><a href="6.02_structure_validation.html">6.2 Structure validation →</a></nav>
+</main>
+</body>
+</html>

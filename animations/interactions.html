@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactions: yeast two-hybrid and docking</title>
+<link rel="stylesheet" href="anim.css">
+<style>
+:root { --dbd: #3f6fd8; --adc: #2fa37a; --bait: #e07a3f; --prey: #9b59b6; --rep: #6f6f7a; --zc: #8a8f99; --rec: #3f6fd8; --lig: #e3a33b; --minus: #d64541; --plus: #2a6fdb; --cellc: #e9e0c8; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --dbd: #8cb4ff; --adc: #45c495; --bait: #f0a050; --prey: #b57ad0; --rep: #9aa0ad; --zc: #7c818a; --rec: #6f94d8; --lig: #f0b752; --minus: #ff6b5e; --plus: #6fa3ff; --cellc: #4a4330; }
+}
+:root[data-theme="dark"] { --dbd: #8cb4ff; --adc: #45c495; --bait: #f0a050; --prey: #b57ad0; --rep: #9aa0ad; --zc: #7c818a; --rec: #6f94d8; --lig: #f0b752; --minus: #ff6b5e; --plus: #6fa3ff; --cellc: #4a4330; }
+.tbox { fill: var(--card); stroke: var(--line); stroke-width: 1.5; }
+.boxhl { fill: var(--card); stroke: var(--hl); stroke-width: 2.5; }
+.w { fill: #fff; font: 700 13px system-ui, sans-serif; text-anchor: middle; }
+.lblhl { fill: var(--hl); font: 700 15px system-ui, sans-serif; text-anchor: middle; }
+.lblw { fill: #fff; font: 700 14px system-ui, sans-serif; text-anchor: middle; }
+.smw { fill: #fff; font: 12px system-ui, sans-serif; text-anchor: middle; }
+.cellw { fill: var(--cellc); fill-opacity: .35; stroke: var(--muted); stroke-width: 3; }
+.dnab { fill: var(--dna); }
+.sitebox { fill: none; stroke: var(--dbd); stroke-width: 2; stroke-dasharray: 4 3; }
+.gene { fill: var(--rep); }
+.glow { fill: var(--hl); fill-opacity: .25; stroke: var(--hl); stroke-width: 3; }
+.ray { stroke: var(--hl); stroke-width: 4; stroke-linecap: round; }
+.dbd { fill: var(--dbd); }
+.ad { fill: var(--adc); }
+.baitp { fill: var(--bait); }
+.preyp { fill: var(--prey); }
+.zp { fill: var(--zc); }
+.recp { fill: var(--rec); stroke: var(--rec); stroke-width: 10; stroke-linejoin: round; }
+.ligp { fill: var(--lig); stroke: #8a5a00; stroke-width: 2; stroke-linejoin: round; }
+.minus { fill: var(--minus); stroke: #fff; stroke-width: 1.5; } .plus { fill: var(--plus); stroke: #fff; stroke-width: 1.5; }
+.th { fill: var(--line); }
+.arrh { fill: var(--muted); } .arr { fill: none; stroke: var(--muted); stroke-width: 2; }
+</style>
+</head>
+<body>
+<main>
+<nav class="nav"><a href="../index.html">← All chapters</a><a href="index.html">Animations</a><a href="../chapter_8/8.02_partners_and_docking.html">Page 8.2 Partners and docking</a><a href="../chapter_8/8.01_evolution_and_interacting_regions.html">8.1 Interacting regions</a><a href="../chapter_8/8.03_ppi_networks.html">8.3 PPI networks</a><a href="../cheatsheet/cs8_interactions.html">Cheatsheet 8</a></nav>
+<h1>Interactions: yeast two-hybrid and docking</h1>
+<p class="lede">Two animations of chapter 8. Press <b>▶ Play</b> to watch, or go step by step with <b>◀</b> and <b>▶|</b>. Click <b>🔇 Turn voice on</b> to hear every step. Keys: <span class="keys"><kbd>Space</kbd> play/pause, <kbd>←</kbd> <kbd>→</kbd> step, <kbd>Home</kbd> restart, <kbd>V</kbd> voice</span>.
+<span class="note">Simplified and not to scale: proteins and DNA are drawn as simple shapes; in a real docking run the ligand is a 3D molecule and many poses are scored.</span></p>
+<div class="tabs" role="tablist">
+  <button data-tab="y2h" role="tab" class="on"><b>1 · Yeast two-hybrid</b><small>DNA-binding domain + bait, activation domain + prey, reporter gene on or off</small></button>
+  <button data-tab="dock" role="tab"><b>2 · Docking</b><small>ligand and receptor, lock and key, search + scoring, rigid or flexible, programs and servers</small></button>
+</div>
+<section class="player" id="pl-y2h" aria-label="Part 1: the yeast two-hybrid test"></section>
+<section class="player" id="pl-dock" aria-label="Part 2: docking" hidden></section>
+<p class="note">Exam hooks: bait on the DNA-binding domain, prey on the activation domain, interaction → reporter gene on; Y2H detects binary interactions; docking = search strategy + scoring function; rigid-body is fastest (screening), flexible allows several conformations; AutoDock 4 open-source, GOLD and FlexX commercial; ClusPro, PyDockWeb, ZDOCK are servers.</p>
+</main>
+<script src="audio/manifest.js"></script>
+<script src="player.js"></script>
+<script src="scenes_interactions.js"></script>
+</body>
+</html>

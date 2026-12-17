@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10.2 PyMOL figure recipes</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/draw.js" defer></script>
+<script src="assets/quiz.js" defer></script>
+<style>
+  svg.fig { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  svg.fig text { font-family: inherit; font-size: 13px; }
+  svg.fig text:not([fill]) { fill: var(--ink, #222); }
+  svg.fig .muted { fill: #666; font-size: 12px; }
+  svg.fig .b { font-weight: 700; }
+  pre.pml { background: #f4f6f8; border-left: 4px solid var(--accent, #2a6f97); padding: 10px 14px; overflow-x: auto; font-size: 14px; }
+  pre.pml .c { color: #6a737d; }
+  .steps li { margin-bottom: 8px; }
+  table.check td:first-child { width: 2em; text-align: center; }
+</style>
+</head>
+<body>
+<main>
+
+<nav class="nav"><a href="10.01_pymol_basics.html">← 10.1 PyMOL basics</a><a href="index.html">Chapter 10 index</a><a href="10.03_database_search_exercises.html">10.3 Database search exercises →</a></nav>
+
+<h1>10.2 PyMOL figure recipes</h1>
+<p class="lede">In one sentence: an exam figure is always the same chain of steps (load, clean, represent, colour, orient, ray-trace, save), and the points follow those steps one by one.</p>
+
+<div class="callout warn"><span class="tag">Background, not syllabus</span>
+<p>The commands are general PyMOL knowledge (see page 10.1). The exercises copy the <em>structure</em> of the 2019-20 sample exam, not its exact
+figures: the paper's figures are not part of this course material, so whatever depends on them is marked <strong>check in the paper</strong>.</p></div>
+
+<p><strong>Why it matters.</strong> In the 2019-20 sample exam, exercises 2 and 3 were worth 22 of the 40 open-book points. Each figure was scored with a
+short rubric of 2-point items. If you know the rubric, you know which steps you must not forget. This page also describes the presentation project of
+syllabus section 1.2.</p>
+
+<!-- ============================================================ -->
+<h2>1. The rubric: what earns the points</h2>
+<p>The sample exam asked for two figures of the Pan2–Pan3 complex, published by Schäfer et al. (Nat Struct Mol Biol, 2014), "similar to" two figures
+in that article. (Pan2 and Pan3 are two yeast proteins that together shorten the poly(A) tail of messenger RNA; you do not need the biology for the
+exercise.)</p>
+<table>
+  <tr><th>Exercise 2: overview figure (/10)</th><th>Exercise 3: detail figure (/12)</th></tr>
+  <tr><td>chains in cartoon (/2)</td><td>surface representation (/2)</td></tr>
+  <tr><td>chains in colour (/2)</td><td>surface in colour (/2)</td></tr>
+  <tr><td>sticks + colour for the linker (/2)</td><td>sticks + colour (/2)</td></tr>
+  <tr><td>similar orientation and view (/2)</td><td>cartoon + colour (/2)</td></tr>
+  <tr><td>correct session file and ray-traced PNG (/2)</td><td>similar orientation and view (/2)</td></tr>
+  <tr><td></td><td>correct session file and ray-traced PNG (/2)</td></tr>
+</table>
+<p>So every figure gives points for: the right <strong>representations</strong>, the right <strong>colours</strong>, the right <strong>view</strong>, and
+the two <strong>files</strong>. None of the points are for beauty or biology.</p>
+<svg class="fig" viewBox="0 0 680 90" role="img" aria-label="Seven steps of a PyMOL figure">
+  <g font-size="12">
+    <rect x="5" y="20" width="85" height="44" rx="8" fill="#e8f1f8" stroke="#2a6f97"/><text x="47" y="40" text-anchor="middle" class="b">1 load</text><text x="47" y="56" text-anchor="middle" class="muted">fetch 4xr7</text>
+    <rect x="102" y="20" width="85" height="44" rx="8" fill="#e8f1f8" stroke="#2a6f97"/><text x="144" y="40" text-anchor="middle" class="b">2 clean</text><text x="144" y="56" text-anchor="middle" class="muted">water, copies</text>
+    <rect x="199" y="20" width="85" height="44" rx="8" fill="#e8f1f8" stroke="#2a6f97"/><text x="241" y="40" text-anchor="middle" class="b">3 select</text><text x="241" y="56" text-anchor="middle" class="muted">name parts</text>
+    <rect x="296" y="20" width="85" height="44" rx="8" fill="#fff4e0" stroke="#c98a1a"/><text x="338" y="40" text-anchor="middle" class="b">4 show</text><text x="338" y="56" text-anchor="middle" class="muted">cartoon, sticks</text>
+    <rect x="393" y="20" width="85" height="44" rx="8" fill="#fff4e0" stroke="#c98a1a"/><text x="435" y="40" text-anchor="middle" class="b">5 colour</text><text x="435" y="56" text-anchor="middle" class="muted">chains, parts</text>
+    <rect x="490" y="20" width="85" height="44" rx="8" fill="#fff4e0" stroke="#c98a1a"/><text x="532" y="40" text-anchor="middle" class="b">6 orient</text><text x="532" y="56" text-anchor="middle" class="muted">like the paper</text>
+    <rect x="587" y="20" width="88" height="44" rx="8" fill="#e6f4e6" stroke="#3a8a3a"/><text x="631" y="40" text-anchor="middle" class="b">7 save</text><text x="631" y="56" text-anchor="middle" class="muted">ray, png, pse</text>
+  </g>
+  <text x="340" y="84" text-anchor="middle" class="muted">orange steps = the scored rubric items; green = the "files" item</text>
+</svg>
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Op het voorbeeldexamen leverden twee PyMOL-figuren <strong>22 van de 40 punten</strong> op. Punten gaan naar: de juiste <strong>weergaven</strong>
+(cartoon, sticks, surface), de juiste <strong>kleuren</strong>, een <strong>gelijkaardige oriëntatie</strong>, en de twee <strong>bestanden</strong>
+(sessie + ray-traced PNG). Elke figuur volgt dezelfde zeven stappen: laden, opkuisen, selecteren, tonen, kleuren, oriënteren, bewaren.</p></div>
+
+<!-- ============================================================ -->
+<h2>2. Know your structure before you start</h2>
+<p>Two facts about this entry, checked in the PDB records (December 2026):</p>
+<ul>
+  <li>The exam's code <strong>4Q8J is obsolete</strong>; it was replaced by <strong>4XR7</strong> ("Structure of the <em>Saccharomyces cerevisiae</em>
+  PAN2-PAN3 core complex", Schäfer et al., 2014; resolution 3.8 Å, X-ray).</li>
+  <li>4XR7 contains <strong>12 chains</strong>: Pan2 = chains <strong>A, D, G, J</strong> and Pan3 = chains <strong>B, C, E, F, H, I, K, L</strong>. So the
+  crystal's <strong>asymmetric unit</strong> (background term, not in the syllabus: the smallest part of the crystal that the file describes; the whole crystal is built from copies of it, compare the unit cell of page 4.2) holds four copies of a complex of one Pan2 with two
+  Pan3 chains.</li>
+</ul>
+<p>A paper figure normally shows <strong>one</strong> complex, so your first job is to keep one Pan2 and the two Pan3 chains that really touch it. Do not
+guess which ones; let PyMOL tell you:</p>
+<pre class="pml">fetch 4xr7
+remove solvent
+util.cbc
+<span class="c"># which Pan3 chains touch Pan2 chain A? (lists every chain with an atom within 4 Å)</span>
+select near_A, byres ((chain B+C+E+F+H+I+K+L) within 4 of chain A)
+iterate near_A and name CA, print(chain)</pre>
+<p><code>iterate</code> runs a small instruction for every selected atom; here it prints the chain letter of each Cα atom (one per residue). The chain
+letters that appear many times are the partners of chain A. Then keep only those three chains, for example:</p>
+<pre class="pml">remove not chain A+B+C      <span class="c"># only if the check showed that B and C touch A</span>
+orient</pre>
+<div class="callout key"><span class="tag">Why this matters for the points</span>
+<p>If you keep the wrong copy, or all twelve chains, the figure cannot look "similar" to the paper and you lose the orientation points, even with perfect
+colours.</p></div>
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Gebruik <strong>4XR7</strong> (4Q8J is verouderd). Het bestand bevat <strong>12 ketens</strong>: vier keer een complex van één Pan2 (A, D, G, J) met twee
+Pan3 (B, C, E, F, H, I, K, L). Laat PyMOL met <code>within 4 of</code> tonen welke Pan3-ketens Pan2 echt raken, en houd enkel dat ene complex over
+(<code>remove not chain …</code>).</p></div>
+
+<!-- ============================================================ -->
+<h2>3. Recipe A: the overview figure (like exercise 2)</h2>
+<p><strong>Goal:</strong> the whole complex as cartoon, each chain its own colour, and the <strong>linker</strong> (a stretch of chain that connects two
+parts) as coloured sticks, in the same orientation as the paper's overview figure.</p>
+<ol class="steps">
+  <li><strong>Find the linker residues.</strong> Which residues form "the linker" is defined by the paper, not by PyMOL: <strong>check in the paper</strong>
+  (figure legend and the domain scheme, which gives residue numbers). Then find them in the structure with the sequence viewer (Display → Sequence):
+  click the first and last residue and read their numbers.</li>
+  <li><strong>Make the selection</strong> (replace the numbers by the ones you found):
+<pre class="pml">select linker, chain A and resi 100-120   <span class="c"># example numbers only</span></pre></li>
+  <li><strong>Representations:</strong>
+<pre class="pml">hide everything
+show cartoon
+show sticks, linker
+hide sticks, hydro</pre></li>
+  <li><strong>Colours</strong> (chains first, details last):
+<pre class="pml">color marine, chain A
+color salmon, chain B
+color wheat, chain C
+color orange, linker
+util.cbao linker          <span class="c"># keep orange carbons, colour O red and N blue</span>
+bg_color white</pre>
+  Use the same colours as the paper if you can (<strong>check in the paper</strong>); the rubric asks for "chains in colour" and "sticks + colour", so any
+  clear, different colours are the minimum.</li>
+  <li><strong>Orientation:</strong> <code>orient</code>, then rotate with the mouse until the outline matches the paper's figure. <code>turn y, 180</code>
+  flips it around if you are looking at the back. Type <code>get_view</code> and paste the numbers into your notes.</li>
+  <li><strong>Save both files:</strong>
+<pre class="pml">ray 2400, 1800
+png C:/exam/figure2.png, dpi=300
+save C:/exam/figure2.pse</pre></li>
+</ol>
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Overzichtsfiguur: zoek de <strong>linker</strong>-residuen op in het artikel (figuurlegende, domeinschema) en in de sequentieviewer; maak een selectie;
+<code>hide everything</code>, <code>show cartoon</code>, <code>show sticks, linker</code>; kleur eerst de ketens, dan de linker; <code>bg_color white</code>;
+oriënteer zoals in het artikel; <code>ray</code> + <code>png</code> + <code>save .pse</code>.</p></div>
+
+<!-- ============================================================ -->
+<h2>4. Recipe B: the detail figure (like exercise 3)</h2>
+<p><strong>Goal:</strong> a close-up of one contact region: one partner as a coloured <strong>surface</strong>, the other as a coloured
+<strong>cartoon</strong>, and the important side chains as coloured <strong>sticks</strong>, seen from the same side as the paper's detail figure.</p>
+<svg class="fig" viewBox="0 0 520 190" role="img" aria-label="Sketch of a detail figure: surface, cartoon and sticks">
+  <path d="M20 170 C10 90, 80 20, 170 40 C230 50, 260 30, 300 60 C330 85, 300 120, 250 120 C200 120, 210 170, 150 175 Z" fill="#c9b6e4" stroke="#9a83c0"/>
+  <path d="M250 150 C300 60, 360 160, 420 70 S490 90, 500 40" stroke="#6cc04a" stroke-width="12" fill="none" stroke-linecap="round"/>
+  <path d="M300 104 L282 92 L270 98 M300 104 L290 82" stroke="#6cc04a" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <circle cx="270" cy="98" r="5" fill="#d33"/><circle cx="290" cy="82" r="5" fill="#33c"/>
+  <text x="90" y="110" class="b">partner 1: surface</text>
+  <text x="380" y="140" class="b">partner 2: cartoon</text>
+  <text x="300" y="30">side chains at the contact: sticks</text>
+  <path d="M330 36 L292 80" stroke="#888" stroke-dasharray="3 3"/>
+</svg>
+<ol class="steps">
+  <li><strong>Decide which chain gets the surface</strong> and which residues are "important": <strong>check in the paper</strong> (the figure shows them,
+  usually with labels such as "W123"). Without the paper, the contact residues are a fair stand-in:
+<pre class="pml">select contact, byres (chain A within 4 of chain B)</pre></li>
+  <li><strong>Representations:</strong>
+<pre class="pml">hide everything
+show surface, chain B
+show cartoon, chain A
+show sticks, contact and not name N+C+O   <span class="c"># side chains + Cα, no backbone atoms</span>
+hide sticks, hydro</pre></li>
+  <li><strong>Colours:</strong>
+<pre class="pml">color grey80, chain B          <span class="c"># surface colour</span>
+color marine, chain A
+util.cbay contact              <span class="c"># sticks: yellow carbons, O red, N blue</span>
+set transparency, 0.2          <span class="c"># optional: see a bit through the surface</span>
+bg_color white</pre></li>
+  <li><strong>View:</strong> <code>orient contact</code>, then <code>zoom contact, 6</code>; rotate until it matches the paper. Optional labels:
+<code>label contact and name CA, "%s%s" % (resn, resi)</code> writes "TRP123"-style labels (fewer labels look cleaner).</li>
+  <li><strong>Save:</strong> <code>ray 2400, 1800</code>, <code>png C:/exam/figure3.png, dpi=300</code>, <code>save C:/exam/figure3.pse</code>.</li>
+</ol>
+<div class="callout warn"><span class="tag">Common slips</span>
+<ul>
+  <li>Surface on everything: the cartoon and sticks disappear inside it. Put the surface on <em>one</em> partner only.</li>
+  <li>Colouring the chains after the sticks: the stick colours are lost. Chains first, details last.</li>
+  <li>Saving the PNG without <code>ray</code>: rough image, and the rubric explicitly asks for "ray-traced".</li>
+  <li>Forgetting the .pse: one of the two files is missing, so the 2-point item is not complete.</li>
+</ul></div>
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Detailfiguur: één partner als gekleurd <strong>oppervlak</strong>, de andere als gekleurde <strong>cartoon</strong>, belangrijke zijketens als
+<strong>sticks</strong> (welke: zie het artikel, anders de contactresiduen via <code>within 4 of</code>). Inzoomen met <code>zoom</code>, oriënteren
+zoals het artikel, dan <code>ray</code>, <code>png</code> en <code>save .pse</code>. Valkuilen: oppervlak op alles, kleurvolgorde, PNG zonder ray,
+.pse vergeten.</p></div>
+
+<!-- ============================================================ -->
+<h2>5. Practice exercises</h2>
+<p>Do these on your own computer when PyMOL is installed. Each one exercises a rubric item. Tick the checklist after each figure.</p>
+<ol class="steps">
+  <li><strong>Warm-up.</strong> <code>fetch 4xr7</code>. How many chains do you see in the object panel or with <code>util.cbc</code>? (Expected: 12.)</li>
+  <li><strong>One complex.</strong> Find which Pan3 chains touch Pan2 chain A (section 2) and remove the rest. Save the session as <code>complex.pse</code>.</li>
+  <li><strong>Overview.</strong> Follow recipe A with a "linker" of your own choice (any 10–20 residues of chain A), to practise the steps.</li>
+  <li><strong>Detail.</strong> Follow recipe B for the contact between chain A and one Pan3 chain.</li>
+  <li><strong>Same view twice.</strong> Save the view with <code>get_view</code>, rotate away, restore it with <code>set_view</code>.</li>
+  <li><strong>Transfer.</strong> Repeat recipe A on a structure from another chapter, for example 4HHB (haemoglobin, four chains) or 2LYZ (lysozyme).</li>
+</ol>
+<h3>Checklist (mirrors the 2019-20 rubric)</h3>
+<table class="check">
+  <tr><th>☐</th><th>Item</th><th>How you check it</th></tr>
+  <tr><td>☐</td><td>chains in cartoon</td><td>no lines left: <code>hide lines</code></td></tr>
+  <tr><td>☐</td><td>chains in colour</td><td>each chain clearly different</td></tr>
+  <tr><td>☐</td><td>sticks + colour</td><td>only the asked part in sticks, by-element colouring, no hydrogens</td></tr>
+  <tr><td>☐</td><td>surface + colour (detail)</td><td>one partner only, a calm colour</td></tr>
+  <tr><td>☐</td><td>similar orientation and view</td><td>put your PNG next to the paper figure</td></tr>
+  <tr><td>☐</td><td>session file</td><td>.pse saved, reopens with everything in place</td></tr>
+  <tr><td>☐</td><td>ray-traced PNG</td><td><code>ray</code> before <code>png</code>, white background</td></tr>
+</table>
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Oefen thuis: aantal ketens tellen, één complex overhouden, recept A en B, een beeld bewaren en terugzetten, en hetzelfde op een andere structuur
+(4HHB, 2LYZ). Gebruik telkens de <strong>checklist</strong>, die de puntenverdeling van het voorbeeldexamen volgt.</p></div>
+
+<!-- ============================================================ -->
+<h2>6. The presentation project (syllabus 1.2)</h2>
+<ul>
+  <li>In <strong>duo</strong>: present a <strong>published</strong> macromolecular structure of your choice (approval by the lecturer needed). A good place to
+  look for ideas is the educational portal PDB-101 of the PDB.</li>
+  <li>About <strong>10 minutes</strong> of presentation plus about <strong>5 minutes</strong> of questions.</li>
+  <li>Content: introduction to the topic, at least <strong>two results</strong> from the paper, and a summary or conclusion; add secondary information from
+  databases and tools of the course (for example CATH/SCOP class, domains from CDD, quality numbers from chapter 6).</li>
+  <li>Use only your <strong>own PyMOL figures</strong>, <strong>at least two</strong>. <strong>No screenshots</strong> of the structure from the publication.</li>
+  <li>Each student uploads the (same) presentation file. Peer review by fellow students (formative, with a rubric) and a grade by the lecturer
+  (summative) that counts for <strong>10 %</strong> of the total score.</li>
+  <li>The syllabus says this project is not for BIT@home students.</li>
+</ul>
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Project in <strong>duo</strong>: een gepubliceerde structuur voorstellen (~10 min + ~5 min vragen), met inleiding, minstens twee resultaten en een
+besluit, plus extra info uit databanken. Enkel <strong>eigen PyMOL-figuren</strong> (minstens twee), geen screenshots uit het artikel. Peer review +
+score van de lesgever: <strong>10 %</strong> van het totaal. Niet voor BIT@home-studenten.</p></div>
+
+<!-- ============================================================ -->
+<h2>7. Vocabulary</h2>
+<table>
+  <tr><th>Term</th><th>Nederlands</th><th>Meaning</th></tr>
+  <tr><td>rubric</td><td>beoordelingsrooster</td><td>list of scored items with their points</td></tr>
+  <tr><td>linker</td><td>linker, verbindingsstuk</td><td>stretch of chain connecting two parts of a protein</td></tr>
+  <tr><td>asymmetric unit</td><td>asymmetrische eenheid</td><td>part of the crystal described by the file; may hold several copies</td></tr>
+  <tr><td>contact residues</td><td>contactresiduen</td><td>residues within a few Å of the partner</td></tr>
+  <tr><td>overview figure</td><td>overzichtsfiguur</td><td>whole complex, cartoon, chains coloured</td></tr>
+  <tr><td>detail figure</td><td>detailfiguur</td><td>close-up of a contact or binding site</td></tr>
+  <tr><td>side chain</td><td>zijketen</td><td>the variable part of an amino acid (page 2.1)</td></tr>
+  <tr><td>label</td><td>label</td><td>text placed next to an atom, e.g. residue name + number</td></tr>
+  <tr><td>peer review</td><td>beoordeling door medestudenten</td><td>fellow students score your work</td></tr>
+  <tr><td>formative / summative</td><td>formatief / summatief</td><td>feedback only / counts for the grade</td></tr>
+</table>
+
+<h2>8. What the exam expects</h2>
+<ul>
+  <li>Open-book (if your exam has it): two figures "similar to" figures in a paper; points for cartoon, colour, sticks, surface, orientation, and
+  <strong>session + ray-traced PNG</strong>.</li>
+  <li>Know that 4Q8J was replaced by 4XR7 if the same exercise appears.</li>
+  <li>Project: duo, ~10 + 5 min, ≥ 2 own PyMOL figures, no screenshots from the paper, 10 % of the score.</li>
+</ul>
+
+<h2>9. Questions and answers</h2>
+<dl class="qa">
+  <dt>Which items earned points in the 2019-20 overview figure?</dt>
+  <dd>Chains in cartoon, chains in colour, sticks + colour for the linker, similar orientation and view, session file and ray-traced PNG (2 points each).</dd>
+  <dt>And in the detail figure?</dt>
+  <dd>Surface, surface in colour, sticks + colour, cartoon + colour, similar orientation and view, session file and ray-traced PNG.</dd>
+  <dt>Why should you not keep all 12 chains of 4XR7?</dt>
+  <dd>They are four copies of the same complex; the paper shows one, so the view could not be similar.</dd>
+  <dt>How do you find which Pan3 chains belong with Pan2 chain A?</dt>
+  <dd>Select Pan3 residues within 4 Å of chain A and print their chain letters with <code>iterate</code>.</dd>
+  <dt>Where do the linker residue numbers come from?</dt>
+  <dd>From the paper (figure legend, domain scheme); then find them in the sequence viewer.</dd>
+  <dt>Why colour the chains before the sticks?</dt>
+  <dd>A later colour command overwrites an earlier one; colouring chains last would erase the stick colours.</dd>
+  <dt>Why put the surface on one partner only?</dt>
+  <dd>A surface hides what is inside it; the cartoon and sticks of the other partner must stay visible.</dd>
+  <dt>What may the project slides not contain?</dt>
+  <dd>Screenshots of the structure from the publication; only your own PyMOL figures (at least two).</dd>
+  <dt>How much does the project count?</dt>
+  <dd>10 % of the total score (lecturer's grade), plus a formative peer review.</dd>
+</dl>
+
+<h2>10. To memorize</h2>
+<div class="callout memo"><span class="tag">Learn these by heart</span>
+<ul>
+  <li>Seven steps: load → clean → select → show → colour → orient → ray + png + pse.</li>
+  <li>Points: representations, colours, orientation, and the two files.</li>
+  <li>4Q8J is obsolete → 4XR7: 12 chains, Pan2 = A D G J, Pan3 = B C E F H I K L.</li>
+  <li>Keep one complex: check partners with <code>within 4 of</code>, then <code>remove not chain …</code>.</li>
+  <li>Linker and key residues: from the paper; numbers from the sequence viewer.</li>
+  <li>Overview: cartoon by chain + linker sticks.</li>
+  <li>Detail: surface on one partner, cartoon on the other, side chains as sticks.</li>
+  <li>Chains first, details last; by-element colouring last for sticks.</li>
+  <li><code>ray</code> before <code>png</code>; always also <code>save .pse</code>.</li>
+  <li>Project: duo, ~10 + 5 min, ≥ 2 own PyMOL figures, no paper screenshots, 10 %.</li>
+</ul></div>
+
+<h2>11. Mini-quiz</h2>
+<p class="small">Written by Claude; there is no official quiz for this course. Answer in your head, then click to check.</p>
+<div class="mq-tools"><button class="show" type="button">Show all answers</button><button class="hide" type="button">Hide all answers</button></div>
+<ol class="mq">
+  <li>Which item was <em>not</em> scored in the sample-exam figures?
+    <ul class="opts" data-l="a"><li>similar orientation and view</li><li>session file and ray-traced PNG</li><li>the number of labels</li><li>sticks + colour</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> Labels were not in the rubric; the other three were.</p></div></details></li>
+  <li>4XR7 has 12 chains. What does that mean for your figure?
+    <ul class="opts" data-l="a"><li>the complex has 12 different proteins</li><li>the file holds four copies of the complex; keep one</li><li>you must show all 12 to get the points</li><li>the structure is an NMR ensemble</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Two proteins only (Pan2, Pan3); four copies of a 1 Pan2 + 2 Pan3 complex in the asymmetric unit.</p></div></details></li>
+  <li>Where do you find which residues form the linker?
+    <ul class="opts" data-l="a"><li>PyMOL marks linkers automatically</li><li>in the paper (legend, domain scheme), then in the sequence viewer</li><li>in the PNG file</li><li>with util.cbc</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> "Linker" is the authors' definition; PyMOL only gives residue numbers.</p></div></details></li>
+  <li>You colour the linker orange and then colour chain A marine. What do you see?
+    <ul class="opts" data-l="a"><li>an orange linker</li><li>a marine linker</li><li>a mixed colour</li><li>nothing, the linker is hidden</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The later command wins; the linker is part of chain A.</p></div></details></li>
+  <li>In the detail figure, which partner should get the surface?
+    <ul class="opts" data-l="a"><li>both</li><li>one partner only</li><li>none, surfaces are not allowed</li><li>only the water</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> A surface on both hides the cartoon and sticks that also earn points.</p></div></details></li>
+  <li>Which command pair gives the "ray-traced PNG"?
+    <ul class="opts" data-l="a"><li>save x.pse, then png</li><li>ray 2400, 1800, then png x.png</li><li>orient, then png</li><li>get_view, then save</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Ray-trace first, then save the PNG (or <code>png …, ray=1</code> in one go).</p></div></details></li>
+  <li>Which selection shows only the side chains (plus Cα) of the contact residues?
+    <ul class="opts" data-l="a"><li>contact and name N+C+O</li><li>contact and not name N+C+O</li><li>contact and name CA</li><li>not contact</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Leaving out the backbone atoms N, C and O keeps Cα and the side chain.</p></div></details></li>
+  <li>Why type <code>get_view</code> once the orientation looks like the paper?
+    <ul class="opts" data-l="a"><li>it saves the PNG</li><li>it records the exact view so you can restore it</li><li>it rotates the molecule 90°</li><li>it checks the rubric</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Paste the 18 numbers into <code>set_view</code> to get back to the same view.</p></div></details></li>
+  <li>Which is allowed in the presentation project?
+    <ul class="opts" data-l="a"><li>screenshots of the structure from the paper</li><li>your own PyMOL figures</li><li>a solo presentation of 30 minutes</li><li>an unpublished structure</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Own PyMOL figures (at least two); duo, ~10 min, a published structure.</p></div></details></li>
+  <li>How much does the project count towards the total score?
+    <ul class="opts" data-l="a"><li>5 %</li><li>10 %</li><li>25 %</li><li>nothing, it is only peer review</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> 10 % (lecturer's summative grade); the peer review is formative.</p></div></details></li>
+  <li>Which command lists the chain letters of the selected Cα atoms?
+    <ul class="opts" data-l="a"><li>iterate sel and name CA, print(chain)</li><li>util.cbc</li><li>label sel, chain</li><li>orient sel</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> <code>iterate</code> runs <code>print(chain)</code> for each atom. Labels would write it in the picture, not list it.</p></div></details></li>
+</ol>
+
+<nav class="nav" style="margin-top:40px"><a href="10.01_pymol_basics.html">← 10.1 PyMOL basics</a><a href="index.html">Chapter 10 index</a><a href="10.03_database_search_exercises.html">10.3 Database search exercises →</a></nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheatsheet 9 – Structure prediction</title>
+<link rel="stylesheet" href="cs.css">
+</head>
+<body>
+<main>
+<nav class="nav"><a href="../index.html">All chapters</a><a href="index.html">Cheatsheets</a><a href="../chapter_9/index.html">Chapter 9 pages</a><a href="cs8_interactions.html">← 8 Interactions</a><a href="onepage.html">Steps on one page →</a></nav>
+<h1>9 · Structure prediction</h1>
+<div class="anims"><b>Watch first: animations for this chapter</b>
+<ul>
+  <li><a href="../animations/prediction.html#hm=1">▶ 1 · Homology modelling in seven steps</a> <span class="note">template, alignment, backbone, loops, side chains, optimization, validation · card <a href="#c-seven">Seven steps</a></span></li>
+  <li><a href="../animations/prediction.html#af=1">▶ 2 · AlphaFold: from sequence to structure</a> <span class="note">MSA + pairs, Evoformer ×48, structure module, relaxation, pLDDT and PAE · cards <a href="#c-af2">AlphaFold2</a>, <a href="#c-plddt">pLDDT vs PAE</a></span></li>
+</ul></div>
+
+<div class="kapstok"><b>Kapstok – map of this chapter</b>
+<p>From a sequence (1D) to a 3D structure without an experiment. Which method depends on what is already known: a related structure (homology modelling), only a known fold (fold recognition), nothing (ab initio); today deep learning (AlphaFold). Some proteins have no fixed structure at all (IDPs). Click a name to jump to its card.</p>
+<ul class="tree">
+  <li><a href="#c-which">Which approach when?</a> · <a href="#c-casp">blind tests: CASP, CAFASP, CAPRI</a>
+    <ul>
+      <li><a href="#c-1d">Prediction in 1D: three methods</a> · <a href="#c-tm">transmembrane helices</a></li>
+    </ul></li>
+  <li><a href="#c-seven">Homology modelling: seven steps</a>
+    <ul>
+      <li><a href="#c-identity">How similar must the template be? Zones and accuracy</a></li>
+      <li><a href="#c-align">Alignment: matrices, MSA, profiles</a> · <a href="#c-loops">loops and side chains</a></li>
+    </ul></li>
+  <li><a href="#c-foldrec">Fold recognition (threading)</a> · <a href="#c-abinitio">ab initio and Rosetta</a></li>
+  <li><a href="#c-af2">AlphaFold2</a>
+    <ul>
+      <li><a href="#c-plddt">pLDDT versus PAE</a> · <a href="#c-af3">AlphaFold 3, ESMFold and others</a></li>
+    </ul></li>
+  <li><a href="#c-idp">Intrinsically disordered proteins</a> · <a href="#c-idptools">examples, predictors, databases</a></li>
+  <li><a href="#c-traps">Quick traps</a></li>
+</ul></div>
+
+<h2 class="sec">A · Approaches, blind tests and 1D prediction (9.1–9.2)<small>Study page <a href="../chapter_9/9.01_casp_and_1d_prediction.html">9.1</a>.</small></h2>
+<div class="grid">
+
+<div class="card" id="c-which">
+<p class="crumb">Chapter 9 › <b>Which approach</b></p>
+<h2>Which prediction method when?</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 190" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <defs><marker id="q9a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="currentColor"/></marker></defs>
+  <rect x="10" y="8" width="150" height="30" rx="8" fill="#8a8f98" fill-opacity=".15" stroke="#8a8f98" stroke-width="2"/>
+  <text x="85" y="28" text-anchor="middle" fill="currentColor" font-weight="700">your sequence (1D)</text>
+  <g font-size="10.5" fill="currentColor">
+    <text x="20" y="64">homologous structure in the PDB?</text>
+    <text x="20" y="104">sequence adopts an existing fold?</text>
+    <text x="20" y="144">no information available</text>
+  </g>
+  <line x1="200" y1="60" x2="276" y2="60" stroke="currentColor" stroke-width="2" marker-end="url(#q9a)"/>
+  <line x1="210" y1="100" x2="276" y2="100" stroke="currentColor" stroke-width="2" marker-end="url(#q9a)"/>
+  <line x1="160" y1="140" x2="276" y2="140" stroke="currentColor" stroke-width="2" marker-end="url(#q9a)"/>
+  <g font-weight="700">
+    <rect x="280" y="44" width="230" height="32" rx="8" fill="#2fa37a" fill-opacity=".15" stroke="#2fa37a" stroke-width="2"/><text x="292" y="64" fill="currentColor">homology (comparative) modelling</text>
+    <rect x="280" y="84" width="230" height="32" rx="8" fill="#e3a33b" fill-opacity=".15" stroke="#e3a33b" stroke-width="2"/><text x="292" y="104" fill="currentColor">fold recognition (threading)</text>
+    <rect x="280" y="124" width="230" height="32" rx="8" fill="#d1342f" fill-opacity=".15" stroke="#d1342f" stroke-width="2"/><text x="292" y="144" fill="currentColor">ab initio ("from the beginning")</text>
+  </g>
+  <text x="260" y="180" text-anchor="middle" fill="#4a7fb5" font-weight="700">last few years: AlphaFold and similar, deep learning</text>
+</svg>
+</figure>
+<p class="trap">Homology modelling is the simplest and most used. No template found? → fold recognition, ab initio, or an experiment.</p>
+</div>
+
+<div class="card" id="c-casp">
+<p class="crumb">Approaches › <b>Blind tests</b></p>
+<h2>CASP, CAFASP, CAPRI: testing methods blind</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 110" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <defs><marker id="q9b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="currentColor"/></marker></defs>
+  <g text-anchor="middle" font-size="10.5">
+    <rect x="4" y="10" width="118" height="70" rx="8" fill="#4a7fb5" fill-opacity=".13" stroke="#4a7fb5" stroke-width="2"/>
+    <text x="63" y="30" fill="currentColor" font-weight="700">1 collect targets</text><text x="63" y="46" fill="currentColor">X-ray/NMR solved,</text><text x="63" y="60" fill="currentColor">not yet published</text>
+    <rect x="134" y="10" width="118" height="70" rx="8" fill="#e07a3f" fill-opacity=".13" stroke="#e07a3f" stroke-width="2"/>
+    <text x="193" y="30" fill="currentColor" font-weight="700">2 predict</text><text x="193" y="46" fill="currentColor">groups send 3D</text><text x="193" y="60" fill="currentColor">from the sequence</text>
+    <rect x="264" y="10" width="118" height="70" rx="8" fill="#8e6cc0" fill-opacity=".13" stroke="#8e6cc0" stroke-width="2"/>
+    <text x="323" y="30" fill="currentColor" font-weight="700">3 compare</text><text x="323" y="46" fill="currentColor">with the real</text><text x="323" y="60" fill="currentColor">structure, in numbers</text>
+    <rect x="394" y="10" width="122" height="70" rx="8" fill="#2fa37a" fill-opacity=".13" stroke="#2fa37a" stroke-width="2"/>
+    <text x="455" y="30" fill="currentColor" font-weight="700">4 discuss</text><text x="455" y="46" fill="currentColor">biennial Asilomar</text><text x="455" y="60" fill="currentColor">meeting</text>
+  </g>
+  <line x1="122" y1="45" x2="132" y2="45" stroke="currentColor" stroke-width="2" marker-end="url(#q9b)"/>
+  <line x1="252" y1="45" x2="262" y2="45" stroke="currentColor" stroke-width="2" marker-end="url(#q9b)"/>
+  <line x1="382" y1="45" x2="392" y2="45" stroke="currentColor" stroke-width="2" marker-end="url(#q9b)"/>
+  <text x="260" y="102" text-anchor="middle" fill="currentColor" font-size="10">biennial = every two years · predictioncenter.org</text>
+</svg>
+</figure>
+<table class="mini">
+  <tr><th>test</th><th>starts from</th><th>tests</th></tr>
+  <tr><td><b>CASP</b></td><td>sequence</td><td>3D structure (folding) of single proteins; groups take longer</td></tr>
+  <tr><td><b>CAFASP</b></td><td>sequence</td><td>the same, fully automated servers, short time</td></tr>
+  <tr><td><b>CAPRI</b></td><td>3D structures of the partners</td><td>docking of protein-protein complexes</td></tr>
+</table>
+<p class="trap">CAPRI is about interactions (docking, chapter 8), not about folding.</p>
+</div>
+
+<div class="card" id="c-1d">
+<p class="crumb">Approaches › <b>Prediction in 1D</b></p>
+<h2>1D prediction: one symbol per residue (exam Q11)</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Consolas, monospace" font-size="13">
+  <g fill="currentColor">
+    <text x="10" y="24" font-family="sans-serif" font-size="10.5">sequence</text><text x="150" y="24">MKTLLVAGSEELKKALGW</text>
+    <text x="10" y="50" font-family="sans-serif" font-size="10.5" fill="#d1342f">1 secondary structure</text><text x="150" y="50"><tspan fill="#8a8f98">--</tspan><tspan fill="#4a7fb5">SSSS</tspan><tspan fill="#8a8f98">---</tspan><tspan fill="#d1342f">HHHHHHH</tspan><tspan fill="#8a8f98">--</tspan></text>
+    <text x="10" y="76" font-family="sans-serif" font-size="10.5" fill="#e07a3f">2 solvent accessibility</text><text x="150" y="76">eebbbbeeebbeebbeee</text>
+    <text x="10" y="102" font-family="sans-serif" font-size="10.5" fill="#2fa37a">3 transmembrane helix</text><text x="150" y="102">ooooMMMMMMMMMMiiii</text>
+  </g>
+  <g font-family="sans-serif" font-size="10" fill="currentColor">
+    <text x="320" y="50">H helix, S sheet, - neither</text>
+    <text x="320" y="76">b buried, e exposed</text>
+    <text x="320" y="102">o out, M membrane, i inside</text>
+    <text x="10" y="134">Made-up strings. 1D = an extreme simplification that projects the 3D structure into a string.</text>
+  </g>
+</svg>
+</figure>
+<ol class="steps">
+  <li>Secondary structure: pattern classification per residue</li>
+  <li>Accessibility: buried or exposed (hydrophobicity)</li>
+  <li>TM helices: which stretches cross membrane</li>
+</ol>
+<p class="mnemo">67 of 100 residues can be swapped without changing the structure: evolution explored all neutral mutations. Breakthrough: PSI-BLAST + HMMs. Tools: PredictProtein, PSIPRED, JPred4, SSPro, JUFO. Accessibility: roll a water ball over the surface.</p>
+<p class="trap">Homology modelling or threading is 3D, not one of the three 1D methods.</p>
+</div>
+
+<div class="card" id="c-tm">
+<p class="crumb">Prediction in 1D › <b>Transmembrane helices</b></p>
+<h2>Transmembrane (TM) helices: four rules</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 190" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <rect x="10" y="60" width="300" height="70" fill="#e3a33b" fill-opacity=".18"/>
+  <line x1="10" y1="60" x2="310" y2="60" stroke="#e3a33b" stroke-width="2"/><line x1="10" y1="130" x2="310" y2="130" stroke="#e3a33b" stroke-width="2"/>
+  <g fill="#4a7fb5" fill-opacity=".6"><rect x="50" y="52" width="26" height="86" rx="10"/><rect x="140" y="52" width="26" height="86" rx="10"/><rect x="230" y="52" width="26" height="86" rx="10"/></g>
+  <path d="M63 52 C63 20 153 20 153 52 M153 138 C153 172 243 172 243 138 M63 138 C63 160 30 165 20 170 M243 52 C243 30 280 26 300 20" fill="none" stroke="#8a8f98" stroke-width="2.5"/>
+  <g font-weight="700" font-size="10" fill="#d1342f"><text x="100" y="176">+ +</text><text x="190" y="184">+ + +</text><text x="30" y="186">+</text></g>
+  <g fill="currentColor" font-size="10"><text x="316" y="40">outside</text><text x="316" y="100">membrane</text><text x="316" y="160">inside</text></g>
+  <g fill="currentColor" font-size="10.5">
+    <text x="380" y="30" font-weight="700">1 · 12–35 residues</text><text x="380" y="44">(~20), non-polar</text>
+    <text x="380" y="70" font-weight="700">2 · loops &lt; 60</text><text x="380" y="84">between helices</text>
+    <text x="380" y="110" font-weight="700" fill="#d1342f">3 · positive inside</text><text x="380" y="124">Arg, Lys inside</text>
+    <text x="380" y="150" font-weight="700">4 · long regions</text><text x="380" y="164">(&gt; 60) differ in</text><text x="380" y="178">composition</text>
+  </g>
+</svg>
+<figcaption>Own drawing after syllabus Figure 9.2.</figcaption>
+</figure>
+<table class="mini">
+  <tr><td>α-helical</td><td>TMHMM2, MEMSAT3</td></tr>
+  <tr><td>α-helical + signal peptide</td><td>Phobius, MEMSAT-SVM, TOPCONS2, DeepTMHMM</td></tr>
+  <tr><td>β-barrels</td><td>PRED-TMBB2, BOCTOPUS</td></tr>
+</table>
+<p class="trap">TM proteins do not crystallise and are hard for NMR, so prediction matters. Newest tools: close to 80 % accuracy, for helices and β-barrels. Positive-inside rule: Nilsson and von Heijne 1990.</p>
+</div>
+
+</div>
+
+<h2 class="sec">B · Homology modelling (9.3)<small>Copy a related known structure and adjust it. Study page <a href="../chapter_9/9.02_homology_modeling.html">9.2</a>.</small></h2>
+<div class="grid">
+
+<div class="card" id="c-seven">
+<p class="crumb">Homology modelling › <b>Seven steps</b></p>
+<h2>Homology modelling in seven steps (Figure 9.4)</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 200" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <defs><marker id="q9c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="currentColor"/></marker></defs>
+  <g font-size="10.5">
+    <rect x="6" y="8" width="160" height="40" rx="8" fill="#4a7fb5" fill-opacity=".15" stroke="#4a7fb5" stroke-width="2"/><text x="16" y="25" fill="currentColor" font-weight="700">1 template recognition</text><text x="16" y="40" fill="currentColor">+ initial alignment (BLAST)</text>
+    <rect x="180" y="8" width="160" height="40" rx="8" fill="#4a7fb5" fill-opacity=".15" stroke="#4a7fb5" stroke-width="2"/><text x="190" y="25" fill="currentColor" font-weight="700">2 alignment correction</text><text x="190" y="40" fill="currentColor">MSA, profile</text>
+    <rect x="354" y="8" width="160" height="40" rx="8" fill="#e07a3f" fill-opacity=".15" stroke="#e07a3f" stroke-width="2"/><text x="364" y="25" fill="currentColor" font-weight="700">3 backbone generation</text><text x="364" y="40" fill="currentColor">copy template N, Cα, C, O</text>
+    <rect x="354" y="70" width="160" height="40" rx="8" fill="#e07a3f" fill-opacity=".15" stroke="#e07a3f" stroke-width="2"/><text x="364" y="87" fill="currentColor" font-weight="700">4 loop modelling</text><text x="364" y="102" fill="currentColor">insertions, deletions</text>
+    <rect x="180" y="70" width="160" height="40" rx="8" fill="#8e6cc0" fill-opacity=".15" stroke="#8e6cc0" stroke-width="2"/><text x="190" y="87" fill="currentColor" font-weight="700">5 side-chain modelling</text><text x="190" y="102" fill="currentColor">rotamer libraries</text>
+    <rect x="6" y="70" width="160" height="40" rx="8" fill="#8e6cc0" fill-opacity=".15" stroke="#8e6cc0" stroke-width="2"/><text x="16" y="87" fill="currentColor" font-weight="700">6 model optimization</text><text x="16" y="102" fill="currentColor">iterate until convergence</text>
+    <rect x="6" y="132" width="160" height="40" rx="8" fill="#2fa37a" fill-opacity=".15" stroke="#2fa37a" stroke-width="2"/><text x="16" y="149" fill="currentColor" font-weight="700">7 model validation</text><text x="16" y="164" fill="currentColor">PROCHECK, Ramachandran</text>
+  </g>
+  <line x1="166" y1="28" x2="178" y2="28" stroke="currentColor" stroke-width="2" marker-end="url(#q9c)"/>
+  <line x1="340" y1="28" x2="352" y2="28" stroke="currentColor" stroke-width="2" marker-end="url(#q9c)"/>
+  <line x1="434" y1="48" x2="434" y2="68" stroke="currentColor" stroke-width="2" marker-end="url(#q9c)"/>
+  <line x1="354" y1="90" x2="342" y2="90" stroke="currentColor" stroke-width="2" marker-end="url(#q9c)"/>
+  <line x1="180" y1="90" x2="168" y2="90" stroke="currentColor" stroke-width="2" marker-end="url(#q9c)"/>
+  <line x1="86" y1="110" x2="86" y2="130" stroke="currentColor" stroke-width="2" marker-end="url(#q9c)"/>
+  <g fill="currentColor" font-size="10.5">
+    <text x="190" y="144" font-weight="700">tools</text>
+    <text x="190" y="160">SWISS-MODEL: fully automated (Expasy)</text>
+    <text x="190" y="176">MODELLER: more control, advanced work</text>
+    <text x="190" y="194"><tspan font-weight="700" fill="#d1342f">stored in</tspan>: SWISS-MODEL repository, MODBASE</text>
+  </g>
+</svg>
+</figure>
+<p class="mnemo">"Find, Fix, Frame, Fill gaps, Flesh out, Fine-tune, Final check" = the seven steps.</p>
+<p class="trap">Sample exam 12C: homology models are <b>not</b> in the PDB (experimental structures only); they are in the SWISS-MODEL repository and MODBASE.</p>
+</div>
+
+<div class="card" id="c-identity">
+<p class="crumb">Homology modelling › <b>How similar must the template be?</b></p>
+<h2>Safe zone, twilight zone, and expected accuracy</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 190" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <path d="M60 14 L60 150 L300 150" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <path d="M75 20 C90 70 120 105 170 118 C210 126 250 128 295 129 L295 14 L75 14 Z" fill="#2fa37a" fill-opacity=".18"/>
+  <path d="M75 20 C90 70 120 105 170 118 C210 126 250 128 295 129" fill="none" stroke="#2fa37a" stroke-width="2.5"/>
+  <text x="200" y="60" text-anchor="middle" fill="#2fa37a" font-weight="700">safe homology zone</text>
+  <text x="130" y="140" text-anchor="middle" fill="#d1342f" font-weight="700">twilight zone</text>
+  <circle cx="190" cy="80" r="5" fill="#4a7fb5"/><text x="198" y="94" fill="#4a7fb5" font-size="10">150 aa at 50 %: safe</text>
+  <text x="180" y="168" text-anchor="middle" fill="currentColor" font-size="10">number of aligned residues →</text>
+  <text x="40" y="82" text-anchor="middle" fill="currentColor" font-size="10" transform="rotate(-90 40 82)">% identical residues</text>
+  <text x="300" y="126" fill="currentColor" font-size="10">~20–25 %</text>
+  <g font-size="10.5" fill="currentColor">
+    <text x="360" y="24" font-weight="700">expected accuracy</text>
+    <text x="360" y="48"><tspan font-weight="700" fill="#2fa37a">&gt; 90 %</tspan>: like a crystal</text>
+    <text x="360" y="62">structure (few residues off)</text>
+    <text x="360" y="86"><tspan font-weight="700" fill="#e3a33b">50–90 %</tspan>: RMS error</text>
+    <text x="360" y="100">up to 1.5 Å</text>
+    <text x="360" y="124"><tspan font-weight="700" fill="#d1342f">&lt; 25 %</tspan>: very large</text>
+    <text x="360" y="138">errors; alignment is</text>
+    <text x="360" y="152">the bottleneck</text>
+  </g>
+</svg>
+<figcaption>Redrawn after syllabus Figure 9.3 (curve shape schematic).</figcaption>
+</figure>
+<ol class="steps">
+  <li>Sequence determines structure (unambiguously)</li>
+  <li>Structure changes slower than sequence</li>
+  <li>So similar sequences: similar structure</li>
+</ol>
+<p class="trap">Errors in the template are copied into the model. A bad loop far from the active site matters little.</p>
+</div>
+
+<div class="card" id="c-align">
+<p class="crumb">Steps 1–2 › <b>Alignment</b></p>
+<h2>Getting the alignment right</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 170" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <rect x="10" y="20" width="110" height="110" fill="#4a7fb5" fill-opacity=".08" stroke="#4a7fb5"/>
+  <text x="65" y="14" text-anchor="middle" fill="currentColor" font-weight="700" font-size="10.5">exchange matrix</text>
+  <text x="65" y="80" text-anchor="middle" fill="currentColor">20 × 20</text>
+  <path d="M14 24 L116 126" stroke="#2fa37a" stroke-width="5" stroke-opacity=".5"/>
+  <text x="65" y="146" text-anchor="middle" fill="currentColor" font-size="10">diagonal (same aa) highest</text>
+  <rect x="150" y="20" width="110" height="110" fill="#e07a3f" fill-opacity=".08" stroke="#e07a3f"/>
+  <text x="205" y="14" text-anchor="middle" fill="currentColor" font-weight="700" font-size="10.5">alignment matrix</text>
+  <path d="M152 22 L180 50 L196 50 L220 74 L220 96 L258 128" fill="none" stroke="#d1342f" stroke-width="3"/>
+  <text x="205" y="146" text-anchor="middle" fill="currentColor" font-size="10">best path upper-left → lower-right</text>
+  <g font-family="Consolas, monospace" font-size="12" fill="currentColor">
+    <text x="290" y="30">A = L T L T L T</text>
+    <text x="290" y="50">B = Y A Y A Y A Y</text>
+    <text x="290" y="70">C = T Y T Y T Y T Y T</text>
+  </g>
+  <g font-size="10" fill="currentColor">
+    <text x="290" y="88">C aligns with A (T) and B (Y)</text>
+    <text x="290" y="102">→ fixes how A and B line up (MSA)</text>
+    <text x="290" y="124"><tspan font-weight="700">Ala → Glu</tspan> scores 0 in the matrix,</text>
+    <text x="290" y="138">but in the core it is very unlikely</text>
+    <text x="290" y="152">→ profile / PSSM per position</text>
+  </g>
+</svg>
+</figure>
+<p class="mnemo">For informatics: the alignment matrix is the dynamic-programming grid; the exchange matrix gives its cell scores. MSA tools: Clustal Omega, MUSCLE; 3D: FATCAT.</p>
+<p class="trap">The highest-scoring alignment is not always right: Figure 9.6 leaves a 7.5 Å gap; a template-based alignment leaves only 1.3 Å.</p>
+</div>
+
+<div class="card" id="c-loops">
+<p class="crumb">Steps 4–6 › <b>Loops and side chains</b></p>
+<h2>Loops (step 4) and side chains (steps 5–6)</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 170" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <rect x="20" y="70" width="70" height="22" rx="10" fill="#d1342f" fill-opacity=".5"/>
+  <path d="M90 81 C120 81 120 20 150 20 C180 20 180 81 210 81" fill="none" stroke="#e07a3f" stroke-width="3" stroke-dasharray="5 3"/>
+  <rect x="210" y="70" width="40" height="22" rx="4" fill="#4a7fb5" fill-opacity=".5"/>
+  <text x="150" y="40" text-anchor="middle" fill="#e07a3f" font-weight="700">loop</text>
+  <g font-size="10" fill="currentColor">
+    <text x="10" y="116">indels moved to loops: helices and</text>
+    <text x="10" y="130">strands can hardly change shape</text>
+    <text x="10" y="148"><tspan font-weight="700">knowledge based</tspan>: copy a PDB loop</text>
+    <text x="10" y="162"><tspan font-weight="700">energy based</tspan>: score + minimize</text>
+  </g>
+  <line x1="268" y1="10" x2="268" y2="166" stroke="#8a8f98" stroke-dasharray="4 3"/>
+  <g font-size="10.5" fill="currentColor">
+    <text x="280" y="24" font-weight="700">side chains: rotamers</text>
+    <text x="280" y="42">~5 rotamers × 100 residues</text>
+    <text x="280" y="58">= 5¹⁰⁰ combinations: too many</text>
+    <text x="280" y="78">backbone-dependent library</text>
+    <text x="280" y="94">position-specific: 3–7 residues</text>
+    <text x="280" y="114"><tspan font-weight="700" fill="#2fa37a">core: very accurate</tspan></text>
+    <text x="280" y="130"><tspan font-weight="700" fill="#d1342f">surface: poor</tspan> (flexible,</text>
+    <text x="280" y="146">crystal contacts, energy functions)</text>
+    <text x="280" y="164">&lt; 35 % identity: 45 % rotamers differ</text>
+  </g>
+</svg>
+</figure>
+<ol class="steps">
+  <li>Short loops (5–8) fit reasonably</li>
+  <li>Sphinx combines knowledge and ab initio</li>
+  <li>Place sure rotamers first as anchors</li>
+  <li>Optimize: rotamers ↔ backbone, repeat</li>
+</ol>
+<p class="trap">Optimization is a chicken-and-egg problem: rotamers need the backbone and the backbone depends on the rotamers, so iterate until nothing changes.</p>
+</div>
+
+</div>
+
+<h2 class="sec">C · Fold recognition and ab initio (9.4–9.5)<small>When no template with clear sequence similarity exists. Study page <a href="../chapter_9/9.03_fold_recognition_ab_initio.html">9.3</a>.</small></h2>
+<div class="grid">
+
+<div class="card" id="c-foldrec">
+<p class="crumb">No template › <b>Fold recognition</b></p>
+<h2>Fold recognition = inverse folding = threading</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 160" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <text x="10" y="20" fill="currentColor" font-family="Consolas, monospace" font-size="12">MKTLLVAGSEELKKALGW…</text>
+  <g fill="none" stroke-width="3">
+    <path d="M20 60 C40 30 70 90 90 60 S130 40 140 70" stroke="#4a7fb5"/>
+    <path d="M180 70 L200 40 L220 70 L240 40 L260 70" stroke="#e07a3f"/>
+    <path d="M300 55 a22 22 0 1 0 44 0 a22 22 0 1 0 -44 0" stroke="#2fa37a"/>
+  </g>
+  <g fill="currentColor" font-size="10" text-anchor="middle"><text x="80" y="102">fold 1: score 12</text><text x="220" y="102">fold 2: score 5</text><text x="322" y="102" font-weight="700" fill="#2fa37a">fold 3: score 31 ✔</text></g>
+  <text x="10" y="126" fill="currentColor" font-size="10">thread the sequence through each known fold, score the fit, pick the best</text>
+  <g fill="currentColor" font-size="10.5">
+    <text x="380" y="30">&gt; ½ of "new" proteins</text><text x="380" y="44">have a known fold</text>
+    <text x="380" y="66">~100 folds = ½ of all</text><text x="380" y="80">superfamilies</text>
+    <text x="380" y="102">TIM fold: &gt; 20</text><text x="380" y="116">superfamilies</text>
+  </g>
+  <text x="10" y="150" fill="currentColor" font-size="10">Servers: Phyre2, MUSTER, GenTHREADER / pDomTHREADER</text>
+</svg>
+</figure>
+<table class="mini">
+  <tr><th>why unrelated proteins share a fold</th><th>remark</th></tr>
+  <tr><td>divergent evolution</td><td>truly related, tools too weak; fold recognition is most useful here (function partly kept)</td></tr>
+  <tr><td>convergent evolution</td><td>same need; few undisputed examples (serine proteases)</td></tr>
+  <tr><td>limited number of folds</td><td>nature runs out of solutions; mostly small proteins</td></tr>
+  <tr><td>wrong analysis</td><td>SCOP, CATH, Dali/FSSP agree only 60 %</td></tr>
+</table>
+<p class="trap">Biological view → homology detection. Physical view (native state = lowest free energy, thermodynamic hypothesis) → energy-based threading.</p>
+</div>
+
+<div class="card" id="c-abinitio">
+<p class="crumb">No template › <b>Ab initio</b></p>
+<h2>Ab initio: from the sequence alone (Rosetta)</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <defs><marker id="q9d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="currentColor"/></marker></defs>
+  <g font-family="Consolas, monospace" font-size="12" fill="currentColor"><text x="10" y="22">MKTLLVAGS|EELKKALGW|…</text></g>
+  <text x="10" y="40" fill="currentColor" font-size="10">cut into 9-residue segments</text>
+  <g fill="none" stroke-width="3">
+    <path d="M20 70 l15 -14 l15 14 l15 -14 l15 14" stroke="#e07a3f"/>
+    <path d="M20 100 c10 -20 25 20 35 0 s25 -20 35 0" stroke="#4a7fb5"/>
+    <path d="M20 128 l70 0" stroke="#8e6cc0"/>
+  </g>
+  <text x="110" y="100" fill="currentColor" font-size="10">fragment library from</text>
+  <text x="110" y="114" fill="currentColor" font-size="10">experimental structures</text>
+  <line x1="230" y1="90" x2="270" y2="90" stroke="currentColor" stroke-width="2" marker-end="url(#q9d)"/>
+  <path d="M290 126 C300 84 340 84 350 104 S390 134 400 100 S440 72 450 108" fill="none" stroke="#2fa37a" stroke-width="4"/>
+  <text x="370" y="30" text-anchor="middle" fill="currentColor" font-weight="700">orient segments until</text>
+  <text x="370" y="46" text-anchor="middle" fill="currentColor" font-weight="700">low free energy everywhere</text>
+  <text x="370" y="142" text-anchor="middle" fill="currentColor" font-size="10">= native conformation</text>
+</svg>
+</figure>
+<ol class="steps">
+  <li>Full atom + water model: too demanding</li>
+  <li>Restrict φ/ψ or use fragments</li>
+  <li>Rosetta: 9-residue fragments, switch shapes</li>
+  <li>Keep low free-energy arrangements</li>
+</ol>
+<p class="mnemo">Rosetta@home: donate idle computer time; 2020 Science paper with 10 antiviral candidates against SARS-CoV-2. Uses: annotating ORFs without homologues, structural genomics target selection.</p>
+<p class="trap">Advantage over homology modelling: no homologous template needed. Syllabus slip: structural genomics is section 4.5, not "the next chapter".</p>
+</div>
+
+</div>
+
+<h2 class="sec">D · AlphaFold and other AI (9.6)<small>Study page <a href="../chapter_9/9.04_alphafold_and_ai.html">9.4</a>.</small></h2>
+<div class="grid">
+
+<div class="card" id="c-af2">
+<p class="crumb">AI methods › <b>AlphaFold2</b></p>
+<h2>How AlphaFold2 works</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 190" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <defs><marker id="q9e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="currentColor"/></marker></defs>
+  <g font-size="10.5">
+    <rect x="6" y="10" width="120" height="34" rx="8" fill="#d1342f" fill-opacity=".15" stroke="#d1342f" stroke-width="2"/><text x="66" y="25" text-anchor="middle" fill="currentColor" font-weight="700">MSA (key input)</text><text x="66" y="38" text-anchor="middle" fill="currentColor" font-size="9.5">related sequences</text>
+    <rect x="6" y="54" width="120" height="34" rx="8" fill="#4a7fb5" fill-opacity=".15" stroke="#4a7fb5" stroke-width="2"/><text x="66" y="69" text-anchor="middle" fill="currentColor" font-weight="700">sequence → pairs</text><text x="66" y="82" text-anchor="middle" fill="currentColor" font-size="9.5">all residue pairs i, j</text>
+    <rect x="6" y="98" width="120" height="34" rx="8" fill="#8a8f98" fill-opacity=".15" stroke="#8a8f98" stroke-width="2"/><text x="66" y="113" text-anchor="middle" fill="currentColor" font-weight="700">templates (PDB)</text><text x="66" y="126" text-anchor="middle" fill="currentColor" font-size="9.5">optional</text>
+    <rect x="150" y="30" width="110" height="80" rx="8" fill="#8e6cc0" fill-opacity=".18" stroke="#8e6cc0" stroke-width="2"/><text x="205" y="58" text-anchor="middle" fill="currentColor" font-weight="700">Evoformer</text><text x="205" y="76" text-anchor="middle" fill="currentColor">× 48 blocks</text><text x="205" y="92" text-anchor="middle" fill="currentColor" font-size="9.5">MSA ⇄ pairs</text>
+    <rect x="284" y="30" width="110" height="80" rx="8" fill="#e07a3f" fill-opacity=".18" stroke="#e07a3f" stroke-width="2"/><text x="339" y="54" text-anchor="middle" fill="currentColor" font-weight="700">structure</text><text x="339" y="68" text-anchor="middle" fill="currentColor" font-weight="700">module</text><text x="339" y="86" text-anchor="middle" fill="currentColor" font-size="9.5">rotation + translation</text><text x="339" y="99" text-anchor="middle" fill="currentColor" font-size="9.5">per residue; χ angles</text>
+    <rect x="418" y="30" width="96" height="80" rx="8" fill="#2fa37a" fill-opacity=".18" stroke="#2fa37a" stroke-width="2"/><text x="466" y="58" text-anchor="middle" fill="currentColor" font-weight="700">relaxation</text><text x="466" y="76" text-anchor="middle" fill="currentColor" font-size="9.5">energy minimization</text><text x="466" y="90" text-anchor="middle" fill="currentColor" font-size="9.5">fixes violations</text>
+  </g>
+  <line x1="126" y1="27" x2="148" y2="50" stroke="currentColor" stroke-width="2" marker-end="url(#q9e)"/>
+  <line x1="126" y1="71" x2="148" y2="71" stroke="currentColor" stroke-width="2" marker-end="url(#q9e)"/>
+  <line x1="126" y1="115" x2="148" y2="94" stroke="currentColor" stroke-width="2" marker-end="url(#q9e)"/>
+  <line x1="260" y1="70" x2="282" y2="70" stroke="currentColor" stroke-width="2" marker-end="url(#q9e)"/>
+  <line x1="394" y1="70" x2="416" y2="70" stroke="currentColor" stroke-width="2" marker-end="url(#q9e)"/>
+  <path d="M339 110 C339 150 205 150 205 114" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#q9e)"/>
+  <text x="272" y="162" text-anchor="middle" fill="currentColor" font-size="10">recycling: outputs fed back in</text>
+  <text x="260" y="184" text-anchor="middle" fill="currentColor" font-size="10">user can change: the MSA, the templates, the number of recyclings</text>
+</svg>
+<figcaption>Own simplified drawing after syllabus Figure 9.11.</figcaption>
+</figure>
+<ol class="steps">
+  <li>DeepMind, bought by Google 2014</li>
+  <li>Best in CASP 2018 and 2020</li>
+  <li>CASP14 AlphaFold2: completely new model</li>
+  <li>Orf3a: new fold, confirmed by cryo-EM</li>
+</ol>
+<p class="trap">AlphaFold was <b>not</b> built with large language models (that is ESMFold). The MSA is its key input.</p>
+</div>
+
+<div class="card" id="c-plddt">
+<p class="crumb">AI methods › <b>Confidence scores</b></p>
+<h2>pLDDT (per residue) vs PAE (per pair)</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 190" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <text x="120" y="16" text-anchor="middle" fill="currentColor" font-weight="700">pLDDT: one number per residue</text>
+  <g>
+    <rect x="20" y="30" width="60" height="16" fill="#1f4fb5"/><rect x="80" y="30" width="20" height="16" fill="#f2c94c"/><rect x="100" y="30" width="20" height="16" fill="#e07a3f"/><rect x="120" y="30" width="80" height="16" fill="#1f4fb5"/><rect x="200" y="30" width="20" height="16" fill="#e07a3f"/>
+  </g>
+  <g fill="currentColor" font-size="10.5">
+    <text x="20" y="66">0–100, <tspan font-weight="700">higher = better</tspan></text>
+    <text x="20" y="82">local: is this domain right?</text>
+    <text x="20" y="98">stored in the B-factor column</text>
+    <text x="20" y="114">&lt; 50 ≈ disorder (page 9.5)</text>
+  </g>
+  <text x="390" y="16" text-anchor="middle" fill="currentColor" font-weight="700">PAE: one number per pair</text>
+  <rect x="300" y="26" width="120" height="120" fill="#cfe6d8"/>
+  <rect x="300" y="26" width="64" height="64" fill="#1e7a4a"/><rect x="364" y="90" width="56" height="56" fill="#1e7a4a"/>
+  <line x1="300" y1="26" x2="420" y2="146" stroke="#fff" stroke-width="1" stroke-opacity=".6"/>
+  <g fill="currentColor" font-size="10"><text x="332" y="160" text-anchor="middle">domain 1</text><text x="392" y="160" text-anchor="middle">domain 2</text></g>
+  <g fill="currentColor" font-size="10.5">
+    <text x="428" y="44">error in Å,</text><text x="428" y="58" font-weight="700">lower = better</text>
+    <text x="428" y="82">dark = sure of</text><text x="428" y="96">relative position</text>
+    <text x="428" y="120">light off-diagonal:</text><text x="428" y="134">domain placement</text><text x="428" y="148">uncertain</text>
+  </g>
+  <text x="260" y="182" text-anchor="middle" fill="currentColor" font-size="10">PAE = expected error at residue x when predicted and true structure are aligned on residue y</text>
+</svg>
+<figcaption>Schematic after syllabus Figures 9.12 and 9.13; colours are illustrative.</figcaption>
+</figure>
+<p class="trap">"Are the two domains placed correctly relative to each other?" → <b>PAE</b>. "Is this domain itself locally correct?" → <b>pLDDT</b>. In an experimental file the same column (B-factor) means lower = better.</p>
+</div>
+
+<div class="card" id="c-af3">
+<p class="crumb">AI methods › <b>AlphaFold 3, ESMFold and others</b></p>
+<h2>AlphaFold 3 (2024), ESMFold and other networks</h2>
+<table class="mini">
+  <tr><th></th><th>AlphaFold2</th><th>AlphaFold 3</th></tr>
+  <tr><td>predicts</td><td>protein structures</td><td>complexes: proteins, DNA/RNA, small molecules, modified residues</td></tr>
+  <tr><td>core</td><td>Evoformer, heavy MSA processing</td><td>simpler pairformer, less MSA</td></tr>
+  <tr><td>3D</td><td>structure module (frames, torsions)</td><td>diffusion module → raw atom coordinates</td></tr>
+</table>
+<figure class="svg">
+<svg viewBox="0 0 520 110" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <rect x="6" y="8" width="250" height="94" rx="8" fill="#d1342f" fill-opacity=".1" stroke="#d1342f" stroke-width="2"/>
+  <text x="131" y="28" text-anchor="middle" fill="currentColor" font-weight="700">AlphaFold: MSA of many sequences</text>
+  <g font-family="Consolas, monospace" font-size="10" fill="currentColor"><text x="60" y="50">MKTLLVAGSEEL</text><text x="60" y="64">MRTLIVAGSDEL</text><text x="60" y="78">MKSLLVSGTEEL</text><text x="60" y="92">…</text></g>
+  <rect x="264" y="8" width="250" height="94" rx="8" fill="#4a7fb5" fill-opacity=".1" stroke="#4a7fb5" stroke-width="2"/>
+  <text x="389" y="28" text-anchor="middle" fill="currentColor" font-weight="700">ESMFold: one sequence only</text>
+  <g font-family="Consolas, monospace" font-size="10" fill="currentColor"><text x="330" y="50">MKTLLVAGSEEL</text></g>
+  <g fill="currentColor" font-size="10"><text x="276" y="70">ESM-2 protein language model (Meta),</text><text x="276" y="84">transformer; nearly as accurate,</text><text x="276" y="98">considerably faster</text></g>
+</svg>
+</figure>
+<p class="mnemo">ESM Metagenomic Atlas (Nov 2022): ~600 million predicted structures, &gt; 225 million high confidence; +150 million in March 2023. RoseTTAFold, OmegaFold: single chains. Cfold: alternative conformations.</p>
+<p class="trap">AlphaFold 3 predicts interactions, so it appears next to docking in chapter 8. Access: AlphaFold Server (AF3), AlphaFold DB at EMBL-EBI, Colab, GitHub.</p>
+</div>
+
+</div>
+
+<h2 class="sec">E · Intrinsically disordered proteins (9.7)<small>Sample exam question 12A and 12B. Study page <a href="../chapter_9/9.05_disordered_proteins.html">9.5</a>.</small></h2>
+<div class="grid">
+
+<div class="card" id="c-idp">
+<p class="crumb">Disorder › <b>What it is</b></p>
+<h2>IDP = IUP: no stable tertiary structure</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 180" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <g text-anchor="middle" font-weight="700" fill="currentColor"><text x="85" y="16">lock-and-key</text><text x="260" y="16">fold as you bind</text><text x="435" y="16">shape shifting</text></g>
+  <path d="M30 120 L30 70 L70 70 L70 90 L100 90 L100 70 L140 70 L140 120 Z" fill="#4a7fb5" fill-opacity=".3" stroke="#4a7fb5" stroke-width="2"/>
+  <rect x="72" y="40" width="26" height="22" fill="#2fa37a" fill-opacity=".6"/>
+  <text x="85" y="140" text-anchor="middle" fill="currentColor" font-size="10">folded before binding</text>
+  <text x="85" y="154" text-anchor="middle" fill="currentColor" font-size="10">(Fischer, page 8.2)</text>
+  <path d="M205 120 L205 70 L245 70 L245 90 L275 90 L275 70 L315 70 L315 120 Z" fill="#4a7fb5" fill-opacity=".3" stroke="#4a7fb5" stroke-width="2"/>
+  <path d="M230 30 c8 -10 14 10 22 0 s14 10 22 0" fill="none" stroke="#e07a3f" stroke-width="3"/>
+  <path d="M249 88 l0 -14 l22 0 l0 14" fill="none" stroke="#e07a3f" stroke-width="3"/>
+  <text x="260" y="140" text-anchor="middle" fill="currentColor" font-size="10">disordered part moulds itself</text>
+  <text x="260" y="154" text-anchor="middle" fill="currentColor" font-size="10">on contact · CREB</text>
+  <path d="M380 120 L380 70 L420 70 L420 90 L450 90 L450 70 L490 70 L490 120 Z" fill="#4a7fb5" fill-opacity=".3" stroke="#4a7fb5" stroke-width="2"/>
+  <path d="M400 50 c10 -16 20 16 30 0 s20 -16 30 0 s16 12 24 -6" fill="none" stroke="#8e6cc0" stroke-width="3"/>
+  <g fill="#d1342f"><circle cx="410" cy="44" r="4"/><circle cx="435" cy="60" r="4"/><circle cx="452" cy="40" r="4"/><circle cx="470" cy="56" r="4"/><circle cx="484" cy="40" r="4"/><circle cx="420" cy="62" r="4"/></g>
+  <text x="435" y="140" text-anchor="middle" fill="currentColor" font-size="10">stays disordered while bound;</text>
+  <text x="435" y="154" text-anchor="middle" fill="currentColor" font-size="10">6 phosphates take turns · Sic1</text>
+  <text x="260" y="176" text-anchor="middle" fill="currentColor" font-size="10">Own simplified drawing after syllabus Figure 9.16 ("orders of disorder"); red dots = phosphate groups.</text>
+</svg>
+</figure>
+<ol class="steps">
+  <li>Region lacks a stable tertiary structure</li>
+  <li>Backbone and φ/ψ: no fixed values</li>
+  <li>They vary significantly over time</li>
+  <li>Disorder is needed for the function</li>
+</ol>
+<p class="mnemo">IDP = intrinsically disordered protein = IUP (unstructured). IDR = one disordered region. 44 % of human protein-coding genes have disordered segments &gt; 30 aa.</p>
+<p class="trap">Structured domains and IDRs are two different classes of protein building blocks. Disorder is not damage: "intrinsically" = by nature.</p>
+</div>
+
+<div class="card" id="c-idptools">
+<p class="crumb">Disorder › <b>Examples, predictors, databases</b></p>
+<h2>Calcineurin, p53; predictors and databases</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 120" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <rect x="10" y="30" width="100" height="40" rx="10" fill="#4a7fb5" fill-opacity=".35" stroke="#4a7fb5" stroke-width="2"/>
+  <text x="60" y="55" text-anchor="middle" fill="currentColor" font-weight="700">DNA-binding</text>
+  <path d="M110 50 c15 -30 25 30 40 0 s25 -30 40 0 s25 30 40 0" fill="none" stroke="#8e6cc0" stroke-width="3"/>
+  <path d="M10 50 c-5 -20 -5 20 0 0" fill="none" stroke="#8e6cc0" stroke-width="3"/>
+  <g fill="#8a8f98" fill-opacity=".5"><circle cx="135" cy="16" r="7"/><circle cx="170" cy="86" r="7"/><circle cx="205" cy="14" r="7"/><circle cx="235" cy="84" r="7"/><circle cx="250" cy="24" r="7"/></g>
+  <text x="130" y="110" text-anchor="middle" fill="currentColor" font-size="10">p53: ordered DNA-binding domain + disordered regions</text>
+  <text x="130" y="122" text-anchor="middle" fill="currentColor" font-size="10"> </text>
+  <g fill="currentColor" font-size="10.5">
+    <text x="290" y="24"><tspan font-weight="700">p53</tspan> (tumour suppressor):</text>
+    <text x="290" y="38">&gt; 100 signalling partners</text>
+    <text x="290" y="52">(STRING, confidence 0.95)</text>
+    <text x="290" y="76"><tspan font-weight="700">calcineurin</tspan>: Ser/Thr</text>
+    <text x="290" y="90">phosphatase, T-cell activation,</text>
+    <text x="290" y="104">95-residue unstructured region</text>
+  </g>
+</svg>
+</figure>
+<table class="mini">
+  <tr><th>predictors trained on</th><th>examples</th></tr>
+  <tr><td>missing regions in X-ray structures</td><td>PONDR, DISOPRED</td></tr>
+  <tr><td>a B-factor threshold in X-ray structures</td><td>GlobPlot, DisEMBL</td></tr>
+  <tr><td>also in Table 9.5</td><td>IUPred, PrDOS</td></tr>
+</table>
+<table class="mini">
+  <tr><th>database</th><th>what</th></tr>
+  <tr><td>DisProt</td><td>~1 700 proteins, manually curated from literature</td></tr>
+  <tr><td>D²P²</td><td>pre-computed predictions, ~10.4 million proteins, &gt; 1 700 genomes</td></tr>
+  <tr><td>MobiDB 4</td><td>integrates DisEMBL, GlobPlot, IUPred …; own MobiDB-lite</td></tr>
+</table>
+<p class="trap">"1 700" appears twice: DisProt ~1 700 <b>proteins</b> (curated) vs D²P² &gt; 1 700 <b>genomes</b> (predicted). Know how a predictor was trained.</p>
+</div>
+
+</div>
+
+<h2 class="sec">F · Quick check<small>Short traps from the whole chapter.</small></h2>
+<div class="grid">
+
+<div class="card" id="c-traps">
+<p class="crumb">Whole chapter › <b>Quick traps</b></p>
+<h2>Quick traps of the whole chapter</h2>
+<table class="mini">
+  <tr><td>method choice</td><td>homologue → homology modelling · known fold → fold recognition · nothing → ab initio</td></tr>
+  <tr><td>CASP / CAFASP / CAPRI</td><td>folding from sequence / automated servers / docking from 3D partners</td></tr>
+  <tr><td>three 1D methods (Q11)</td><td>secondary structure · solvent accessibility · transmembrane helices</td></tr>
+  <tr><td>TM helix</td><td>12–35 (~20) non-polar residues; loops &lt; 60; Arg/Lys inside</td></tr>
+  <tr><td>homology models stored (Q12C)</td><td>SWISS-MODEL repository, MODBASE; never the PDB</td></tr>
+  <tr><td>accuracy</td><td>&gt; 90 % ≈ crystal · 50–90 % ≤ 1.5 Å · &lt; 25 % large errors</td></tr>
+  <tr><td>Rosetta</td><td>9-residue fragments; ab initio</td></tr>
+  <tr><td>AlphaFold key input</td><td>the MSA; Evoformer × 48; ESMFold = no MSA, language model</td></tr>
+  <tr><td>pLDDT vs PAE</td><td>per residue, 0–100, higher better, B-factor column vs per pair, Å, lower better</td></tr>
+  <tr><td>IDP binding views</td><td>lock-and-key · fold as you bind (CREB) · shape shifting (Sic1)</td></tr>
+  <tr><td>disorder tools (Q12B)</td><td>DisProt, D²P², MobiDB; DISOPRED, PONDR, GlobPlot, DisEMBL, IUPred, PrDOS</td></tr>
+</table>
+</div>
+
+</div>
+
+<nav class="nav"><a href="../index.html">All chapters</a><a href="index.html">Cheatsheets</a><a href="cs8_interactions.html">← 8 Interactions</a><a href="onepage.html">Steps on one page →</a></nav>
+</main>
+</body>
+</html>

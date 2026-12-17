@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.1 Why structure matters, and the primary structure</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/draw.js" defer></script>
+<script src="assets/quiz.js" defer></script>
+<style>
+  .grp-hydrophobic { background: var(--hl-hydrophobic); }
+  .grp-polar { background: var(--hl-polar); }
+  .grp-acid { background: var(--hl-acid); }
+  .grp-base { background: var(--hl-base); }
+  svg.fig { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  svg.fig text { font-family: inherit; font-size: 13px; }
+  svg.fig text:not([fill]) { fill: var(--ink, #222); }
+  svg.fig .muted { fill: #666; font-size: 12px; }
+  svg.fig .b { font-weight: 700; }
+  .steps li { margin-bottom: 10px; }
+  .steps li strong:first-child { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+
+<nav class="nav"><a href="../chapter_1/1.01_what_is_structural_bioinformatics.html">← 1.1 Introduction</a><a href="index.html">Chapter 2 index</a><a href="2.02_secondary_structure.html">2.2 Secondary structure →</a></nav>
+
+<h1>2.1 Why protein structure matters, and the primary structure</h1>
+<p class="lede">In one sentence: the order of the amino acids in a chain (the <strong>primary structure</strong>) decides how the chain folds in 3D, and that 3D shape decides what the protein can do.</p>
+
+<p><strong>Why it matters.</strong> This whole course is about 3D shapes of molecules. Everything later (helices, folds, databases,
+structure prediction with AlphaFold) starts from one chain of amino acids and two angles per amino acid, called <strong>phi</strong> and
+<strong>psi</strong>. This page covers syllabus sections 2.1 and 2.2. The sample exam asks you to fill in a table of amino acids
+(full name, 3-letter code, 1-letter code, property), so section 3 has that table.</p>
+
+<div class="callout key"><span class="tag">You already know most of this from BIO01</span>
+<p>The basic course explained atoms, bonds and amino acids slowly, with the line-counting rule (H 1 line, O 2, N 3, C 4, S 2). If a
+drawing on this page is hard to read, go back to <a href="https://jorisvdb.github.io/bio01-study/chapter_2/2.07_protein_fundamentals.html">BIO01 page 2.7</a>.
+New on this page: the history, the class names this course uses, D and L forms, and the angles phi and psi.</p></div>
+
+<!-- ============================================================ -->
+<h2>1. Structure leads to function (2.1)</h2>
+<p>Proteins do most of the work in a cell: they build structures, and as <strong>enzymes</strong> (proteins that speed up a chemical
+reaction, Dutch: enzym) they run almost every chemical reaction. They can only do this because specific chemical groups sit at
+specific places in 3D space. The syllabus calls this one of the most important pillars of protein research:</p>
+<div class="callout key"><span class="tag">The pillar</span><p><strong>Protein structure leads to protein function.</strong> To understand what a protein does, you must know its shape.</p></div>
+
+<h3>The first two structures</h3>
+<table>
+  <tr><th>Year</th><th>Who</th><th>What</th></tr>
+  <tr><td>1958</td><td>John <strong>Kendrew</strong></td><td>First 3D structure of a <strong>globular</strong> protein (a protein folded into a compact ball, Dutch: bolvormig): <strong>myoglobin</strong>, the protein that stores oxygen in muscle. People were struck by how complex and irregular it looked. Better data later showed some regularity after all.</td></tr>
+  <tr><td>1959</td><td>Max <strong>Perutz</strong></td><td>Structure of <strong>hemoglobin</strong>, the oxygen carrier in red blood cells.</td></tr>
+  <tr><td>1962</td><td>Kendrew and Perutz</td><td><strong>Nobel Prize in Chemistry</strong> for their studies of globular protein structures.</td></tr>
+</table>
+
+<h3>Four levels of structure</h3>
+<p>Decades of research led to four levels that describe a protein. The syllabus stresses that this hierarchy does <strong>not</strong>
+describe the physical laws that make a protein fold; it is only a handy way to <strong>describe</strong> a structure.</p>
+
+<svg class="fig" viewBox="0 0 720 150" role="img" aria-label="Four levels of protein structure">
+  <g>
+    <rect x="10" y="20" width="160" height="90" rx="8" fill="#eef4ff" stroke="#99b"/>
+    <text x="90" y="42" text-anchor="middle" class="b">1 Primary</text>
+    <text x="90" y="64" text-anchor="middle">M-K-T-A-Y-I-…</text>
+    <text x="90" y="92" text-anchor="middle" class="muted">order of amino acids</text>
+    <rect x="190" y="20" width="160" height="90" rx="8" fill="#eef4ff" stroke="#99b"/>
+    <text x="270" y="42" text-anchor="middle" class="b">2 Secondary</text>
+    <path d="M215 70 q10 -16 20 0 t20 0 t20 0" fill="none" stroke="#c33" stroke-width="2.5"/>
+    <path d="M285 60 l20 0 l-6 -5 M285 70 l20 0 l-6 5" fill="none" stroke="#36c" stroke-width="2.5"/>
+    <text x="270" y="92" text-anchor="middle" class="muted">local: helix, strand</text>
+    <rect x="370" y="20" width="160" height="90" rx="8" fill="#eef4ff" stroke="#99b"/>
+    <text x="450" y="42" text-anchor="middle" class="b">3 Tertiary</text>
+    <path d="M415 70 c10 -22 35 -22 35 0 s25 12 35 -8 s-25 -14 -45 8" fill="none" stroke="#555" stroke-width="2.5"/>
+    <text x="450" y="98" text-anchor="middle" class="muted">whole chain in 3D</text>
+    <rect x="550" y="20" width="160" height="90" rx="8" fill="#eef4ff" stroke="#99b"/>
+    <text x="630" y="42" text-anchor="middle" class="b">4 Quaternary</text>
+    <circle cx="610" cy="68" r="14" fill="#f4c9a0" stroke="#555"/><circle cx="645" cy="68" r="14" fill="#a8d4a8" stroke="#555"/>
+    <text x="630" y="100" text-anchor="middle" class="muted">several chains together</text>
+  </g>
+  <text x="360" y="138" text-anchor="middle" class="muted">Pages 2.1 (primary), 2.2 (secondary), 2.3–2.4 (tertiary), 2.4 (quaternary)</text>
+</svg>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Structuur bepaalt functie: om te weten wat een eiwit doet, moet je zijn 3D-vorm kennen. Kendrew bepaalde in 1958 de eerste 3D-structuur
+van een bolvormig (globulair) eiwit, <strong>myoglobine</strong>; Perutz in 1959 die van <strong>hemoglobine</strong>; samen Nobelprijs
+Chemie in 1962. Er zijn vier niveaus: primair (volgorde), secundair (lokale vorm), tertiair (hele keten in 3D), quaternair (meerdere ketens).
+Die indeling beschrijft een structuur, ze verklaart niet de natuurwetten achter het vouwen.</p></div>
+
+<!-- ============================================================ -->
+<h2>2. The amino acid and the sequence (2.2)</h2>
+<p>A protein is a <strong>linear polymer</strong> (a long chain of repeated building blocks, without branches) of <strong>amino acids</strong>
+(AA). The cell links them during <strong>translation</strong> (the ribosome reads the mRNA and joins amino acids, BIO01 chapter 5). The order of
+the amino acids is the <strong>amino acid sequence</strong>, and it is called the <strong>primary structure</strong>. This sequence
+ultimately determines the 3D structure.</p>
+
+<h3>Every amino acid has the same core</h3>
+<p>A central carbon atom called <strong>Cα</strong> ("C-alpha": an ordinary carbon atom with a name tag, so we can point at it) has four lines:
+to an <strong>amino group</strong> (NH₂), a <strong>carboxyl group</strong> (COOH), one <strong>H</strong>, and a <strong>side chain</strong>
+written <strong>R</strong>. R is not an atom but a placeholder: "the side chain goes here". Only R differs between amino acids, and R gives
+each amino acid its chemical properties.</p>
+
+<figure class="row">
+  <div>
+    <div class="mol" data-spec='{"w":320,"h":170,
+      "atoms":[{"id":"N","x":70,"y":80,"label":"H₂N","cls":"n grp"},{"id":"Ca","x":150,"y":80,"label":"C"},{"id":"H","x":150,"y":30,"label":"H"},
+               {"id":"Cc","x":225,"y":80,"label":"C"},{"id":"O1","x":262,"y":48,"label":"O"},{"id":"O2","x":262,"y":112,"label":"OH","cls":"o grp"},
+               {"id":"R","x":150,"y":140,"label":"R","cls":"r"}],
+      "bonds":[{"a":"N","b":"Ca"},{"a":"Ca","b":"H"},{"a":"Ca","b":"Cc"},{"a":"Cc","b":"O1","order":2},{"a":"Cc","b":"O2"},{"a":"Ca","b":"R"}],
+      "boxes":[{"x":122,"y":118,"w":56,"h":44,"cls":"r"}],
+      "texts":[{"x":70,"y":118,"text":"amino group","cls":"muted"},{"x":262,"y":140,"text":"carboxyl group","cls":"muted"},{"x":172,"y":98,"text":"α","cls":"muted"}]}'></div>
+  </div>
+  <figcaption>The general structure of an amino acid (syllabus Figure 2.3), drawn in the <strong>neutral</strong> form (NH₂ and COOH) like the syllabus text.
+  In the cell the same groups carry one extra or one missing H⁺ (NH₃⁺ and COO⁻), as in the syllabus Figure 2.4; it is the same molecule.</figcaption>
+</figure>
+
+<h3>History of the "chain" idea</h3>
+<table>
+  <tr><th>When</th><th>What</th></tr>
+  <tr><td>before 1902</td><td>The leading idea: proteins had no real structure, they were loose clumps of small molecules (<strong>colloids</strong>, Dutch: colloïden).</td></tr>
+  <tr><td>1902</td><td><strong>Fischer and Hofmeister</strong> proposed that proteins are <strong>linear chains</strong> of amino acids.</td></tr>
+  <tr><td>end of the 1920s</td><td>After more than 20 years of debate, the linear-polymer theory was generally accepted.</td></tr>
+  <tr><td>1940</td><td>The complete set of <strong>20</strong> amino acids was known.</td></tr>
+  <tr><td>1952</td><td><strong>Fred Sanger</strong>: the same kind of protein always has exactly the same amino acid sequence. The syllabus also credits him (1952) with the finding that proteins made from the genetic code contain only <strong>L</strong>-amino acids (section 4).</td></tr>
+</table>
+
+<h3>Standard amino acids and modifications</h3>
+<p>The 20 amino acids are called <strong>standard</strong> because <strong>all known organisms share them</strong>. Modified forms exist,
+but the change is made <strong>after</strong> the protein is built: a <strong>posttranslational modification</strong> (PTM, "after translation").
+The syllabus names three:</p>
+<table>
+  <tr><th>PTM</th><th>What is added</th><th>On which amino acids</th></tr>
+  <tr><td><strong>glycosylation</strong></td><td>sugar groups (Dutch: suikergroepen)</td><td>(not specified)</td></tr>
+  <tr><td><strong>phosphorylation</strong></td><td>a phosphate group</td><td><strong>Ser, Thr, Tyr</strong> or <strong>His</strong></td></tr>
+  <tr><td><strong>methylation</strong></td><td>a methyl group (–CH₃)</td><td><strong>Lys</strong> or <strong>Arg</strong></td></tr>
+</table>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Een eiwit is een onvertakte keten (lineair polymeer) van aminozuren; de volgorde heet de <strong>primaire structuur</strong> en bepaalt
+uiteindelijk de 3D-vorm. Elk aminozuur heeft dezelfde kern: <strong>Cα</strong> met een aminogroep, een carboxylgroep, een H en een zijketen
+<strong>R</strong>; alleen R verschilt. Geschiedenis: vroeger dacht men aan losse clusters (colloïden); <strong>Fischer en Hofmeister</strong>
+(1902) stelden de keten voor, aanvaard eind jaren 1920; de 20 aminozuren waren in 1940 bekend; <strong>Sanger</strong> (1952): zelfde eiwit =
+zelfde volgorde. Wijzigingen na de bouw heten <strong>PTM's</strong>: glycosylering (suiker), fosforylering (Ser, Thr, Tyr, His), methylering (Lys, Arg).</p></div>
+
+<!-- ============================================================ -->
+<h2>3. The 20 standard amino acids and their classes</h2>
+<p>The syllabus sorts the amino acids by the chemical property of their side chain into <strong>three general classes</strong>:</p>
+<ul>
+  <li><strong>hydrophobic</strong> ("water-fearing", Dutch: waterafstotend): the side chain is mostly C and H, it does not mix with water;</li>
+  <li><strong>polar</strong> or <strong>hydrophilic</strong> ("water-loving"): the side chain has an uneven spread of electrons (an O–H, S–H or N–H group) and makes hydrogen bonds with water, but carries no full charge;</li>
+  <li><strong>charged</strong>: the side chain carries a full + or − at the pH of the cell.</li>
+</ul>
+<p>Inside these classes there are <strong>subclasses</strong>: <strong>aromatic</strong> (the side chain has a flat ring like benzene: Phe, Trp, Tyr)
+versus <strong>aliphatic</strong> (no ring, open chains of carbon: Ala, Val, Leu, Ile), <strong>large</strong> versus <strong>small</strong>,
+and <strong>positively</strong> versus <strong>negatively</strong> charged. (The syllabus names only these subclasses; the example amino acids in brackets are general background.)</p>
+
+<p>The table follows the boxes of the syllabus <strong>Figure 2.4</strong> exactly. Learn the codes: the exam may give you a 1-letter code and ask for the rest.</p>
+<table>
+  <tr><th>Full name</th><th>3-letter</th><th>1-letter</th><th>Class (Figure 2.4)</th><th>What the side chain is, in words</th></tr>
+  <tr class="grp-hydrophobic"><td>Glycine</td><td>Gly</td><td><strong>G</strong></td><td>hydrophobic</td><td>only an H (no real side chain)</td></tr>
+  <tr class="grp-hydrophobic"><td>Alanine</td><td>Ala</td><td><strong>A</strong></td><td>hydrophobic</td><td>–CH₃, small</td></tr>
+  <tr class="grp-hydrophobic"><td>Valine</td><td>Val</td><td><strong>V</strong></td><td>hydrophobic</td><td>small branched C–H chain</td></tr>
+  <tr class="grp-hydrophobic"><td>Leucine</td><td>Leu</td><td><strong>L</strong></td><td>hydrophobic</td><td>branched C–H chain</td></tr>
+  <tr class="grp-hydrophobic"><td>Isoleucine</td><td>Ile</td><td><strong>I</strong></td><td>hydrophobic</td><td>branched C–H chain (branch in another place than Leu)</td></tr>
+  <tr class="grp-hydrophobic"><td>Methionine</td><td>Met</td><td><strong>M</strong></td><td>hydrophobic</td><td>C–H chain with one S inside (C–S–C)</td></tr>
+  <tr class="grp-hydrophobic"><td>Proline</td><td>Pro</td><td><strong>P</strong></td><td>hydrophobic</td><td>ring that binds back to its own N (section 4)</td></tr>
+  <tr class="grp-hydrophobic"><td>Phenylalanine</td><td>Phe</td><td><strong>F</strong></td><td>hydrophobic</td><td>CH₂ + a benzene ring (aromatic)</td></tr>
+  <tr class="grp-hydrophobic"><td>Tryptophan</td><td>Trp</td><td><strong>W</strong></td><td>hydrophobic</td><td>large double ring with one N–H (aromatic)</td></tr>
+  <tr class="grp-polar"><td>Serine</td><td>Ser</td><td><strong>S</strong></td><td>polar</td><td>CH₂–OH</td></tr>
+  <tr class="grp-polar"><td>Threonine</td><td>Thr</td><td><strong>T</strong></td><td>polar</td><td>CH with an OH and a CH₃</td></tr>
+  <tr class="grp-polar"><td>Cysteine</td><td>Cys</td><td><strong>C</strong></td><td>polar</td><td>CH₂–SH (the "thiol" group; can make disulfide bonds, page 2.4)</td></tr>
+  <tr class="grp-polar"><td>Tyrosine</td><td>Tyr</td><td><strong>Y</strong></td><td>polar</td><td>CH₂ + benzene ring with an OH (aromatic)</td></tr>
+  <tr class="grp-polar"><td>Asparagine</td><td>Asn</td><td><strong>N</strong></td><td>polar</td><td>CH₂–C(=O)–NH₂</td></tr>
+  <tr class="grp-polar"><td>Glutamine</td><td>Gln</td><td><strong>Q</strong></td><td>polar</td><td>CH₂–CH₂–C(=O)–NH₂ (one CH₂ longer than Asn)</td></tr>
+  <tr class="grp-base"><td>Lysine</td><td>Lys</td><td><strong>K</strong></td><td>charged (+)</td><td>long C–H chain ending in NH₃⁺</td></tr>
+  <tr class="grp-base"><td>Arginine</td><td>Arg</td><td><strong>R</strong></td><td>charged (+)</td><td>long chain ending in a group with NH₂⁺</td></tr>
+  <tr class="grp-base"><td>Histidine</td><td>His</td><td><strong>H</strong></td><td>charged (+)</td><td>CH₂ + a small ring with two N</td></tr>
+  <tr class="grp-acid"><td>Aspartic acid</td><td>Asp</td><td><strong>D</strong></td><td>charged (−)</td><td>CH₂–COO⁻</td></tr>
+  <tr class="grp-acid"><td>Glutamic acid</td><td>Glu</td><td><strong>E</strong></td><td>charged (−)</td><td>CH₂–CH₂–COO⁻ (one CH₂ longer than Asp)</td></tr>
+</table>
+<p class="legend"><span class="hydrophobic">hydrophobic (9)</span> <span class="polar">polar (6)</span> <span class="base">charged + (3)</span> <span class="acid">charged − (2)</span></p>
+
+<div class="callout warn"><span class="tag">Traps with the 1-letter codes</span>
+<p>Eleven codes are simply the first letter (G A V L I M P S T C H). The others you must learn: <strong>F</strong> Phe ("Fenylalanine"),
+<strong>W</strong> Trp ("tWo rings"), <strong>Y</strong> Tyr ("tYrosine"), <strong>N</strong> Asn ("asparagiNe"), <strong>Q</strong> Gln ("Q-tamine"),
+<strong>K</strong> Lys (K is next to L in the alphabet), <strong>R</strong> Arg ("aRginine"), <strong>D</strong> Asp ("asparDic"),
+<strong>E</strong> Glu ("glutEmic"). And <strong>R</strong> as a letter in a drawing is the side-chain placeholder, while <strong>R</strong> in a sequence is arginine.</p>
+<p>Other books put tryptophan, tyrosine or histidine in a different class. For this course, use Figure 2.4: <strong>Trp hydrophobic, Tyr polar, His charged (+)</strong>.</p></div>
+
+<h3>Two extra amino acids: number 21 and 22</h3>
+<ul>
+  <li><strong>Selenocysteine</strong> (Sec, <strong>U</strong>): contains the element <strong>selenium</strong> (Se). In some proteins it is built in during synthesis: the <strong>21st</strong> amino acid.</li>
+  <li><strong>Pyrrolysine</strong> (Pyl, <strong>O</strong>): also encoded in the genes, but only in certain <strong>methanogenic bacteria</strong> (microbes that make methane gas): the <strong>22nd</strong> amino acid.</li>
+</ul>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Drie hoofdklassen volgens de zijketen: <strong>hydrofoob</strong> (G A V L I M P F W), <strong>polair</strong> (S T C Y N Q) en <strong>geladen</strong>:
+positief (K R H) en negatief (D E). Subklassen: aromatisch (met ring, F W Y) of alifatisch (zonder ring, A V L I), groot/klein, +/−.
+Leer naam, drieletter- en éénlettercode: lastige zijn F Phe, W Trp, Y Tyr, N Asn, Q Gln, K Lys, R Arg, D Asp, E Glu. Volg Figuur 2.4: Trp hydrofoob,
+Tyr polair, His positief. Extra: <strong>selenocysteïne</strong> (U, 21e, met seleen) en <strong>pyrrolysine</strong> (O, 22e, bij methaanvormende bacteriën).</p></div>
+
+<!-- ============================================================ -->
+<h2>4. Two exceptions, and left- versus right-handed amino acids</h2>
+<h3>Proline: a ring that makes the chain stiff</h3>
+<p>Proline's side chain bends back and binds to its <strong>own amino group</strong>, so it forms a closed ring (<strong>cyclic</strong>). Because its
+N now carries the ring instead of two H's, proline is strictly an <strong>imino acid</strong> ("imino" = an N with only one H). The ring
+<strong>limits its flexibility</strong>: the chain cannot turn freely at a proline, and this affects the shape of the whole protein.</p>
+
+<h3>Glycine: no real side chain, and not chiral</h3>
+<p>Glycine's side chain is just an <strong>H</strong>. So its Cα carries two H's, and glycine is <strong>achiral</strong>. To understand that word:</p>
+<ul>
+  <li><strong>Chiral</strong> means asymmetric, "handed" (from Greek <em>cheir</em>, hand). Your left and right hand are mirror images, yet you cannot lay one exactly on top of the other.</li>
+  <li>A carbon with <strong>four different groups</strong> is chiral. It exists in two forms that are each other's <strong>mirror image</strong>: the <strong>L-form</strong> and the <strong>D-form</strong>.</li>
+  <li>In 19 amino acids, Cα has four different groups (NH₂, COOH, H, R), so they are chiral. In glycine two groups are the same (H and H), so its mirror image is the same molecule: <strong>achiral</strong>.</li>
+</ul>
+
+<svg class="fig" viewBox="0 0 560 190" role="img" aria-label="L and D form of an amino acid as mirror images">
+  <line x1="280" y1="10" x2="280" y2="170" stroke="#999" stroke-dasharray="5 4"/>
+  <text x="280" y="185" text-anchor="middle" class="muted">mirror</text>
+  <g>
+    <circle cx="150" cy="95" r="16" fill="#ddd" stroke="#555"/><text x="150" y="100" text-anchor="middle" class="b">Cα</text>
+    <line x1="150" y1="79" x2="150" y2="35" stroke="#555" stroke-width="2"/><text x="150" y="28" text-anchor="middle">H</text>
+    <line x1="136" y1="103" x2="85" y2="135" stroke="#555" stroke-width="6"/><text x="70" y="150" text-anchor="middle">NH₂</text>
+    <line x1="164" y1="103" x2="215" y2="135" stroke="#555" stroke-width="2" stroke-dasharray="4 4"/><text x="232" y="150" text-anchor="middle">COOH</text>
+    <line x1="166" y1="92" x2="225" y2="75" stroke="#c33" stroke-width="2"/><text x="240" y="72" text-anchor="middle" fill="#c33" class="b">R</text>
+    <text x="150" y="178" text-anchor="middle" class="b">L-form</text>
+  </g>
+  <g>
+    <circle cx="410" cy="95" r="16" fill="#ddd" stroke="#555"/><text x="410" y="100" text-anchor="middle" class="b">Cα</text>
+    <line x1="410" y1="79" x2="410" y2="35" stroke="#555" stroke-width="2"/><text x="410" y="28" text-anchor="middle">H</text>
+    <line x1="424" y1="103" x2="475" y2="135" stroke="#555" stroke-width="6"/><text x="490" y="150" text-anchor="middle">NH₂</text>
+    <line x1="396" y1="103" x2="345" y2="135" stroke="#555" stroke-width="2" stroke-dasharray="4 4"/><text x="328" y="150" text-anchor="middle">COOH</text>
+    <line x1="394" y1="92" x2="335" y2="75" stroke="#c33" stroke-width="2"/><text x="320" y="72" text-anchor="middle" fill="#c33" class="b">R</text>
+    <text x="410" y="178" text-anchor="middle" class="b">D-form</text>
+  </g>
+</svg>
+<p class="small">Sketch of syllabus Figure 2.5. How to read it in 3D: a <strong>thick</strong> line comes <strong>towards you</strong> out of the screen, a <strong>dashed</strong> line goes <strong>away from you</strong> behind the screen, thin lines lie in the screen. The two forms carry the same four groups in mirror-image positions; however you turn one, it never lies exactly on the other, just like your two hands. Changing one into the other would mean breaking bonds.</p>
+
+<p><strong>Which form is in proteins?</strong> Proteins made from the genetic code consist <strong>exclusively of L-amino acids</strong> (the syllabus
+credits Sanger, 1952). D-amino acids are found in proteins only as an exception, and then they come from <strong>enzymatic synthesis</strong>
+(made by an enzyme, not by the ribosome).</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p><strong>Proline</strong>: de zijketen bindt terug aan de eigen aminogroep → een ring (cyclisch), eigenlijk een <strong>iminozuur</strong>; dat
+beperkt de flexibiliteit. <strong>Glycine</strong>: zijketen is alleen een H → <strong>achiraal</strong>. <strong>Chiraal</strong> = asymmetrisch,
+"met een hand": een C met vier verschillende groepen bestaat in twee spiegelbeeldvormen, <strong>L</strong> en <strong>D</strong>. Eiwitten
+gemaakt via de genetische code bevatten alleen <strong>L-aminozuren</strong>; D-vormen komen zelden voor en ontstaan dan door enzymen.</p></div>
+
+<!-- ============================================================ -->
+<h2>5. The peptide bond, the backbone and the two ends</h2>
+<p>Two amino acids join when the <strong>carboxyl group of one</strong> reacts with the <strong>amino group of the next</strong>. The carboxyl
+gives up an –OH, the amino group gives up one H, and together they leave as <strong>water (H₂O)</strong>. The new C–N line is the
+<strong>peptide bond</strong>.</p>
+
+<figure class="row">
+  <div>
+    <div class="mol" data-spec='{"w":660,"h":135,
+      "atoms":[{"id":"N1","x":40,"y":62,"label":"H₂N","cls":"n grp"},{"id":"Ca1","x":110,"y":62,"label":"C"},{"id":"R1","x":110,"y":112,"label":"R₁","cls":"r grp"},{"id":"H1","x":110,"y":20,"label":"H"},
+               {"id":"C1","x":175,"y":62,"label":"C"},{"id":"O1","x":205,"y":28,"label":"O"},{"id":"O2","x":210,"y":96,"label":"OH","cls":"o grp"},
+               {"id":"N2","x":345,"y":62,"label":"N","cls":"n"},{"id":"Ha","x":318,"y":28,"label":"H"},{"id":"Hb","x":318,"y":96,"label":"H"},
+               {"id":"Ca2","x":415,"y":62,"label":"C"},{"id":"R2","x":415,"y":112,"label":"R₂","cls":"r grp"},{"id":"H2","x":415,"y":20,"label":"H"},
+               {"id":"C2","x":480,"y":62,"label":"C"},{"id":"O3","x":512,"y":28,"label":"O"},{"id":"O4","x":517,"y":96,"label":"OH","cls":"o grp"}],
+      "bonds":[{"a":"N1","b":"Ca1"},{"a":"Ca1","b":"R1"},{"a":"Ca1","b":"H1"},{"a":"Ca1","b":"C1"},{"a":"C1","b":"O1","order":2},{"a":"C1","b":"O2"},
+               {"a":"N2","b":"Ha"},{"a":"N2","b":"Hb"},{"a":"N2","b":"Ca2"},{"a":"Ca2","b":"R2"},{"a":"Ca2","b":"H2"},{"a":"Ca2","b":"C2"},{"a":"C2","b":"O3","order":2},{"a":"C2","b":"O4"}],
+      "boxes":[{"x":190,"y":82,"w":42,"h":28,"cls":"acid"},{"x":300,"y":82,"w":36,"h":28,"cls":"base"}],
+      "texts":[{"x":275,"y":68,"text":"+","cls":"big"},{"x":264,"y":128,"text":"OH + H leave together as H₂O","cls":"muted"},{"x":40,"y":100,"text":"amino acid 1","cls":"muted"},{"x":480,"y":128,"text":"amino acid 2","cls":"muted"},{"x":610,"y":68,"text":"→","cls":"big"}]}'></div>
+  </div>
+</figure>
+<figure class="row">
+  <div>
+    <div class="mol" data-spec='{"w":600,"h":160,
+      "atoms":[{"id":"N1","x":40,"y":70,"label":"H₂N","cls":"n grp"},{"id":"Ca1","x":110,"y":70,"label":"C"},{"id":"R1","x":110,"y":120,"label":"R₁","cls":"r grp"},{"id":"H1","x":110,"y":28,"label":"H"},
+               {"id":"C1","x":175,"y":70,"label":"C"},{"id":"O1","x":205,"y":38,"label":"O"},
+               {"id":"N2","x":240,"y":70,"label":"N","cls":"n"},{"id":"Hb","x":240,"y":116,"label":"H"},
+               {"id":"Ca2","x":305,"y":70,"label":"C"},{"id":"R2","x":305,"y":120,"label":"R₂","cls":"r grp"},{"id":"H2","x":305,"y":28,"label":"H"},
+               {"id":"C2","x":370,"y":70,"label":"C"},{"id":"O3","x":402,"y":38,"label":"O"},{"id":"O4","x":407,"y":104,"label":"OH","cls":"o grp"},
+               {"id":"Ow","x":520,"y":60,"label":"O"},{"id":"Hw1","x":490,"y":95,"label":"H"},{"id":"Hw2","x":550,"y":95,"label":"H"}],
+      "bonds":[{"a":"N1","b":"Ca1"},{"a":"Ca1","b":"R1"},{"a":"Ca1","b":"H1"},{"a":"Ca1","b":"C1"},{"a":"C1","b":"O1","order":2},{"a":"C1","b":"N2"},{"a":"N2","b":"Hb"},
+               {"a":"N2","b":"Ca2"},{"a":"Ca2","b":"R2"},{"a":"Ca2","b":"H2"},{"a":"Ca2","b":"C2"},{"a":"C2","b":"O3","order":2},{"a":"C2","b":"O4"},{"a":"Ow","b":"Hw1"},{"a":"Ow","b":"Hw2"}],
+      "boxes":[{"x":160,"y":22,"w":100,"h":110,"cls":"polar","label":"peptide bond"}],
+      "texts":[{"x":455,"y":76,"text":"+","cls":"big"},{"x":520,"y":130,"text":"water","cls":"muted"},{"x":40,"y":30,"text":"N-terminus","cls":"muted"},{"x":400,"y":140,"text":"C-terminus","cls":"muted"}]}'></div>
+  </div>
+  <figcaption>Two amino acids form a peptide bond and release water (syllabus Figure 2.6), drawn in the neutral form. The new C–N line gives the carboxyl C its
+  4th line back (it lost the OH) and the N its 3rd line back (it lost an H).</figcaption>
+</figure>
+
+<h3>The words for the chain</h3>
+<table>
+  <tr><th>Word</th><th>Meaning</th></tr>
+  <tr><td><strong>peptide</strong></td><td>two or more amino acids joined by peptide bonds</td></tr>
+  <tr><td><strong>polypeptide</strong></td><td>a long chain of many peptide bonds; a protein is a polypeptide (or several)</td></tr>
+  <tr><td><strong>amino acid residue</strong></td><td>an amino acid once it is part of a chain ("residue" = what is left, Dutch: rest, because it lost atoms to the water)</td></tr>
+  <tr><td><strong>backbone</strong></td><td>the atoms that form the peptide bonds, repeated along the chain: N–Cα–C, N–Cα–C, … (Dutch: ruggengraat). The side chains hang off the Cα's.</td></tr>
+  <tr><td><strong>N-terminus</strong> (N-terminal end, amino-terminal side)</td><td>the <strong>beginning</strong> of the chain, with the free (unbound) amino group</td></tr>
+  <tr><td><strong>C-terminus</strong> (C-terminal end, carboxyl-terminal side)</td><td>the <strong>end</strong> of the chain, with the free carboxyl group</td></tr>
+</table>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>De carboxylgroep van het ene aminozuur reageert met de aminogroep van het volgende; er komt water vrij en de nieuwe C–N-binding is de
+<strong>peptidebinding</strong>. Twee of meer gekoppelde aminozuren = <strong>peptide</strong>; een lange keten = <strong>polypeptide</strong>.
+Een aminozuur in een keten heet een <strong>residu</strong>. De <strong>ruggengraat</strong> (backbone) is de herhaling N–Cα–C. Het begin met de vrije
+aminogroep is de <strong>N-terminus</strong>, het einde met de vrije carboxylgroep de <strong>C-terminus</strong>.</p></div>
+
+<!-- ============================================================ -->
+<h2>6. Only two angles can turn: phi (φ) and psi (ψ)</h2>
+<p><strong>Begin state.</strong> We have a chain: N–Cα–C–N–Cα–C–… Every link in it is a bond. <strong>Goal:</strong> find out how this chain can
+bend into a 3D shape. The answer depends on which bonds can <strong>rotate</strong> (turn like an axle, Dutch: draaien).</p>
+
+<ol class="steps">
+  <li><strong>The peptide bond does not turn.</strong> The syllabus: the peptide bond is <strong>planar</strong> (flat, Dutch: vlak) and not very
+  flexible. The C=O, the C–N and the N–H of one peptide bond, plus the two Cα's on either side, all lie in one flat plate. (BIO01 page 2.7 explained
+  why: the C–N bond behaves partly like a double bond.)</li>
+  <li><strong>So the chain is a row of flat plates.</strong> Each plate runs from one Cα to the next Cα. The plates are joined at the Cα atoms, like the
+  pages of a book joined at hinges.</li>
+  <li><strong>Only the bonds at Cα can turn.</strong> Each Cα has two such bonds:
+    <ul>
+      <li>the bond <strong>N–Cα</strong>: its rotation angle is called <strong>phi</strong>, written <strong>φ</strong> (Greek letter, say "fie");</li>
+      <li>the bond <strong>Cα–C</strong>: its rotation angle is called <strong>psi</strong>, written <strong>ψ</strong> (Greek letter, say "psie").</li>
+    </ul></li>
+  <li><strong>What kind of angle is that?</strong> φ and ψ are <strong>dihedral angles</strong> (also called torsion angles, Dutch: torsiehoek): look
+  straight along the bond, like looking down an axle, and measure how far the part in front is turned relative to the part behind, from −180° to +180°.</li>
+  <li><strong>The side chains get in the way.</strong> The R-groups take up space. Some combinations of φ and ψ would push atoms into each other:
+  this is <strong>steric hindrance</strong> (Dutch: sterische hindering, "atoms are in each other's way"). Those combinations are impossible.</li>
+  <li><strong>Result.</strong> Only a limited set of shapes is possible, and the values of <strong>φ and ψ</strong> for every residue
+  <strong>determine the 3D structure</strong> of the protein. Page 2.2 shows which combinations are allowed (the Ramachandran plot).</li>
+</ol>
+
+<svg class="fig" viewBox="0 0 710 215" role="img" aria-label="Backbone as flat plates joined at C-alpha, with phi and psi rotations">
+  <polygon points="40,120 110,28 250,80 180,172" fill="#cfe0f7" stroke="#6b8fc7"/>
+  <polygon points="250,80 390,28 460,120 320,172" fill="#dfeadb" stroke="#7aa56f"/>
+  <polygon points="460,120 530,28 670,80 600,172" fill="#cfe0f7" stroke="#6b8fc7"/>
+  <g stroke="#333" stroke-width="2.5">
+    <line x1="40" y1="120" x2="110" y2="80"/><line x1="110" y1="80" x2="180" y2="120"/><line x1="180" y1="120" x2="250" y2="80"/>
+    <line x1="250" y1="80" x2="320" y2="120"/><line x1="320" y1="120" x2="390" y2="80"/><line x1="390" y1="80" x2="460" y2="120"/>
+    <line x1="460" y1="120" x2="530" y2="80"/><line x1="530" y1="80" x2="600" y2="120"/><line x1="600" y1="120" x2="670" y2="80"/>
+    <line x1="106" y1="78" x2="106" y2="44"/><line x1="114" y1="78" x2="114" y2="44"/>
+    <line x1="316" y1="122" x2="316" y2="156"/><line x1="324" y1="122" x2="324" y2="156"/>
+    <line x1="526" y1="78" x2="526" y2="44"/><line x1="534" y1="78" x2="534" y2="44"/>
+    <line x1="180" y1="120" x2="180" y2="152"/><line x1="390" y1="80" x2="390" y2="48"/><line x1="600" y1="120" x2="600" y2="152"/>
+  </g>
+  <line x1="250" y1="80" x2="250" y2="22" stroke="#c33" stroke-width="2.5"/><text x="250" y="16" text-anchor="middle" fill="#c33" class="b">R</text>
+  <line x1="460" y1="120" x2="460" y2="190" stroke="#c33" stroke-width="2.5"/><text x="460" y="206" text-anchor="middle" fill="#c33" class="b">R</text>
+  <g font-weight="700">
+    <circle cx="40" cy="120" r="13" fill="#555"/><text x="40" y="125" text-anchor="middle" fill="#fff" style="font-size:11px">Cα</text>
+    <circle cx="250" cy="80" r="13" fill="#555"/><text x="250" y="85" text-anchor="middle" fill="#fff" style="font-size:11px">Cα</text>
+    <circle cx="460" cy="120" r="13" fill="#555"/><text x="460" y="125" text-anchor="middle" fill="#fff" style="font-size:11px">Cα</text>
+    <circle cx="670" cy="80" r="13" fill="#555"/><text x="670" y="85" text-anchor="middle" fill="#fff" style="font-size:11px">Cα</text>
+    <circle cx="110" cy="80" r="11" fill="#fff" stroke="#333"/><text x="110" y="85" text-anchor="middle">C</text>
+    <circle cx="320" cy="120" r="11" fill="#fff" stroke="#333"/><text x="320" y="125" text-anchor="middle">C</text>
+    <circle cx="530" cy="80" r="11" fill="#fff" stroke="#333"/><text x="530" y="85" text-anchor="middle">C</text>
+    <circle cx="180" cy="120" r="11" fill="#fff" stroke="#36c"/><text x="180" y="125" text-anchor="middle" fill="#36c">N</text>
+    <circle cx="390" cy="80" r="11" fill="#fff" stroke="#36c"/><text x="390" y="85" text-anchor="middle" fill="#36c">N</text>
+    <circle cx="600" cy="120" r="11" fill="#fff" stroke="#36c"/><text x="600" y="125" text-anchor="middle" fill="#36c">N</text>
+    <text x="110" y="38" text-anchor="middle" fill="#c33">O</text><text x="320" y="172" text-anchor="middle" fill="#c33">O</text><text x="530" y="38" text-anchor="middle" fill="#c33">O</text>
+    <text x="180" y="168" text-anchor="middle">H</text><text x="390" y="42" text-anchor="middle">H</text><text x="600" y="168" text-anchor="middle">H</text>
+  </g>
+  <ellipse cx="215" cy="100" rx="7" ry="20" transform="rotate(-30 215 100)" fill="none" stroke="#e08a1e" stroke-width="2.5"/>
+  <ellipse cx="285" cy="100" rx="7" ry="20" transform="rotate(30 285 100)" fill="none" stroke="#e08a1e" stroke-width="2.5"/>
+  <text x="196" y="80" class="b" fill="#e08a1e" style="font-size:18px">φ</text>
+  <text x="296" y="80" class="b" fill="#e08a1e" style="font-size:18px">ψ</text>
+  <text x="110" y="200" text-anchor="middle" class="muted">peptide plate 1</text>
+  <text x="355" y="200" text-anchor="middle" class="muted">peptide plate 2</text>
+  <text x="600" y="200" text-anchor="middle" class="muted">peptide plate 3</text>
+</svg>
+<p class="small">Simplified version of the left part of syllabus Figure 2.7. Each coloured plate holds one peptide bond (C=O, C–N, N–H) and is flat. The plates meet at the Cα atoms. The orange rings show the two rotations at the middle Cα: <strong>φ</strong> around N–Cα, <strong>ψ</strong> around Cα–C.</p>
+
+<div class="callout key"><span class="tag">Remember the order along the chain</span>
+<p>N → Cα → C. <strong>φ</strong> sits on the N side of Cα (N–Cα), <strong>ψ</strong> on the C side (Cα–C). Alphabet trick: <strong>ph</strong>i comes before
+<strong>ps</strong>i, and N comes before C.</p></div>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>De peptidebinding is <strong>vlak</strong> en draait niet: de keten is een rij vlakke plaatjes die scharnieren aan de Cα-atomen. Alleen de twee
+bindingen aan Cα kunnen draaien: rond <strong>N–Cα</strong> heet de hoek <strong>phi (φ)</strong>, rond <strong>Cα–C</strong> de hoek <strong>psi (ψ)</strong>.
+Het zijn <strong>torsiehoeken</strong> (dihedrale hoeken, −180° tot +180°). De zijketens zitten elkaar in de weg (<strong>sterische hindering</strong>),
+dus niet elke combinatie kan. De waarden van φ en ψ bepalen samen de 3D-structuur.</p></div>
+
+<!-- ============================================================ -->
+<h2>7. Vocabulary</h2>
+<table>
+  <tr><th>Term</th><th>Nederlands</th><th>Meaning</th></tr>
+  <tr><td>globular protein</td><td>globulair eiwit</td><td>protein folded into a compact ball (myoglobin, hemoglobin)</td></tr>
+  <tr><td>primary structure</td><td>primaire structuur</td><td>the amino acid sequence</td></tr>
+  <tr><td>linear polymer</td><td>lineair polymeer</td><td>unbranched chain of repeated building blocks</td></tr>
+  <tr><td>colloid</td><td>colloïde</td><td>old idea: a loose cluster of small molecules</td></tr>
+  <tr><td>Cα</td><td>alfa-koolstof</td><td>the central carbon of an amino acid (a normal C with a name tag)</td></tr>
+  <tr><td>side chain (R)</td><td>zijketen</td><td>the variable part; R is a placeholder</td></tr>
+  <tr><td>posttranslational modification (PTM)</td><td>posttranslationele modificatie</td><td>chemical change after the protein is made</td></tr>
+  <tr><td>hydrophobic / hydrophilic</td><td>hydrofoob / hydrofiel</td><td>water-fearing / water-loving</td></tr>
+  <tr><td>aromatic / aliphatic</td><td>aromatisch / alifatisch</td><td>with a flat benzene-like ring / without a ring</td></tr>
+  <tr><td>imino acid</td><td>iminozuur</td><td>proline: its N is in a ring and carries only one H</td></tr>
+  <tr><td>chiral / achiral</td><td>chiraal / achiraal</td><td>has a non-identical mirror image / does not (glycine)</td></tr>
+  <tr><td>L- and D-form</td><td>L- en D-vorm</td><td>the two mirror-image forms; proteins use L</td></tr>
+  <tr><td>peptide bond</td><td>peptidebinding</td><td>C–N bond between two amino acids; flat, does not rotate</td></tr>
+  <tr><td>residue</td><td>residu</td><td>an amino acid inside a chain</td></tr>
+  <tr><td>backbone</td><td>ruggengraat</td><td>repeated N–Cα–C atoms of the chain</td></tr>
+  <tr><td>N-terminus / C-terminus</td><td>N-terminus / C-terminus</td><td>start (free amino group) / end (free carboxyl group)</td></tr>
+  <tr><td>phi (φ) / psi (ψ)</td><td>phi / psi</td><td>rotation angle around N–Cα / around Cα–C</td></tr>
+  <tr><td>dihedral (torsion) angle</td><td>torsiehoek</td><td>twist angle seen along a bond, −180° to +180°</td></tr>
+  <tr><td>steric hindrance</td><td>sterische hindering</td><td>atoms being in each other's way</td></tr>
+  <tr><td>selenocysteine / pyrrolysine</td><td>selenocysteïne / pyrrolysine</td><td>21st (U) and 22nd (O) amino acid</td></tr>
+</table>
+
+<h2>8. What the exam expects</h2>
+<ul>
+  <li><strong>Sample exam question 1</strong> shows exactly the left part of syllabus Figure 2.7 (two blue peptide plates, a Cα with R, orange arrows φ and ψ) and asks you to explain it: the flat peptide planes, the Cα where they meet, the side chain R, and the two rotation angles φ (N–Cα) and ψ (Cα–C) that set the 3D structure.</li>
+  <li><strong>Sample exam question 3</strong> gives a table with only a 1-letter code (Y, K) or a drawing, and asks for the full name, 3-letter code,
+  1-letter code and biochemical property. Answers: Y = tyrosine, Tyr, polar; K = lysine, Lys, charged (+). In a multiple-choice exam, expect
+  "Which amino acid has 1-letter code W?" or "Which of these is charged negatively?".</li>
+  <li>The two special amino acids (proline: cyclic, imino acid, stiff; glycine: achiral, no side chain).</li>
+  <li>Which bonds can rotate (φ around N–Cα, ψ around Cα–C) and why the peptide bond cannot (it is planar).</li>
+  <li>Names and years: Kendrew myoglobin 1958, Perutz hemoglobin 1959, Nobel 1962; Sanger 1952; Fischer and Hofmeister 1902.</li>
+  <li>The three PTMs and which residues they hit (phosphorylation Ser/Thr/Tyr/His, methylation Lys/Arg).</li>
+</ul>
+
+<h2>9. Questions and answers</h2>
+<dl class="qa">
+  <dt>What is the "pillar" of protein research?</dt>
+  <dd>Protein structure leads to protein function: you must know the shape to understand what the protein does.</dd>
+  <dt>Which protein was the first globular protein with a known 3D structure, by whom and when?</dt>
+  <dd>Myoglobin, by John Kendrew, in 1958. Perutz followed with hemoglobin in 1959; both got the Nobel Prize in Chemistry in 1962.</dd>
+  <dt>Does the four-level hierarchy explain why proteins fold?</dt>
+  <dd>No. It only makes it easier to describe a structure; it does not describe the physical laws behind folding.</dd>
+  <dt>What did people think proteins were before the chain theory, and who proposed the chain?</dt>
+  <dd>Loose associations of small molecules (colloids). Fischer and Hofmeister proposed linear chains in 1902; it was accepted at the end of the 1920s.</dd>
+  <dt>Why are the 20 amino acids called "standard"?</dt>
+  <dd>Because all known organisms have them in common.</dd>
+  <dt>Name three posttranslational modifications.</dt>
+  <dd>Glycosylation (sugar groups), phosphorylation (phosphate on Ser, Thr, Tyr or His) and methylation (methyl group on Lys or Arg).</dd>
+  <dt>What are the 21st and 22nd amino acids?</dt>
+  <dd>Selenocysteine (Sec, U), with selenium, and pyrrolysine (Pyl, O), encoded in certain methanogenic bacteria.</dd>
+  <dt>Why is proline called an imino acid, and what does that do to the chain?</dt>
+  <dd>Its side chain binds back to its own amino group, forming a ring. This limits its flexibility and influences the protein's overall structure.</dd>
+  <dt>Why is glycine achiral?</dt>
+  <dd>Its side chain is an H, so Cα carries two identical groups (two H's). A carbon is chiral only when its four groups are all different.</dd>
+  <dt>Which mirror form do proteins made from the genetic code use?</dt>
+  <dd>Only L-amino acids. D-amino acids are rare exceptions made by enzymatic synthesis.</dd>
+  <dt>Which atoms are lost when a peptide bond forms?</dt>
+  <dd>An OH from the carboxyl group and an H from the amino group, together one water molecule.</dd>
+  <dt>Which two angles describe the backbone, and around which bonds?</dt>
+  <dd>Phi (φ) around N–Cα and psi (ψ) around Cα–C. The peptide bond itself is planar and does not rotate.</dd>
+  <dt>What limits the possible φ/ψ combinations?</dt>
+  <dd>Steric hindrance: the side chains (and backbone atoms) would bump into each other at some angles.</dd>
+</dl>
+
+<h2>10. To memorize</h2>
+<div class="callout memo"><span class="tag">Learn these by heart</span>
+<ul>
+  <li>Structure → function. Kendrew: myoglobin 1958. Perutz: hemoglobin 1959. Nobel Chemistry 1962.</li>
+  <li>Four levels: primary, secondary, tertiary, quaternary; a description, not physics.</li>
+  <li>Amino acid: Cα + amino group + carboxyl group + H + side chain R.</li>
+  <li>Fischer and Hofmeister 1902 (chain); colloid theory before; Sanger 1952 (same protein = same sequence; L only).</li>
+  <li>Hydrophobic G A V L I M P F W · polar S T C Y N Q · charged + K R H · charged − D E.</li>
+  <li>Hard codes: F Phe, W Trp, Y Tyr, N Asn, Q Gln, K Lys, R Arg, D Asp, E Glu.</li>
+  <li>21st selenocysteine (U), 22nd pyrrolysine (O).</li>
+  <li>PTMs: glycosylation; phosphorylation Ser/Thr/Tyr/His; methylation Lys/Arg.</li>
+  <li>Proline = cyclic imino acid, stiff. Glycine = H side chain, achiral, most flexible.</li>
+  <li>Peptide bond: COOH + NH₂ → C–N + H₂O; planar; chain runs N-terminus → C-terminus.</li>
+  <li>φ = N–Cα, ψ = Cα–C; steric hindrance limits them; φ and ψ determine the 3D structure.</li>
+</ul></div>
+
+<h2>11. Mini-quiz</h2>
+<p class="small">Written by Claude in the multiple-choice style of the exam; there is no official quiz for this course. Answer in your head, then click to check.</p>
+<div class="mq-tools"><button class="show" type="button">Show all answers</button><button class="hide" type="button">Hide all answers</button></div>
+<ol class="mq">
+  <li>Which statement is the central "pillar" of protein research according to the syllabus?
+    <ul class="opts" data-l="a">
+      <li>The amino acid sequence is less important than the 3D structure</li>
+      <li>Protein structure leads to protein function</li>
+      <li>The four structure levels describe the physical laws of folding</li>
+      <li>Function can be read directly from the DNA without knowing the structure</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Structure leads to function. Option c is the exact opposite of what the syllabus says: the hierarchy is only a description. Option a is wrong because the sequence determines the structure.</p></div></details></li>
+  <li>Which pair is correct?
+    <ul class="opts" data-l="a">
+      <li>Perutz – myoglobin – 1958</li>
+      <li>Kendrew – hemoglobin – 1959</li>
+      <li>Kendrew – myoglobin – 1958</li>
+      <li>Sanger – myoglobin – 1952</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> Kendrew solved myoglobin (1958), the first globular protein structure; Perutz solved hemoglobin (1959). Sanger (1952) is about sequences, not 3D structures.</p></div></details></li>
+  <li>An amino acid has 1-letter code <strong>K</strong>. Which description fits?
+    <ul class="opts" data-l="a">
+      <li>Lysine, Lys, positively charged</li>
+      <li>Lysine, Lys, polar</li>
+      <li>Leucine, Leu, hydrophobic</li>
+      <li>Glutamine, Gln, polar</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> K = lysine (Lys); its long side chain ends in NH₃⁺, so it is charged (+). L is leucine and Q is glutamine.</p></div></details></li>
+  <li>An amino acid has 1-letter code <strong>Y</strong>. In the syllabus Figure 2.4 it belongs to which class?
+    <ul class="opts" data-l="a">
+      <li>hydrophobic</li>
+      <li>polar</li>
+      <li>charged (+)</li>
+      <li>charged (−)</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Y = tyrosine (Tyr). It has an aromatic ring, but the OH on the ring makes it polar in Figure 2.4. Do not confuse it with phenylalanine (F), the same ring without the OH, which is hydrophobic.</p></div></details></li>
+  <li>Which two amino acids are negatively charged?
+    <ul class="opts" data-l="a">
+      <li>Asn (N) and Gln (Q)</li>
+      <li>Lys (K) and Arg (R)</li>
+      <li>Asp (D) and Glu (E)</li>
+      <li>Ser (S) and Thr (T)</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> Aspartic acid and glutamic acid end in COO⁻. Their look-alikes asparagine and glutamine end in C(=O)NH₂ instead: no charge, so they are polar. That pair (D/N, E/Q) is a classic trap.</p></div></details></li>
+  <li>Why is glycine achiral?
+    <ul class="opts" data-l="a">
+      <li>Its side chain binds back to its own amino group</li>
+      <li>Its Cα carries two identical groups (two H atoms)</li>
+      <li>It only occurs in the D-form</li>
+      <li>It contains selenium</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> A carbon is chiral only with four different groups. Glycine's side chain is an H, so Cα has two H's. Option a describes proline; option d describes selenocysteine.</p></div></details></li>
+  <li>Which amino acid is called an imino acid and limits the flexibility of the chain?
+    <ul class="opts" data-l="a">
+      <li>glycine</li>
+      <li>proline</li>
+      <li>cysteine</li>
+      <li>tryptophan</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Proline's side chain closes a ring onto its own N. The ring makes the chain stiff at that position. Glycine is the opposite: the most flexible.</p></div></details></li>
+  <li>Proteins built by the ribosome from the genetic code contain:
+    <ul class="opts" data-l="a">
+      <li>only D-amino acids</li>
+      <li>a 50/50 mix of D and L</li>
+      <li>only L-amino acids</li>
+      <li>L-amino acids, except glycine which is always D</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> Only L. D-amino acids occur as an exception, made by enzymes. Glycine is neither D nor L, because it is achiral.</p></div></details></li>
+  <li>Phosphorylation can be added to which residues, according to the syllabus?
+    <ul class="opts" data-l="a">
+      <li>Lys and Arg</li>
+      <li>Ser, Thr, Tyr and His</li>
+      <li>Cys only</li>
+      <li>Asp and Glu</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Phosphorylation: Ser, Thr, Tyr or His. Lys and Arg are the targets of methylation.</p></div></details></li>
+  <li>What is released when a peptide bond is formed?
+    <ul class="opts" data-l="a">
+      <li>a phosphate group</li>
+      <li>one water molecule</li>
+      <li>an H⁺ only</li>
+      <li>nothing; the atoms just connect</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The OH of the carboxyl group and an H of the amino group leave together as H₂O.</p></div></details></li>
+  <li>Around which bond does the angle <strong>psi (ψ)</strong> describe rotation?
+    <ul class="opts" data-l="a">
+      <li>the peptide bond C–N</li>
+      <li>N–Cα</li>
+      <li>Cα–C</li>
+      <li>C=O</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> ψ is the rotation around Cα–C; φ is around N–Cα. The peptide bond C–N is planar and does not rotate freely.</p></div></details></li>
+  <li>Why are not all φ/ψ combinations possible?
+    <ul class="opts" data-l="a">
+      <li>Because the peptide bond rotates too much</li>
+      <li>Because of steric hindrance: side chains and backbone atoms would bump into each other</li>
+      <li>Because disulfide bonds fix every residue</li>
+      <li>Because only glycine can rotate</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Steric hindrance. The R-groups take up space and block some angles. Glycine (no real side chain) can reach more combinations than the others, which page 2.2 shows on the Ramachandran plot.</p></div></details></li>
+  <li>Which statement about the history is correct?
+    <ul class="opts" data-l="a">
+      <li>The chain theory of Fischer and Hofmeister (1902) was accepted at once</li>
+      <li>Before 1902 many thought proteins were loose clusters of small molecules (colloids)</li>
+      <li>All 20 amino acids were known by 1900</li>
+      <li>Sanger showed in 1952 that different proteins share the same sequence</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The colloid idea came first. The chain theory took more than 20 years to be accepted (end of the 1920s); the full set of 20 was known in 1940; Sanger showed that the <em>same</em> kind of protein has the same sequence.</p></div></details></li>
+</ol>
+
+<nav class="nav" style="margin-top:40px"><a href="../chapter_1/1.01_what_is_structural_bioinformatics.html">← 1.1 Introduction</a><a href="index.html">Chapter 2 index</a><a href="2.02_secondary_structure.html">2.2 Secondary structure →</a></nav>
+</main>
+</body>
+</html>

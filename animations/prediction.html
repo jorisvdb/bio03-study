@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Structure prediction: homology modelling and AlphaFold</title>
+<link rel="stylesheet" href="anim.css">
+<style>
+:root { --tgt: #e07a3f; --tpl: #3f6fd8; --loop: #9b59b6; --sc: #2fa37a; --msa: #3f6fd8; --pair: #9b59b6; --res: #e07a3f;
+  --vh: #1f4fbf; --hi: #6cb4ee; --lo: #f2d14b; --vl: #f08c3a; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --tgt: #f0a050; --tpl: #8cb4ff; --loop: #b57ad0; --sc: #45c495; --msa: #8cb4ff; --pair: #b57ad0; --res: #f0a050; --vh: #5b86e5; }
+}
+:root[data-theme="dark"] { --tgt: #f0a050; --tpl: #8cb4ff; --loop: #b57ad0; --sc: #45c495; --msa: #8cb4ff; --pair: #b57ad0; --res: #f0a050; --vh: #5b86e5; }
+.tbox { fill: var(--card); stroke: var(--line); stroke-width: 1.5; }
+.boxhl { fill: var(--card); stroke: var(--hl); stroke-width: 2.5; }
+.pbox { fill: var(--card); stroke: var(--line); stroke-width: 1.5; }
+.seq { fill: var(--fg); font: 700 20px ui-monospace, Consolas, monospace; text-anchor: middle; }
+.seqs { fill: var(--fg); font: 700 14px ui-monospace, Consolas, monospace; text-anchor: middle; }
+.seq.tg, .seqs.tg { fill: var(--tgt); }
+.big { fill: var(--hl); font: 700 40px system-ui, sans-serif; text-anchor: middle; }
+.big2 { fill: var(--hl); font: 700 26px system-ui, sans-serif; text-anchor: middle; }
+.plotbg { fill: var(--card); stroke: var(--muted); stroke-width: 2; }
+.curve { fill: none; stroke: var(--fg); stroke-width: 3; }
+.safe { fill: var(--sc); fill-opacity: .15; }
+.dotp { fill: var(--tgt); }
+.alnl { stroke: var(--sc); stroke-width: 2; }
+.tplw { fill: none; stroke: var(--tpl); stroke-width: 4; stroke-linejoin: round; }
+.tplb { fill: var(--tpl); }
+.tgw { fill: none; stroke: var(--tgt); stroke-width: 4; stroke-linejoin: round; }
+.tgb { fill: var(--tgt); }
+.bbonly { fill: var(--muted); }
+.arrb { fill: none; stroke: var(--muted); stroke-width: 3; }
+.loopw { fill: none; stroke: var(--loop); stroke-width: 2; stroke-dasharray: 6 4; stroke-opacity: .7; }
+.loopbest { fill: none; stroke: var(--loop); stroke-width: 4; }
+.rotw { stroke: var(--muted); stroke-width: 3; stroke-dasharray: 4 3; }
+.rotbest { stroke: var(--sc); stroke-width: 4; }
+.scw { fill: var(--muted); } .scb { fill: var(--sc); }
+.th { fill: var(--line); }
+.okc { fill: var(--sc); fill-opacity: .25; } .midc { fill: var(--lo); fill-opacity: .35; } .badc { fill: var(--stop); fill-opacity: .2; }
+.msabox { fill: var(--msa); fill-opacity: .08; stroke: var(--msa); stroke-width: 2; }
+.pairbox { fill: var(--pair); fill-opacity: .08; stroke: var(--pair); stroke-width: 2; }
+.pc0 { fill: var(--pair); fill-opacity: .9; } .pc1 { fill: var(--pair); fill-opacity: .6; } .pc2 { fill: var(--pair); fill-opacity: .35; } .pc3 { fill: var(--pair); fill-opacity: .15; }
+.resf { fill: var(--res); stroke: #7a3a10; stroke-width: 1; }
+.outl { fill: none; stroke: var(--muted); stroke-width: 3; stroke-linejoin: round; }
+.scl { stroke: var(--sc); stroke-width: 2.5; }
+.recw { fill: none; stroke: var(--hl); stroke-width: 3; stroke-dasharray: 8 5; }
+.pl-vh { fill: var(--vh); } .pl-hi { fill: var(--hi); } .pl-lo { fill: var(--lo); } .pl-vl { fill: var(--vl); }
+.pa0 { fill: #1d3c78; } .pa1 { fill: #3c64aa; } .pa2 { fill: #a9c4e8; } .pa3 { fill: #e3ecf8; }
+.arrh { fill: var(--muted); } .arr { fill: none; stroke: var(--muted); stroke-width: 2; }
+</style>
+</head>
+<body>
+<main>
+<nav class="nav"><a href="../index.html">← All chapters</a><a href="index.html">Animations</a><a href="../chapter_9/9.02_homology_modeling.html">Page 9.2 Homology modelling</a><a href="../chapter_9/9.04_alphafold_and_ai.html">9.4 AlphaFold and AI</a><a href="../chapter_9/9.03_fold_recognition_ab_initio.html">9.3 Fold recognition, ab initio</a><a href="../cheatsheet/cs9_prediction.html">Cheatsheet 9</a></nav>
+<h1>Structure prediction: homology modelling and AlphaFold</h1>
+<p class="lede">Two animations of chapter 9. Press <b>▶ Play</b> to watch, or go step by step with <b>◀</b> and <b>▶|</b>. Click <b>🔇 Turn voice on</b> to hear every step. Keys: <span class="keys"><kbd>Space</kbd> play/pause, <kbd>←</kbd> <kbd>→</kbd> step, <kbd>Home</kbd> restart, <kbd>V</kbd> voice</span>.
+<span class="note">Simplified and not to scale: the chains have 16 residues here, real proteins hundreds; the colours of the confidence pictures are sketches.</span></p>
+<div class="tabs" role="tablist">
+  <button data-tab="hm" role="tab" class="on"><b>1 · Homology modelling</b><small>the seven steps from template to validated model; SWISS-MODEL, MODELLER, where models are stored</small></button>
+  <button data-tab="af" role="tab"><b>2 · AlphaFold</b><small>MSA, pairs, templates, Evoformer × 48, structure module, recycling; pLDDT and PAE; AlphaFold 3, ESMFold</small></button>
+</div>
+<section class="player" id="pl-hm" aria-label="Part 1: homology modelling"></section>
+<section class="player" id="pl-af" aria-label="Part 2: AlphaFold" hidden></section>
+<p class="note">Exam hooks: the seven steps in order; above 90 % identity ≈ crystal structure, below 25 % large errors; the PDB holds no models (SWISS-MODEL repository, MODBASE); AlphaFold's key input is the MSA; pLDDT per residue (local, in the B-factor column), PAE per pair (domain placement).</p>
+</main>
+<script src="audio/manifest.js"></script>
+<script src="player.js"></script>
+<script src="scenes_prediction.js"></script>
+</body>
+</html>

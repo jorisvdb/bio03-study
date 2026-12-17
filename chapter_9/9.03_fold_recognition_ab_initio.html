@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9.3 Fold recognition and ab initio prediction</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/draw.js" defer></script>
+<script src="assets/quiz.js" defer></script>
+<style>
+  svg.fig { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  svg.fig text { font-family: inherit; font-size: 13px; fill: var(--ink, #222); }
+  svg.fig .muted { fill: #666; font-size: 12px; }
+  svg.fig .b { font-weight: 700; }
+  .steps li { margin-bottom: 10px; }
+  .steps li strong:first-child { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+
+<nav class="nav"><a href="9.02_homology_modeling.html">← 9.2 Homology modelling</a><a href="index.html">Chapter 9 index</a><a href="9.04_alphafold_and_ai.html">9.4 AlphaFold and other AI →</a></nav>
+
+<h1>9.3 Fold recognition and ab initio prediction</h1>
+<p class="lede">In one sentence: when no similar sequence of known structure exists, you can still look for a known <strong>fold</strong> that fits your sequence (fold recognition), or build the structure from scratch using physics and short pieces of known structures (ab initio).</p>
+
+<p><strong>Why it matters.</strong> Homology modelling (page 9.2) needs a template with clear sequence similarity. Very often there is none.
+These two methods fill that gap. They are the second and third of the classic approaches, before machine learning (page 9.4) took over.
+This page covers syllabus sections 9.4 and 9.5.</p>
+
+<div class="callout key"><span class="tag">Reminder: fold, superfamily</span>
+<p>A <strong>fold</strong> (Dutch: vouwing) is the overall 3D arrangement of a protein chain: which helices and strands, in what arrangement and
+connected in what order (page 2.3, and the "fold" level of SCOP in chapter 5). A <strong>superfamily</strong> is a group of protein families
+that are believed to share a distant common ancestor (SCOP, page 5.4).</p></div>
+
+<!-- ============================================================ -->
+<h2>1. Fold recognition: the easier question</h2>
+<p><strong>Begin state:</strong> you have a new sequence and no clearly similar sequence of known structure. Predicting the structure directly from
+basic physical principles is still too hard: we understand the forces that shape folding, but not well enough. <strong>Goal:</strong> answer a
+related, easier question: <strong>which known fold does this sequence probably adopt?</strong></p>
+<p>This problem has had three names over time: the <strong>inverse folding problem</strong> (instead of "sequence → structure", ask "which structure
+fits this sequence?"), <strong>threading</strong> (you "thread" the sequence through each known structure, like a thread through a needle path, and
+score how well it fits) and the <strong>fold recognition problem</strong>. These methods try to find structural similarity <strong>even without
+recognizable sequence similarity</strong>.</p>
+
+<h3>Why it works so often</h3>
+<ul>
+  <li>More than <strong>half</strong> of newly solved proteins that were thought to have no similarity to known structures turn out to have a well-known fold. Once thought exceptional, this is now the rule.</li>
+  <li>The <strong>TIM fold</strong> (the beta barrel of the enzyme triose phosphate isomerase) has been found in more than <strong>20 superfamilies</strong> that were thought to be unrelated.</li>
+  <li><strong>Greek key beta barrels</strong> appear in seemingly unrelated families, e.g. immunoglobulins (antibodies) and adhesion molecules (proteins that make cells stick together).</li>
+  <li>Overall, only about <strong>100 folds account for about half of all protein superfamilies</strong>.</li>
+</ul>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Structuur rechtstreeks uit natuurkundige principes voorspellen lukt nog niet. <strong>Fold recognition</strong> stelt een makkelijkere vraag:
+welke gekende vouwing past bij deze sequentie, ook zonder sequentiegelijkenis? Andere namen: <strong>inverse folding problem</strong> en
+<strong>threading</strong>. Meer dan de helft van de "nieuwe" eiwitten blijkt een gekende vouwing te hebben; de <strong>TIM-vouwing</strong> zit in
+meer dan 20 superfamilies; ongeveer <strong>100 vouwingen</strong> dekken de helft van alle superfamilies.</p></div>
+
+<!-- ============================================================ -->
+<h2>2. Why do unrelated proteins share folds? Four explanations</h2>
+<table>
+  <tr><th>Explanation</th><th>What it means</th><th>Syllabus remark</th></tr>
+  <tr><td><strong>divergent evolution</strong> (uit elkaar groeien)</td><td>The proteins <strong>are</strong> related (one ancestor), but sequence tools were not sensitive enough to see it.</td><td>Newer tools (PSI-BLAST, Hidden Markov Models, profile-profile alignment) have moved many "unrelated" families into distant homology classes.</td></tr>
+  <tr><td><strong>convergent evolution</strong> (naar elkaar toe groeien)</td><td>Unrelated proteins reached a similar structure because they have the <strong>same functional need</strong>, e.g. binding the same kind of substrate.</td><td>Few undisputed examples; mostly small pieces: active-site residues (serine proteases) or binding patterns (DNA-binding proteins).</td></tr>
+  <tr><td><strong>limited number of folds</strong></td><td>The space of possible folds is small, so nature "runs out of solutions" and unrelated proteins end up with the same fold by chance.</td><td>Strong theory, but few real examples except small proteins; many theoretically possible combinations have not been seen in nature.</td></tr>
+  <tr><td><strong>wrong analysis</strong></td><td>The similarity is only apparent, caused by shortcomings of the analysis tools.</td><td>SCOP, CATH and Dali/FSSP agree only <strong>60 %</strong> of the time (Hadley and Jones, 1999).</td></tr>
+</table>
+<p class="small">Explained terms: <strong>PSI-BLAST</strong> = an iterated BLAST that builds a profile (page 5.3); a <strong>Hidden Markov Model</strong> (HMM) = a statistical model of a sequence family, like a profile with probabilities for insertions and deletions; <strong>Dali/FSSP</strong> = "Fold classification based on Structure-Structure alignments of Proteins".</p>
+
+<p>Fold recognition can succeed in the first three cases, but it is <strong>especially useful for divergent evolution</strong>. The reason is
+<strong>function</strong>: the real question is usually "what does this new protein do?". If the predicted fold comes from a (even distantly)
+homologous protein, parts of the function are probably conserved too: families with the same fold often keep the same active-site residues,
+cofactors and reaction mechanism.</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Vier verklaringen voor gedeelde vouwingen: (1) <strong>divergente evolutie</strong>: toch verwant, maar de tools zagen het niet (nu beter met
+PSI-BLAST, HMM's); (2) <strong>convergente evolutie</strong>: dezelfde functie leidt tot dezelfde oplossing (weinig voorbeelden: actieve site van
+serineproteasen, DNA-bindende motieven); (3) <strong>beperkt aantal vouwingen</strong> (vooral kleine eiwitten); (4) <strong>foute analyse</strong>:
+SCOP, CATH en Dali/FSSP zijn het maar 60 % eens. Fold recognition is vooral nuttig bij divergente evolutie, omdat dan ook de functie
+deels bewaard blijft.</p></div>
+
+<!-- ============================================================ -->
+<h2>3. Two kinds of fold recognition: the biologist and the physicist</h2>
+<svg class="fig" viewBox="0 0 700 170" role="img" aria-label="Biological versus physical view of fold recognition">
+  <rect x="10" y="15" width="320" height="140" rx="10" fill="#dfeadb" stroke="#7aa56f"/>
+  <text x="170" y="42" text-anchor="middle" class="b">"Biological" view</text>
+  <text x="170" y="68" text-anchor="middle">similar structure because the proteins</text>
+  <text x="170" y="86" text-anchor="middle">are (distantly) related</text>
+  <text x="170" y="120" text-anchor="middle" class="b">→ homology detection methods</text>
+  <rect x="370" y="15" width="320" height="140" rx="10" fill="#eef4ff" stroke="#99b"/>
+  <text x="530" y="42" text-anchor="middle" class="b">"Physical" view</text>
+  <text x="530" y="68" text-anchor="middle">the native shape has the lowest</text>
+  <text x="530" y="86" text-anchor="middle">free energy (thermodynamic hypothesis)</text>
+  <text x="530" y="120" text-anchor="middle" class="b">→ energy calculations (threading)</text>
+</svg>
+<ul>
+  <li><strong>Biological view</strong>: structural similarity comes from a (distant) relationship, so use <strong>methods based on homology detection</strong>.</li>
+  <li><strong>Physical view</strong>: by the generally accepted <strong>thermodynamic hypothesis</strong>, the <strong>native conformation</strong> (the natural, working shape) is the one with the <strong>lowest free energy</strong> of the protein + solvent system. "Free energy" is, simply put, how much the system "wants" to change; the lowest value is the most stable state. So use <strong>methods based on energy calculations (threading)</strong>.</li>
+</ul>
+
+<h3>Fold recognition servers (Table 9.3)</h3>
+<table>
+  <tr><th>Server</th><th>Name in full</th></tr>
+  <tr><td><strong>Phyre2</strong></td><td>Protein Homology/analogY Recognition Engine</td></tr>
+  <tr><td><strong>MUSTER</strong></td><td>MUlti-Sources ThreadER</td></tr>
+  <tr><td><strong>GenTHREADER</strong> and <strong>pDomTHREADER</strong></td><td>threading tools (cited as Buchan and Jones, 2019; background: both run on the PSIPRED workbench)</td></tr>
+</table>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Twee soorten algoritmen: <strong>biologisch</strong> (gelijke vorm door verwantschap → homologiedetectie) en <strong>fysisch</strong>
+(thermodynamische hypothese: de natieve vorm heeft de laagste vrije energie → energieberekeningen, threading). Servers: <strong>Phyre2</strong>,
+<strong>MUSTER</strong>, <strong>GenTHREADER/pDomTHREADER</strong>.</p></div>
+
+<!-- ============================================================ -->
+<h2>4. Ab initio: building from the sequence alone</h2>
+<p><strong>Ab initio</strong> (Latin: "from the beginning") prediction tries to find the native conformation using <strong>only the amino acid
+sequence</strong>, no template.</p>
+<ol class="steps">
+  <li><strong>The full problem is too big.</strong> The most detailed models include every atom of the protein and of the surrounding water. That is computationally very demanding, and it is not even clear that so much detail is needed.</li>
+  <li><strong>So simplify the conformational space</strong> (all the shapes the chain could take). One way: limit the backbone. Amino acids prefer certain φ/ψ pairs (page 2.1) in well-defined local structures, so allow only values that occur often in known structures: a small set of φ/ψ pairs, or whole <strong>fragments</strong> (short pieces) of known structures.</li>
+  <li><strong>ROSETTA builds from fragments.</strong> It is based on a model of folding in which short segments of the chain switch between different local structures. Its library holds possible conformations of <strong>9-residue segments</strong> taken from experimental structures.</li>
+  <li><strong>The native state appears</strong> when these local segments are oriented so that low free-energy interactions are present throughout the protein.</li>
+</ol>
+
+<svg class="fig" viewBox="0 0 700 150" role="img" aria-label="Rosetta assembles a chain from 9-residue fragments">
+  <text x="20" y="30" class="b">target sequence</text>
+  <g font-family="monospace" font-size="13">
+    <rect x="150" y="14" width="99" height="24" fill="#fde2e2" stroke="#c99"/><rect x="249" y="14" width="99" height="24" fill="#dfeadb" stroke="#7aa56f"/><rect x="348" y="14" width="99" height="24" fill="#eef4ff" stroke="#99b"/><rect x="447" y="14" width="99" height="24" fill="#fff3c4" stroke="#cb9"/>
+    <text x="199" y="31" text-anchor="middle">9 residues</text><text x="298" y="31" text-anchor="middle">9 residues</text><text x="397" y="31" text-anchor="middle">9 residues</text><text x="496" y="31" text-anchor="middle">9 residues</text>
+  </g>
+  <text x="20" y="80" class="b">library pieces</text>
+  <path d="M160 85 q20 -25 40 0 t40 0" fill="none" stroke="#c33" stroke-width="3"/>
+  <path d="M260 70 l80 20" fill="none" stroke="#3a8a3a" stroke-width="3"/>
+  <path d="M355 85 q10 -25 20 0 t20 0 t20 0 t20 0" fill="none" stroke="#36c" stroke-width="3"/>
+  <path d="M455 70 c20 30 60 30 80 0" fill="none" stroke="#b98a00" stroke-width="3"/>
+  <text x="350" y="135" text-anchor="middle" class="muted">each 9-residue window gets shapes seen in real structures; the program combines and reorients them until the energy is low</text>
+</svg>
+
+<h3>Rosetta@home</h3>
+<p>Through the <strong>Rosetta@home</strong> project, anyone can donate idle computer time for structure prediction and docking calculations. In
+<strong>2020</strong> its researchers published a Science paper with <strong>10 potent antiviral candidates against SARS-CoV-2</strong>. The syllabus
+shows Rosetta predictions from <strong>CASP4</strong> (the fourth round of the prediction contest, page 9.1) next to the real structures.</p>
+
+<h3>What ab initio is good for</h3>
+<ul>
+  <li><strong>Functional annotation of genomes.</strong> Normal annotation searches by sequence similarity, but distant homologues are missed (e.g. because of domain insertions or swapped secondary structure elements). For <strong>open reading frames</strong> (ORFs: stretches of DNA that could code for a protein) with no detectable homology, even a <strong>low-resolution</strong> ab initio model can reveal structural and functional relationships.</li>
+  <li><strong>Structural genomics</strong> (large projects that solve many structures, page 4.5): ab initio can help in <strong>target selection</strong>, so experiments focus on proteins likely to have a <strong>new fold</strong> or a specific biological meaning.</li>
+</ul>
+<div class="callout warn"><span class="tag">Syllabus slip</span>
+<p>The syllabus calls structural genomics "the next chapter". It is actually section <strong>4.5</strong>, earlier in the course.</p></div>
+<p><strong>Ab initio versus homology modelling.</strong> Homology modelling has been used on whole genomes, but it always needs at least one
+homologous known structure with enough sequence similarity. Ab initio methods do not have that limitation, so they are a valuable
+<strong>complement</strong> to homology modelling.</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p><strong>Ab initio</strong> = alleen uit de sequentie. Alle atomen plus water berekenen is te zwaar, dus vereenvoudig: beperk φ/ψ tot vaak
+voorkomende waarden of gebruik <strong>fragmenten</strong> van gekende structuren. <strong>ROSETTA</strong> gebruikt stukjes van
+<strong>9 residuen</strong>; de natieve vorm ontstaat als de stukjes zo liggen dat de vrije energie overal laag is. <strong>Rosetta@home</strong>:
+vrijwilligers geven rekentijd; 2020: 10 antivirale kandidaten tegen SARS-CoV-2. Toepassingen: genoomannotatie van ORF's zonder homologen en
+doelkeuze in structurele genomica (hoofdstuk 4.5, niet "het volgende hoofdstuk"). Voordeel boven homologiemodellering: geen template nodig.</p></div>
+
+<!-- ============================================================ -->
+<h2>5. Vocabulary</h2>
+<table>
+  <tr><th>Term</th><th>Nederlands</th><th>Meaning</th></tr>
+  <tr><td>fold recognition</td><td>vouwingsherkenning</td><td>finding which known fold fits a new sequence</td></tr>
+  <tr><td>inverse folding problem</td><td>omgekeerd vouwingsprobleem</td><td>"which structure fits this sequence?" instead of "which structure does it make?"</td></tr>
+  <tr><td>threading</td><td>threading</td><td>fitting a sequence onto known structures and scoring the fit (energy based)</td></tr>
+  <tr><td>TIM fold</td><td>TIM-vouwing</td><td>beta-barrel fold of triose phosphate isomerase, found in &gt;20 superfamilies</td></tr>
+  <tr><td>divergent evolution</td><td>divergente evolutie</td><td>related proteins drifting apart in sequence</td></tr>
+  <tr><td>convergent evolution</td><td>convergente evolutie</td><td>unrelated proteins reaching a similar solution for the same function</td></tr>
+  <tr><td>thermodynamic hypothesis</td><td>thermodynamische hypothese</td><td>the native shape has the lowest free energy</td></tr>
+  <tr><td>native conformation</td><td>natieve conformatie</td><td>the natural, working 3D shape</td></tr>
+  <tr><td>ab initio</td><td>ab initio</td><td>"from the beginning": from the sequence alone</td></tr>
+  <tr><td>fragment</td><td>fragment</td><td>short piece of a known structure (9 residues in Rosetta)</td></tr>
+  <tr><td>conformational space</td><td>conformatieruimte</td><td>all shapes a chain could take</td></tr>
+  <tr><td>ORF</td><td>open leesraam</td><td>open reading frame: DNA stretch that could code for a protein</td></tr>
+</table>
+
+<h2>6. What the exam expects</h2>
+<ul>
+  <li>The three classic prediction approaches and when to use each: homology modelling (template with sequence similarity), fold recognition (known fold, no sequence similarity), ab initio (nothing known).</li>
+  <li>Synonyms: inverse folding problem, threading, fold recognition.</li>
+  <li>The four explanations for shared folds, and the 60 % agreement of SCOP/CATH/Dali.</li>
+  <li>Biological (homology detection) versus physical (energy, threading) fold recognition; names of servers: Phyre2, MUSTER, GenTHREADER.</li>
+  <li>Rosetta: 9-residue fragments, Rosetta@home, applications.</li>
+</ul>
+
+<h2>7. Questions and answers</h2>
+<dl class="qa">
+  <dt>Why is fold recognition easier than predicting a structure from first principles?</dt>
+  <dd>It only has to pick the best-fitting known fold, instead of computing the shape from physics, which our knowledge cannot yet do reliably.</dd>
+  <dt>Give the three names for this problem.</dt>
+  <dd>Inverse folding problem, threading, fold recognition problem.</dd>
+  <dt>How common is a "new" protein with an old fold?</dt>
+  <dd>More than half of new proteins thought to be unlike anything known turn out to have a well-known fold; about 100 folds cover half of all superfamilies.</dd>
+  <dt>Give an example of a fold found in many unrelated superfamilies.</dt>
+  <dd>The TIM beta-barrel fold (more than 20 superfamilies); also Greek key beta barrels in immunoglobulins and adhesion molecules.</dd>
+  <dt>Name the four explanations for shared folds.</dt>
+  <dd>Divergent evolution, convergent evolution, a limited number of folds, and wrong analysis.</dd>
+  <dt>In which case is fold recognition most useful, and why?</dt>
+  <dd>Divergent evolution: the proteins are truly related, so parts of the function (active-site residues, cofactors, mechanism) are probably conserved too.</dd>
+  <dt>How often do SCOP, CATH and Dali/FSSP agree?</dt>
+  <dd>Only about 60 % of the time (Hadley and Jones, 1999).</dd>
+  <dt>What is the difference between the biological and the physical view?</dt>
+  <dd>Biological: similarity comes from relationship → homology detection. Physical: the native state has minimal free energy → energy calculations (threading).</dd>
+  <dt>How does ROSETTA simplify the problem?</dt>
+  <dd>It builds the chain from 9-residue fragments of known structures and orients them until low free-energy interactions appear throughout the protein.</dd>
+  <dt>What is the advantage of ab initio over homology modelling?</dt>
+  <dd>It needs no homologous template structure.</dd>
+  <dt>Give two applications of ab initio prediction.</dt>
+  <dd>Annotating ORFs without detectable homology, and target selection in structural genomics (focus on likely new folds).</dd>
+</dl>
+
+<h2>8. To memorize</h2>
+<div class="callout memo"><span class="tag">Learn these by heart</span>
+<ul>
+  <li>Fold recognition = inverse folding problem = threading: which known fold fits, without sequence similarity.</li>
+  <li>&gt;½ of "new" proteins have a known fold; ~100 folds = ½ of superfamilies; TIM fold in &gt;20 superfamilies.</li>
+  <li>4 explanations: divergent, convergent, limited folds, wrong analysis.</li>
+  <li>SCOP, CATH, Dali/FSSP agree only 60 %.</li>
+  <li>Most useful for divergent evolution (function partly conserved).</li>
+  <li>Biological view → homology detection; physical view (lowest free energy) → energy/threading.</li>
+  <li>Servers: Phyre2, MUSTER, GenTHREADER / pDomTHREADER.</li>
+  <li>Ab initio = sequence only; simplify with φ/ψ sets or fragments.</li>
+  <li>ROSETTA: 9-residue fragments; Rosetta@home; 2020: 10 antivirals vs SARS-CoV-2.</li>
+  <li>Uses: ORF annotation, structural genomics target selection; no template needed.</li>
+</ul></div>
+
+<h2>9. Mini-quiz</h2>
+<p class="small">Written by Claude in the multiple-choice style of the exam; there is no official quiz for this course. Answer in your head, then click to check.</p>
+<div class="mq-tools"><button class="show" type="button">Show all answers</button><button class="hide" type="button">Hide all answers</button></div>
+<ol class="mq">
+  <li>Which is <em>not</em> another name for fold recognition?
+    <ul class="opts" data-l="a">
+      <li>threading</li>
+      <li>inverse folding problem</li>
+      <li>ab initio prediction</li>
+      <li>fold recognition problem</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> Ab initio builds a structure from the sequence alone and does not search known folds.</p></div></details></li>
+  <li>You have a new sequence with no detectable sequence similarity to any known structure. What should you try first, according to this chapter?
+    <ul class="opts" data-l="a">
+      <li>homology modelling with SWISS-MODEL</li>
+      <li>fold recognition, e.g. with Phyre2</li>
+      <li>give up: it must be a new fold</li>
+      <li>copy the PDB structure with the best BLAST hit</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> More than half of such proteins turn out to have a known fold. Homology modelling needs sequence similarity.</p></div></details></li>
+  <li>About how many folds account for half of all protein superfamilies?
+    <ul class="opts" data-l="a"><li>about 10</li><li>about 100</li><li>about 1000</li><li>about 10 000</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> About 100 folds.</p></div></details></li>
+  <li>Two proteins share the same fold because they descend from one ancestor, but BLAST could not detect it. Which explanation is this?
+    <ul class="opts" data-l="a"><li>convergent evolution</li><li>divergent evolution</li><li>limited number of folds</li><li>wrong analysis</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Divergent evolution: related, but the sequence tools were not sensitive enough.</p></div></details></li>
+  <li>Which example does the syllabus give for convergent evolution?
+    <ul class="opts" data-l="a"><li>the TIM fold</li><li>active-site residues of serine proteases</li><li>Greek key barrels in immunoglobulins</li><li>Rosetta fragments</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Convergent examples are mostly small pieces such as active-site residues (serine proteases) or DNA-binding patterns.</p></div></details></li>
+  <li>How often do SCOP, CATH and Dali/FSSP classifications agree?
+    <ul class="opts" data-l="a"><li>about 30 %</li><li>about 60 %</li><li>about 90 %</li><li>always</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> 60 %, which supports the "wrong analysis" explanation.</p></div></details></li>
+  <li>Why is fold recognition especially useful in the case of divergent evolution?
+    <ul class="opts" data-l="a">
+      <li>because the proteins have identical sequences</li>
+      <li>because related proteins often also keep parts of their function (active site, cofactors, mechanism)</li>
+      <li>because divergent proteins have no loops</li>
+      <li>because it then no longer needs a fold library</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The real goal is usually function; a related fold hints at a related function.</p></div></details></li>
+  <li>The "physical" view of fold recognition is based on:
+    <ul class="opts" data-l="a">
+      <li>the native conformation having the lowest free energy (thermodynamic hypothesis)</li>
+      <li>evolutionary relationships between sequences</li>
+      <li>X-ray diffraction</li>
+      <li>the number of hydrogen bonds in the MSA</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> This leads to energy-based methods (threading). Option b is the biological view.</p></div></details></li>
+  <li>Which of these is a fold recognition server?
+    <ul class="opts" data-l="a"><li>MODELLER</li><li>Phyre2</li><li>DisProt</li><li>PROCHECK</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Phyre2 (also MUSTER, GenTHREADER). MODELLER does homology modelling, DisProt is a disorder database, PROCHECK validates structures.</p></div></details></li>
+  <li>ROSETTA builds structures from:
+    <ul class="opts" data-l="a"><li>whole domains copied from CATH</li><li>9-residue fragments of experimental structures</li><li>single atoms placed one by one with quantum physics</li><li>NMR conformers</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> 9-residue segments; folding is seen as short segments switching between local structures.</p></div></details></li>
+  <li>Why must ab initio methods simplify the conformational space?
+    <ul class="opts" data-l="a">
+      <li>because all atoms plus solvent are computationally very demanding</li>
+      <li>because proteins have only one possible shape</li>
+      <li>because templates are always available</li>
+      <li>because water has no effect</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> Representing all atoms and their interactions is very demanding, and it is not even clear the detail is required.</p></div></details></li>
+  <li>What is the main advantage of ab initio over homology modelling?
+    <ul class="opts" data-l="a"><li>it is always more accurate</li><li>it does not need a homologous known structure</li><li>it is faster than BLAST</li><li>it gives experimental coordinates</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Homology modelling needs at least one homologous template; ab initio does not, so it complements it.</p></div></details></li>
+  <li>What did Rosetta@home researchers publish in 2020?
+    <ul class="opts" data-l="a"><li>the first ribosome structure</li><li>10 potent antiviral candidates against SARS-CoV-2</li><li>the AlphaFold database</li><li>a new Bravais lattice</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> A Science paper with 10 potent antiviral candidates against SARS-CoV-2. (Background, not in the syllabus: they were designed mini-proteins.)</p></div></details></li>
+</ol>
+
+<nav class="nav" style="margin-top:40px"><a href="9.02_homology_modeling.html">← 9.2 Homology modelling</a><a href="index.html">Chapter 9 index</a><a href="9.04_alphafold_and_ai.html">9.4 AlphaFold and other AI →</a></nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheatsheet 6 – Quality and validation</title>
+<link rel="stylesheet" href="cs.css">
+</head>
+<body>
+<main>
+<nav class="nav"><a href="../index.html">All chapters</a><a href="index.html">Cheatsheets</a><a href="../chapter_6/index.html">Chapter 6 pages</a><a href="cs5_databases.html">← 5 Databases</a><a href="cs7_function.html">7 Function →</a></nav>
+<h1>6 · Quality and validation</h1>
+<div class="anims"><b>Watch first: animations</b>
+<p class="note">There is no animation for this chapter. <a href="../animations/index.html">All animations</a> cover proteins, structure determination, interactions and prediction.</p></div>
+
+<div class="kapstok"><b>Kapstok – map of this chapter</b>
+<p>Every structure is a <b>model</b> of measured data, so it contains errors. Global numbers (resolution, R, Rfree) and per-atom numbers (B-factor) say how far to trust it; geometry checks (Ramachandran, rotamers, PROCHECK, ProSa) find the bad parts. Click a name to jump to its card.</p>
+<ul class="tree">
+  <li><a href="#c-model">A structure is a model: systematic and random errors</a>
+    <ul>
+      <li><a href="#c-decimals">Decimals in a PDB file are not precision</a> · <a href="#c-resolution">resolution</a></li>
+      <li><a href="#c-rfactor">R-factor</a> → <a href="#c-rfree">Brünger's Rfree</a> → <a href="#c-bfactor">B-factor per atom</a></li>
+      <li><a href="#c-choose">Rules of thumb for choosing a structure, and NMR</a></li>
+    </ul></li>
+  <li><a href="#c-errors">Errors in deposited structures: four types</a>
+    <ul>
+      <li><a href="#c-frameshift">The frame-shift error</a> · <a href="#c-retract">retractions and the versioned archive</a></li>
+    </ul></li>
+  <li><a href="#c-rama">Validation of geometry: the Ramachandran plot</a>
+    <ul>
+      <li><a href="#c-chi">Side chains: χ angles and rotamers</a></li>
+      <li><a href="#c-procheck">PROCHECK</a> · <a href="#c-prosa">ProSa-web</a></li>
+    </ul></li>
+  <li><a href="#c-traps">Quick traps</a></li>
+</ul></div>
+
+<h2 class="sec">A · How good is a structure? (6.1)<small>Four numbers: resolution, R-factor, free R-factor (Rfree) and B-factor. Study page <a href="../chapter_6/6.01_structure_quality.html">6.1</a>.</small></h2>
+<div class="grid">
+
+<div class="card" id="c-model">
+<p class="crumb">Chapter 6 › <b>A structure is a model</b></p>
+<h2>Structure = model; two kinds of error</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 190" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <g fill="none" stroke="#8a8f98" stroke-width="1.5">
+    <circle cx="130" cy="82" r="58"/><circle cx="130" cy="82" r="38"/><circle cx="130" cy="82" r="18"/>
+    <circle cx="390" cy="82" r="58"/><circle cx="390" cy="82" r="38"/><circle cx="390" cy="82" r="18"/>
+  </g>
+  <circle cx="130" cy="82" r="6" fill="#d1342f"/><circle cx="390" cy="82" r="6" fill="#d1342f"/>
+  <g fill="#3a86ff"><circle cx="160" cy="48" r="4"/><circle cx="168" cy="54" r="4"/><circle cx="158" cy="58" r="4"/><circle cx="170" cy="44" r="4"/><circle cx="164" cy="62" r="4"/></g>
+  <g fill="#3a86ff"><circle cx="356" cy="60" r="4"/><circle cx="430" cy="70" r="4"/><circle cx="380" cy="122" r="4"/><circle cx="420" cy="112" r="4"/><circle cx="352" cy="100" r="4"/></g>
+  <text x="130" y="160" text-anchor="middle" fill="currentColor" font-weight="700">systematic error = accuracy</text>
+  <text x="130" y="174" text-anchor="middle" fill="currentColor" font-size="10">close together, but off target (e.g. wrong fit in the density)</text>
+  <text x="390" y="160" text-anchor="middle" fill="currentColor" font-weight="700">random error = precision</text>
+  <text x="390" y="174" text-anchor="middle" fill="currentColor" font-size="10">spread around the target (23.5 ± 0.5)</text>
+</svg>
+</figure>
+<div class="legend"><ul>
+  <li><i style="background:#d1342f"></i>the real structure</li>
+  <li><i style="background:#3a86ff"></i>repeated measurements</li>
+</ul></div>
+<ol class="steps">
+  <li>Every experiment gives only a model</li>
+  <li>Every experiment contains errors</li>
+  <li>Independent experiments agree → both probably accurate</li>
+  <li>Filter bad structures out of data sets</li>
+</ol>
+<p class="trap">Accuracy (juistheid) = close to the real structure = systematic error. Precision (precisie) = reproducibility = random error. Do not swap them.</p>
+</div>
+
+<div class="card" id="c-decimals">
+<p class="crumb">Structure is a model › <b>Decimals are not precision</b></p>
+<h2>Three decimals in a PDB file ≠ known to 0.001 Å</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Consolas, monospace" font-size="11">
+  <rect x="8" y="10" width="504" height="34" rx="6" fill="#4a7fb5" fill-opacity=".12" stroke="#4a7fb5"/>
+  <text x="16" y="31" fill="currentColor">REMARK   2 RESOLUTION. 1.90 ANGSTROMS.   REMARK   3 R VALUE 0.196</text>
+  <rect x="8" y="56" width="504" height="34" rx="6" fill="#8a8f98" fill-opacity=".12" stroke="#8a8f98"/>
+  <g fill="currentColor"><text x="16" y="77">ATOM</text><text x="56" y="77">123</text><text x="88" y="77">CD1</text><text x="120" y="77">LEU</text><text x="152" y="77">A</text><text x="166" y="77">17</text></g>
+  <g fill="#2fa37a" font-weight="700"><text x="196" y="77">12.345</text><text x="252" y="77">-3.210</text><text x="308" y="77">8.765</text></g>
+  <text x="362" y="77" fill="currentColor">1.00</text><text x="400" y="77" fill="#e07a3f" font-weight="700">23.45</text>
+  <g font-family="sans-serif" font-size="10.5">
+    <text x="252" y="104" fill="#2fa37a" text-anchor="middle">x, y, z: 3 decimals</text>
+    <text x="418" y="104" fill="#e07a3f" text-anchor="middle">B-factor: 2 decimals</text>
+    <text x="16" y="124" fill="currentColor">header = REMARK lines: global quality (resolution, R …)</text>
+    <text x="16" y="142" fill="currentColor">the format just prints that many digits; judge reliability by the header and the B-factors</text>
+  </g>
+</svg>
+<figcaption>Made-up ATOM and REMARK lines in the style of syllabus Figures 6.2 and 6.3 (PDB 1YDV).</figcaption>
+</figure>
+<p class="trap">"The coordinates have 3 decimals, so positions are known to 0.001 Å" is false. After a certain number of decimals a value is unreliable.</p>
+</div>
+
+<div class="card" id="c-resolution">
+<p class="crumb">Global numbers › <b>Resolution</b></p>
+<h2>Resolution: how much detail; smaller Å = better</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 160" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <defs><linearGradient id="q6res" x1="0" x2="1"><stop offset="0" stop-color="#2fa37a"/><stop offset="1" stop-color="#d1342f"/></linearGradient></defs>
+  <rect x="30" y="70" width="460" height="14" rx="7" fill="url(#q6res)"/>
+  <g fill="currentColor" text-anchor="middle" font-size="10.5">
+    <text x="60" y="102">&lt; 1.5 Å</text><text x="60" y="116">single atoms</text>
+    <text x="190" y="102">~2 Å</text><text x="190" y="116">water visible</text>
+    <text x="440" y="102">&gt; 4 Å</text><text x="440" y="116">only helices, strands</text>
+  </g>
+  <g fill="currentColor" font-weight="700" text-anchor="middle">
+    <text x="100" y="40">1JBC 1.2 Å</text><text x="400" y="40">1VAL 3.0 Å</text>
+  </g>
+  <path d="M100 46 V68 M400 46 V68" stroke="currentColor" stroke-width="1.5"/>
+  <text x="260" y="22" text-anchor="middle" fill="currentColor" font-size="10.5">Tyr100 of concanavalin A, the same residue in different PDB entries (syllabus Figure 6.4A)</text>
+  <text x="30" y="146" fill="#2fa37a" font-weight="700">more detail (better)</text>
+  <text x="490" y="146" fill="#d1342f" font-weight="700" text-anchor="end">less detail</text>
+</svg>
+</figure>
+<p class="mnemo">Resolution = detail visible in the computed electron density, in Å (1 Å = 10⁻¹⁰ m). The bands &lt; 1.5 / ~2 / &gt; 4 Å come from page 4.2.</p>
+<p class="trap">A "higher resolution" means a <b>smaller</b> number. 1.2 Å is better than 3.0 Å.</p>
+</div>
+
+<div class="card" id="c-rfactor">
+<p class="crumb">Global numbers › <b>R-factor</b></p>
+<h2>R-factor: does the model explain the X-ray data?</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <defs><marker id="q6a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="currentColor"/></marker></defs>
+  <rect x="10" y="20" width="120" height="56" rx="8" fill="#8e6cc0" fill-opacity=".13" stroke="#8e6cc0" stroke-width="2"/>
+  <text x="70" y="44" text-anchor="middle" fill="currentColor" font-weight="700">atomic model</text>
+  <text x="70" y="60" text-anchor="middle" fill="currentColor" font-size="10">x, y, z of atoms</text>
+  <line x1="130" y1="48" x2="168" y2="48" stroke="currentColor" stroke-width="2" marker-end="url(#q6a)"/>
+  <rect x="170" y="20" width="140" height="56" rx="8" fill="#4a7fb5" fill-opacity=".13" stroke="#4a7fb5" stroke-width="2"/>
+  <text x="240" y="44" text-anchor="middle" fill="currentColor" font-weight="700">calculated pattern</text>
+  <g fill="#4a7fb5"><circle cx="205" cy="62" r="3"/><circle cx="225" cy="62" r="5"/><circle cx="245" cy="62" r="2"/><circle cx="265" cy="62" r="4"/></g>
+  <rect x="370" y="20" width="140" height="56" rx="8" fill="#2fa37a" fill-opacity=".13" stroke="#2fa37a" stroke-width="2"/>
+  <text x="440" y="44" text-anchor="middle" fill="currentColor" font-weight="700">observed spots</text>
+  <g fill="#2fa37a"><circle cx="405" cy="62" r="3"/><circle cx="425" cy="62" r="5"/><circle cx="445" cy="62" r="3"/><circle cx="465" cy="62" r="4"/></g>
+  <text x="340" y="52" text-anchor="middle" fill="currentColor" font-size="16" font-weight="700">≠ ?</text>
+  <line x1="340" y1="80" x2="340" y2="100" stroke="currentColor" stroke-width="2" marker-end="url(#q6a)"/>
+  <rect x="200" y="102" width="280" height="38" rx="8" fill="#e3a33b" fill-opacity=".15" stroke="#e3a33b" stroke-width="2"/>
+  <text x="340" y="119" text-anchor="middle" fill="currentColor" font-weight="700">R = summed difference</text>
+  <text x="340" y="134" text-anchor="middle" fill="currentColor" font-size="10">&lt; 0.25 well refined · 0.40–0.60 random structure</text>
+</svg>
+</figure>
+<ol class="steps">
+  <li>Compute the pattern the model would give</li>
+  <li>Compare with the observed reflections</li>
+  <li>Sum the difference into one number R</li>
+  <li>Lower R = better agreement</li>
+</ol>
+<p class="trap">R alone is somewhat unreliable: it can be manipulated during refinement (on purpose or by accident) and drop although the model is not better.</p>
+</div>
+
+<div class="card" id="c-rfree">
+<p class="crumb">Global numbers › <b>Brünger's free R-factor</b></p>
+<h2>Rfree: hide 5–10 % of the data as a test</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <defs><marker id="q6b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="currentColor"/></marker></defs>
+  <text x="260" y="16" text-anchor="middle" fill="currentColor" font-weight="700">all measured reflections</text>
+  <rect x="20" y="26" width="420" height="34" fill="#4a7fb5" fill-opacity=".25" stroke="#4a7fb5" stroke-width="2"/>
+  <rect x="440" y="26" width="60" height="34" fill="#e07a3f" fill-opacity=".35" stroke="#e07a3f" stroke-width="2"/>
+  <text x="230" y="48" text-anchor="middle" fill="currentColor" font-weight="700">working set 90–95 %</text>
+  <text x="470" y="48" text-anchor="middle" fill="currentColor" font-weight="700">test</text>
+  <line x1="230" y1="62" x2="230" y2="88" stroke="currentColor" stroke-width="2" marker-end="url(#q6b)"/>
+  <line x1="470" y1="62" x2="470" y2="88" stroke="currentColor" stroke-width="2" marker-end="url(#q6b)"/>
+  <rect x="120" y="90" width="220" height="44" rx="8" fill="#4a7fb5" fill-opacity=".13" stroke="#4a7fb5" stroke-width="2"/>
+  <text x="230" y="108" text-anchor="middle" fill="currentColor">refine the model here</text>
+  <text x="230" y="124" text-anchor="middle" fill="currentColor" font-weight="700">→ R (standard)</text>
+  <rect x="380" y="90" width="130" height="44" rx="8" fill="#e07a3f" fill-opacity=".13" stroke="#e07a3f" stroke-width="2"/>
+  <text x="445" y="108" text-anchor="middle" fill="currentColor">never used in refining</text>
+  <text x="445" y="124" text-anchor="middle" fill="currentColor" font-weight="700">→ Rfree</text>
+</svg>
+</figure>
+<ol class="steps">
+  <li>Set aside 5–10 % before refinement</li>
+  <li>Refine only on the working set</li>
+  <li>Calculate R on the hidden test set</li>
+  <li>= independent check, hard to manipulate</li>
+</ol>
+<p class="mnemo">Like a student: R = score on last year's exam they practised; Rfree = score on questions they never saw (training vs test set).</p>
+<p class="trap">Rfree is calculated <b>the same way</b> as R and measures the same thing; only the data differ (the hidden test set).</p>
+</div>
+
+<div class="card" id="c-bfactor">
+<p class="crumb">Per atom › <b>B-factor</b></p>
+<h2>B-factor: how uncertain is each atom's position?</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 140" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <g stroke="#8a8f98" stroke-width="3" fill="none"><path d="M40 70 L120 50 L200 75 L280 45 L360 80 L440 40"/></g>
+  <circle cx="40" cy="70" r="9" fill="#2fa37a" fill-opacity=".3"/><circle cx="120" cy="50" r="11" fill="#2fa37a" fill-opacity=".3"/>
+  <circle cx="200" cy="75" r="14" fill="#e3a33b" fill-opacity=".3"/><circle cx="280" cy="45" r="16" fill="#e3a33b" fill-opacity=".3"/>
+  <circle cx="360" cy="80" r="24" fill="#d1342f" fill-opacity=".25"/><circle cx="440" cy="40" r="30" fill="#d1342f" fill-opacity=".25"/>
+  <g fill="currentColor"><circle cx="40" cy="70" r="5"/><circle cx="120" cy="50" r="5"/><circle cx="200" cy="75" r="5"/><circle cx="280" cy="45" r="5"/><circle cx="360" cy="80" r="5"/><circle cx="440" cy="40" r="5"/></g>
+  <g fill="currentColor" text-anchor="middle" font-size="10.5">
+    <text x="40" y="100">B 12</text><text x="120" y="100">B 18</text><text x="200" y="112">B 30</text><text x="280" y="88">B 36</text><text x="360" y="122">B 55</text><text x="440" y="88">B 70</text>
+  </g>
+  <text x="400" y="136" text-anchor="middle" fill="#d1342f" font-weight="700">B &gt; 40: unreliable</text>
+  <text x="120" y="130" text-anchor="middle" fill="#2fa37a" font-weight="700">small B: position sure</text>
+</svg>
+</figure>
+<ol class="steps">
+  <li>One B value per atom</li>
+  <li>Last column of each ATOM line</li>
+  <li>Large B = large positional uncertainty</li>
+  <li>Need precision? leave out high-B atoms</li>
+</ol>
+<p class="trap">Resolution, R and Rfree describe the whole structure; B is <b>per atom</b>. In AlphaFold files the same column holds pLDDT, where <b>higher is better</b> (chapter 9).</p>
+</div>
+
+<div class="card" id="c-choose">
+<p class="crumb">Global numbers › <b>Choosing a structure</b></p>
+<h2>Rules of thumb: X-ray versus NMR</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <rect x="10" y="10" width="240" height="128" rx="10" fill="#4a7fb5" fill-opacity=".12" stroke="#4a7fb5" stroke-width="2"/>
+  <text x="130" y="32" text-anchor="middle" fill="currentColor" font-weight="700">X-ray structure: check 3 things</text>
+  <g fill="currentColor"><text x="26" y="60">✔ resolution ≤ 2.0 Å</text><text x="26" y="84">✔ R-factor ≤ 0.2</text><text x="26" y="108">✔ most recent year</text></g>
+  <text x="26" y="128" fill="currentColor" font-size="10">all in the REMARK header</text>
+  <rect x="270" y="10" width="240" height="128" rx="10" fill="#2fa37a" fill-opacity=".12" stroke="#2fa37a" stroke-width="2"/>
+  <text x="390" y="32" text-anchor="middle" fill="currentColor" font-weight="700">NMR structure</text>
+  <g fill="currentColor" font-size="10.5"><text x="284" y="56">✘ no standard quality info in header</text><text x="284" y="76">   (no resolution, no R-factor)</text><text x="284" y="98">→ read the original paper</text><text x="284" y="118">→ stereochemical checks: PROCHECK-NMR</text><text x="284" y="132">   (on PDBsum, e.g. 2K2G)</text></g>
+</svg>
+</figure>
+<p class="mnemo">"2 – 0.2 – new": 2.0 Å, R 0.2, the newest.</p>
+<p class="trap">Old habit: exclude all NMR structures. Today NMR is often the only method for some unique proteins, so judge them with stereochemistry, not throw them away.</p>
+</div>
+
+</div>
+
+<h2 class="sec">B · Errors in deposited structures (6.2.1)<small>From most to least serious. Study page <a href="../chapter_6/6.02_structure_validation.html">6.2</a>.</small></h2>
+<div class="grid">
+
+<div class="card" id="c-errors">
+<p class="crumb">Chapter 6 › <b>Four types of error</b></p>
+<h2>Four error types, most → least serious</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 190" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <g>
+    <rect x="10" y="8" width="500" height="38" rx="8" fill="#d1342f" fill-opacity=".2" stroke="#d1342f" stroke-width="2"/>
+    <text x="22" y="24" fill="currentColor" font-weight="700">1 · completely wrong model</text>
+    <text x="22" y="39" fill="currentColor" font-size="10">chain follows the wrong path in the density → wrong fold · photoactive yellow protein 1PHY → 2PHY</text>
+    <rect x="40" y="52" width="470" height="38" rx="8" fill="#e07a3f" fill-opacity=".2" stroke="#e07a3f" stroke-width="2"/>
+    <text x="52" y="68" fill="currentColor" font-weight="700">2 · incorrect chain connectivity</text>
+    <text x="52" y="83" fill="currentColor" font-size="10">helices/strands right, connections wrong · D-Ala-D-Ala peptidase 1PTE → 3PTE</text>
+    <rect x="70" y="96" width="440" height="38" rx="8" fill="#e3a33b" fill-opacity=".2" stroke="#e3a33b" stroke-width="2"/>
+    <text x="82" y="112" fill="currentColor" font-weight="700">3 · frame-shift error</text>
+    <text x="82" y="127" fill="currentColor" font-size="10">residue on the density of the next one, until a compensating error</text>
+    <rect x="100" y="140" width="410" height="38" rx="8" fill="#2fa37a" fill-opacity=".2" stroke="#2fa37a" stroke-width="2"/>
+    <text x="112" y="156" fill="currentColor" font-weight="700">4 · wrong main-chain or side-chain conformation</text>
+    <text x="112" y="171" fill="currentColor" font-size="10">wrong shape fitted; matters in the active site</text>
+  </g>
+</svg>
+</figure>
+<p class="mnemo">Fold → connections → register → shape: from the whole protein down to one residue. "Wrong Chains Frame Shapes".</p>
+<p class="trap">Most PDB models are essentially correct; apart from these, the typical errors are the random errors of any measurement.</p>
+</div>
+
+<div class="card" id="c-frameshift">
+<p class="crumb">Four types of error › <b>Frame shift</b></p>
+<h2>Frame-shift error: buttons in the wrong holes</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <text x="10" y="28" fill="currentColor" font-weight="700">density</text>
+  <g fill="#8a8f98" fill-opacity=".25" stroke="#8a8f98"><rect x="90" y="12" width="50" height="26" rx="12"/><rect x="150" y="12" width="50" height="26" rx="12"/><rect x="210" y="12" width="50" height="26" rx="12"/><rect x="270" y="12" width="50" height="26" rx="12"/><rect x="330" y="12" width="50" height="26" rx="12"/><rect x="390" y="12" width="50" height="26" rx="12"/><rect x="450" y="12" width="50" height="26" rx="12"/></g>
+  <g fill="currentColor" text-anchor="middle"><text x="115" y="30">5</text><text x="175" y="30">6</text><text x="235" y="30">7</text><text x="295" y="30">8</text><text x="355" y="30">9</text><text x="415" y="30">10</text><text x="475" y="30">11</text></g>
+  <text x="10" y="76" fill="currentColor" font-weight="700">model</text>
+  <g text-anchor="middle" font-weight="700">
+    <circle cx="115" cy="72" r="14" fill="#2fa37a" fill-opacity=".3"/><text x="115" y="76" fill="currentColor">5</text>
+    <circle cx="175" cy="72" r="14" fill="none" stroke="#8a8f98" stroke-dasharray="3 3"/><text x="175" y="76" fill="#8a8f98">–</text>
+    <circle cx="235" cy="72" r="14" fill="#d1342f" fill-opacity=".3"/><text x="235" y="76" fill="currentColor">6</text>
+    <circle cx="295" cy="72" r="14" fill="#d1342f" fill-opacity=".3"/><text x="295" y="76" fill="currentColor">7</text>
+    <circle cx="355" cy="72" r="14" fill="#d1342f" fill-opacity=".3"/><text x="355" y="76" fill="currentColor">8</text>
+    <circle cx="404" cy="72" r="11" fill="#e3a33b" fill-opacity=".45"/><text x="404" y="76" fill="currentColor" font-size="10">9</text>
+    <circle cx="427" cy="72" r="11" fill="#e3a33b" fill-opacity=".45"/><text x="427" y="76" fill="currentColor" font-size="10">10</text>
+    <circle cx="475" cy="72" r="14" fill="#2fa37a" fill-opacity=".3"/><text x="475" y="76" fill="currentColor">11</text>
+  </g>
+  <path d="M235 90 V104 M415 88 V120" stroke="currentColor" stroke-width="1"/>
+  <g font-size="10.5">
+    <text x="20" y="116" fill="#d1342f">residue 6 sits on the density of 7: everything after it shifts</text>
+    <text x="500" y="134" fill="#e07a3f" text-anchor="end">compensating error: two residues in one density</text>
+  </g>
+</svg>
+<figcaption>Made-up example: grey = density of residues 5–11, circles = where the model put each residue.</figcaption>
+</figure>
+<p class="trap">Less serious than a wrong model or wrong connectivity, but a large part of the structure can still be wrong.</p>
+</div>
+
+<div class="card" id="c-retract">
+<p class="crumb">Errors in deposited structures › <b>Retractions</b></p>
+<h2>Wrong models are retracted or replaced, not deleted</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 120" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <line x1="30" y1="60" x2="490" y2="60" stroke="#8a8f98" stroke-width="3"/>
+  <circle cx="140" cy="60" r="8" fill="#d1342f"/><circle cx="380" cy="60" r="8" fill="#4a7fb5"/>
+  <text x="140" y="40" text-anchor="middle" fill="currentColor" font-weight="700">2006 · Chang et al.</text>
+  <text x="140" y="86" text-anchor="middle" fill="currentColor" font-size="10.5">3 Science papers + 5 PDB entries</text>
+  <text x="140" y="100" text-anchor="middle" fill="currentColor" font-size="10.5">retracted (a stir in the field)</text>
+  <text x="380" y="40" text-anchor="middle" fill="currentColor" font-weight="700">Oct 2017 · versioned archive</text>
+  <text x="380" y="86" text-anchor="middle" fill="currentColor" font-size="10.5">latest + earlier versions via FTP</text>
+  <text x="380" y="100" text-anchor="middle" fill="currentColor" font-size="10.5">history on summary page (e.g. 9PAP)</text>
+</svg>
+</figure>
+<p class="mnemo">Deposit (indienen) = submit to the PDB. Retraction (intrekking) = authors officially withdraw the paper.</p>
+</div>
+
+</div>
+
+<h2 class="sec">C · Validation: compare the geometry with "normal" (6.2.2–6.2.3)<small>The norm comes from existing high-resolution structures. Study page <a href="../chapter_6/6.02_structure_validation.html">6.2</a>.</small></h2>
+<div class="grid">
+
+<div class="card" id="c-rama">
+<p class="crumb">Validation › <b>Ramachandran plot</b></p>
+<h2>Ramachandran plot: one dot (φ, ψ) per residue</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 210" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <rect x="60" y="10" width="190" height="170" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <line x1="155" y1="10" x2="155" y2="180" stroke="#8a8f98" stroke-dasharray="3 3"/><line x1="60" y1="95" x2="250" y2="95" stroke="#8a8f98" stroke-dasharray="3 3"/>
+  <ellipse cx="100" cy="40" rx="36" ry="24" fill="#4a7fb5" fill-opacity=".35"/>
+  <ellipse cx="108" cy="112" rx="26" ry="20" fill="#d1342f" fill-opacity=".3"/>
+  <ellipse cx="185" cy="72" rx="14" ry="12" fill="#2fa37a" fill-opacity=".35"/>
+  <g fill="currentColor"><circle cx="95" cy="38" r="2.5"/><circle cx="104" cy="44" r="2.5"/><circle cx="88" cy="34" r="2.5"/><circle cx="110" cy="36" r="2.5"/><circle cx="106" cy="114" r="2.5"/><circle cx="112" cy="108" r="2.5"/><circle cx="100" cy="118" r="2.5"/><circle cx="116" cy="116" r="2.5"/><circle cx="183" cy="70" r="2.5"/></g>
+  <circle cx="215" cy="150" r="4" fill="#e07a3f"/><circle cx="200" cy="30" r="4" fill="#e07a3f"/>
+  <g fill="currentColor" font-size="10.5" font-weight="700"><text x="100" y="20" text-anchor="middle">β</text><text x="80" y="116">α</text><text x="194" y="64">L</text></g>
+  <text x="155" y="198" text-anchor="middle" fill="currentColor">φ (phi, around N–Cα) −180° → +180°</text>
+  <text x="30" y="95" text-anchor="middle" fill="currentColor" transform="rotate(-90 30 95)">ψ (psi, around Cα–C)</text>
+  <g fill="currentColor" font-size="10.5">
+    <text x="270" y="30"><tspan fill="#4a7fb5" font-weight="700">β region</tspan>: strands (top left)</text>
+    <text x="270" y="50"><tspan fill="#d1342f" font-weight="700">α region</tspan>: right-handed helices</text>
+    <text x="270" y="70"><tspan fill="#2fa37a" font-weight="700">L</tspan>: small left-handed region</text>
+    <text x="270" y="96"><tspan fill="#e07a3f" font-weight="700">● in white area</tspan>: disallowed,</text>
+    <text x="270" y="110">steric hindrance → suspicious</text>
+    <text x="270" y="140">Glycine (only H): may lie outside</text>
+    <text x="270" y="156">Proline (ring): only a narrow range</text>
+  </g>
+</svg>
+<figcaption>Schematic; region positions are general knowledge (the syllabus figure shows the real plot).</figcaption>
+</figure>
+<ol class="steps">
+  <li>Plot φ (x) against ψ (y)</li>
+  <li>Points cluster in favourable regions</li>
+  <li>Empty regions: atoms would bump</li>
+  <li>Many dots there → model suspicious</li>
+</ol>
+<p class="trap">Ramachandran et al. 1963: the best known and most powerful check for proteins. A glycine outside the regions is not automatically an error.</p>
+</div>
+
+<div class="card" id="c-chi">
+<p class="crumb">Validation › <b>Side chains</b></p>
+<h2>χ (chi) angles and rotamers</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <g stroke="currentColor" stroke-width="3" fill="none"><path d="M40 100 L110 70 L180 100 L250 70 L320 100"/></g>
+  <g font-weight="700" text-anchor="middle">
+    <circle cx="40" cy="100" r="14" fill="#4a7fb5"/><text x="40" y="104" fill="#fff">N</text>
+    <circle cx="110" cy="70" r="14" fill="#8a8f98"/><text x="110" y="74" fill="#fff">Cα</text>
+    <circle cx="180" cy="100" r="14" fill="#8a8f98"/><text x="180" y="104" fill="#fff">Cβ</text>
+    <circle cx="250" cy="70" r="14" fill="#e07a3f"/><text x="250" y="74" fill="#fff">Aγ</text>
+    <circle cx="320" cy="100" r="14" fill="#e07a3f" fill-opacity=".6"/><text x="320" y="104" fill="#fff">Aδ</text>
+  </g>
+  <path d="M130 108 a24 12 0 1 0 30 0" fill="none" stroke="#d1342f" stroke-width="2"/>
+  <text x="145" y="138" text-anchor="middle" fill="#d1342f" font-weight="700">χ1</text>
+  <path d="M200 62 a24 12 0 1 1 30 0" fill="none" stroke="#8e6cc0" stroke-width="2"/>
+  <text x="215" y="40" text-anchor="middle" fill="#8e6cc0" font-weight="700">χ2</text>
+  <g fill="currentColor" font-size="10.5">
+    <text x="350" y="30">χ1 = torsion N–Cα–Cβ–Aγ</text>
+    <text x="350" y="48">numbered from backbone outwards</text>
+    <text x="350" y="66">Aγ = next atom, any element</text>
+    <text x="350" y="90">rotamer = preferred</text>
+    <text x="350" y="104">rotation state of a side chain</text>
+    <text x="350" y="128">χ1–χ2 plot: like Ramachandran</text>
+  </g>
+</svg>
+</figure>
+<p class="mnemo">Backbone: φ, ψ. Side chain: χ1, χ2, χ3 … (glutamate has three χ angles, syllabus Figure 6.7).</p>
+<p class="trap">Rotamer = "rotational isomer", not a kind of amino acid. Points outside the favourable χ1–χ2 regions can point to problems.</p>
+</div>
+
+<div class="card" id="c-procheck">
+<p class="crumb">Validation tools › <b>PROCHECK</b></p>
+<h2>PROCHECK: stereochemistry plots</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 130" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <defs><marker id="q6c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="currentColor"/></marker></defs>
+  <rect x="10" y="40" width="110" height="46" rx="8" fill="#8a8f98" fill-opacity=".15" stroke="#8a8f98" stroke-width="2"/>
+  <text x="65" y="60" text-anchor="middle" fill="currentColor" font-weight="700">your model</text>
+  <text x="65" y="76" text-anchor="middle" fill="currentColor" font-size="10">(.pdb file)</text>
+  <line x1="120" y1="63" x2="160" y2="63" stroke="currentColor" stroke-width="2" marker-end="url(#q6c)"/>
+  <rect x="162" y="30" width="150" height="66" rx="8" fill="#4a7fb5" fill-opacity=".15" stroke="#4a7fb5" stroke-width="2"/>
+  <text x="237" y="54" text-anchor="middle" fill="currentColor" font-weight="700">PDBsum "Generate"</text>
+  <text x="237" y="72" text-anchor="middle" fill="currentColor" font-size="10">easiest way to run</text>
+  <text x="237" y="86" text-anchor="middle" fill="currentColor" font-size="10">PROCHECK (Laskowski 1993)</text>
+  <line x1="312" y1="63" x2="352" y2="63" stroke="currentColor" stroke-width="2" marker-end="url(#q6c)"/>
+  <g fill="currentColor" font-size="10.5">
+    <text x="358" y="26">• Ramachandran plot (all,</text>
+    <text x="358" y="42">  and per amino-acid type)</text>
+    <text x="358" y="60">• χ1–χ2 plots per type</text>
+    <text x="358" y="78">• bond lengths …</text>
+    <text x="358" y="96">• bad residues labelled</text>
+    <text x="358" y="114">• PROCHECK-NMR for NMR</text>
+  </g>
+</svg>
+</figure>
+<p class="trap">PROCHECK compares with standard values from <b>high-resolution</b> protein structures and reports significant deviations (example in syllabus: PDB 2BE7).</p>
+</div>
+
+<div class="card" id="c-prosa">
+<p class="crumb">Validation tools › <b>ProSa-web</b></p>
+<h2>ProSa-web: z-score, energy plot, coloured 3D</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 170" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <rect x="10" y="20" width="150" height="110" fill="none" stroke="currentColor"/>
+  <g fill="#8a8f98" fill-opacity=".6"><circle cx="40" cy="80" r="3"/><circle cx="55" cy="74" r="3"/><circle cx="70" cy="70" r="3"/><circle cx="85" cy="64" r="3"/><circle cx="100" cy="60" r="3"/><circle cx="115" cy="54" r="3"/><circle cx="130" cy="50" r="3"/><circle cx="60" cy="86" r="3"/><circle cx="90" cy="76" r="3"/><circle cx="120" cy="66" r="3"/></g>
+  <circle cx="80" cy="112" r="5" fill="#d1342f"/>
+  <text x="85" y="14" text-anchor="middle" fill="currentColor" font-weight="700">z-score (global)</text>
+  <text x="85" y="146" text-anchor="middle" fill="currentColor" font-size="10">model vs all PDB chains;</text>
+  <text x="85" y="159" text-anchor="middle" fill="currentColor" font-size="10">far outside the cloud = suspicious</text>
+  <rect x="180" y="20" width="200" height="110" fill="none" stroke="currentColor"/>
+  <line x1="180" y1="75" x2="380" y2="75" stroke="#8a8f98" stroke-dasharray="3 3"/>
+  <path d="M185 95 C210 100 225 88 245 92 S280 40 300 45 S330 95 350 98 S370 92 378 94" fill="none" stroke="#4a7fb5" stroke-width="2.5"/>
+  <rect x="270" y="22" width="56" height="53" fill="#d1342f" fill-opacity=".15"/>
+  <text x="280" y="14" text-anchor="middle" fill="currentColor" font-weight="700">energy plot (local)</text>
+  <text x="298" y="36" text-anchor="middle" fill="#d1342f" font-size="10">&gt; 0 = problem</text>
+  <text x="280" y="146" text-anchor="middle" fill="currentColor" font-size="10">energy per residue position i,</text>
+  <text x="280" y="159" text-anchor="middle" fill="currentColor" font-size="10">averaged over 40-residue windows</text>
+  <defs><linearGradient id="q6br" x1="0" x2="1"><stop offset="0" stop-color="#3a5fd9"/><stop offset="1" stop-color="#d1342f"/></linearGradient></defs>
+  <path d="M400 110 C420 40 440 120 460 60 S500 40 505 100" fill="none" stroke="url(#q6br)" stroke-width="5" stroke-linecap="round"/>
+  <text x="455" y="14" text-anchor="middle" fill="currentColor" font-weight="700">3D view (Jmol)</text>
+  <text x="455" y="146" text-anchor="middle" fill="currentColor" font-size="10">Cα trace, blue → red</text>
+  <text x="455" y="159" text-anchor="middle" fill="currentColor" font-size="10">= increasing energy</text>
+</svg>
+</figure>
+<ol class="steps">
+  <li>Upload PDB file, or code + chain</li>
+  <li>z-score: overall quality vs PDB</li>
+  <li>Energy plot: positive parts = problematic</li>
+  <li>3D view: red parts are worst</li>
+</ol>
+<p class="trap">z-score = <b>global</b>; energy plot = <b>local</b>. Positive energy is bad. Wiederstein and Sippl 2007.</p>
+</div>
+
+</div>
+
+<h2 class="sec">D · Quick check<small>Short traps from the whole chapter, plus the conclusion of 6.3.</small></h2>
+<div class="grid">
+
+<div class="card" id="c-traps">
+<p class="crumb">Whole chapter › <b>Quick traps</b></p>
+<h2>Quick traps of the whole chapter</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 70" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <g text-anchor="middle" font-weight="700">
+    <rect x="5" y="10" width="120" height="44" rx="8" fill="#4a7fb5" fill-opacity=".15" stroke="#4a7fb5"/><text x="65" y="30" fill="currentColor">resolution</text><text x="65" y="46" fill="currentColor" font-weight="400" font-size="10">whole · smaller better</text>
+    <rect x="135" y="10" width="120" height="44" rx="8" fill="#e3a33b" fill-opacity=".15" stroke="#e3a33b"/><text x="195" y="30" fill="currentColor">R / Rfree</text><text x="195" y="46" fill="currentColor" font-weight="400" font-size="10">whole · lower better</text>
+    <rect x="265" y="10" width="120" height="44" rx="8" fill="#e07a3f" fill-opacity=".15" stroke="#e07a3f"/><text x="325" y="30" fill="currentColor">B-factor</text><text x="325" y="46" fill="currentColor" font-weight="400" font-size="10">per atom · lower better</text>
+    <rect x="395" y="10" width="120" height="44" rx="8" fill="#2fa37a" fill-opacity=".15" stroke="#2fa37a"/><text x="455" y="30" fill="currentColor">pLDDT (ch 9)</text><text x="455" y="46" fill="currentColor" font-weight="400" font-size="9.5">B column · higher better</text>
+  </g>
+</svg>
+</figure>
+<table class="mini">
+  <tr><td>systematic vs random error</td><td>accuracy (vs real structure, e.g. interpretation) vs precision (reproducibility, ± spread)</td></tr>
+  <tr><td>well-refined R</td><td>&lt; 0.25; a random structure already gives 0.40–0.60</td></tr>
+  <tr><td>test set / working set</td><td>5–10 % hidden for Rfree / 90–95 % used in refinement</td></tr>
+  <tr><td>B unreliable</td><td>B &gt; 40.0</td></tr>
+  <tr><td>rules of thumb (X-ray)</td><td>≤ 2.0 Å, R ≤ 0.2, most recent</td></tr>
+  <tr><td>most serious error</td><td>completely wrong model (1PHY → 2PHY); then connectivity (1PTE → 3PTE), frame shift, conformation</td></tr>
+  <tr><td>Ramachandran outliers allowed</td><td>glycine (no side chain); proline is the most restricted</td></tr>
+  <tr><td>PROCHECK vs ProSa</td><td>PROCHECK: stereochemistry plots (PDBsum Generate). ProSa: z-score, energy plot, blue → red</td></tr>
+  <tr><td>conclusion 6.3</td><td>all structures are models with errors; most are reasonably accurate; select carefully</td></tr>
+</table>
+</div>
+
+</div>
+
+<nav class="nav"><a href="../index.html">All chapters</a><a href="index.html">Cheatsheets</a><a href="cs5_databases.html">← 5 Databases</a><a href="cs7_function.html">7 Function →</a></nav>
+</main>
+</body>
+</html>

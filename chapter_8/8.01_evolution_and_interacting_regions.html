@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8.1 Evolution in alignments, and predicting where proteins touch</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/draw.js" defer></script>
+<script src="assets/quiz.js" defer></script>
+<style>
+  svg.fig { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  svg.fig text { font-family: inherit; font-size: 13px; fill: var(--ink, #222); }
+  svg.fig .muted { fill: #666; font-size: 12px; }
+  svg.fig .b { font-weight: 700; }
+  svg.fig .mono { font-family: Consolas, monospace; font-size: 15px; }
+  .steps li { margin-bottom: 10px; }
+  .steps li strong:first-child { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+
+<nav class="nav"><a href="../chapter_7/7.02_structure_and_function.html">← 7.2 Structure and function</a><a href="index.html">Chapter 8 index</a><a href="8.02_partners_and_docking.html">8.2 Partners and docking →</a></nav>
+
+<h1>8.1 Evolution in alignments, and predicting where proteins touch</h1>
+<p class="lede">In one sentence: by lining up many related protein sequences, you can see which positions evolution kept the same, kept the same per branch, or changed in pairs, and those patterns point to the parts of a protein that matter for its structure and for touching its partners.</p>
+
+<p><strong>Why it matters.</strong> Proteins rarely work alone. To understand what a protein does, you want to know <em>with whom</em> it
+interacts and <em>with which part</em> of its surface. This page covers syllabus sections 8.1, 8.2 and 8.3. <strong>Sample exam question 10</strong>
+asks exactly for the three types of residues in a multiple sequence alignment that carry information on structure and function (section 2).</p>
+
+<!-- ============================================================ -->
+<h2>1. Two questions about interactions, and the lab methods (8.1)</h2>
+<p>The more we learn about the cell, the more we see that genes and proteins are part of complex <strong>networks</strong> or <strong>pathways</strong>
+(a pathway is a chain of molecules that pass a signal or a product on to each other, Dutch: route) instead of isolated things. Knowing which
+proteins interact is an important first step to understand their functions inside these networks. Other mechanisms, such as gene regulation,
+also play a role.</p>
+
+<div class="callout key"><span class="tag">The study of protein interactions is twofold</span>
+<ol>
+  <li><strong>Prediction of the residues or regions involved in the interaction</strong>: <em>where</em> on the protein does the contact happen? (section 3 of this page)</li>
+  <li><strong>Prediction of the interaction partners</strong>: <em>which</em> proteins interact with each other? (page 8.2)</li>
+</ol></div>
+
+<p>Both questions are usually answered in the lab first, with biophysical and biochemical techniques. The syllabus names two groups:</p>
+<table>
+  <tr><th>Group</th><th>Examples in the syllabus</th><th>In plain words</th></tr>
+  <tr><td><strong>binding studies</strong></td><td>chromatographic isolation of complexes; <strong>co-immunoprecipitation (Co-IP)</strong>; <strong>cross-linking</strong> studies</td><td>Pull the protein out of a cell extract and see what comes along with it. <em>Background (not in the syllabus):</em> in Co-IP an antibody grabs one protein and its partners are pulled down with it; in cross-linking a chemical "glue" fixes proteins that touch each other.</td></tr>
+  <tr><td><strong>indirect genetic methods</strong></td><td><strong>gene suppression</strong>; <strong>systematic mutagenesis</strong></td><td>Switch a gene off, or change residues one by one (mutagenesis = making mutations on purpose), and see whether the interaction or the function is lost.</td></tr>
+</table>
+<p>Next to these lab methods, a number of <strong>bioinformatic techniques</strong> were developed, based on the large amount of sequence and genome
+information that is available. That is what the rest of this page and page 8.2 are about.</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Genen en eiwitten werken in netwerken en routes, niet alleen. Het onderzoek naar eiwitinteracties heeft twee vragen: (1) <strong>welke residuen of
+regio's</strong> doen mee aan de interactie (waar is het contact?) en (2) <strong>welke partners</strong> interageren. In het lab gebruikt men
+bindingsstudies (isolatie van complexen met chromatografie, <strong>co-immunoprecipitatie</strong> Co-IP, <strong>cross-linking</strong>) en indirecte
+genetische methoden (gen uitschakelen, systematische mutagenese). Daarnaast bestaan bio-informatische methoden op basis van sequenties en genomen.</p></div>
+
+<!-- ============================================================ -->
+<h2>2. Three kinds of residues in a multiple sequence alignment (8.2)</h2>
+<p><strong>Begin state.</strong> We have the sequences of many proteins from the same <strong>family</strong> (proteins that descend from one
+ancestor, for example the same enzyme in a hundred species). <strong>Goal:</strong> learn something about the structure and function of the family
+without a 3D structure.</p>
+<p><strong>Tool.</strong> A <strong>multiple sequence alignment</strong> (MSA, Dutch: meervoudige sequentie-uitlijning) writes all these sequences
+under each other, one per row, shifted so that positions that correspond to each other end up in the same <strong>column</strong>. A column is
+therefore "the same position" in every protein. The syllabus calls an MSA a <strong>rich source of evolutionary information</strong>: by looking at
+how the residue in each column changed (or did not change) during evolution, we learn about structure and function.</p>
+
+<svg class="fig" viewBox="0 0 720 330" role="img" aria-label="Small alignment with a conserved column, a tree-determinant column and two correlated columns">
+  <!-- tree -->
+  <g stroke="#555" stroke-width="2" fill="none">
+    <path d="M20 150 H40 V80 H60 M40 150 V220 H60"/>
+    <path d="M60 80 V50 H80 M60 80 V110 H80"/>
+    <path d="M80 50 V35 H100 M80 50 V65 H100 M80 110 V95 H100 M80 110 V125 H100"/>
+    <path d="M60 220 V190 H80 M60 220 V250 H80"/>
+    <path d="M80 190 V175 H100 M80 190 V205 H100 M80 250 V235 H100 M80 250 V265 H100"/>
+  </g>
+  <text x="30" y="300" class="muted">tree of the family</text>
+  <rect x="219" y="20" width="22" height="258" rx="4" fill="#f6c6c6"/>
+  <rect x="309" y="20" width="22" height="258" rx="4" fill="#c9daf8"/>
+  <rect x="399" y="20" width="22" height="258" rx="4" fill="#fde7b0"/>
+  <rect x="519" y="20" width="22" height="258" rx="4" fill="#fde7b0"/>
+  <line x1="120" y1="150" x2="600" y2="150" stroke="#999" stroke-dasharray="5 4"/>
+  <text x="140" y="40" text-anchor="middle" class="mono">L</text>
+  <text x="170" y="40" text-anchor="middle" class="mono">K</text>
+  <text x="200" y="40" text-anchor="middle" class="mono">G</text>
+  <text x="230" y="40" text-anchor="middle" class="mono" font-weight="700">C</text>
+  <text x="260" y="40" text-anchor="middle" class="mono">A</text>
+  <text x="290" y="40" text-anchor="middle" class="mono">W</text>
+  <text x="320" y="40" text-anchor="middle" class="mono" font-weight="700">E</text>
+  <text x="350" y="40" text-anchor="middle" class="mono">T</text>
+  <text x="380" y="40" text-anchor="middle" class="mono">P</text>
+  <text x="410" y="40" text-anchor="middle" class="mono" font-weight="700">V</text>
+  <text x="440" y="40" text-anchor="middle" class="mono">S</text>
+  <text x="470" y="40" text-anchor="middle" class="mono">H</text>
+  <text x="500" y="40" text-anchor="middle" class="mono">R</text>
+  <text x="530" y="40" text-anchor="middle" class="mono" font-weight="700">F</text>
+  <text x="560" y="40" text-anchor="middle" class="mono">D</text>
+  <text x="140" y="70" text-anchor="middle" class="mono">L</text>
+  <text x="170" y="70" text-anchor="middle" class="mono">R</text>
+  <text x="200" y="70" text-anchor="middle" class="mono">G</text>
+  <text x="230" y="70" text-anchor="middle" class="mono" font-weight="700">C</text>
+  <text x="260" y="70" text-anchor="middle" class="mono">A</text>
+  <text x="290" y="70" text-anchor="middle" class="mono">W</text>
+  <text x="320" y="70" text-anchor="middle" class="mono" font-weight="700">E</text>
+  <text x="350" y="70" text-anchor="middle" class="mono">S</text>
+  <text x="380" y="70" text-anchor="middle" class="mono">P</text>
+  <text x="410" y="70" text-anchor="middle" class="mono" font-weight="700">V</text>
+  <text x="440" y="70" text-anchor="middle" class="mono">S</text>
+  <text x="470" y="70" text-anchor="middle" class="mono">N</text>
+  <text x="500" y="70" text-anchor="middle" class="mono">R</text>
+  <text x="530" y="70" text-anchor="middle" class="mono" font-weight="700">F</text>
+  <text x="560" y="70" text-anchor="middle" class="mono">D</text>
+  <text x="140" y="100" text-anchor="middle" class="mono">I</text>
+  <text x="170" y="100" text-anchor="middle" class="mono">K</text>
+  <text x="200" y="100" text-anchor="middle" class="mono">G</text>
+  <text x="230" y="100" text-anchor="middle" class="mono" font-weight="700">C</text>
+  <text x="260" y="100" text-anchor="middle" class="mono">S</text>
+  <text x="290" y="100" text-anchor="middle" class="mono">W</text>
+  <text x="320" y="100" text-anchor="middle" class="mono" font-weight="700">E</text>
+  <text x="350" y="100" text-anchor="middle" class="mono">T</text>
+  <text x="380" y="100" text-anchor="middle" class="mono">P</text>
+  <text x="410" y="100" text-anchor="middle" class="mono" font-weight="700">I</text>
+  <text x="440" y="100" text-anchor="middle" class="mono">S</text>
+  <text x="470" y="100" text-anchor="middle" class="mono">H</text>
+  <text x="500" y="100" text-anchor="middle" class="mono">K</text>
+  <text x="530" y="100" text-anchor="middle" class="mono" font-weight="700">L</text>
+  <text x="560" y="100" text-anchor="middle" class="mono">E</text>
+  <text x="140" y="130" text-anchor="middle" class="mono">L</text>
+  <text x="170" y="130" text-anchor="middle" class="mono">K</text>
+  <text x="200" y="130" text-anchor="middle" class="mono">A</text>
+  <text x="230" y="130" text-anchor="middle" class="mono" font-weight="700">C</text>
+  <text x="260" y="130" text-anchor="middle" class="mono">A</text>
+  <text x="290" y="130" text-anchor="middle" class="mono">Y</text>
+  <text x="320" y="130" text-anchor="middle" class="mono" font-weight="700">E</text>
+  <text x="350" y="130" text-anchor="middle" class="mono">T</text>
+  <text x="380" y="130" text-anchor="middle" class="mono">P</text>
+  <text x="410" y="130" text-anchor="middle" class="mono" font-weight="700">I</text>
+  <text x="440" y="130" text-anchor="middle" class="mono">T</text>
+  <text x="470" y="130" text-anchor="middle" class="mono">H</text>
+  <text x="500" y="130" text-anchor="middle" class="mono">R</text>
+  <text x="530" y="130" text-anchor="middle" class="mono" font-weight="700">L</text>
+  <text x="560" y="130" text-anchor="middle" class="mono">D</text>
+  <text x="140" y="180" text-anchor="middle" class="mono">V</text>
+  <text x="170" y="180" text-anchor="middle" class="mono">K</text>
+  <text x="200" y="180" text-anchor="middle" class="mono">G</text>
+  <text x="230" y="180" text-anchor="middle" class="mono" font-weight="700">C</text>
+  <text x="260" y="180" text-anchor="middle" class="mono">A</text>
+  <text x="290" y="180" text-anchor="middle" class="mono">F</text>
+  <text x="320" y="180" text-anchor="middle" class="mono" font-weight="700">Q</text>
+  <text x="350" y="180" text-anchor="middle" class="mono">T</text>
+  <text x="380" y="180" text-anchor="middle" class="mono">A</text>
+  <text x="410" y="180" text-anchor="middle" class="mono" font-weight="700">V</text>
+  <text x="440" y="180" text-anchor="middle" class="mono">S</text>
+  <text x="470" y="180" text-anchor="middle" class="mono">H</text>
+  <text x="500" y="180" text-anchor="middle" class="mono">R</text>
+  <text x="530" y="180" text-anchor="middle" class="mono" font-weight="700">F</text>
+  <text x="560" y="180" text-anchor="middle" class="mono">D</text>
+  <text x="140" y="210" text-anchor="middle" class="mono">L</text>
+  <text x="170" y="210" text-anchor="middle" class="mono">K</text>
+  <text x="200" y="210" text-anchor="middle" class="mono">G</text>
+  <text x="230" y="210" text-anchor="middle" class="mono" font-weight="700">C</text>
+  <text x="260" y="210" text-anchor="middle" class="mono">G</text>
+  <text x="290" y="210" text-anchor="middle" class="mono">F</text>
+  <text x="320" y="210" text-anchor="middle" class="mono" font-weight="700">Q</text>
+  <text x="350" y="210" text-anchor="middle" class="mono">T</text>
+  <text x="380" y="210" text-anchor="middle" class="mono">A</text>
+  <text x="410" y="210" text-anchor="middle" class="mono" font-weight="700">I</text>
+  <text x="440" y="210" text-anchor="middle" class="mono">S</text>
+  <text x="470" y="210" text-anchor="middle" class="mono">Q</text>
+  <text x="500" y="210" text-anchor="middle" class="mono">R</text>
+  <text x="530" y="210" text-anchor="middle" class="mono" font-weight="700">L</text>
+  <text x="560" y="210" text-anchor="middle" class="mono">D</text>
+  <text x="140" y="240" text-anchor="middle" class="mono">L</text>
+  <text x="170" y="240" text-anchor="middle" class="mono">Q</text>
+  <text x="200" y="240" text-anchor="middle" class="mono">G</text>
+  <text x="230" y="240" text-anchor="middle" class="mono" font-weight="700">C</text>
+  <text x="260" y="240" text-anchor="middle" class="mono">A</text>
+  <text x="290" y="240" text-anchor="middle" class="mono">F</text>
+  <text x="320" y="240" text-anchor="middle" class="mono" font-weight="700">Q</text>
+  <text x="350" y="240" text-anchor="middle" class="mono">N</text>
+  <text x="380" y="240" text-anchor="middle" class="mono">A</text>
+  <text x="410" y="240" text-anchor="middle" class="mono" font-weight="700">V</text>
+  <text x="440" y="240" text-anchor="middle" class="mono">S</text>
+  <text x="470" y="240" text-anchor="middle" class="mono">H</text>
+  <text x="500" y="240" text-anchor="middle" class="mono">R</text>
+  <text x="530" y="240" text-anchor="middle" class="mono" font-weight="700">F</text>
+  <text x="560" y="240" text-anchor="middle" class="mono">E</text>
+  <text x="140" y="270" text-anchor="middle" class="mono">M</text>
+  <text x="170" y="270" text-anchor="middle" class="mono">K</text>
+  <text x="200" y="270" text-anchor="middle" class="mono">G</text>
+  <text x="230" y="270" text-anchor="middle" class="mono" font-weight="700">C</text>
+  <text x="260" y="270" text-anchor="middle" class="mono">A</text>
+  <text x="290" y="270" text-anchor="middle" class="mono">F</text>
+  <text x="320" y="270" text-anchor="middle" class="mono" font-weight="700">Q</text>
+  <text x="350" y="270" text-anchor="middle" class="mono">T</text>
+  <text x="380" y="270" text-anchor="middle" class="mono">A</text>
+  <text x="410" y="270" text-anchor="middle" class="mono" font-weight="700">I</text>
+  <text x="440" y="270" text-anchor="middle" class="mono">S</text>
+  <text x="470" y="270" text-anchor="middle" class="mono">H</text>
+  <text x="500" y="270" text-anchor="middle" class="mono">K</text>
+  <text x="530" y="270" text-anchor="middle" class="mono" font-weight="700">L</text>
+  <text x="560" y="270" text-anchor="middle" class="mono">D</text>
+  <text x="230" y="300" text-anchor="middle" class="b" fill="#b33">conserved</text>
+  <text x="335" y="318" text-anchor="middle" class="b" fill="#36c">tree determinant</text>
+  <path d="M410 282 Q470 302 530 282" fill="none" stroke="#a66b00" stroke-width="2"/>
+  <text x="470" y="300" text-anchor="middle" class="b" fill="#a66b00">correlated pair</text>
+  <text x="610" y="90" class="muted">subfamily 1</text><text x="610" y="220" class="muted">subfamily 2</text>
+</svg>
+<p class="small">A made-up alignment drawn after syllabus Figure 8.1. Red column: always C. Blue column: always E in subfamily 1, always Q in subfamily 2. Yellow pair: wherever the first column has V the second has F, wherever it has I the second has L.</p>
+
+<table>
+  <tr><th>Residue type</th><th>What you see in the MSA</th><th>What it tells you</th></tr>
+  <tr><td><strong>conserved position</strong> (Dutch: geconserveerd)</td><td>the same residue in (almost) every sequence: no change was allowed during evolution</td><td>The <strong>most frequently used</strong> information. Such residues are important for the <strong>structure</strong> (usually in the <strong>structural core</strong>) or for the <strong>function</strong> (usually in the <strong>active site</strong>, the place where the enzyme does its chemistry).</td></tr>
+  <tr><td><strong>tree determinant</strong></td><td>a more subtle, <strong>family-dependent</strong> conservation: the residue is conserved <em>inside each subfamily</em>, but different between subfamilies. The subfamilies are well-defined <strong>branches</strong> of the <strong>phylogenetic tree</strong> made from the MSA (a family tree of the sequences, Dutch: stamboom).</td><td>Positions that make one subfamily different from another, for example in which partner it binds (section 3).</td></tr>
+  <tr><td><strong>correlated mutations</strong> (co-evolution)</td><td>two different positions, or pairs of positions, that show a clear pattern of <strong>covariation</strong>: when one changes, the other changes too</td><td>The two positions are probably <strong>neighbours in 3D</strong> (or in a complex). Used to predict protein structure and molecular complexes.</td></tr>
+</table>
+
+<h3>Why do correlated mutations happen? Step by step</h3>
+<ol class="steps">
+  <li><strong>Begin.</strong> Two residues sit next to each other inside the folded protein, for example a valine (V) and a phenylalanine (F). They fit together.</li>
+  <li><strong>A first mutation.</strong> In one lineage, the valine changes into an isoleucine (I), which is a bit larger.</li>
+  <li><strong>A problem.</strong> The larger I no longer fits well next to the big F: the protein becomes less stable.</li>
+  <li><strong>A compensating mutation.</strong> Later, the phenylalanine changes into a leucine (L), which is smaller, and the pair fits again.</li>
+  <li><strong>Result in the MSA.</strong> In some sequences you see V…F, in others I…L. The two columns change <em>together</em>. The evolutionary model calls these <strong>compensatory mutations</strong>: one mutation is compensated by a mutation of a (structurally) neighbouring residue, to keep the structure within the limits of protein stability. This is the example of syllabus Figure 8.2.</li>
+</ol>
+<p class="small">The syllabus only gives the pair V→I compensated by F→L. The size reasoning in steps 2–4 (I a bit larger, L smaller than F) is an illustration added here, not syllabus text.</p>
+
+<div class="callout warn"><span class="tag">Do not mix up the three</span>
+<p><strong>Conserved</strong> = one column, never changes. <strong>Tree determinant</strong> = one column, constant per branch but different between branches.
+<strong>Correlated mutation</strong> = <em>two</em> columns that change together. Exam question 10: "Give three types of residues" → conserved
+positions, tree determinants, correlated mutations.</p></div>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Een <strong>MSA</strong> zet verwante sequenties onder elkaar zodat elke kolom dezelfde positie is; het is een rijke bron van evolutionaire informatie.
+Drie soorten residuen: (1) <strong>geconserveerde posities</strong>: nooit veranderd, meest gebruikt, liggen in de structurele kern of het actieve
+centrum; (2) <strong>tree determinants</strong>: geconserveerd binnen elke subfamilie (tak van de stamboom) maar verschillend tussen subfamilies;
+(3) <strong>gecorreleerde mutaties</strong> (co-evolutie): twee posities die samen veranderen, omdat de ene mutatie gecompenseerd wordt door een mutatie van
+een buur (voorbeeld: V→I gecompenseerd door F→L), zodat het eiwit stabiel blijft.</p></div>
+
+<!-- ============================================================ -->
+<h2>3. Predicting the interacting regions (8.3)</h2>
+<p><strong>Goal:</strong> find which part of the protein surface touches the partner. The syllabus describes three approaches.</p>
+
+<h3>3a. Structure-based methods</h3>
+<p>If the 3D structures of both partners are known, you can try to fit them together on the computer. This is the problem of
+<strong>docking</strong> of molecules (page 8.2 explains docking). A lot of effort went into it, mainly to design new drugs, but for
+<strong>protein-protein</strong> interactions the results are <strong>far from optimal</strong>.</p>
+<div class="callout key"><span class="tag">The basic problem</span>
+<p>Interaction surfaces have <strong>few properties that make them different</strong> from the rest of the protein surface. Statistically, they are
+hard to tell apart from other surfaces. The community experiment <strong>CAPRI</strong>, which compares protein-protein docking methods in a blind
+test, is explained on page 9.1.</p></div>
+
+<h3>3b. Sequence-based methods</h3>
+<ul>
+  <li><strong>Tree determinants point to the interface.</strong> Exchanging tree-determinant residues between two protein subfamilies <strong>reverses
+  the specificity</strong> of the interaction (the subfamily now binds the other partner). This was shown in two studies on proteins of the
+  <strong>ras family</strong> of <strong>small GTPases</strong> (an enzyme able to hydrolyse GTP: to cut the energy molecule GTP with water).
+  In the complex between <strong>Ran</strong> (a small GTPase) and its partner <strong>Rcc1</strong>, many tree-determinant residues found in the MSAs
+  lie in the <strong>interaction surface</strong> of the complex. They were predicted from sequence information even <strong>before</strong> the structure
+  of the complex was known (syllabus Figure 8.3A).</li>
+  <li><strong>Correlated mutations between two proteins.</strong> If a position in protein A and a position in protein B change together, they may
+  touch each other. Their power to predict neighbouring residues is relatively weak, but it can be enough to find the residues of the interaction surface.
+  Example: in the <strong>chaperone</strong> protein <strong>DnaK</strong> (a chaperone helps other proteins to fold), the interaction between structural
+  <strong>domains</strong> (compact independent parts of a protein, page 2.3) was predicted <strong>without</strong> structural information (Pazos et al., 1997).</li>
+  <li><strong>Which co-evolution method works best?</strong> De Oliveira et al. (2017) compared <strong>8</strong> co-evolution methods on a set of
+  <strong>3500</strong> proteins. <strong>MetaPSICOV2</strong>, <strong>CCMPred</strong> and <strong>GREMLIN</strong> had the highest average precision. All
+  methods are generally <strong>worse</strong> for proteins of the <strong>all-α</strong> and the <strong>membrane</strong> SCOP classes (SCOP: the
+  structural classification of proteins, page 5.4). Residue pairs across two chains with high GREMLIN scores almost always make contact across the interface in
+  experimentally determined complexes (Figure 8.3B).</li>
+</ul>
+
+<h3>3c. Hybrid methods</h3>
+<p>Hybrid methods use <strong>both</strong> structural and sequence information.</p>
+<ol class="steps">
+  <li><strong>Filter docking results with correlated mutations.</strong> When the structures of the separate proteins are known, a docking program
+  (or simply moving and rotating the two molecules and listing all possible contacts) produces a large <strong>set of possible complexes</strong>.
+  The correlated mutations are then used to <strong>filter</strong> this set and find the true, most likely complex.</li>
+  <li><strong>Artificial neural networks.</strong> A neural network (a computer model that learns patterns from examples) is first <strong>trained</strong>
+  with proteins whose interaction surfaces are known. After training, the contact surfaces and sequence profiles of proteins with known structure but
+  unknown interaction surface are fed into the network, which predicts whether a surface takes part in the interaction. Accuracy: <strong>&gt;70%</strong>
+  (Fariselli et al., 2002).</li>
+</ol>
+
+<svg class="fig" viewBox="0 0 700 120" role="img" aria-label="Three approaches to predict interacting regions">
+  <rect x="10" y="20" width="210" height="80" rx="8" fill="#eef4ff" stroke="#99b"/>
+  <text x="115" y="45" text-anchor="middle" class="b">Structure-based</text>
+  <text x="115" y="67" text-anchor="middle">docking of 3D structures</text>
+  <text x="115" y="87" text-anchor="middle" class="muted">surfaces hard to tell apart</text>
+  <rect x="245" y="20" width="210" height="80" rx="8" fill="#eef9ee" stroke="#8b8"/>
+  <text x="350" y="45" text-anchor="middle" class="b">Sequence-based</text>
+  <text x="350" y="67" text-anchor="middle">tree determinants,</text>
+  <text x="350" y="87" text-anchor="middle">correlated mutations</text>
+  <rect x="480" y="20" width="210" height="80" rx="8" fill="#fff6e0" stroke="#cb8"/>
+  <text x="585" y="45" text-anchor="middle" class="b">Hybrid</text>
+  <text x="585" y="67" text-anchor="middle">docking + correlated mutations;</text>
+  <text x="585" y="87" text-anchor="middle">neural networks (&gt;70%)</text>
+</svg>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Drie manieren om het contactgebied te voorspellen. (1) <strong>Structuurgebaseerd</strong>: <strong>docking</strong> van de 3D-structuren; voor
+eiwit-eiwit werkt dat nog slecht omdat contactoppervlakken weinig verschillen van de rest van het oppervlak (CAPRI test dit blind). (2)
+<strong>Sequentiegebaseerd</strong>: <strong>tree determinants</strong> liggen vaak in het contactvlak (ras-familie, <strong>Ran–Rcc1</strong>; uitwisselen
+keert de specificiteit om); <strong>gecorreleerde mutaties</strong> tussen twee eiwitten (chaperonne <strong>DnaK</strong>); beste co-evolutiemethoden
+(de Oliveira 2017, 8 methoden, 3500 eiwitten): <strong>MetaPSICOV2, CCMPred, GREMLIN</strong>; slechter bij all-α- en membraaneiwitten. (3)
+<strong>Hybride</strong>: docking-resultaten filteren met gecorreleerde mutaties, of <strong>neurale netwerken</strong> (&gt;70% juist).</p></div>
+
+<!-- ============================================================ -->
+<h2>4. Databases of interactions (Table 8.1)</h2>
+<p>Several popular repositories (Dutch: opslagplaatsen) collect protein and gene interaction data and let you search them online. The
+syllabus lists these (Miryala et al., 2018). For the open-book part of the sample exam ("give four interaction partners and the source of the
+information") you name one of these as the source.</p>
+<table>
+  <tr><th>Database</th><th>What it is</th></tr>
+  <tr><td><strong>NCBI Gene</strong></td><td>gene-centred information at NCBI; also contains interactions from external sources: BIND, BioGRID, EcoCyc, HIV-1 protein interactions and HPRD</td></tr>
+  <tr><td><strong>STRING</strong></td><td>Search Tool for the Retrieval of Interacting Genes/Proteins (it also holds results of the prediction methods of page 8.2)</td></tr>
+  <tr><td><strong>MINT</strong></td><td>Molecular INTeraction database</td></tr>
+  <tr><td><strong>iRefIndex</strong></td><td>interaction reference index</td></tr>
+  <tr><td><strong>IntAct</strong></td><td>Molecular Interaction Database at the <strong>EBI</strong> (European Bioinformatics Institute)</td></tr>
+  <tr><td><strong>Reactome</strong></td><td>manually curated (checked by people) knowledgebase of biological <strong>pathways</strong></td></tr>
+</table>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Interactiedatabanken uit Tabel 8.1: <strong>NCBI Gene</strong> (met interacties uit BIND, BioGRID, EcoCyc, HIV-1, HPRD), <strong>STRING</strong>,
+<strong>MINT</strong>, <strong>iRefIndex</strong>, <strong>IntAct</strong> (EBI) en <strong>Reactome</strong> (handmatig gecontroleerde routes). Bij een
+oefening "geef interactiepartners en de bron" noem je zo'n databank als bron.</p></div>
+
+<!-- ============================================================ -->
+<h2>5. Vocabulary</h2>
+<table>
+  <tr><th>Term</th><th>Nederlands</th><th>Meaning</th></tr>
+  <tr><td>pathway</td><td>route, signaalweg</td><td>chain of molecules passing a signal or product on</td></tr>
+  <tr><td>co-immunoprecipitation (Co-IP)</td><td>co-immunoprecipitatie</td><td>pulling a protein and its partners out of an extract (binding study)</td></tr>
+  <tr><td>cross-linking</td><td>cross-linking, verknopen</td><td>chemically fixing proteins that touch (binding study)</td></tr>
+  <tr><td>systematic mutagenesis</td><td>systematische mutagenese</td><td>changing residues one by one on purpose (genetic method)</td></tr>
+  <tr><td>multiple sequence alignment (MSA)</td><td>meervoudige uitlijning</td><td>related sequences in rows, matching positions in columns</td></tr>
+  <tr><td>conserved position</td><td>geconserveerde positie</td><td>column that never changes; core or active site</td></tr>
+  <tr><td>tree determinant</td><td>tree determinant</td><td>column conserved per subfamily, different between subfamilies</td></tr>
+  <tr><td>correlated mutations</td><td>gecorreleerde mutaties</td><td>two positions that change together (co-evolution)</td></tr>
+  <tr><td>compensatory mutation</td><td>compenserende mutatie</td><td>second mutation that repairs the fit after a first one</td></tr>
+  <tr><td>phylogenetic tree</td><td>stamboom</td><td>tree showing how the sequences are related</td></tr>
+  <tr><td>active site</td><td>actief centrum</td><td>place where an enzyme does its chemistry</td></tr>
+  <tr><td>docking</td><td>docking</td><td>fitting two 3D structures together on the computer</td></tr>
+  <tr><td>small GTPase</td><td>klein GTPase</td><td>enzyme that hydrolyses GTP (ras family, Ran)</td></tr>
+  <tr><td>chaperone</td><td>chaperonne</td><td>protein that helps other proteins fold (DnaK)</td></tr>
+  <tr><td>hybrid method</td><td>hybride methode</td><td>uses structure and sequence information together</td></tr>
+  <tr><td>neural network</td><td>neuraal netwerk</td><td>computer model that learns from known examples</td></tr>
+</table>
+
+<h2>6. What the exam expects</h2>
+<ul>
+  <li><strong>Sample exam question 10</strong>: three types of residues in an MSA with evolutionary information: <strong>conserved positions, tree
+  determinants, correlated mutations</strong>. In multiple choice: recognise each from its description, or pick the one that is <em>not</em> one of them.</li>
+  <li>The two aspects of interaction studies (where vs with whom) and examples of lab methods (Co-IP, cross-linking, gene suppression, mutagenesis).</li>
+  <li>Why structure-based prediction of protein-protein interfaces is hard (interfaces look like other surfaces).</li>
+  <li>The examples: Ran–Rcc1 (tree determinants in the interface), DnaK (correlated mutations), the best co-evolution methods (MetaPSICOV2, CCMPred, GREMLIN) and their weak classes (all-α, membrane).</li>
+  <li>Hybrid methods: filtering docking results with correlated mutations; neural networks &gt;70%.</li>
+  <li>Names of interaction databases (STRING, IntAct, MINT, iRefIndex, Reactome, NCBI Gene); the open-book exam asked for interaction partners with their source.</li>
+</ul>
+
+<h2>7. Questions and answers</h2>
+<dl class="qa">
+  <dt>What are the two aspects of the study of protein interactions?</dt>
+  <dd>(1) Predicting the residues or regions involved in the interaction and (2) predicting the interaction partners.</dd>
+  <dt>Name two binding studies and two indirect genetic methods.</dt>
+  <dd>Binding studies: chromatographic isolation of complexes, co-immunoprecipitation (Co-IP), cross-linking. Genetic methods: gene suppression, systematic mutagenesis.</dd>
+  <dt>Why are conserved positions important, and where are they usually found?</dt>
+  <dd>No change was allowed during evolution, so they matter for structure or function. They usually lie in the structural core or in the active site.</dd>
+  <dt>What is a tree determinant?</dt>
+  <dd>A residue that is conserved within each subfamily (a well-defined branch of the phylogenetic tree from the MSA) but differs between subfamilies: family-dependent conservation.</dd>
+  <dt>What are correlated mutations and how are they explained?</dt>
+  <dd>Pairs of positions that change together (covariation). They are seen as compensatory mutations: a mutation in one residue is compensated by a mutation in a structurally neighbouring residue to keep the protein stable, e.g. V→I compensated by F→L.</dd>
+  <dt>Why is predicting protein-protein interfaces from structure difficult?</dt>
+  <dd>Interaction surfaces have few distinguishing properties; statistically they are hard to separate from the rest of the surface.</dd>
+  <dt>What did the Ran–Rcc1 complex show?</dt>
+  <dd>Many tree-determinant residues, predicted from the MSAs before the complex structure was known, lie in the interaction surface.</dd>
+  <dt>Which co-evolution methods scored best in the 2017 comparison, and where do all methods do worse?</dt>
+  <dd>MetaPSICOV2, CCMPred and GREMLIN. All methods are worse for proteins of the all-α and membrane SCOP classes.</dd>
+  <dt>How can correlated mutations help docking?</dt>
+  <dd>Docking (or moving and rotating two known structures) gives many possible complexes; the correlated mutations filter this set to find the most likely true complex.</dd>
+  <dt>How do neural networks predict interaction surfaces, and how accurate are they?</dt>
+  <dd>They are trained on proteins with known interaction surfaces, then get the surfaces and sequence profiles of new proteins and predict which surface takes part. Accuracy above 70%.</dd>
+  <dt>Name four databases of protein-protein interactions.</dt>
+  <dd>For example STRING, IntAct (EBI), MINT, iRefIndex, Reactome, or NCBI Gene (with BIND, BioGRID, EcoCyc, HPRD).</dd>
+</dl>
+
+<h2>8. To memorize</h2>
+<div class="callout memo"><span class="tag">Learn these by heart</span>
+<ul>
+  <li>Two questions: which residues/regions interact, and which partners.</li>
+  <li>Lab: binding studies (chromatography, Co-IP, cross-linking) and genetic methods (gene suppression, systematic mutagenesis).</li>
+  <li>MSA = rich source of evolutionary information.</li>
+  <li>Three residue types: conserved positions, tree determinants, correlated mutations.</li>
+  <li>Conserved → structural core or active site; most frequently used.</li>
+  <li>Tree determinant = conserved per subfamily (branch), different between subfamilies.</li>
+  <li>Correlated = compensatory pair; V→I compensated by F→L.</li>
+  <li>Structure-based interface prediction is hard: interfaces look like other surfaces; CAPRI tests docking blind.</li>
+  <li>Ran–Rcc1: tree determinants in the interface. DnaK: domain interaction from correlated mutations.</li>
+  <li>Best co-evolution methods: MetaPSICOV2, CCMPred, GREMLIN; weak for all-α and membrane proteins. Neural networks &gt;70%.</li>
+  <li>PPI databases: NCBI Gene, STRING, MINT, iRefIndex, IntAct, Reactome.</li>
+</ul></div>
+
+<h2>9. Mini-quiz</h2>
+<p class="small">Written by Claude in the multiple-choice style of the exam; there is no official quiz for this course. Answer in your head, then click to check.</p>
+<div class="mq-tools"><button class="show" type="button">Show all answers</button><button class="hide" type="button">Hide all answers</button></div>
+<ol class="mq">
+  <li>Which of these is <strong>not</strong> one of the three types of residues with evolutionary information in an MSA?
+    <ul class="opts" data-l="a">
+      <li>conserved positions</li>
+      <li>tree determinants</li>
+      <li>correlated mutations</li>
+      <li>hydrophobic positions</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> The syllabus names conserved positions, tree determinants and correlated mutations (sample exam Q10). "Hydrophobic" is a chemical property, not a type of evolutionary behaviour.</p></div></details></li>
+  <li>A column of an MSA always has E in one subfamily and always Q in the other. What is it?
+    <ul class="opts" data-l="a">
+      <li>a conserved position</li>
+      <li>a tree determinant</li>
+      <li>a correlated mutation</li>
+      <li>a random coil</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Constant inside each branch of the tree, different between branches: family-dependent conservation, a tree determinant. A conserved position would be the same in all sequences.</p></div></details></li>
+  <li>Where are fully conserved positions usually located?
+    <ul class="opts" data-l="a">
+      <li>in flexible surface loops</li>
+      <li>at the N- and C-terminus</li>
+      <li>in the structural core or in the active site</li>
+      <li>only in signal sequences</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> Positions that could not change are important for structure (core) or function (active site).</p></div></details></li>
+  <li>In the syllabus example of correlated mutations, a valine changes into an isoleucine. What compensates it?
+    <ul class="opts" data-l="a">
+      <li>a phenylalanine that changes into a leucine</li>
+      <li>a glycine that changes into a proline</li>
+      <li>a second valine that becomes an isoleucine</li>
+      <li>nothing; the protein simply loses its function</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> V→I is compensated by F→L at a neighbouring position, keeping the protein within its stability limits.</p></div></details></li>
+  <li>Why is it hard to predict a protein-protein interface from the structure alone?
+    <ul class="opts" data-l="a">
+      <li>Because interfaces are always buried inside the protein</li>
+      <li>Because interaction surfaces have few properties that distinguish them from other surfaces</li>
+      <li>Because docking programs only work with DNA</li>
+      <li>Because no structures of protein complexes exist</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The basic problem: interfaces are statistically hard to tell apart from the rest of the surface.</p></div></details></li>
+  <li>What did the analysis of the Ran–Rcc1 complex show?
+    <ul class="opts" data-l="a">
+      <li>Conserved positions are always at the C-terminus</li>
+      <li>Many tree-determinant residues, predicted from sequence, lie in the interaction surface</li>
+      <li>Ran and Rcc1 do not interact</li>
+      <li>Correlated mutations are useless</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Tree determinants found in the MSAs before the complex was solved turned out to sit in the interface.</p></div></details></li>
+  <li>Exchanging tree-determinant residues between two subfamilies of small GTPases had which effect?
+    <ul class="opts" data-l="a">
+      <li>the proteins stopped folding</li>
+      <li>the specificity of the interaction was reversed</li>
+      <li>the GTPases became membrane proteins</li>
+      <li>no effect at all</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The specificity reversed: the subfamily now behaved like the other one in what it binds. This shows tree determinants are linked to the interaction surface.</p></div></details></li>
+  <li>Which three co-evolution methods had the highest average precision in the comparison of de Oliveira et al. (2017)?
+    <ul class="opts" data-l="a">
+      <li>BLAST, FASTA, ClustalW</li>
+      <li>MetaPSICOV2, CCMPred, GREMLIN</li>
+      <li>AutoDock, GOLD, FlexX</li>
+      <li>STRING, MINT, IntAct</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Option c lists docking programs (page 8.2) and option d interaction databases.</p></div></details></li>
+  <li>For which SCOP classes do co-evolution methods generally predict contacts worse?
+    <ul class="opts" data-l="a">
+      <li>all-β and α/β</li>
+      <li>all-α and membrane</li>
+      <li>α+β only</li>
+      <li>no class; they are equally good everywhere</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> All-α and membrane proteins.</p></div></details></li>
+  <li>The interaction between the domains of the chaperone DnaK was predicted using:
+    <ul class="opts" data-l="a">
+      <li>an X-ray structure of the complex</li>
+      <li>correlated mutations, without structural information</li>
+      <li>yeast two-hybrid</li>
+      <li>the Ramachandran plot</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Correlated mutations (Pazos et al., 1997), without knowing the structure.</p></div></details></li>
+  <li>What does a hybrid method for interface prediction do?
+    <ul class="opts" data-l="a">
+      <li>it combines structural and sequence information, e.g. filtering docked complexes with correlated mutations</li>
+      <li>it uses only the amino acid composition</li>
+      <li>it combines X-ray and NMR data</li>
+      <li>it mixes two proteins in a test tube</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> Hybrid = structure + sequence. Neural networks trained on both kinds of data are another hybrid example (&gt;70% accuracy).</p></div></details></li>
+  <li>Which database is described as a manually curated knowledgebase of biological pathways?
+    <ul class="opts" data-l="a">
+      <li>STRING</li>
+      <li>iRefIndex</li>
+      <li>Reactome</li>
+      <li>MINT</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> Reactome. STRING is the Search Tool for the Retrieval of Interacting Genes/Proteins; MINT the Molecular INTeraction database; iRefIndex an interaction reference index.</p></div></details></li>
+  <li>Which of these is a <strong>binding study</strong> rather than an indirect genetic method?
+    <ul class="opts" data-l="a">
+      <li>gene suppression</li>
+      <li>systematic mutagenesis</li>
+      <li>co-immunoprecipitation</li>
+      <li>phylogenetic profiling</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> Co-IP pulls the complex out physically. Gene suppression and mutagenesis are genetic methods; phylogenetic profiling is a computational method (page 8.2).</p></div></details></li>
+</ol>
+
+<nav class="nav" style="margin-top:40px"><a href="../chapter_7/7.02_structure_and_function.html">← 7.2 Structure and function</a><a href="index.html">Chapter 8 index</a><a href="8.02_partners_and_docking.html">8.2 Partners and docking →</a></nav>
+</main>
+</body>
+</html>

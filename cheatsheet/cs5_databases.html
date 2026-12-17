@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheatsheet 5 – Databases and formats</title>
+<link rel="stylesheet" href="cs.css">
+</head>
+<body>
+<main>
+<nav class="nav"><a href="../index.html">All chapters</a><a href="index.html">Cheatsheets</a><a href="../chapter_5/index.html">Chapter 5 pages</a><a href="cs4_determination.html">← 4 Structure determination</a><a href="cs6_quality.html">6 Quality →</a></nav>
+<h1>5 · Structural databases and file formats</h1>
+<div class="anims"><b>Watch first: animations</b>
+<ul>
+  <li><a href="../animations/index.html">▶ Animations index</a> <span class="note">PSI-BLAST vs RPS-BLAST and the CATH levels · cards <a href="#c-rpsblast">CD-search</a>, <a href="#c-cath">CATH</a></span></li>
+</ul></div>
+
+<div class="kapstok"><b>Kapstok – map of this chapter</b>
+<p>After the experiment (chapter 4) the structure goes into the PDB, in a file format; NCBI and EBI tools then search it, compare it and sort its domains. Click a name to jump to its card.</p>
+<ul class="tree">
+  <li><a href="#c-wwpdb">The PDB: RCSB and wwPDB</a> · <a href="#c-rcsb">four services and searching</a> · <a href="#c-tabs">the tabs of one entry</a></li>
+  <li>File formats (exam Q8A): <a href="#c-pdbformat">PDB format</a> · <a href="#c-mmcif">PDBx/mmCIF</a> · <a href="#c-pdbml">PDBML/XML and side by side</a></li>
+  <li>NCBI (exam Q8B): <a href="#c-ncbi">NCBI and Entrez</a> · <a href="#c-vast">MMDB, VAST, VAST+</a>
+    <ul>
+      <li><a href="#c-cdd">CDD and the PSSM</a> · <a href="#c-rpsblast">CD-search: PSI- vs RPS-BLAST</a> · <a href="#c-cdart">CDART</a></li>
+    </ul></li>
+  <li>Compare and classify: <a href="#c-pdbsum">PDBsum</a> · <a href="#c-dali">DALI</a> · <a href="#c-scop">SCOP</a> · <a href="#c-cath">CATH (exam Q8C)</a></li>
+  <li><a href="#c-traps">Quick traps</a></li>
+</ul></div>
+
+<h2 class="sec">A · The Protein Data Bank<small>Syllabus 5.1 · study page <a href="../chapter_5/5.01_pdb.html">5.1</a></small></h2>
+<div class="grid">
+
+<div class="card" id="c-wwpdb">
+<p class="crumb">PDB › <b>Who runs it</b></p>
+<h2>The PDB: one worldwide archive</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <rect x="170" y="10" width="180" height="36" rx="8" fill="#d6e4fb" stroke="#5b85c9" stroke-width="2"/>
+  <text x="260" y="33" text-anchor="middle" fill="currentColor" font-weight="700">wwPDB (2003)</text>
+  <g stroke="#888"><line x1="260" y1="46" x2="60" y2="90"/><line x1="260" y1="46" x2="160" y2="90"/><line x1="260" y1="46" x2="260" y2="90"/><line x1="260" y1="46" x2="360" y2="90"/><line x1="260" y1="46" x2="460" y2="90"/></g>
+  <g stroke-width="2"><rect x="10" y="90" width="100" height="40" rx="6" fill="#fff3c4" stroke="#d4b23a"/><rect x="115" y="90" width="90" height="40" rx="6" fill="#e6f4ef" stroke="#2a9d8f"/><rect x="215" y="90" width="90" height="40" rx="6" fill="#e6f4ef" stroke="#2a9d8f"/><rect x="315" y="90" width="90" height="40" rx="6" fill="#fdf0e2" stroke="#e08a1e"/><rect x="415" y="90" width="100" height="40" rx="6" fill="#fdf0e2" stroke="#e08a1e"/></g>
+  <g fill="currentColor" text-anchor="middle" font-weight="700"><text x="60" y="108">RCSB PDB</text><text x="160" y="108">PDBe</text><text x="260" y="108">PDBj</text><text x="360" y="108">BMRB</text><text x="465" y="108">EMDB</text></g>
+  <g fill="currentColor" text-anchor="middle" font-size="10"><text x="60" y="122">USA, since 1998</text><text x="160" y="122">Europe</text><text x="260" y="122">Japan</text><text x="360" y="122">NMR, 2006</text><text x="465" y="122">EM, 2022</text></g>
+</svg>
+</figure>
+<table class="mini">
+  <tr><td>PDB</td><td>experimentally determined 3D structures; <b>no calculated models</b></td></tr>
+  <tr><td>depositors</td><td>structural biologists: X-ray, NMR, 3D EM</td></tr>
+  <tr><td>consumers</td><td>researchers, educators, students</td></tr>
+</table>
+<p class="trap">RCSB (1998) = one US member with rcsb.org. wwPDB (2003) = the international organisation for one single archive.</p>
+</div>
+
+<div class="card" id="c-rcsb">
+<p class="crumb">PDB › <b>RCSB services and search</b></p>
+<h2>RCSB: four services, basic and advanced search</h2>
+<table class="mini">
+  <tr><th colspan="2">Four services</th></tr>
+  <tr><td>1</td><td>deposition, validation, biocuration</td></tr>
+  <tr><td>2</td><td>archive management and access</td></tr>
+  <tr><td>3</td><td>data exploration</td></tr>
+  <tr><td>4</td><td>outreach and education (PDB-101)</td></tr>
+</table>
+<ol class="steps">
+  <li>4-character ID → Structure Summary Page</li>
+  <li>Phrase in "double quotes" (no false positives)</li>
+  <li>Unsure: wait for the drop-down</li>
+  <li>Refine; sort by score, date, ID, resolution</li>
+</ol>
+<p class="mnemo">Advanced search = query builder: attribute + sequence similarity + structure similarity + chemical, joined with <b>AND / OR / NOT</b>. Basic search runs on Elastic Search, updated weekly. 2021 redesign: links to &gt;40 resources.</p>
+</div>
+
+<div class="card" id="c-tabs">
+<p class="crumb">PDB › <b>Entry tabs</b></p>
+<h2>One entry, four tabs (example 6VXX, SARS-CoV-2 Spike)</h2>
+<table class="mini">
+  <tr><td><b>Structure Summary</b></td><td>literature, macromolecules, sugars, ligands; experimental data, validation, history</td></tr>
+  <tr><td><b>Annotations</b></td><td>SCOP (SCOPe) and CATH domains, protein family, gene product</td></tr>
+  <tr><td><b>Sequence</b></td><td>Protein Feature View: chain aligned to UniProtKB, with rows for secondary structure, outliers, disulfides, binding sites, mutations, domains…</td></tr>
+  <tr><td><b>Experiment</b></td><td>data captured at deposition with <b>OneDep</b> (one system for deposition, biocuration, validation)</td></tr>
+</table>
+<p class="trap">Entity = one molecule type; instance (chain) = one copy. Spike is a trimer: 1 entity, chains A, B, C (background).</p>
+</div>
+
+</div>
+
+<h2 class="sec">B · File formats (exam Q8A)<small>Syllabus 5.2 · study page <a href="../chapter_5/5.02_file_formats.html">5.2</a></small></h2>
+<div class="grid">
+
+<div class="card" id="c-pdbformat">
+<p class="crumb">Formats › <b>PDB format</b></p>
+<h2>The PDB format: fixed columns, 80 characters</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 120" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="monospace" font-size="10.5">
+  <rect x="4" y="18" width="46" height="66" fill="#d1495b" fill-opacity=".15"/>
+  <rect x="193" y="18" width="152" height="66" fill="#3a86ff" fill-opacity=".12"/>
+  <g fill="currentColor"><text x="6" y="32">HEADER&#160;&#160;&#160;&#160;TRANSFERASE&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;01-JAN-20&#160;&#160;&#160;1ABC</text><text x="6" y="48">REMARK&#160;&#160;&#160;2&#160;RESOLUTION.&#160;&#160;&#160;&#160;2.10&#160;ANGSTROMS.</text><text x="6" y="64">ATOM&#160;&#160;&#160;&#160;&#160;&#160;1&#160;&#160;N&#160;&#160;&#160;MET&#160;A&#160;&#160;&#160;1&#160;&#160;&#160;&#160;&#160;&#160;11.104&#160;&#160;13.207&#160;&#160;&#160;2.100</text><text x="6" y="80">ATOM&#160;&#160;&#160;&#160;&#160;&#160;2&#160;&#160;CA&#160;&#160;MET&#160;A&#160;&#160;&#160;1&#160;&#160;&#160;&#160;&#160;&#160;12.560&#160;&#160;13.300&#160;&#160;&#160;2.350</text></g>
+  <g font-family="sans-serif" font-size="10"><text x="6" y="104" fill="#d1495b">columns 1–6: record name</text><text x="193" y="104" fill="#3a86ff">cols 31–54: x, y, z in Å</text><text x="6" y="12" fill="currentColor">made-up example</text></g>
+</svg>
+</figure>
+<table class="mini">
+  <tr><td>history</td><td>1971 Hamilton, Brookhaven, 7 structures; guide Callaway 1996</td></tr>
+  <tr><td>status</td><td><b>frozen</b>: last version 3.30 (2012); still popular</td></tr>
+  <tr><td>line rules</td><td>≤ 80 chars; record name cols 1–6; end CR LF or LF; Greek letters in full ("alpha")</td></tr>
+  <tr><td>ATOM fields</td><td>record, atom number, atom name, residue name, chain, residue number, x y z (+ occupancy, B-factor)</td></tr>
+</table>
+<p class="trap">Fixed widths limit atoms and chains → big structures were split (background). Never split on spaces.</p>
+</div>
+
+<div class="card" id="c-mmcif">
+<p class="crumb">Formats › <b>PDBx/mmCIF</b></p>
+<h2>PDBx/mmCIF: _category.attribute and loop_</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="monospace" font-size="10.5">
+  <g fill="currentColor"><text x="6" y="16">data_1ABC</text><text x="6" y="30" fill="#888"># comment</text>
+    <text x="6" y="44"><tspan fill="#d1495b">_audit_conform</tspan>.<tspan fill="#3a86ff">dict_name</tspan>  mmcif_pdbx.dic</text>
+    <text x="6" y="58">_struct.title  'Example kinase'</text>
+    <text x="6" y="72" fill="#2a9d8f" font-weight="700">loop_</text><text x="6" y="86">_atom_site.group_PDB</text><text x="6" y="100">_atom_site.Cartn_x</text><text x="6" y="114">ATOM 1 N N MET A 1 11.104 …</text></g>
+  <g font-family="sans-serif" font-size="10" fill="currentColor"><text x="300" y="44"><tspan fill="#d1495b">category</tspan> . <tspan fill="#3a86ff">attribute</tspan> (like table.column)</text><text x="300" y="58">key–value on one line</text><text x="300" y="72"><tspan fill="#2a9d8f">loop_</tspan> = start of a table</text><text x="300" y="100">coordinates in ATOM_SITE</text><text x="300" y="114">values separated by spaces</text><text x="300" y="136">quotes if a value has spaces; ; lines = multi-line</text></g>
+</svg>
+</figure>
+<ol class="steps">
+  <li>CIF: Hall 1991, IUCr, small molecules</li>
+  <li>CIF built on STAR</li>
+  <li>mmCIF: CIF for macromolecules</li>
+  <li>PDBx/mmCIF: standard archive format since 2014</li>
+</ol>
+<p class="mnemo">Advantages: no limits on atoms/residues/chains (no split entries), every item defined in the PDBx Exchange Data Dictionary.</p>
+</div>
+
+<div class="card" id="c-pdbml">
+<p class="crumb">Formats › <b>PDBML and comparison</b></p>
+<h2>PDBML/XML, and the three formats side by side</h2>
+<table class="mini">
+  <tr><th></th><th>PDB</th><th>PDBx/mmCIF</th><th>PDBML</th></tr>
+  <tr><td>looks like</td><td>HEADER, ATOM in fixed columns</td><td>_cat.attr, loop_, #</td><td>&lt;PDBx:atom_site&gt; tags</td></tr>
+  <tr><td>status</td><td>frozen 2012 (3.30)</td><td>official, standard since 2014</td><td>XML version (2005)</td></tr>
+  <tr><td>limits</td><td>yes → split entries</td><td>none</td><td>none, but verbose</td></tr>
+  <tr><td>coordinates</td><td>ATOM records</td><td>ATOM_SITE</td><td>atom_site elements</td></tr>
+</table>
+<p class="mnemo">PDBML comes in 3 forms: fully marked-up · without atom records · space-efficient atom records.</p>
+</div>
+
+</div>
+
+<h2 class="sec">C · NCBI tools (exam Q8B)<small>Syllabus 5.3 · study page <a href="../chapter_5/5.03_ncbi_structure_tools.html">5.3</a></small></h2>
+<div class="grid">
+
+<div class="card" id="c-ncbi">
+<p class="crumb">NCBI › <b>NCBI and Entrez</b></p>
+<h2>NCBI: two areas of structure tools</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 120" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <rect x="160" y="6" width="200" height="30" rx="8" fill="#d6e4fb" stroke="#5b85c9"/><text x="260" y="26" text-anchor="middle" fill="currentColor" font-weight="700">NCBI Structure Group</text>
+  <line x1="260" y1="36" x2="130" y2="60" stroke="#888"/><line x1="260" y1="36" x2="390" y2="60" stroke="#888"/>
+  <rect x="20" y="60" width="220" height="50" rx="8" fill="#e6f4ef" stroke="#2a9d8f"/><rect x="280" y="60" width="220" height="50" rx="8" fill="#fdf0e2" stroke="#e08a1e"/>
+  <g fill="currentColor" text-anchor="middle"><text x="130" y="80" font-weight="700">1 structures</text><text x="130" y="98">MMDB, VAST, VAST+</text><text x="390" y="80" font-weight="700">2 conserved domains</text><text x="390" y="98">CDD, CD-search, CDART</text></g>
+</svg>
+</figure>
+<table class="mini">
+  <tr><td>NCBI</td><td>Nov 1988, division of NLM at NIH (Bethesda)</td></tr>
+  <tr><td>Entrez</td><td>search engine over 34 databases</td></tr>
+  <tr><td>E-utilities</td><td>programming interface (API) of Entrez</td></tr>
+  <tr><td>size</td><td>~874 M protein sequences vs ~168 000 structures (2020) → why prediction matters</td></tr>
+</table>
+</div>
+
+<div class="card" id="c-vast">
+<p class="crumb">NCBI › <b>MMDB and VAST</b></p>
+<h2>MMDB and VAST: structures and similar structures</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 110" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="10.5">
+  <path d="M30 80 C50 20 90 20 110 60 S160 100 180 40" fill="none" stroke="#3a86ff" stroke-width="4"/>
+  <path d="M34 84 C56 26 94 26 112 66 S158 104 184 46" fill="none" stroke="#e08a1e" stroke-width="4" stroke-dasharray="6 3"/>
+  <text x="105" y="104" text-anchor="middle" fill="currentColor">3D superposition (iCn3D)</text>
+  <g fill="currentColor"><text x="230" y="30"><tspan fill="#3a86ff" font-weight="700">query</tspan> structure</text><text x="230" y="48"><tspan fill="#e08a1e" font-weight="700">hit</tspan>: similar shape</text><text x="230" y="72">compares geometry, not sequence</text><text x="230" y="90">→ distant homologs</text></g>
+</svg>
+</figure>
+<table class="mini">
+  <tr><td><b>MMDB</b></td><td>PDB structures + value added: chemical graphs, computed 3D domains, links (literature, sequences, chemicals)</td></tr>
+  <tr><td><b>VAST</b></td><td>finds similar 3D structures by <b>geometry only</b> → distant homologs that sequence comparison misses; compares single molecules or domains</td></tr>
+  <tr><td><b>VAST+</b></td><td>compares whole complexes (the biological unit)</td></tr>
+</table>
+<ol class="steps">
+  <li>Enter a PDB ID (e.g. 4KH1)</li>
+  <li>Results ready: pre-computed for all MMDB</li>
+  <li>Filter by title, taxonomy, PDB code</li>
+  <li>View superposition in iCn3D</li>
+</ol>
+<p class="trap">Syllabus 7.4 points to "5.4.4" for VAST; it is really in 5.3.3.</p>
+</div>
+
+<div class="card" id="c-cdd">
+<p class="crumb">NCBI › <b>CDD and PSSM</b></p>
+<h2>CDD: &gt;50 000 domain models stored as PSSMs</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 140" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="monospace" font-size="12">
+  <rect x="15" y="6" width="18" height="72" rx="3" fill="#2a9d8f" fill-opacity=".15" stroke="#2a9d8f" stroke-width="2"/><rect x="55" y="6" width="18" height="72" rx="3" fill="#2a9d8f" fill-opacity=".15" stroke="#2a9d8f" stroke-width="2"/>
+  <text x="24 44 64 84" y="22" fill="currentColor">GAWK</text>
+  <text x="24 44 64 84" y="38" fill="currentColor">GSWR</text>
+  <text x="24 44 64 84" y="54" fill="currentColor">GTWK</text>
+  <text x="24 44 64 84" y="70" fill="currentColor">GAWE</text>
+  <text x="20" y="96" font-family="sans-serif" font-size="10" fill="currentColor">MSA of one domain</text>
+  <path d="M120 40 H170" stroke="#555" stroke-width="2"/><path d="M164 35 L172 40 L164 45" fill="none" stroke="#555" stroke-width="2"/>
+  <g fill="currentColor" text-anchor="middle" font-size="11"><text x="205" y="20">pos</text><text x="250" y="20">1</text><text x="290" y="20">2</text><text x="330" y="20">3</text><text x="370" y="20">4</text>
+    <text x="205" y="38" font-weight="700">G</text><text x="250" y="38" fill="#2a9d8f" font-weight="700">+6</text><text x="290" y="38">0</text><text x="330" y="38">−3</text><text x="370" y="38">−2</text>
+    <text x="205" y="56" font-weight="700">W</text><text x="250" y="56">−3</text><text x="290" y="56">−3</text><text x="330" y="56" fill="#2a9d8f" font-weight="700">+11</text><text x="370" y="56">−3</text>
+    <text x="205" y="74" font-weight="700">K</text><text x="250" y="74">−2</text><text x="290" y="74">−1</text><text x="330" y="74">−3</text><text x="370" y="74">+3</text>
+  </g>
+  <text x="190" y="96" font-family="sans-serif" font-size="10" fill="currentColor">PSSM: per position a score per amino acid (numbers invented)</text>
+  <text x="20" y="124" font-family="sans-serif" font-size="10.5" fill="currentColor">conserved column (green) → high score for that amino acid</text>
+</svg>
+</figure>
+<table class="mini">
+  <tr><td>conserved domain</td><td>recognised by a recurring sequence pattern</td></tr>
+  <tr><td>CDD models</td><td>built from well-annotated MSAs; linked to 3D structures</td></tr>
+  <tr><td>two parts</td><td>non-curated (imported from <b>Pfam, SMART</b>) + NCBI-curated (families)</td></tr>
+</table>
+</div>
+
+<div class="card" id="c-rpsblast">
+<p class="crumb">NCBI › <b>CD-search</b></p>
+<h2>CD-search uses RPS-BLAST (reverse of PSI-BLAST)</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="10.5">
+  <text x="130" y="16" text-anchor="middle" fill="currentColor" font-weight="700">PSI-BLAST</text>
+  <text x="390" y="16" text-anchor="middle" fill="currentColor" font-weight="700">RPS-BLAST (CD-search)</text>
+  <rect x="20" y="28" width="90" height="34" rx="6" fill="#d1495b" fill-opacity=".25" stroke="#d1495b"/><text x="65" y="50" text-anchor="middle" fill="currentColor">profile (query)</text>
+  <rect x="150" y="28" width="90" height="34" rx="6" fill="#ddd" stroke="#888"/><text x="195" y="50" text-anchor="middle" fill="currentColor">sequences</text>
+  <path d="M110 45 H148" stroke="#555" stroke-width="2"/>
+  <path d="M195 62 Q130 100 65 62" fill="none" stroke="#e08a1e" stroke-width="2" stroke-dasharray="4 3"/><text x="130" y="104" text-anchor="middle" fill="#e08a1e">repeat: hits refine the profile</text>
+  <rect x="280" y="28" width="90" height="34" rx="6" fill="#3a86ff" fill-opacity=".2" stroke="#3a86ff"/><text x="325" y="50" text-anchor="middle" fill="currentColor">1 sequence</text>
+  <rect x="410" y="28" width="100" height="34" rx="6" fill="#d1495b" fill-opacity=".25" stroke="#d1495b"/><text x="460" y="44" text-anchor="middle" fill="currentColor">&gt;50 000 PSSMs</text><text x="460" y="56" text-anchor="middle" fill="currentColor" font-size="9.5">(subject, CDD)</text>
+  <path d="M370 45 H408" stroke="#555" stroke-width="2"/><text x="390" y="104" text-anchor="middle" fill="currentColor">one pass, no iteration</text>
+  <text x="260" y="136" text-anchor="middle" fill="currentColor">"reverse" = the PSSM switches from query to subject</text>
+</svg>
+</figure>
+<p class="mnemo">CD-search output: bars for specific hits, superfamilies, binding/active sites; list with name, accession, PSSM link, interval, <b>E-value</b> (small = convincing); alignment with conserved residues in red. Example: human CDH1, NP_004351.</p>
+<p class="trap">Exam Q8B: CDD = the database of domain models; CD-search = searching it with your sequence.</p>
+</div>
+
+<div class="card" id="c-cdart">
+<p class="crumb">NCBI › <b>CDART</b></p>
+<h2>CDART: proteins with the same domain architecture</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 100" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="10.5">
+  <line x1="20" y1="30" x2="300" y2="30" stroke="#888" stroke-width="3"/><line x1="20" y1="70" x2="300" y2="70" stroke="#888" stroke-width="3"/>
+  <g><rect x="40" y="20" width="50" height="20" rx="10" fill="#3a86ff"/><rect x="110" y="20" width="50" height="20" rx="10" fill="#2a9d8f"/><rect x="170" y="20" width="50" height="20" rx="10" fill="#2a9d8f"/><rect x="235" y="20" width="50" height="20" rx="10" fill="#e08a1e"/>
+    <rect x="30" y="60" width="50" height="20" rx="10" fill="#3a86ff"/><rect x="100" y="60" width="50" height="20" rx="10" fill="#2a9d8f"/><rect x="165" y="60" width="50" height="20" rx="10" fill="#2a9d8f"/><rect x="240" y="60" width="50" height="20" rx="10" fill="#e08a1e"/></g>
+  <g fill="currentColor"><text x="320" y="34">A – B – B – C</text><text x="320" y="74">same order → same group</text></g>
+</svg>
+</figure>
+<table class="mini">
+  <tr><th>tool</th><th>question</th></tr>
+  <tr><td>CDD</td><td>database of domain models (not a search)</td></tr>
+  <tr><td>CD-search</td><td>which domains are in my protein?</td></tr>
+  <tr><td>CDART</td><td>which proteins have the same domains in the same order?</td></tr>
+  <tr><td>VAST / VAST+</td><td>which structures have a similar 3D shape?</td></tr>
+</table>
+<p class="mnemo">Filter CDART hits by taxonomic group or domain superfamily. Example: NP_081086.</p>
+</div>
+
+</div>
+
+<h2 class="sec">D · Compare and classify<small>Syllabus 5.4–5.7 · study page <a href="../chapter_5/5.04_pdbsum_dali_scop_cath.html">5.4</a></small></h2>
+<div class="grid">
+
+<div class="card" id="c-pdbsum">
+<p class="crumb">Compare › <b>PDBsum</b></p>
+<h2>PDBsum: a picture summary of every PDB entry</h2>
+<table class="mini">
+  <tr><td>Top page</td><td>image, molecules, enzyme reaction, GO terms</td></tr>
+  <tr><td>Protein</td><td>wiring diagram, topology per CATH domain, conservation</td></tr>
+  <tr><td>DNA/RNA</td><td>NUCPLOT: contacts with the protein</td></tr>
+  <tr><td>Ligands</td><td><b>LIGPLOT</b>: H-bonds green dashed, contacts brown rays</td></tr>
+  <tr><td>Prot-prot</td><td>each interface and its residue contacts</td></tr>
+  <tr><td>Clefts</td><td>top ten surface clefts, by volume</td></tr>
+  <tr><td>Links</td><td>external databases</td></tr>
+</table>
+<p class="mnemo">Laskowski, EBI. PROCHECK (and PROCHECK-NMR) inside: stereochemical quality + Ramachandran plot. Own model: upload with <b>Generate</b>.</p>
+</div>
+
+<div class="card" id="c-dali">
+<p class="crumb">Compare › <b>DALI</b></p>
+<h2>DALI: compare 3D structures (Distance Alignment Matrix)</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 100" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="10">
+  <g fill="#3a86ff"><circle cx="40" cy="40" r="9"/><circle cx="165" cy="40" r="9"/><circle cx="290" cy="40" r="9"/></g>
+  <g fill="#ccc"><rect x="70" y="20" width="50" height="40" rx="4"/><rect x="195" y="30" width="40" height="22" rx="4"/></g>
+  <g fill="#999"><circle cx="320" cy="26" r="5"/><circle cx="320" cy="42" r="5"/><circle cx="320" cy="58" r="5"/></g>
+  <g stroke="#555"><line x1="49" y1="40" x2="70" y2="40"/><line x1="174" y1="40" x2="195" y2="40"/><line x1="299" y1="40" x2="315" y2="26"/><line x1="299" y1="40" x2="315" y2="42"/><line x1="299" y1="40" x2="315" y2="58"/></g>
+  <g fill="#3a86ff"><circle cx="410" cy="22" r="6"/><circle cx="450" cy="22" r="6"/><circle cx="410" cy="58" r="6"/><circle cx="450" cy="58" r="6"/></g>
+  <g stroke="#555"><line x1="410" y1="22" x2="450" y2="22"/><line x1="410" y1="58" x2="450" y2="58"/><line x1="410" y1="22" x2="410" y2="58"/><line x1="450" y1="22" x2="450" y2="58"/><line x1="410" y1="22" x2="450" y2="58"/><line x1="450" y1="22" x2="410" y2="58"/></g>
+  <g fill="currentColor" text-anchor="middle"><text x="80" y="82">1 vs whole PDB</text><text x="200" y="82">1 vs PDB25</text><text x="305" y="82">1 vs your list</text><text x="430" y="82">all vs all</text>
+  <text x="80" y="96">(heuristic)</text><text x="200" y="96">(exhaustive)</text><text x="305" y="96">(pairwise)</text><text x="430" y="96">(matrix, tree)</text></g>
+</svg>
+</figure>
+<table class="mini">
+  <tr><td>1 PDB search</td><td>query vs whole PDB, <b>heuristic</b> (shortcuts, fast)</td></tr>
+  <tr><td>2 PDB25 search</td><td>query vs representative subset, <b>exhaustive</b></td></tr>
+  <tr><td>3 pairwise</td><td>query vs a list you choose</td></tr>
+  <tr><td>4 all against all</td><td>similarity matrix, dendrogram, multidimensional scaling</td></tr>
+</table>
+<p class="mnemo">Why 3D? It reveals similarities that sequence comparison cannot detect. Web server ~25 years (Holm 2020). Example: blue copper domains cluster by SCOP family.</p>
+</div>
+
+<div class="card" id="c-scop">
+<p class="crumb">Classify › <b>SCOP</b></p>
+<h2>SCOP: class → fold → superfamily → family</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="10.5">
+  <g stroke-width="2"><rect x="10" y="4" width="440" height="28" rx="6" fill="#d6e4fb" stroke="#5b85c9"/><rect x="10" y="38" width="440" height="28" rx="6" fill="#e6f4ef" stroke="#2a9d8f"/><rect x="10" y="72" width="440" height="28" rx="6" fill="#fff3c4" stroke="#d4b23a"/><rect x="10" y="106" width="440" height="28" rx="6" fill="#fdf0e2" stroke="#e08a1e"/></g>
+  <g fill="currentColor"><text x="20" y="23"><tspan font-weight="700">Class</tspan>: type of secondary structure (all α, all β, α/β, α+β)</text>
+  <text x="20" y="57"><tspan font-weight="700">Fold</tspan>: same core: elements, arrangement, connections</text>
+  <text x="20" y="91"><tspan font-weight="700">Superfamily</tspan>: low seq. identity, same structure + function</text>
+  <text x="20" y="125"><tspan font-weight="700">Family</tspan>: clear common origin (sequence identity)</text></g>
+  <text x="460" y="23" fill="currentColor" font-size="10">general</text><text x="460" y="125" fill="currentColor" font-size="10">specific</text>
+</svg>
+</figure>
+<ol class="steps">
+  <li>Sequence similarity alone: enough</li>
+  <li>Structure + function together: enough</li>
+  <li>Structure or function alone: not enough</li>
+  <li>Structure more conserved than sequence</li>
+</ol>
+<p class="trap">SCOP 1995, Murzin, <b>manual</b>. Classifies <b>domains</b>; one protein can sit in several places. SCOP2 = network of nodes, not a tree.</p>
+</div>
+
+<div class="card" id="c-cath">
+<p class="crumb">Classify › <b>CATH (exam Q8C)</b></p>
+<h2>CATH: Class, Architecture, Topology, Homologous superfamily</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 170" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="10.5">
+  <g stroke-width="2"><rect x="10" y="4" width="500" height="28" rx="6" fill="#d6e4fb" stroke="#5b85c9"/><rect x="10" y="36" width="500" height="28" rx="6" fill="#e6f4ef" stroke="#2a9d8f"/><rect x="10" y="68" width="500" height="28" rx="6" fill="#fff3c4" stroke="#d4b23a"/><rect x="10" y="100" width="500" height="28" rx="6" fill="#fdf0e2" stroke="#e08a1e"/><rect x="10" y="132" width="500" height="28" rx="6" fill="#f8d3da" stroke="#d1495b"/></g>
+  <g fill="currentColor"><text x="20" y="23"><tspan font-weight="700">C Class</tspan>: secondary structure composition (mainly α, mainly β, α and β)</text>
+  <text x="20" y="55"><tspan font-weight="700">A Architecture</tspan>: 3D orientation of SSEs, <tspan font-weight="700">ignoring connections</tspan> (barrel, sandwich, roll)</text>
+  <text x="20" y="87"><tspan font-weight="700">T Topology</tspan>: orientation + connections = the <tspan font-weight="700">fold</tspan></text>
+  <text x="20" y="119"><tspan font-weight="700">H Homologous superfamily</tspan>: evidence of evolutionary relationship</text>
+  <text x="20" y="151"><tspan font-weight="700">S sequence family</tspan> (5th level): &gt; 35% sequence identity</text></g>
+</svg>
+</figure>
+<p class="mnemo">The name is the order, top-down: C-A-T-H. 1997, Orengo, ~5000 structures, <b>semi-automated</b>. CATH-B = daily snapshot; CATH+ adds FunFams and predicted domains (v4.3, 2021: 500 238 domains, 5481 superfamilies).</p>
+<p class="trap">Architecture has no SCOP equivalent. CATH "topology" = SCOP "fold". SCOP, CATH and Dali/FSSP agree only ~60% (chapter 9).</p>
+</div>
+
+</div>
+
+<h2 class="sec">E · Quick check<small>Short traps from the whole chapter.</small></h2>
+<div class="grid">
+<div class="card" id="c-traps">
+<p class="crumb">Whole chapter › <b>Quick traps</b></p>
+<h2>Quick traps of chapter 5</h2>
+<table class="mini">
+  <tr><td>RCSB vs wwPDB</td><td>1998 US member vs 2003 one international archive</td></tr>
+  <tr><td>BMRB vs EMDB</td><td>NMR, 2006 vs EM, 2022</td></tr>
+  <tr><td>which format uses loop_?</td><td>PDBx/mmCIF</td></tr>
+  <tr><td>frozen format</td><td>PDB format, v3.30, 2012</td></tr>
+  <tr><td>standard archive format</td><td>PDBx/mmCIF since 2014</td></tr>
+  <tr><td>PSI- vs RPS-BLAST</td><td>profile = query, iterative vs profile = subject, one pass</td></tr>
+  <tr><td>CD-search vs CDART</td><td>domains in my protein vs proteins with my architecture</td></tr>
+  <tr><td>VAST vs DALI</td><td>both 3D similarity; VAST = NCBI, DALI = distance matrix</td></tr>
+  <tr><td>SCOP vs CATH</td><td>manual, 1995 vs semi-automated, 1997; CATH adds Architecture</td></tr>
+  <tr><td>LIGPLOT</td><td>PDBsum Ligands tab: protein–ligand contacts</td></tr>
+</table>
+</div>
+</div>
+
+<nav class="nav"><a href="../index.html">All chapters</a><a href="index.html">Cheatsheets</a><a href="cs4_determination.html">← 4 Structure determination</a><a href="cs6_quality.html">6 Quality →</a></nav>
+</main>
+</body>
+</html>

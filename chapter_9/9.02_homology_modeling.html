@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9.2 Homology modelling</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/draw.js" defer></script>
+<script src="assets/quiz.js" defer></script>
+<style>
+  svg.fig { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  svg.fig text { font-family: inherit; font-size: 13px; fill: var(--ink, #222); }
+  svg.fig .muted { fill: #666; font-size: 12px; }
+  svg.fig .b { font-weight: 700; }
+  .steps li { margin-bottom: 10px; }
+  .steps li strong:first-child { color: var(--accent); }
+  pre.aln { font-size: 0.95rem; line-height: 1.35; }
+</style>
+</head>
+<body>
+<main>
+
+<nav class="nav"><a href="9.01_casp_and_1d_prediction.html">← 9.1 CASP and 1D prediction</a><a href="index.html">Chapter 9 index</a><a href="9.03_fold_recognition_ab_initio.html">9.3 Fold recognition and ab initio →</a></nav>
+
+<h1>9.2 Homology modelling</h1>
+<p class="lede">In one sentence: if a protein with a known 3D structure has a similar sequence to your protein, you can copy that structure as a starting point and adjust it, in seven steps, into a 3D model of your protein.</p>
+
+<p><strong>Why it matters.</strong> Experiments (X-ray, NMR, EM, chapter 4) do not work for every protein: many proteins are too large for
+NMR or cannot be crystallized. A computer <strong>model</strong> is then the only way to get structural information. Of the three
+classic approaches to 3D prediction (homology modelling, fold recognition, ab initio), homology modelling is the <strong>simplest and most
+commonly used</strong>. The sample exam asks for "a database in which homology models are stored": the answer is on this page (section 5).
+This page covers syllabus section 9.3.</p>
+
+<div class="callout key"><span class="tag">Words you need first</span>
+<p><strong>Homologous</strong> (Dutch: homoloog) = descended from a common ancestor. Two homologous proteins usually have similar sequences.
+<strong>Target</strong> = your protein, whose structure you want. <strong>Template</strong> (Dutch: mal) = the protein of known structure that you
+copy from. <strong>In silico</strong> = "in the computer" (as opposed to in a test tube). <strong>Å</strong> = ångström, 10⁻¹⁰ m, about the size of
+one atom (chapter 4).</p></div>
+
+<!-- ============================================================ -->
+<h2>1. The idea and when you may use it</h2>
+<p>The ultimate goal of modelling is to predict a structure from its sequence <strong>as accurately as an experiment</strong> would. Then an
+in silico model could be used for the things experimental structures are used for today: studying an interaction, drug design, looking at
+function or at antigenic behaviour (how the immune system recognises the protein).</p>
+
+<h3>Two observations that make it work</h3>
+<ol>
+  <li><strong>The sequence determines the structure.</strong> The structure of a protein is unambiguously (without doubt) determined by its
+  amino acid sequence. In theory, knowing the sequence is enough to know the structure.</li>
+  <li><strong>Structure changes more slowly than sequence.</strong> During evolution the 3D structure is more stable than the sequence.
+  So similar sequences adopt a similar structure, and even distantly related sequences still have a similar <strong>fold</strong> (the overall
+  3D arrangement of the chain, page 2.3).</li>
+</ol>
+
+<h3>The safe zone and the twilight zone (Figure 9.3)</h3>
+<p>How similar must the template be? The syllabus figure plots the <strong>percentage of identical residues</strong> (how many aligned positions
+carry exactly the same amino acid) against the <strong>number of aligned residues</strong>. A curve splits the plot in two zones.</p>
+
+<svg class="fig" viewBox="0 0 560 300" role="img" aria-label="Safe homology modelling zone above the curve, twilight zone below">
+  <rect x="70" y="20" width="450" height="230" fill="#fff" stroke="#555"/>
+  <path d="M80 20 C 100 120, 140 170, 230 190 S 420 205, 520 208 L520 20 Z" fill="#dfeadb"/>
+  <path d="M80 20 C 100 120, 140 170, 230 190 S 420 205, 520 208 L520 250 L70 250 Z" fill="#fde2e2"/>
+  <path d="M80 20 C 100 120, 140 170, 230 190 S 420 205, 520 208" fill="none" stroke="#333" stroke-width="2.5"/>
+  <text x="380" y="110" text-anchor="middle" class="b">safe homology modelling zone</text>
+  <text x="210" y="232" text-anchor="middle" class="b">twilight zone</text>
+  <line x1="327" y1="132" x2="343" y2="148" stroke="#c33" stroke-width="2.5"/><line x1="343" y1="132" x2="327" y2="148" stroke="#c33" stroke-width="2.5"/>
+  <text x="335" y="172" text-anchor="middle" fill="#c33" class="b" style="font-size:12px">example: 150 aligned, 50 % identical</text>
+  <text x="295" y="285" text-anchor="middle">number of aligned residues (0 – 250)</text>
+  <text x="25" y="140" text-anchor="middle" transform="rotate(-90 25 140)">% identical residues (0 – 100)</text>
+  <text x="62" y="25" text-anchor="end" class="muted">100</text><text x="62" y="254" text-anchor="end" class="muted">0</text>
+</svg>
+<p class="small">Redrawn after syllabus Figure 9.3. With few aligned residues you need a very high identity; with long alignments the curve flattens out (around 20–25 %). Below the curve is the "twilight zone": the alignment may be pure chance.</p>
+
+<p><strong>Worked example from the syllabus.</strong> Your target A is 150 amino acids long. You compare it with all sequences of known structure in the
+PDB (the database of experimental structures, chapter 5) using <strong>BLAST</strong> (the standard program that finds similar sequences).
+You find B: 300 amino acids, of which a region of 150 matches A with <strong>50 % identical residues</strong>. That point lies in the
+<strong>safe homology zone</strong>. In the 150-residue region of template B, you <strong>mutate</strong> (change in the computer) the amino acids that
+differ from A, and you have a model for A.</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Homologiemodellering is de eenvoudigste en meest gebruikte manier om een 3D-structuur te voorspellen, nuttig wanneer experimenten falen
+(te groot voor NMR, kristalliseert niet). Twee waarnemingen: (1) de sequentie bepaalt de structuur; (2) de structuur verandert in de evolutie
+trager dan de sequentie, dus gelijkaardige sequenties hebben een gelijkaardige structuur. <strong>Target</strong> = jouw eiwit,
+<strong>template</strong> (mal) = eiwit met gekende structuur. Figuur 9.3: boven de curve ligt de <strong>veilige zone</strong>, eronder de
+<strong>twilight zone</strong>. Voorbeeld: 150 residuen, 50 % identiek → veilig; muteer de verschillende aminozuren in de template.</p></div>
+
+<!-- ============================================================ -->
+<h2>2. The seven steps, from template to checked model</h2>
+<p><strong>Begin state:</strong> you have only the amino acid sequence of the target. <strong>Goal:</strong> a full 3D model with every atom placed,
+which passes quality checks. The syllabus (Figure 9.4) splits the work into seven steps:</p>
+
+<svg class="fig" viewBox="0 0 720 120" role="img" aria-label="Seven steps of homology modelling">
+  <g font-size="12">
+    <rect x="5" y="25" width="92" height="60" rx="8" fill="#eef4ff" stroke="#99b"/><text x="51" y="48" text-anchor="middle" class="b">1 Template</text><text x="51" y="66" text-anchor="middle" class="muted">+ alignment</text>
+    <rect x="107" y="25" width="92" height="60" rx="8" fill="#eef4ff" stroke="#99b"/><text x="153" y="48" text-anchor="middle" class="b">2 Correct</text><text x="153" y="66" text-anchor="middle" class="muted">alignment</text>
+    <rect x="209" y="25" width="92" height="60" rx="8" fill="#eef4ff" stroke="#99b"/><text x="255" y="48" text-anchor="middle" class="b">3 Backbone</text><text x="255" y="66" text-anchor="middle" class="muted">copy</text>
+    <rect x="311" y="25" width="92" height="60" rx="8" fill="#eef4ff" stroke="#99b"/><text x="357" y="48" text-anchor="middle" class="b">4 Loops</text><text x="357" y="66" text-anchor="middle" class="muted">gaps</text>
+    <rect x="413" y="25" width="92" height="60" rx="8" fill="#eef4ff" stroke="#99b"/><text x="459" y="48" text-anchor="middle" class="b">5 Side</text><text x="459" y="66" text-anchor="middle" class="muted">chains</text>
+    <rect x="515" y="25" width="92" height="60" rx="8" fill="#eef4ff" stroke="#99b"/><text x="561" y="48" text-anchor="middle" class="b">6 Optimize</text><text x="561" y="66" text-anchor="middle" class="muted">energy</text>
+    <rect x="617" y="25" width="98" height="60" rx="8" fill="#dfeadb" stroke="#7aa56f"/><text x="666" y="48" text-anchor="middle" class="b">7 Validate</text><text x="666" y="66" text-anchor="middle" class="muted">check</text>
+  </g>
+  <text x="360" y="110" text-anchor="middle" class="muted">At every step a choice must be made; much research went into letting computers make these choices automatically.</text>
+</svg>
+
+<p>If no template with a known structure exists (or BLAST cannot find one), homology modelling is not possible: you must go to
+<strong>fold recognition</strong>, <strong>ab initio</strong> folding (both on page 9.3) or experimental structure determination.</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Zeven stappen: (1) template zoeken en eerste alignering, (2) alignering verbeteren, (3) ruggengraat kopiëren, (4) lussen modelleren,
+(5) zijketens plaatsen, (6) model optimaliseren, (7) model valideren. Geen template gevonden? Dan fold recognition, ab initio of een experiment.</p></div>
+
+<!-- ============================================================ -->
+<h2>3. Steps 1 and 2: finding a template and getting the alignment right</h2>
+<h3>Step 1: template recognition and initial alignment</h3>
+<p>In the safe zone, the identity is high enough for a normal sequence search like BLAST. The target sequence is compared with all sequences of known
+structure in the PDB. Two kinds of matrix (table of numbers) are used:</p>
+<table>
+  <tr><th>Matrix</th><th>What it is</th></tr>
+  <tr><td><strong>residue exchange matrix</strong></td><td>a 20 × 20 table: one row and one column per amino acid. Each cell says how likely it is that those two amino acids should be aligned (put opposite each other). The <strong>diagonal</strong> (same amino acid, conserved) has the highest values; swaps between amino acids with similar properties (e.g. <strong>F to Y</strong>, two ring-carrying amino acids) score higher than swaps between very different ones.</td></tr>
+  <tr><td><strong>alignment matrix</strong></td><td>a table whose two axes are the <strong>two sequences</strong> being aligned. Each cell holds the exchange-matrix value for that pair of residues. Aligning = finding the best <strong>path</strong> through this table, from the upper-left corner to the lower-right corner.</td></tr>
+</table>
+<p class="small">For an informatics reader: the alignment matrix is the dynamic-programming grid; the exchange matrix supplies its cell scores.</p>
+
+<h3>Step 2: alignment correction</h3>
+<p>In practice you run BLAST against the PDB on a web server and get templates with alignments. Where the identity is very low, two sequences can be hard
+to align. Then <strong>other homologous sequences</strong> help. The syllabus example (Figure 9.5):</p>
+<pre class="aln">A = L T L T L T          two equally poor ways to align A with B
+B = Y A Y A Y A Y
+C = T Y T Y T Y T Y T     C aligns easily with A (on the T's) and with B (on the Y's)</pre>
+<p>Through C you know how A and B line up. This is the power of a <strong>multiple sequence alignment</strong> (MSA: many related sequences aligned
+together, made with tools such as <strong>Clustal Omega</strong> and <strong>MUSCLE</strong>). There are also 3D structural alignment tools, e.g.
+<strong>FATCAT</strong> and the PDB pairwise structural alignment tool.</p>
+
+<h3>Why the context matters: Ala → Glu</h3>
+<ol class="steps">
+  <li><strong>The exchange matrix alone.</strong> A swap from alanine (Ala, small, hydrophobic) to glutamic acid (Glu, charged −) scores <strong>0</strong>: not good, not bad.</li>
+  <li><strong>The 3D reality.</strong> In the <strong>hydrophobic core</strong> (the water-free inside of the protein) this swap is very unlikely; at the <strong>surface</strong> it is perfectly normal.</li>
+  <li><strong>The MSA knows the context.</strong> If a position only ever swaps between hydrophobic residues, it is very likely buried in the structure.</li>
+  <li><strong>Profiles.</strong> From an MSA you can derive a <strong>position specific scoring matrix</strong> (PSSM), also called a <strong>profile</strong>: a separate score column for every position instead of one 20 × 20 table for the whole protein.</li>
+  <li><strong>The template is the ideal profile.</strong> When you build a homology model you already know the template's structure. If the alanine is in the core, you know not to align it with glutamic acid.</li>
+</ol>
+<p>MSAs also help to place <strong>deletions</strong> (residues missing in the model) and <strong>insertions</strong> (extra residues in the model). The
+alignment with the highest score is not always right: in the syllabus Figure 9.6, the best-scoring alignment leaves a gap of <strong>7.5 Å</strong>
+between residues 7 and 11, while a different alignment, chosen by looking at the template structure, leaves only a <strong>1.3 Å</strong> hole
+between residues 5 and 9.</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p><strong>Stap 1</strong>: zoek met BLAST in de PDB. Een <strong>residue exchange matrix</strong> is een 20 × 20-tabel met de kans dat twee
+aminozuren tegenover elkaar komen (diagonaal het hoogst, F↔Y hoger dan heel verschillende). Een <strong>alignment matrix</strong> heeft de twee
+sequenties als assen; aligneren = beste pad van linksboven naar rechtsonder. <strong>Stap 2</strong>: bij lage identiteit helpen andere
+homologen (A = LTLTLT, B = YAYAYAY, C = TYTYTYTYT). Een MSA (Clustal Omega, MUSCLE) geeft context: Ala→Glu scoort 0, maar in de kern is het
+onwaarschijnlijk, aan het oppervlak normaal. Uit een MSA haal je een <strong>PSSM/profiel</strong> (score per positie). De hoogste score is niet
+altijd juist: kijk naar de structuur (7,5 Å-gat tegenover 1,3 Å).</p></div>
+
+<!-- ============================================================ -->
+<h2>4. Steps 3 to 7: building, refining and checking the model</h2>
+<h3>Step 3: backbone generation</h3>
+<p>Once the alignment is fixed, building starts. For most of the model this is trivial (easy): <strong>copy the coordinates</strong> (x, y, z positions)
+of the aligned template residues. If two aligned residues are <strong>different</strong> amino acids, only the <strong>backbone</strong> coordinates
+(N, Cα, C, O) are copied; the side chain comes in step 5.</p>
+
+<h3>Step 4: modelling of loops</h3>
+<p>The alignment usually has gaps:</p>
+<ul>
+  <li><strong>deletion</strong> (gap in the target): leave those template residues out, which leaves a hole in the model that must be closed;</li>
+  <li><strong>insertion</strong> (gap in the template): cut the template backbone and build the extra residues in.</li>
+</ul>
+<p>Both change the backbone shape. Inside <strong>helices and strands</strong> such changes are almost impossible, so nearly all insertions and deletions
+can be shifted in the alignment to <strong>loops and random coils</strong> (page 2.2). Loop shapes are very hard to predict. Two approaches:</p>
+<table>
+  <tr><th>Approach</th><th>How</th></tr>
+  <tr><td><strong>knowledge based</strong></td><td>search the PDB for known loops with the right number of residues, whose end points fit the two residues where the loop must go; copy that loop's shape. All major modelling programs support this.</td></tr>
+  <tr><td><strong>energy based</strong></td><td>as in ab initio prediction: an <strong>energy function</strong> (a formula that scores how comfortable an arrangement of atoms is; lower = better) rates each loop, and <strong>energy minimization</strong> searches for the best one.</td></tr>
+</table>
+<p>For <strong>short loops (5–8 residues)</strong> the methods have a reasonable chance of a good fit. Loops at the surface may change shape because of
+<strong>crystal contacts</strong> (touching neighbour molecules in the crystal). The syllabus example (Figure 9.7) is the <strong>H3 loop</strong> of an
+antibody (a hard-to-predict loop in an immune-system protein): input structure with missing loop → generate many candidate loops ("decoys") → throw
+away impossible ones (e.g. atoms that clash) → rank and pick. <strong>Sphinx</strong> is a loop modelling algorithm that combines the knowledge-based
+and ab initio approaches.</p>
+
+<h3>Step 5: modelling of side chains</h3>
+<p>A side chain can usually take only a few preferred shapes, called <strong>rotamers</strong> (from "rotation isomer"; each rotamer is a set of side-chain
+angles χ, read "chi", page 6.2). Conserved residues in similar proteins often have similar <strong>χ1</strong> angles (the first side-chain angle), so
+they can in principle be copied. In practice this only works at high identity: below <strong>35 % identity</strong> the rotamers differ in about
+<strong>45 %</strong> of the cases.</p>
+<ol class="steps">
+  <li><strong>Libraries.</strong> Almost all good methods are knowledge-based: they use <strong>rotamer libraries</strong> (lists of common rotamers) from high-resolution X-ray structures.</li>
+  <li><strong>The search is huge.</strong> Each choice affects the neighbours. 100 residues with about 5 rotamers each gives <strong>5¹⁰⁰</strong> combinations, too many even for nature to try while folding. So something must shrink the search.</li>
+  <li><strong>The backbone shrinks it.</strong> A given backbone shape strongly favours certain rotamers (<strong>backbone-dependent</strong> rotamer library; the syllabus shows tyrosine with two possible rotamers for one backbone). Sometimes only one rotamer fits: place it at once and use it as an <strong>anchor point</strong> for the more flexible neighbours.</li>
+  <li><strong>Position-specific libraries</strong> (widely used today): collect from high-resolution structures all stretches of <strong>3 to 7 residues</strong> with a given amino acid in the middle; for a prediction, compare your stretch with all of them and take the side-chain shape that fits best.</li>
+  <li><strong>Core good, surface poor.</strong> Accuracy is very high in the hydrophobic core and much lower at the surface, for two reasons: (1) experimental: flexible surface side chains take several shapes, influenced by crystal contacts; (2) theoretical: the energy functions work well in the core but are not accurate enough for the more complex surface interactions.</li>
+</ol>
+
+<h3>Step 6: model optimization</h3>
+<p>A chicken-and-egg problem: correct rotamers need a correct backbone, but the backbone depends on the rotamers. So the work is
+<strong>iterative</strong> (repeated in rounds): predict the rotamers → compute how the backbone shifts → predict rotamers on the new backbone → … until
+nothing changes any more (<strong>convergence</strong>). It is a series of rotamer predictions and energy minimizations, like loop modelling but on the
+whole protein.</p>
+
+<h3>Step 7: model validation</h3>
+<p>Every homology model contains errors. How many depends mainly on two things:</p>
+<ol>
+  <li><strong>The sequence identity</strong> between template and target:
+    <table>
+      <tr><th>Identity</th><th>Expected accuracy</th></tr>
+      <tr><td>&gt; 90 %</td><td>comparable to a crystal structure, except for a few individual residues</td></tr>
+      <tr><td>50 – 90 %</td><td>RMS error (average position error, chapter 4) up to <strong>1.5 Å</strong>, with larger local errors</td></tr>
+      <tr><td>&lt; 25 %</td><td>often very large errors; the <strong>alignment</strong> is the main bottleneck</td></tr>
+    </table></li>
+  <li><strong>Errors in the template</strong> itself are copied into the model.</li>
+</ol>
+<p>Errors matter less if you know <strong>where</strong> they are: a badly placed loop far from the active site is of little consequence. Validation
+checks bond lengths, dihedral angles and collisions, with the <strong>same methods as for experimental structures</strong> (chapter 6): PDBsum with the
+PROCHECK report, or the Ramachandran plot.</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p><strong>Stap 3</strong>: kopieer coördinaten; bij verschillende aminozuren alleen de ruggengraat. <strong>Stap 4</strong>: deleties en inserties
+schuif je naar de lussen; lussen modelleer je <strong>kennisgebaseerd</strong> (gekende lus uit de PDB kopiëren) of
+<strong>energiegebaseerd</strong> (energieminimalisatie); korte lussen (5–8) lukken redelijk; H3-lus van antilichamen, Sphinx combineert beide.
+<strong>Stap 5</strong>: zijketens via <strong>rotameerbibliotheken</strong>; 5¹⁰⁰ combinaties, dus de ruggengraat beperkt de keuze
+(ruggengraatafhankelijk, ankerpunten); positiespecifieke bibliotheken (stukjes van 3–7 residuen); goed in de kern, slecht aan het oppervlak.
+<strong>Stap 6</strong>: iteratief tot convergentie. <strong>Stap 7</strong>: &gt;90 % identiteit ≈ kristalstructuur; 50–90 % tot 1,5 Å fout;
+&lt;25 % grote fouten (alignering is het knelpunt); fouten in de template worden meegenomen. Valideer met PROCHECK/PDBsum, Ramachandran-plot.</p></div>
+
+<!-- ============================================================ -->
+<h2>5. Tools and where the models are stored</h2>
+<table>
+  <tr><th>Tool</th><th>What</th></tr>
+  <tr><td><strong>SWISS-MODEL</strong></td><td><strong>fully automated</strong> homology modelling server on the Expasy web server</td></tr>
+  <tr><td><strong>MODELLER</strong></td><td>a program for comparative (= homology) modelling; <strong>not fully automated</strong>, gives the user more control and optimization; for more advanced work</td></tr>
+</table>
+<div class="callout warn"><span class="tag">Exam trap: the PDB has no models</span>
+<p>The <strong>PDB does not include calculated models</strong>, only experimental structures. Homology models are stored in two public repositories:
+the <strong>SWISS-MODEL repository</strong> and <strong>MODBASE</strong>. (Sample exam question 12C asks exactly this.)</p></div>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p><strong>SWISS-MODEL</strong> = volledig automatische server (Expasy). <strong>MODELLER</strong> = programma met meer controle, niet volledig
+automatisch. De <strong>PDB bevat geen berekende modellen</strong>; homologiemodellen staan in de <strong>SWISS-MODEL repository</strong> en
+<strong>MODBASE</strong>.</p></div>
+
+<!-- ============================================================ -->
+<h2>6. Vocabulary</h2>
+<table>
+  <tr><th>Term</th><th>Nederlands</th><th>Meaning</th></tr>
+  <tr><td>homology modelling (comparative modelling)</td><td>homologiemodellering</td><td>building a 3D model by copying a related known structure</td></tr>
+  <tr><td>target / template</td><td>doel / mal</td><td>protein you want to model / protein of known structure you copy from</td></tr>
+  <tr><td>in silico</td><td>in silico</td><td>done in the computer</td></tr>
+  <tr><td>safe homology zone / twilight zone</td><td>veilige zone / schemerzone</td><td>above / below the identity curve of Figure 9.3</td></tr>
+  <tr><td>residue exchange matrix</td><td>substitutiematrix</td><td>20 × 20 table: how likely two amino acids align</td></tr>
+  <tr><td>alignment matrix</td><td>aligneringsmatrix</td><td>grid with the two sequences on the axes; best path = alignment</td></tr>
+  <tr><td>MSA</td><td>meervoudige sequentiealignering</td><td>many related sequences aligned together</td></tr>
+  <tr><td>PSSM / profile</td><td>profiel</td><td>position specific scoring matrix: scores per position, from an MSA</td></tr>
+  <tr><td>insertion / deletion</td><td>insertie / deletie</td><td>extra residues in the target / residues missing in the target</td></tr>
+  <tr><td>energy function / minimization</td><td>energiefunctie / -minimalisatie</td><td>score for how comfortable atoms are / searching the lowest score</td></tr>
+  <tr><td>decoy</td><td>lokmodel</td><td>one of many generated candidate structures</td></tr>
+  <tr><td>rotamer / rotamer library</td><td>rotameer / -bibliotheek</td><td>preferred side-chain shape / list of them from high-resolution structures</td></tr>
+  <tr><td>backbone-dependent</td><td>ruggengraatafhankelijk</td><td>rotamer choice that depends on the backbone shape</td></tr>
+  <tr><td>convergence</td><td>convergentie</td><td>repeating until nothing changes any more</td></tr>
+  <tr><td>crystal contacts</td><td>kristalcontacten</td><td>touching neighbour molecules in a crystal</td></tr>
+</table>
+
+<h2>7. What the exam expects</h2>
+<ul>
+  <li><strong>Sample exam 12C</strong>: a database in which homology models are stored → SWISS-MODEL repository or MODBASE (not the PDB).</li>
+  <li>The two observations behind homology modelling, and when it is safe (Figure 9.3: safe zone vs twilight zone).</li>
+  <li>The seven steps in order, and one key idea per step (exchange vs alignment matrix; MSA/profile; copy backbone; loops knowledge vs energy; rotamer libraries; iterative optimization; validation).</li>
+  <li>Accuracy by identity: &gt;90 %, 50–90 % (≤1.5 Å), &lt;25 %.</li>
+  <li>SWISS-MODEL (automatic) versus MODELLER (more control).</li>
+</ul>
+
+<h2>8. Questions and answers</h2>
+<dl class="qa">
+  <dt>Why is homology modelling needed at all?</dt>
+  <dd>When experiments fail: many proteins are too large for NMR and cannot be crystallized. Modelling is then the only way to get structural information.</dd>
+  <dt>On which two observations is it based?</dt>
+  <dd>(1) The sequence unambiguously determines the structure. (2) Structure changes more slowly than sequence in evolution, so similar sequences have similar structures.</dd>
+  <dt>What does Figure 9.3 show?</dt>
+  <dd>Percentage of identical residues versus number of aligned residues; above the curve is the safe homology modelling zone, below it the twilight zone.</dd>
+  <dt>What is the difference between a residue exchange matrix and an alignment matrix?</dt>
+  <dd>The exchange matrix is a 20 × 20 table of how likely two amino acids align. The alignment matrix has the two sequences on its axes, filled with exchange-matrix values; the alignment is the best path from upper left to lower right.</dd>
+  <dt>How can a third sequence help to align two others?</dt>
+  <dd>A = LTLTLT and B = YAYAYAY align equally poorly in two ways; C = TYTYTYTYT aligns easily with both, which fixes how A and B line up.</dd>
+  <dt>Why does Ala → Glu score 0 in the matrix but still matter?</dt>
+  <dd>The matrix ignores the 3D context. In the hydrophobic core the swap is very unlikely, at the surface normal. An MSA or the template structure supplies that context (profile/PSSM).</dd>
+  <dt>Where are insertions and deletions placed, and why?</dt>
+  <dd>In loops and random coils, because the backbone of helices and strands can hardly change shape.</dd>
+  <dt>Name the two approaches to loop modelling.</dt>
+  <dd>Knowledge based (copy a loop of the right length with matching end points from the PDB) and energy based (score loops with an energy function and minimize).</dd>
+  <dt>Why can side chains not simply be tried in all combinations?</dt>
+  <dd>About 5 rotamers per residue for 100 residues gives 5¹⁰⁰ combinations. The backbone limits which rotamers fit, which shrinks the search.</dd>
+  <dt>Why are side chains predicted better in the core than at the surface?</dt>
+  <dd>Surface side chains are flexible and influenced by crystal contacts, and energy functions are not accurate enough for the complex surface interactions.</dd>
+  <dt>How accurate is a model at 50–90 % identity?</dt>
+  <dd>RMS error up to 1.5 Å with larger local errors. Above 90 % it is close to a crystal structure; below 25 % errors are often very large.</dd>
+  <dt>Where can you find stored homology models?</dt>
+  <dd>In the SWISS-MODEL repository and MODBASE. The PDB contains no calculated models.</dd>
+</dl>
+
+<h2>9. To memorize</h2>
+<div class="callout memo"><span class="tag">Learn these by heart</span>
+<ul>
+  <li>Homology modelling = simplest, most used 3D prediction; for when experiments fail.</li>
+  <li>Basis: sequence → structure; structure evolves slower than sequence.</li>
+  <li>Figure 9.3: safe homology zone above the curve, twilight zone below; 150 aa at 50 % = safe.</li>
+  <li>7 steps: template + alignment, alignment correction, backbone, loops, side chains, optimization, validation.</li>
+  <li>Exchange matrix 20 × 20 vs alignment matrix (two sequences, best path).</li>
+  <li>MSA (Clustal Omega, MUSCLE) → PSSM/profile; Ala→Glu: core no, surface yes.</li>
+  <li>Indels go to loops; loops: knowledge based or energy based; short loops 5–8 OK; Sphinx combines both.</li>
+  <li>Side chains: rotamer libraries, 5¹⁰⁰, backbone-dependent, position-specific (3–7 residues); core good, surface poor.</li>
+  <li>Optimization is iterative until convergence.</li>
+  <li>Accuracy: &gt;90 % ≈ X-ray; 50–90 % ≤1.5 Å; &lt;25 % large errors (alignment bottleneck).</li>
+  <li>SWISS-MODEL automatic, MODELLER more control; models stored in SWISS-MODEL repository and MODBASE, not in the PDB.</li>
+</ul></div>
+
+<h2>10. Mini-quiz</h2>
+<p class="small">Written by Claude in the multiple-choice style of the exam; there is no official quiz for this course. Answer in your head, then click to check.</p>
+<div class="mq-tools"><button class="show" type="button">Show all answers</button><button class="hide" type="button">Hide all answers</button></div>
+<ol class="mq">
+  <li>Which observation makes homology modelling possible?
+    <ul class="opts" data-l="a">
+      <li>Sequences change more slowly than structures during evolution</li>
+      <li>Structures change more slowly than sequences, so similar sequences have similar structures</li>
+      <li>All proteins share the same fold</li>
+      <li>Every protein can be crystallized</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Structure is more conserved than sequence. Option a is the reverse, a classic trap.</p></div></details></li>
+  <li>A 150-residue region of a PDB protein is 50 % identical to your 150-residue target. Where does this fall?
+    <ul class="opts" data-l="a">
+      <li>twilight zone: you need fold recognition</li>
+      <li>safe homology modelling zone</li>
+      <li>you need ab initio prediction</li>
+      <li>no conclusion is possible without NMR</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> This is the syllabus example: it lies in the safe zone, so you mutate the differing residues of the template.</p></div></details></li>
+  <li>Which is the correct order of the first steps?
+    <ul class="opts" data-l="a">
+      <li>side chains → backbone → loops</li>
+      <li>template recognition → alignment correction → backbone generation → loops</li>
+      <li>validation → template recognition → optimization</li>
+      <li>loops → backbone → template recognition</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Template + initial alignment, alignment correction, backbone, loops, side chains, optimization, validation.</p></div></details></li>
+  <li>What does a residue exchange matrix contain?
+    <ul class="opts" data-l="a">
+      <li>the two sequences on its axes</li>
+      <li>a 20 × 20 table of how likely two amino acids are to be aligned</li>
+      <li>the x, y, z coordinates of the template</li>
+      <li>the rotamers of each amino acid</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Option a describes the alignment matrix, whose cells are filled with exchange-matrix values.</p></div></details></li>
+  <li>Why is an MSA useful in step 2?
+    <ul class="opts" data-l="a">
+      <li>It replaces the template</li>
+      <li>It adds structural context, e.g. a position that only swaps between hydrophobic residues is probably buried</li>
+      <li>It gives the exact coordinates of loops</li>
+      <li>It removes all insertions</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> An MSA (and the PSSM/profile from it) tells you which residues fit at each position, and helps to place insertions and deletions.</p></div></details></li>
+  <li>Two aligned residues are different amino acids. What is copied from the template in step 3?
+    <ul class="opts" data-l="a">
+      <li>nothing</li>
+      <li>the whole residue including the side chain</li>
+      <li>only the backbone coordinates</li>
+      <li>only the side chain</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> Only the backbone; the correct side chain is placed in step 5.</p></div></details></li>
+  <li>Why are insertions and deletions moved to loops?
+    <ul class="opts" data-l="a">
+      <li>Loops are always conserved</li>
+      <li>The backbone of helices and strands can hardly change shape</li>
+      <li>BLAST cannot see loops</li>
+      <li>Loops contain no side chains</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Regular secondary structure barely allows conformational changes, so gaps are shifted to loops and random coils.</p></div></details></li>
+  <li>Which describes knowledge-based loop modelling?
+    <ul class="opts" data-l="a">
+      <li>search the PDB for a loop of the right length whose end points match, and copy it</li>
+      <li>minimize an energy function over all loop shapes</li>
+      <li>use NMR on the loop</li>
+      <li>delete the loop from the model</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> Option b is the energy-based approach. Sphinx combines both.</p></div></details></li>
+  <li>What reduces the enormous number (about 5¹⁰⁰) of side-chain combinations?
+    <ul class="opts" data-l="a">
+      <li>The backbone conformation, which favours certain rotamers</li>
+      <li>Ignoring all residues at the surface</li>
+      <li>Using only glycine</li>
+      <li>Crystal contacts</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> Backbone-dependent rotamer libraries; sometimes one rotamer is so strongly favoured that it becomes an anchor point.</p></div></details></li>
+  <li>Where are side chains predicted most accurately?
+    <ul class="opts" data-l="a">
+      <li>at the surface</li>
+      <li>in the hydrophobic core</li>
+      <li>in loops</li>
+      <li>equally everywhere</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Surface side chains are flexible and affected by crystal contacts, and energy functions are less accurate there.</p></div></details></li>
+  <li>A model built on a template with 20 % identity will most likely have:
+    <ul class="opts" data-l="a">
+      <li>crystal-structure accuracy</li>
+      <li>errors of at most 1.5 Å</li>
+      <li>very large errors, mainly due to the alignment</li>
+      <li>no errors if MODELLER is used</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> Below 25 % identity the alignment is the main bottleneck. 1.5 Å is the 50–90 % range.</p></div></details></li>
+  <li>Where are calculated homology models stored?
+    <ul class="opts" data-l="a">
+      <li>in the PDB</li>
+      <li>in the SWISS-MODEL repository and MODBASE</li>
+      <li>in CATH</li>
+      <li>in DisProt</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The PDB holds no calculated models. CATH classifies structures; DisProt is about disordered proteins (page 9.5).</p></div></details></li>
+  <li>Which statement about the tools is correct?
+    <ul class="opts" data-l="a">
+      <li>MODELLER is fully automated, SWISS-MODEL needs manual control</li>
+      <li>SWISS-MODEL is a fully automated server; MODELLER gives more user control</li>
+      <li>Both are experimental methods</li>
+      <li>SWISS-MODEL only works below 25 % identity</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> SWISS-MODEL (Expasy) is automatic; MODELLER is used for more advanced modelling with more control.</p></div></details></li>
+</ol>
+
+<nav class="nav" style="margin-top:40px"><a href="9.01_casp_and_1d_prediction.html">← 9.1 CASP and 1D prediction</a><a href="index.html">Chapter 9 index</a><a href="9.03_fold_recognition_ab_initio.html">9.3 Fold recognition and ab initio →</a></nav>
+</main>
+</body>
+</html>

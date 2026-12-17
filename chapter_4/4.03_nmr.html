@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.3 NMR spectroscopy</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/draw.js" defer></script>
+<script src="assets/quiz.js" defer></script>
+<style>
+  svg.fig { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  svg.fig text { font-family: inherit; font-size: 13px; fill: var(--ink, #222); }
+  svg.fig .muted { fill: #666; font-size: 12px; }
+  svg.fig .b { font-weight: 700; }
+  .steps li { margin-bottom: 10px; }
+  .steps li strong:first-child { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+
+<nav class="nav"><a href="4.02_diffraction_and_model.html">← 4.2 Diffraction and the model</a><a href="index.html">Chapter 4 index</a><a href="4.04_electron_microscopy.html">4.4 Electron microscopy →</a></nav>
+
+<h1>4.3 NMR spectroscopy</h1>
+<p class="lede">In one sentence: NMR puts a protein <strong>in solution</strong> inside a very strong magnet, flips the tiny magnets of its atomic nuclei with radio waves, and from the signals calculates a bundle of possible structures called <strong>conformers</strong>.</p>
+
+<p><strong>Why it matters.</strong> NMR is the second experimental method. It works without a crystal and is best for small, flexible proteins,
+exactly where X-ray crystallography struggles. It also explains why an NMR entry in the PDB contains not one model but 10 or 20. This page
+covers syllabus 4.3 (4.3.1 to 4.3.5), including how proteins are produced for structure work.</p>
+
+<!-- ============================================================ -->
+<h2>1. The principle of NMR (4.3.1)</h2>
+<p><strong>NMR</strong> stands for <strong>nuclear magnetic resonance</strong> (Dutch: kernspinresonantie). It is a physical effect that involves the
+<strong>nuclei</strong> of atoms (the tiny centre of an atom, made of protons and neutrons), <strong>not</strong> the electrons. NMR spectroscopy observes the
+local <strong>magnetic fields</strong> around atomic nuclei. The best-known application is the <strong>MRI scanner</strong> (magnetic resonance imaging) in hospitals.</p>
+
+<p><strong>Begin state.</strong> A sample full of protons (hydrogen nuclei) sits in a tube. <strong>Goal:</strong> get a signal from those nuclei that tells
+something about their surroundings.</p>
+<ol class="steps">
+  <li><strong>Spin.</strong> Some nuclei have a <strong>spin</strong>: picture the nucleus spinning around its own axis, like a top (Dutch: tol).</li>
+  <li><strong>Tiny magnet.</strong> A nucleus is electrically charged, so a spinning nucleus makes a small <strong>magnetic field</strong>: it behaves like a tiny compass needle.</li>
+  <li><strong>Without a magnet</strong> the little needles point in random directions.</li>
+  <li><strong>In a strong magnetic field</strong>, written <strong>B₀</strong> ("B-zero"), a proton can point in only two ways: <strong>spin-up</strong> (along the field) or <strong>spin-down</strong> (against it).</li>
+  <li><strong>Two energy levels.</strong> Each orientation has its own energy: the lower one is the <strong>ground state</strong>, the higher one the <strong>excited state</strong>.</li>
+  <li><strong>Radio waves.</strong> The sample is probed with radio waves. If the frequency matches exactly the energy difference between the two states, the nucleus absorbs the wave and <strong>flips</strong>. This matching is <strong>resonance absorption</strong> (resonance: like pushing a swing at exactly the right rhythm). The frequency is usually in the <strong>radio-frequency</strong> range.</li>
+  <li><strong>Spectrum.</strong> The absorption is detected. Plotting the absorption against the frequency (wavelength) used gives a pattern of peaks: the <strong>NMR absorption spectrum</strong>.</li>
+</ol>
+
+<svg class="fig" viewBox="0 0 680 210" role="img" aria-label="Spins random without field and up or down in field B0, with energy levels">
+  <g transform="translate(20,20)">
+    <rect x="0" y="0" width="180" height="150" rx="8" fill="#f6f6f6" stroke="#bbb"/>
+    <text x="90" y="170" text-anchor="middle" class="muted">no field: random</text>
+    <g stroke="#36c" stroke-width="2.5" marker-end="url(#ah)">
+      <line x1="30" y1="40" x2="55" y2="20"/><line x1="100" y1="30" x2="80" y2="55"/><line x1="140" y1="40" x2="165" y2="50"/>
+      <line x1="40" y1="110" x2="20" y2="90"/><line x1="90" y1="100" x2="115" y2="120"/><line x1="150" y1="120" x2="145" y2="90"/>
+    </g>
+  </g>
+  <g transform="translate(240,20)">
+    <rect x="0" y="0" width="180" height="150" rx="8" fill="#f6f6f6" stroke="#bbb"/>
+    <text x="90" y="170" text-anchor="middle" class="muted">in field B₀: up or down</text>
+    <line x1="-12" y1="140" x2="-12" y2="15" stroke="#c33" stroke-width="3" marker-end="url(#ar)"/><text x="-8" y="12" fill="#c33" class="b">B₀</text>
+    <g stroke="#36c" stroke-width="2.5" marker-end="url(#ah)">
+      <line x1="30" y1="60" x2="30" y2="25"/><line x1="70" y1="60" x2="70" y2="25"/><line x1="150" y1="60" x2="150" y2="25"/>
+      <line x1="110" y1="95" x2="110" y2="130"/><line x1="40" y1="95" x2="40" y2="130"/><line x1="140" y1="95" x2="140" y2="130"/>
+    </g>
+  </g>
+  <g transform="translate(470,20)">
+    <line x1="20" y1="40" x2="170" y2="40" stroke="#333" stroke-width="2"/><text x="95" y="32" text-anchor="middle">excited state (spin-down)</text>
+    <line x1="20" y1="130" x2="170" y2="130" stroke="#333" stroke-width="2"/><text x="95" y="150" text-anchor="middle">ground state (spin-up)</text>
+    <path d="M60 125 l0 -78" stroke="#e08a1e" stroke-width="3" marker-end="url(#ao)"/>
+    <path d="M130 85 q-10 -8 0 -16 q10 -8 0 -16 q-10 -8 0 -16" fill="none" stroke="#e08a1e" stroke-width="2"/>
+    <text x="70" y="92" class="muted">flip</text><text x="140" y="70" class="muted">radio wave</text>
+  </g>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#36c"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#c33"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e08a1e"/></marker>
+  </defs>
+</svg>
+<p class="small">Sketch after syllabus Figure 4.21: random spins without a field, up or down in the field B₀, and the energy gap that a radio wave of the right frequency bridges.</p>
+
+<h3>Which nuclei?</h3>
+<p>The most important magnetically active nuclei for proteins are these <strong>isotopes</strong> (versions of an element with a different number of
+neutrons, Dutch: isotopen; the small number in front is the mass):</p>
+<table>
+  <tr><th>Isotope</th><th>Say</th><th>Element</th></tr>
+  <tr><td>¹H</td><td>"proton", hydrogen-1</td><td>hydrogen</td></tr>
+  <tr><td>¹³C</td><td>carbon-13</td><td>carbon</td></tr>
+  <tr><td>¹⁵N</td><td>nitrogen-15</td><td>nitrogen</td></tr>
+  <tr><td>³¹P</td><td>phosphorus-31</td><td>phosphorus</td></tr>
+</table>
+<p>Example from the literature (syllabus Figure 4.23): the ¹H NMR spectrum of a protein <strong>without</strong> and <strong>with</strong> a ligand (a small molecule
+that binds to it) looks different; this is how NMR shows binding.</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p><strong>NMR</strong> (kernspinresonantie) gaat over de <strong>kernen</strong> van atomen, niet de elektronen. Sommige kernen hebben een <strong>spin</strong> (draaien
+als een tol) en gedragen zich daardoor als kleine magneetjes. Zonder veld wijzen ze willekeurig; in een sterk veld <strong>B₀</strong> wijst een proton
+<strong>spin-up</strong> (grondtoestand) of <strong>spin-down</strong> (aangeslagen toestand). Een <strong>radiogolf</strong> met precies de juiste frequentie doet de kern
+omklappen: <strong>resonantie-absorptie</strong>. Absorptie tegen frequentie geeft het <strong>NMR-spectrum</strong> (pieken). Belangrijke isotopen: ¹H, ¹³C, ¹⁵N, ³¹P.
+Bekendste toepassing: de MRI-scanner.</p></div>
+
+<!-- ============================================================ -->
+<h2>2. NMR versus X-ray crystallography (4.3.2)</h2>
+<p>Single-crystal X-ray diffraction and <strong>solution-state</strong> NMR (the protein dissolved in liquid) are the <strong>only two methods</strong> suitable for
+<strong>high-throughput</strong> structure determination (many structures fast, by automation). Their strengths are <strong>complementary</strong> (they fill each
+other's gaps).</p>
+<table>
+  <tr><th></th><th>X-ray crystallography</th><th>NMR</th></tr>
+  <tr><td>Sample</td><td>a crystal</td><td>a solution (no crystal needed)</td></tr>
+  <tr><td>Best for</td><td>proteins that form good crystals: then it is <strong>complete and fast</strong></td><td><strong>small</strong> proteins that are <strong>partly disordered</strong>, exist in <strong>several stable conformations</strong> in solution, have <strong>weak interactions</strong> with cofactors and ligands, or <strong>do not crystallize</strong> easily</td></tr>
+</table>
+<ul>
+  <li>A low-resolution NMR structure can help solve the <strong>phase problem</strong> of X-ray data (page 4.2).</li>
+  <li>NMR gives useful information on the global folding and on <strong>protein–ligand interactions</strong>.</li>
+  <li><strong>Solid-state NMR</strong> (as opposed to solution-state) is a promising technique for <strong>insoluble</strong> proteins such as <strong>membrane proteins</strong>.</li>
+</ul>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>X-ray (kristal) en NMR (in oplossing) zijn de enige twee methodes voor <strong>high-throughput</strong>; ze vullen elkaar aan. X-ray is volledig en snel als het
+eiwit goed kristalliseert. NMR is beter voor <strong>kleine</strong> eiwitten die deels ongeordend zijn, meerdere stabiele vormen hebben, zwak binden met cofactoren
+en liganden of niet kristalliseren. Een NMR-structuur kan het faseprobleem helpen oplossen. <strong>Vaste-stof-NMR</strong> is veelbelovend voor onoplosbare
+eiwitten zoals membraaneiwitten.</p></div>
+
+<!-- ============================================================ -->
+<h2>3. Making the protein (4.3.3)</h2>
+<p>Both X-ray and NMR need lots of pure protein. It is usually made by an <strong>expression system</strong>: a cell that is given the gene and produces
+the protein for you.</p>
+<ul>
+  <li><strong><em>Escherichia coli</em></strong> (E. coli, a gut bacterium) is the most popular expression system for structural research.</li>
+  <li><strong>Labeling</strong> (Dutch: labelen, merken): proteins can be <strong>metabolically labeled</strong> while the cells make them: with amino acids containing
+  <strong>heavy atoms</strong> for X-ray diffraction (think of selenomethionine, page 4.2), or with <strong>stable isotopes</strong> (¹³C, ¹⁵N) for NMR.</li>
+</ul>
+<h3>When bacteria fail</h3>
+<p>Some proteins are not made in enough <strong>correctly folded, soluble</strong> form in bacteria. Reasons: a property of the protein itself (e.g. a
+<strong>hydrophobic surface</strong>, so it clumps) or an unsuitable folding mechanism in the host. Expression is often difficult for:</p>
+<ul>
+  <li>multi-domain eukaryotic proteins (proteins from cells with a nucleus, made of several domains);</li>
+  <li>proteins that need <strong>cofactors</strong> or protein partners to fold properly (a <strong>holoenzyme</strong> is the active enzyme together with its cofactor);</li>
+  <li>proteins with many <strong>posttranslational modifications</strong> in the living cell (in vivo).</li>
+</ul>
+<p><strong>Eukaryotic expression systems</strong> can make posttranslational modifications: <strong>yeast</strong>, <strong>insect cells</strong>, <strong>human cell lines</strong>.
+Disadvantage, especially for high-throughput: insect or human cell cultures are often <strong>expensive</strong> and <strong>time-consuming</strong>.</p>
+<div class="callout key"><span class="tag">A Belgian example: GlycoSwitch</span>
+<p>The <strong>Callewaert lab</strong> (VIB, Ghent) engineered the yeast <strong><em>Pichia pastoris</em></strong> to make <strong>human-like glycoproteins</strong>
+(proteins with sugar chains): they <strong>mutated the OCH1 gene</strong> and added enzyme activities from other organisms (heterologous). With this
+<strong>GlycoSwitch</strong> technology, the yeast's own very large sugar chains (hyperglycosyl N-glycans) are switched to more <strong>human-type N-glycans</strong>
+(Jacobs et al., Nat Protoc 2009).</p></div>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p><strong>E. coli</strong> is het populairste expressiesysteem. Eiwitten kunnen tijdens de productie gelabeld worden: met <strong>zware atomen</strong> voor X-ray of
+<strong>stabiele isotopen</strong> voor NMR. Sommige eiwitten vouwen niet goed of blijven niet opgelost in bacteriën (hydrofoob oppervlak, verkeerde vouwing),
+vooral eukaryote eiwitten met meerdere domeinen, eiwitten die cofactoren of partners nodig hebben, of met veel PTM's. <strong>Eukaryote systemen</strong> (gist,
+insectencellen, menselijke cellijnen) kunnen PTM's maken maar zijn duur en traag. Het Callewaert-lab (VIB) maakte met <strong>GlycoSwitch</strong> een
+<em>Pichia pastoris</em>-gist (OCH1 gemuteerd) die mensachtige suikerketens (N-glycanen) maakt.</p></div>
+
+<!-- ============================================================ -->
+<h2>4. Sample and instrument (4.3.4)</h2>
+<ul>
+  <li><strong>Concentration.</strong> The higher the protein concentration, the faster NMR data can be collected, as long as the protein does not
+  <strong>aggregate</strong> (clump together). Concentration also matters for X-ray diffraction.</li>
+  <li><strong>Concentrating.</strong> After purification proteins are often diluted; they are concentrated in special <strong>centrifugal tubes</strong>.</li>
+  <li><strong>Clean.</strong> Samples must be free from undissolved material (dust, precipitate): centrifuge or filter them first.</li>
+  <li><strong>Tube.</strong> NMR samples are measured in <strong>thin-walled glass tubes</strong>.</li>
+</ul>
+<h3>The magnet</h3>
+<p>The syllabus shows a <strong>900 MHz</strong> NMR instrument with a <strong>21.2 T</strong> magnet (Birmingham, UK). MHz (megahertz) is a frequency: a million
+waves per second, here the radio frequency the protons resonate at.</p>
+<table>
+  <tr><th>Field</th><th>Strength in tesla (T)</th></tr>
+  <tr><td>Earth's magnetic field</td><td>0.00003 – 0.00007 T</td></tr>
+  <tr><td>hospital MRI scanner</td><td>typically 1.5 T or 3 T, the latest 7 T</td></tr>
+  <tr><td>900 MHz NMR spectrometer</td><td><strong>21.2 T</strong></td></tr>
+</table>
+<p>The <strong>tesla</strong> (T) is the SI unit of magnetic flux density (how strong a magnetic field is), named after Nikola Tesla. NMR magnets are so precise
+that the device must be <strong>shielded from the Earth's magnetic field</strong>, which is almost a million times weaker, to prevent interference. The magnet is
+<strong>superconducting</strong>: made of coils of special wire through which current flows without resistance.</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Hoe hoger de eiwitconcentratie, hoe sneller de NMR-meting (zolang het eiwit niet klontert). Concentreren in speciale centrifugeerbuisjes, vrij van stof
+en neerslag (centrifugeren of filtreren), meten in dunwandige glazen buisjes. Voorbeeld: een <strong>900 MHz</strong>-toestel met een magneet van <strong>21,2 tesla</strong>.
+Aarde: 0,00003–0,00007 T; MRI: 1,5, 3 of 7 T. Het toestel moet afgeschermd worden van het aardmagnetisch veld. Supergeleidende magneet.</p></div>
+
+<!-- ============================================================ -->
+<h2>5. NMR conformers (4.3.5)</h2>
+<p><strong>Begin state.</strong> The NMR data give many distance and angle limits between atoms, not one picture. <strong>Goal:</strong> a structural model.</p>
+<ol class="steps">
+  <li><strong>Calculate many.</strong> Usually about <strong>100</strong> conformations (possible 3D shapes) that fit the data are generated.</li>
+  <li><strong>Keep the best.</strong> A subgroup of <strong>10 or 20 conformers</strong> with the <strong>fewest errors</strong> is selected to represent the NMR model.</li>
+  <li><strong>Lay them on top of each other.</strong> They differ a little: there is more variation in the <strong>side chains at the surface</strong>, and the
+  <strong>ends of the chain</strong> show pronounced disorder. That disorder at the ends is usually the only clear difference, in cartoon view, between a structure
+  from a crystal and one from solution.</li>
+  <li><strong>Measure the spread.</strong> The <strong>RMSD</strong> (root mean square deviation) between conformers measures the <strong>accuracy</strong>: the average
+  distance between the atoms of the superimposed (laid on top of each other) structures. Small RMSD = conformers agree well.</li>
+</ol>
+<svg class="fig" viewBox="0 0 520 200" role="img" aria-label="Bundle of NMR conformers with a well-defined core and floppy ends">
+  <g fill="none" stroke-width="2" opacity="0.8">
+    <path d="M40 60 C80 40 110 120 170 100 S260 60 300 110 S400 150 470 90" stroke="#2a8"/>
+    <path d="M30 90 C80 50 112 118 170 102 S262 62 300 112 S402 148 480 130" stroke="#3a9"/>
+    <path d="M45 30 C85 45 108 122 170 98 S258 58 300 108 S398 152 460 60" stroke="#4b8"/>
+    <path d="M25 120 C78 55 110 121 170 101 S261 61 300 109 S401 149 490 160" stroke="#1a7"/>
+    <path d="M55 150 C82 60 111 119 170 99 S259 59 300 111 S399 151 475 40" stroke="#5c9"/>
+  </g>
+  <text x="40" y="185" class="muted">floppy N-terminal end</text>
+  <text x="250" y="40" text-anchor="middle" class="b">well-defined core: conformers overlap</text>
+  <text x="480" y="185" text-anchor="end" class="muted">floppy C-terminal end</text>
+</svg>
+<p class="small">Sketch of an NMR ensemble. The syllabus shows BPTI (a small protein) in Figure 4.26: backbone in green, buried side chains in blue, surface side chains in red.</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>NMR levert geen enkel beeld maar beperkingen. Men berekent ongeveer <strong>100</strong> conformaties en kiest de <strong>10 of 20</strong> met de minste fouten: het
+NMR-model. Over elkaar gelegd verschillen ze een beetje: meer variatie in zijketens aan het oppervlak, en duidelijke wanorde aan de <strong>uiteinden</strong> van de
+keten (meestal het enige zichtbare verschil met een kristalstructuur). De <strong>RMSD</strong> (gemiddelde afstand tussen atomen van de over elkaar gelegde
+conformeren) is een maat voor de nauwkeurigheid. Voorbeeld: BPTI.</p></div>
+
+<!-- ============================================================ -->
+<h2>6. Vocabulary</h2>
+<table>
+  <tr><th>Term</th><th>Nederlands</th><th>Meaning</th></tr>
+  <tr><td>NMR (nuclear magnetic resonance)</td><td>kernspinresonantie</td><td>method that measures magnetic nuclei in a strong field</td></tr>
+  <tr><td>nucleus</td><td>atoomkern</td><td>centre of an atom (protons + neutrons)</td></tr>
+  <tr><td>spin</td><td>spin</td><td>the nucleus "spinning", which makes it a tiny magnet</td></tr>
+  <tr><td>B₀</td><td>B₀</td><td>the strong external magnetic field</td></tr>
+  <tr><td>spin-up / spin-down</td><td>spin-up / spin-down</td><td>along / against the field; ground / excited state</td></tr>
+  <tr><td>resonance absorption</td><td>resonantie-absorptie</td><td>absorption of a radio wave with exactly the right frequency</td></tr>
+  <tr><td>spectrum</td><td>spectrum</td><td>absorption plotted against frequency: a pattern of peaks</td></tr>
+  <tr><td>isotope</td><td>isotoop</td><td>version of an element with another number of neutrons (¹³C, ¹⁵N)</td></tr>
+  <tr><td>solution-state / solid-state NMR</td><td>NMR in oplossing / vaste stof</td><td>dissolved sample / solid sample (membrane proteins)</td></tr>
+  <tr><td>high-throughput</td><td>high-throughput</td><td>many samples fast, automated</td></tr>
+  <tr><td>expression system</td><td>expressiesysteem</td><td>cells that produce the protein from its gene</td></tr>
+  <tr><td>labeling</td><td>labelen</td><td>building heavy atoms or isotopes into the protein</td></tr>
+  <tr><td>holoenzyme</td><td>holo-enzym</td><td>active enzyme together with its cofactor</td></tr>
+  <tr><td>tesla (T)</td><td>tesla</td><td>unit of magnetic field strength</td></tr>
+  <tr><td>conformer</td><td>conformeer</td><td>one of the possible 3D structures in an NMR model</td></tr>
+  <tr><td>RMSD</td><td>RMSD</td><td>root mean square deviation: average distance between atoms of superimposed structures</td></tr>
+</table>
+
+<h2>7. What the exam expects</h2>
+<ul>
+  <li>The principle: nuclei with spin, field B₀, two states, radio waves, resonance, spectrum; the four isotopes.</li>
+  <li>When to choose NMR rather than X-ray (small, flexible, disordered, weak binding, no crystals) and what solid-state NMR is for.</li>
+  <li>Expression systems: E. coli first; eukaryotic systems for PTMs but expensive and slow; labeling; GlycoSwitch.</li>
+  <li>Numbers: ~100 conformations → 10–20 conformers; 900 MHz / 21.2 T; MRI 1.5–7 T.</li>
+  <li>RMSD as a measure of accuracy, and that the chain ends are the most disordered.</li>
+</ul>
+
+<h2>8. Questions and answers</h2>
+<dl class="qa">
+  <dt>Which part of the atom does NMR look at?</dt>
+  <dd>The nucleus, not the electrons.</dd>
+  <dt>What happens to protons in a strong magnetic field?</dt>
+  <dd>They orient spin-up (ground state) or spin-down (excited state), two different energy levels.</dd>
+  <dt>What is resonance absorption?</dt>
+  <dd>A radio wave whose frequency matches the energy difference between the two spin states is absorbed and flips the nucleus.</dd>
+  <dt>Name the four most important NMR-active isotopes for proteins.</dt>
+  <dd>¹H, ¹³C, ¹⁵N and ³¹P.</dd>
+  <dt>For which proteins does NMR have advantages over X-ray?</dt>
+  <dd>Small proteins that are partly disordered, have several stable conformations in solution, have weak interactions with cofactors or ligands, or do not crystallize easily.</dd>
+  <dt>What is solid-state NMR promising for?</dt>
+  <dd>Insoluble proteins such as membrane proteins.</dd>
+  <dt>What is the most popular expression system, and why use eukaryotic systems?</dt>
+  <dd>E. coli. Eukaryotic systems (yeast, insect cells, human cell lines) can make posttranslational modifications, but they are expensive and time-consuming.</dd>
+  <dt>What did the Callewaert lab achieve with GlycoSwitch?</dt>
+  <dd>By mutating OCH1 in Pichia pastoris and adding foreign enzymes, the yeast makes human-like N-glycans on its glycoproteins.</dd>
+  <dt>Why must an NMR magnet be shielded from the Earth's magnetic field?</dt>
+  <dd>The magnet is so precise that even the Earth's field, almost a million times weaker, would interfere.</dd>
+  <dt>How is an NMR structural model made?</dt>
+  <dd>About 100 conformations are generated; the 10 or 20 with the fewest errors are kept as the model.</dd>
+  <dt>What does the RMSD between conformers tell you?</dt>
+  <dd>The accuracy of the structure: the average distance between atoms of the superimposed conformers.</dd>
+</dl>
+
+<h2>9. To memorize</h2>
+<div class="callout memo"><span class="tag">Learn these by heart</span>
+<ul>
+  <li>NMR = nuclei (not electrons); best known application: MRI.</li>
+  <li>Spin → tiny magnet; in B₀: spin-up (ground) or spin-down (excited).</li>
+  <li>Radio wave of the right frequency → flip = resonance absorption → spectrum of peaks.</li>
+  <li>Isotopes: ¹H, ¹³C, ¹⁵N, ³¹P.</li>
+  <li>X-ray and solution NMR: the only high-throughput methods, complementary.</li>
+  <li>NMR for small, partly disordered, multi-conformation, weakly binding or non-crystallizing proteins; solid-state NMR for membrane proteins.</li>
+  <li>E. coli most popular; label with heavy atoms (X-ray) or stable isotopes (NMR); eukaryotic systems for PTMs (expensive, slow).</li>
+  <li>GlycoSwitch: Pichia pastoris, OCH1 mutated, human-type N-glycans (Callewaert, VIB).</li>
+  <li>900 MHz / 21.2 T; Earth 0.00003–0.00007 T; MRI 1.5 / 3 / 7 T.</li>
+  <li>~100 conformations → 10–20 best conformers; ends most disordered; RMSD = accuracy.</li>
+</ul></div>
+
+<h2>10. Mini-quiz</h2>
+<p class="small">Written by Claude in the multiple-choice style of the exam; there is no official quiz for this course.</p>
+<div class="mq-tools"><button class="show" type="button">Show all answers</button><button class="hide" type="button">Hide all answers</button></div>
+<ol class="mq">
+  <li>NMR spectroscopy observes…
+    <ul class="opts" data-l="a"><li>electrons scattering X-rays</li><li>local magnetic fields around atomic nuclei</li><li>electrons passing through a sample</li><li>light reflected by a crystal</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> NMR is about nuclei and their magnetic fields; X-ray crystallography and EM are about electrons.</p></div></details></li>
+  <li>In an external magnetic field, a proton can orient…
+    <ul class="opts" data-l="a"><li>in any direction</li><li>only spin-up or spin-down</li><li>only spin-up</li><li>in three ways: up, down and sideways</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Two orientations, each with its own energy level (ground and excited state).</p></div></details></li>
+  <li>Which kind of radiation flips the spins in NMR?
+    <ul class="opts" data-l="a"><li>X-rays</li><li>visible light</li><li>radio waves</li><li>electrons</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> Radio-frequency radiation with exactly the frequency that matches the energy difference.</p></div></details></li>
+  <li>Which isotope is <strong>not</strong> listed as an important NMR-active nucleus for proteins?
+    <ul class="opts" data-l="a"><li>¹H</li><li>¹²C</li><li>¹⁵N</li><li>³¹P</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The list is ¹H, <strong>¹³C</strong>, ¹⁵N and ³¹P. Normal carbon-12 is not NMR-active, which is why proteins are labeled with ¹³C.</p></div></details></li>
+  <li>For which protein is NMR the better choice?
+    <ul class="opts" data-l="a"><li>a huge complex of 2500 kDa</li><li>a small, partly disordered protein that does not crystallize</li><li>a protein that forms large, perfect crystals</li><li>a virus particle</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> NMR suits small, flexible proteins and those that will not crystallize. Large complexes go to EM; good crystals to X-ray.</p></div></details></li>
+  <li>Solid-state NMR is promising for…
+    <ul class="opts" data-l="a"><li>insoluble proteins such as membrane proteins</li><li>DNA only</li><li>growing crystals</li><li>measuring the Earth's magnetic field</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> Membrane proteins are insoluble and hard for solution NMR and crystallization.</p></div></details></li>
+  <li>Which statement about NMR and X-ray is correct according to the syllabus?
+    <ul class="opts" data-l="a"><li>They compete; one will replace the other</li><li>They are the only two high-throughput methods and are complementary</li><li>NMR always gives higher resolution</li><li>X-ray works in solution</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Single-crystal X-ray and solution-state NMR complement each other. A low-resolution NMR structure can even help solve the X-ray phase problem.</p></div></details></li>
+  <li>What is the most popular expression system for structural research?
+    <ul class="opts" data-l="a"><li>human cell lines</li><li>insect cells</li><li><em>Escherichia coli</em></li><li><em>Pichia pastoris</em></li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> E. coli. Eukaryotic systems are used when PTMs are needed, but they are more expensive and slower.</p></div></details></li>
+  <li>Proteins for NMR are typically labeled with…
+    <ul class="opts" data-l="a"><li>heavy atoms such as mercury</li><li>stable isotopes</li><li>fluorescent dyes</li><li>selenium only</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Stable isotopes for NMR; heavy-atom amino acids (e.g. selenomethionine) for X-ray.</p></div></details></li>
+  <li>The GlycoSwitch technology changes <em>Pichia pastoris</em> so that it…
+    <ul class="opts" data-l="a"><li>grows faster at high temperature</li><li>makes human-type N-glycans on its glycoproteins</li><li>stops making sugars altogether</li><li>produces selenomethionine</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> By mutating OCH1 and adding foreign enzymes, the yeast's large sugar chains are switched to human-type N-glycans.</p></div></details></li>
+  <li>How strong is the magnet of a 900 MHz NMR instrument?
+    <ul class="opts" data-l="a"><li>0.00005 T</li><li>1.5 T</li><li>7 T</li><li>21.2 T</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> 21.2 T. 1.5 T and 7 T are hospital MRI magnets; 0.00005 T is about the Earth's field.</p></div></details></li>
+  <li>How is the NMR model of a protein usually presented?
+    <ul class="opts" data-l="a"><li>one single structure</li><li>10 or 20 conformers with the fewest errors, out of about 100</li><li>exactly 100 conformers</li><li>an electron density map</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> About 100 are generated and the best 10–20 kept.</p></div></details></li>
+  <li>Where do NMR conformers usually differ most?
+    <ul class="opts" data-l="a"><li>in the hydrophobic core</li><li>at the ends of the chain and in surface side chains</li><li>in the helices</li><li>they never differ</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The chain ends show pronounced disorder and surface side chains vary more; the RMSD between conformers measures this spread.</p></div></details></li>
+</ol>
+
+<nav class="nav" style="margin-top:40px"><a href="4.02_diffraction_and_model.html">← 4.2 Diffraction and the model</a><a href="index.html">Chapter 4 index</a><a href="4.04_electron_microscopy.html">4.4 Electron microscopy →</a></nav>
+</main>
+</body>
+</html>

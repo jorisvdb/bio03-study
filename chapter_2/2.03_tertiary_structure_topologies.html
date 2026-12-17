@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.3 Tertiary structure: domains, motifs and topologies</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/draw.js" defer></script>
+<script src="assets/quiz.js" defer></script>
+<style>
+  svg.fig { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  svg.fig text { font-family: inherit; font-size: 13px; fill: var(--ink, #222); }
+  svg.fig .muted { fill: #666; font-size: 12px; }
+  svg.fig .b { font-weight: 700; }
+  .topo { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin: 16px 0; }
+  .topo > div { border: 1px solid var(--line, #ccc); border-radius: 8px; padding: 8px; background: #fff; }
+  .topo .cap { font-size: 0.9rem; text-align: center; }
+</style>
+</head>
+<body>
+<main>
+
+<nav class="nav"><a href="2.02_secondary_structure.html">← 2.2 Secondary structure</a><a href="index.html">Chapter 2 index</a><a href="2.04_interactions_and_quaternary.html">2.4 Interactions and quaternary →</a></nav>
+
+<h1>2.3 Tertiary structure: domains, motifs and topologies</h1>
+<p class="lede">In one sentence: helices, strands and loops pack together into the global 3D shape of one chain (the <strong>tertiary structure</strong> or <strong>fold</strong>), and some recurring packings have names, such as the four-helix bundle, the β barrel and the horseshoe.</p>
+
+<p><strong>Why it matters.</strong> Sample-exam <strong>question 14</strong> shows three pictures and asks for the name of each
+supersecondary structure or fold; the answers were the <strong>horseshoe</strong>, the <strong>β barrel</strong> and the <strong>four-helix bundle</strong>.
+In a multiple-choice exam you will have to recognise such cartoons. This page covers syllabus sections 2.4, 2.4.1, 2.4.2 and 2.4.3; page 2.4 covers
+the forces that hold the fold together.</p>
+
+<div class="callout key"><span class="tag">How to read the cartoons on this page</span>
+<p>Structural biologists draw proteins as a <strong>cartoon</strong> (a simplified drawing of the backbone): an <strong>α helix</strong> is a red
+<strong>cylinder</strong> (or spiral), a <strong>β strand</strong> is a blue <strong>arrow</strong> that points towards the C-terminus, and a loop is a thin line.
+Side chains are left out. This is also the "cartoon" mode of PyMOL.</p></div>
+
+<!-- ============================================================ -->
+<h2>1. What tertiary structure is (2.4)</h2>
+<p>The <strong>tertiary structure</strong> is the <strong>global three-dimensional structure</strong> of one polypeptide chain: where every part of the chain
+sits relative to every other part.</p>
+<p>Already in <strong>1936</strong>, <strong>Alfred Mirsky and Linus Pauling</strong> described important aspects of it. In their words (summarised): a native
+protein (one in its natural, working shape) is <strong>one polypeptide chain</strong> that runs without interruption through the molecule; the chain is
+<strong>folded into one uniquely defined configuration</strong>; and it is <strong>held by hydrogen bonds</strong>, between the peptide N and O atoms and between
+the free amino and carboxyl groups of side chains. The syllabus finds this surprising: they predicted the role of hydrogen bonds before the linear-chain theory
+had been proven. Hydrogen bonds stabilise secondary structure (page 2.2), and Mirsky and Pauling saw that they also stabilise tertiary structure.</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>De <strong>tertiaire structuur</strong> is de globale 3D-vorm van één polypeptideketen. <strong>Mirsky en Pauling</strong> (1936) beschreven al:
+één ononderbroken keten, gevouwen in één unieke vorm, vastgehouden door <strong>waterstofbruggen</strong>. Verrassend, want de ketentheorie was toen nog
+niet bewezen.</p></div>
+
+<!-- ============================================================ -->
+<h2>2. Side chains take over (2.4.1)</h2>
+<ul>
+  <li>There is a <strong>wide range of possible combinations</strong> of helices, sheets and loops to make a complete tertiary structure.</li>
+  <li><strong>Who does the work?</strong> In secondary structure, the <strong>backbone</strong> interactions build helices and sheets. At the tertiary level the
+  <strong>side chains</strong> play a much more active role, through their <strong>mutual interactions</strong> (side chain with side chain).</li>
+  <li>In most proteins the secondary structures always fold the <strong>same way</strong> into the same tertiary structure, because that shape is essential for function.</li>
+  <li>Some proteins, however, have an <strong>unordered</strong> structure and only become ordered under certain conditions or through certain interactions on which their
+  function depends. Chapter 9 (page 9.5, intrinsically disordered proteins) returns to them.</li>
+</ul>
+<div class="callout key"><span class="tag">Two words to keep apart</span>
+<p><strong>Protein fold</strong> = the final 3D tertiary structure (the result, a noun: "the fold"). <strong>Protein folding</strong> = the process of folding the
+linear chain into that shape (the action).</p></div>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Er zijn veel mogelijke combinaties van helices, bladen en lussen. Bij de tertiaire structuur spelen de <strong>zijketens</strong> de hoofdrol via
+onderlinge interacties (bij secundaire structuur was het de ruggengraat). Meestal vouwt een eiwit altijd op dezelfde manier, omdat de functie ervan
+afhangt; sommige eiwitten zijn ongeordend en worden pas geordend onder bepaalde omstandigheden. <strong>Fold</strong> = de uiteindelijke 3D-vorm;
+<strong>folding</strong> = het vouwproces.</p></div>
+
+<!-- ============================================================ -->
+<h2>3. Domains versus motifs (2.4.2)</h2>
+<table>
+  <tr><th></th><th>Domain</th><th>Motif = supersecondary structure</th></tr>
+  <tr><td>Size</td><td>a compact <strong>section</strong> of a protein</td><td>a <strong>small</strong> substructure: two or three secondary structures together</td></tr>
+  <tr><td>Independent?</td><td><strong>Yes</strong>: structurally independent; it keeps its typical shape even when cut out of the protein</td><td><strong>Not necessarily</strong> structurally independent</td></tr>
+  <tr><td>Where found</td><td>the same domain can occur in proteins that are otherwise different</td><td>the same higher-order arrangement occurs in many different proteins</td></tr>
+  <tr><td>Function</td><td>(a domain often has its own function; chapter 5 on conserved domains)</td><td>often an important function; then it is the <strong>minimal functional unit</strong> of a protein</td></tr>
+</table>
+<p>The word <strong>supersecondary structure</strong> was created when it became clear that two or three secondary structures can be organised together into a
+higher-order structure found in many proteins. Because a motif is only a part of the whole tertiary structure, the boundary between "supersecondary" and
+"tertiary" is <strong>somewhat subjective</strong> (a matter of opinion).</p>
+
+<svg class="fig" viewBox="0 0 620 170" role="img" aria-label="A protein with two domains, one containing a motif">
+  <rect x="20" y="20" width="580" height="130" rx="16" fill="#f7f7f7" stroke="#bbb"/>
+  <text x="310" y="40" text-anchor="middle" class="muted">one protein chain</text>
+  <ellipse cx="170" cy="95" rx="120" ry="45" fill="#eef4ff" stroke="#6b8fc7"/>
+  <text x="170" y="65" text-anchor="middle" class="b">domain 1</text>
+  <ellipse cx="450" cy="95" rx="120" ry="45" fill="#dff0d8" stroke="#7aa56f"/>
+  <text x="450" y="65" text-anchor="middle" class="b">domain 2</text>
+  <path d="M290 95 L330 95" stroke="#555" stroke-width="3"/>
+  <rect x="120" y="80" width="30" height="14" rx="6" fill="#d55"/><rect x="170" y="98" width="30" height="14" rx="6" fill="#d55"/>
+  <path d="M150 87 Q165 80 170 105" fill="none" stroke="#555" stroke-width="2"/>
+  <ellipse cx="160" cy="96" rx="52" ry="24" fill="none" stroke="#e08a1e" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="160" y="135" text-anchor="middle" class="muted">motif (e.g. helix-turn-helix)</text>
+  <text x="450" y="120" text-anchor="middle" class="muted">folds on its own</text>
+</svg>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Een <strong>domein</strong> is een compact, structureel <strong>onafhankelijk</strong> stuk van een eiwit: het behoudt zijn vorm ook los van het eiwit en
+komt voor in verschillende eiwitten. Een <strong>motief</strong> (= <strong>supersecundaire structuur</strong>) is een kleine combinatie van twee of drie
+secundaire structuren, niet noodzakelijk onafhankelijk; vaak de <strong>kleinste functionele eenheid</strong>. De grens tussen supersecundair en tertiair
+is deels subjectief.</p></div>
+
+<!-- ============================================================ -->
+<h2>4. Topologies: named arrangements (2.4.3)</h2>
+<p>A <strong>topology</strong> here means a recognisable arrangement of helices and strands and how they are connected. The syllabus groups them into
+<strong>α topologies</strong> (helices only), <strong>β topologies</strong> (strands only) and <strong>α/β topologies</strong> (both).</p>
+
+<h3>α topologies</h3>
+<div class="topo">
+  <div>
+    <svg class="fig" viewBox="0 0 200 130"><rect x="20" y="25" width="28" height="80" rx="12" fill="#d55" transform="rotate(-20 34 65)"/><path d="M45 30 Q80 5 105 35" fill="none" stroke="#555" stroke-width="3"/><rect x="100" y="35" width="28" height="80" rx="12" fill="#d55" transform="rotate(60 114 75)"/><text x="160" y="25" class="muted">DNA</text><path d="M150 40 q10 20 0 40 q-10 20 0 40" fill="none" stroke="#999" stroke-width="6"/></svg>
+    <div class="cap"><strong>Helix-turn-helix (HTH)</strong><br>two α helices joined by a short turn of a few amino acids; an important motif that can <strong>bind DNA</strong>. Do not confuse with the helix-<strong>loop</strong>-helix (bHLH) domain.</div>
+  </div>
+  <div>
+    <svg class="fig" viewBox="0 0 200 130"><g fill="#d55"><rect x="30" y="20" width="26" height="90" rx="12"/><rect x="70" y="20" width="26" height="90" rx="12"/><rect x="110" y="20" width="26" height="90" rx="12"/><rect x="150" y="20" width="26" height="90" rx="12"/></g><g fill="none" stroke="#555" stroke-width="3"><path d="M43 112 Q63 128 83 112"/><path d="M83 18 Q103 2 123 18"/><path d="M123 112 Q143 128 163 112"/></g><rect x="62" y="55" width="78" height="20" fill="#f3e2a0" opacity=".8"/><text x="101" y="69" text-anchor="middle" class="muted" style="font-size:10px">hydrophobic</text></svg>
+    <div class="cap"><strong>Four-helix bundle</strong><br>four α helices, usually from <strong>one chain</strong>, joined by <strong>three loops</strong>. Between the helices: mainly <strong>hydrophobic</strong> residues; polar side chains face outward at the surface.</div>
+  </div>
+</div>
+
+<h3>β topologies</h3>
+<div class="topo">
+  <div>
+    <svg class="fig" viewBox="0 0 200 130"><defs><marker id="a1" markerUnits="userSpaceOnUse" markerWidth="24" markerHeight="24" refX="2" refY="12" orient="auto"><path d="M0 0 L22 12 L0 24 z" fill="#36c"/></marker></defs><g stroke="#36c" stroke-width="12" marker-end="url(#a1)"><line x1="70" y1="115" x2="70" y2="30"/><line x1="120" y1="25" x2="120" y2="105"/></g><path d="M70 22 Q95 0 120 22" fill="none" stroke="#e08a1e" stroke-width="3"/><text x="150" y="20" class="muted">Gly/Pro</text></svg>
+    <div class="cap"><strong>β hairpin</strong><br>two <strong>antiparallel</strong> strands joined by a hairpin loop. The short loop needs unusual angles, so one residue is usually a <strong>glycine or proline</strong>.</div>
+  </div>
+  <div>
+    <svg class="fig" viewBox="0 0 200 130"><defs><marker id="a2" markerUnits="userSpaceOnUse" markerWidth="24" markerHeight="24" refX="2" refY="12" orient="auto"><path d="M0 0 L22 12 L0 24 z" fill="#36c"/></marker></defs><g stroke="#36c" stroke-width="12" marker-end="url(#a2)"><line x1="60" y1="110" x2="60" y2="35"/><line x1="100" y1="30" x2="100" y2="100"/><line x1="140" y1="110" x2="140" y2="35"/><line x1="25" y1="30" x2="25" y2="100"/></g><g fill="none" stroke="#555" stroke-width="2.5"><path d="M60 28 Q80 10 100 28"/><path d="M100 108 Q120 124 140 108"/><path d="M140 28 Q140 2 85 4 Q25 6 25 26"/></g><g text-anchor="middle" style="font-size:11px"><text x="60" y="124">1</text><text x="100" y="20">2</text><text x="140" y="124">3</text><text x="10" y="70">4</text></g></svg>
+    <div class="cap"><strong>Greek key</strong><br><strong>three</strong> up-and-down strands joined by hairpins, then a <strong>longer connection</strong> to a <strong>4th strand</strong> that lies next to the <strong>first</strong>.</div>
+  </div>
+  <div>
+    <svg class="fig" viewBox="0 0 200 130"><g fill="#36c" opacity=".9"><polygon points="30,30 170,20 175,45 35,55"/></g><g fill="#5a8fd8" opacity=".9"><polygon points="30,80 170,70 175,95 35,105"/></g><text x="100" y="125" text-anchor="middle" class="muted">two sheets stacked</text></svg>
+    <div class="cap"><strong>β sandwich</strong><br>strands form <strong>two β sheets on top of each other</strong>. Typical of <strong>immunoglobulins</strong> (antibodies, the immunoglobulin fold).</div>
+  </div>
+  <div>
+    <svg class="fig" viewBox="0 0 200 130"><ellipse cx="100" cy="25" rx="55" ry="14" fill="none" stroke="#36c" stroke-width="3"/><ellipse cx="100" cy="105" rx="55" ry="14" fill="none" stroke="#36c" stroke-width="3"/><g stroke="#36c" stroke-width="7"><line x1="45" y1="25" x2="45" y2="105"/><line x1="70" y1="37" x2="70" y2="117"/><line x1="100" y1="39" x2="100" y2="119"/><line x1="130" y1="37" x2="130" y2="117"/><line x1="155" y1="25" x2="155" y2="105"/></g></svg>
+    <div class="cap"><strong>β barrel</strong><br>a large β sheet <strong>closed into a barrel</strong>; strands usually <strong>antiparallel</strong>. Found in <strong>porins</strong> and other <strong>transmembrane</strong> proteins. The syllabus: core (inside) mostly hydrophobic, polar residues mainly outside.</div>
+  </div>
+</div>
+<p class="small">A <strong>porin</strong> is a protein that forms a pore (a hole) through a membrane; <strong>transmembrane</strong> means "crossing the membrane" (the fatty wall around a cell, BIO01).</p>
+
+<h3>α/β topologies</h3>
+<div class="topo">
+  <div>
+    <svg class="fig" viewBox="0 0 200 130"><defs><marker id="a3" markerUnits="userSpaceOnUse" markerWidth="24" markerHeight="24" refX="2" refY="12" orient="auto"><path d="M0 0 L22 12 L0 24 z" fill="#36c"/></marker></defs><g stroke="#36c" stroke-width="12" marker-end="url(#a3)"><line x1="30" y1="100" x2="100" y2="100"/><line x1="30" y1="120" x2="100" y2="120"/></g><rect x="40" y="30" width="80" height="24" rx="11" fill="#d55"/><g fill="none" stroke="#555" stroke-width="2.5"><path d="M108 100 Q150 80 120 42"/><path d="M40 42 Q0 70 30 120"/></g><text x="130" y="22" class="muted">helix on top</text></svg>
+    <div class="cap"><strong>β-α-β motif</strong><br>strand, helix, strand; <strong>always right-handed</strong>. α/β topologies usually consist of <strong>repeats</strong> of this motif.</div>
+  </div>
+  <div>
+    <svg class="fig" viewBox="0 0 200 130"><defs><marker id="a4" markerUnits="userSpaceOnUse" markerWidth="24" markerHeight="24" refX="2" refY="12" orient="auto"><path d="M0 0 L22 12 L0 24 z" fill="#36c"/></marker></defs><g stroke="#36c" stroke-width="10" marker-end="url(#a4)"><line x1="40" y1="70" x2="120" y2="70"/><line x1="40" y1="86" x2="120" y2="86"/><line x1="40" y1="102" x2="120" y2="102"/></g><g fill="#d55"><rect x="120" y="22" width="70" height="18" rx="8"/><rect x="10" y="22" width="70" height="18" rx="8"/></g><text x="100" y="125" text-anchor="middle" class="muted" style="font-size:10px">strands ∥ · helices ∥ · helix vs strand anti-∥</text></svg>
+    <div class="cap"><strong>Rossmann fold</strong> (syllabus: "Rossman")<br>a β-α-β unit: strands <strong>parallel</strong> to each other, helices parallel to each other, and helices <strong>antiparallel</strong> to the strands.</div>
+  </div>
+  <div>
+    <svg class="fig" viewBox="0 0 200 130"><path d="M50 115 Q20 60 55 30 Q100 0 145 30 Q180 60 150 115" fill="none" stroke="#36c" stroke-width="14"/><g fill="#d55"><circle cx="22" cy="95" r="9"/><circle cx="20" cy="60" r="9"/><circle cx="35" cy="28" r="9"/><circle cx="70" cy="8" r="9"/><circle cx="110" cy="6" r="9"/><circle cx="150" cy="18" r="9"/><circle cx="175" cy="50" r="9"/><circle cx="180" cy="88" r="9"/></g><text x="100" y="80" text-anchor="middle" class="muted">β inside</text><text x="100" y="96" text-anchor="middle" class="muted">α outside</text></svg>
+    <div class="cap"><strong>Horseshoe</strong> (hoefijzer)<br>example: <strong>placental ribonuclease inhibitor</strong> (Kobe and Deisenhofer, 1993; syllabus spelling: "Diesenhofer"): a <strong>17-stranded β sheet</strong> bent into a horseshoe, with <strong>16 α helices</strong> packed against the <strong>outer</strong> surface.</div>
+  </div>
+</div>
+
+<div class="callout warn"><span class="tag">Recognising the three exam folds (question 14)</span>
+<ul>
+  <li><strong>Horseshoe</strong>: a curved "U" of alternating strands (inside) and helices (outside).</li>
+  <li><strong>β barrel</strong>: only arrows, standing side by side and closed into a tube.</li>
+  <li><strong>Four-helix bundle</strong>: only helices, four of them, side by side, joined by three loops (up-down-up-down).</li>
+</ul></div>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Drie groepen topologieën. <strong>α</strong>: <strong>helix-turn-helix</strong> (twee helices met korte bocht, bindt DNA; niet verwarren met
+helix-loop-helix) en <strong>four-helix bundle</strong> (vier helices uit één keten, drie lussen, hydrofoob binnenin). <strong>β</strong>: <strong>β-haarspeld</strong>
+(twee antiparallelle strengen, meestal Gly of Pro in de bocht), <strong>Griekse sleutel</strong> (drie strengen op en neer, dan een lange verbinding naar
+een vierde naast de eerste), <strong>β-sandwich</strong> (twee bladen op elkaar, immunoglobulines), <strong>β-vat</strong> (gesloten blad, meestal antiparallel,
+porines en transmembraaneiwitten). <strong>α/β</strong>: <strong>β-α-β-motief</strong> (altijd rechtsdraaiend), <strong>Rossmann-fold</strong> (strengen
+parallel, helices parallel, helices antiparallel aan strengen) en <strong>hoefijzer</strong> (ribonuclease-inhibitor: 17 strengen binnen, 16 helices buiten).</p></div>
+
+<!-- ============================================================ -->
+<h2>5. Vocabulary</h2>
+<table>
+  <tr><th>Term</th><th>Nederlands</th><th>Meaning</th></tr>
+  <tr><td>tertiary structure</td><td>tertiaire structuur</td><td>global 3D shape of one chain</td></tr>
+  <tr><td>native protein</td><td>natief eiwit</td><td>protein in its natural, working shape</td></tr>
+  <tr><td>protein fold / folding</td><td>eiwitvouw / vouwing</td><td>the final 3D shape / the process of getting there</td></tr>
+  <tr><td>domain</td><td>domein</td><td>compact, structurally independent part; occurs in different proteins</td></tr>
+  <tr><td>motif, supersecondary structure</td><td>motief, supersecundaire structuur</td><td>2–3 secondary structures together; often minimal functional unit</td></tr>
+  <tr><td>topology</td><td>topologie</td><td>named arrangement and connection of helices/strands</td></tr>
+  <tr><td>cartoon</td><td>cartoon(weergave)</td><td>drawing with cylinders (helices) and arrows (strands)</td></tr>
+  <tr><td>helix-turn-helix (HTH)</td><td>helix-bocht-helix</td><td>two helices + short turn; binds DNA</td></tr>
+  <tr><td>four-helix bundle</td><td>vierhelixbundel</td><td>four helices, one chain, three loops</td></tr>
+  <tr><td>β hairpin</td><td>β-haarspeld</td><td>two antiparallel strands + hairpin loop</td></tr>
+  <tr><td>Greek key</td><td>Griekse sleutel</td><td>3 up-down strands, then 4th next to the 1st</td></tr>
+  <tr><td>β sandwich</td><td>β-sandwich</td><td>two sheets on top of each other (immunoglobulins)</td></tr>
+  <tr><td>β barrel</td><td>β-vat</td><td>sheet closed into a barrel (porins)</td></tr>
+  <tr><td>β-α-β motif</td><td>β-α-β-motief</td><td>strand-helix-strand, always right-handed</td></tr>
+  <tr><td>Rossmann fold</td><td>Rossmann-vouw</td><td>repeated β-α-β with parallel strands</td></tr>
+  <tr><td>horseshoe</td><td>hoefijzer</td><td>curved sheet inside, helices outside</td></tr>
+  <tr><td>porin / transmembrane</td><td>porine / transmembraan</td><td>pore-forming protein / crossing the membrane</td></tr>
+</table>
+
+<h2>6. What the exam expects</h2>
+<ul>
+  <li><strong>Sample exam question 14</strong>: name the fold in each picture: <strong>horseshoe</strong>, <strong>β barrel</strong>, <strong>four-helix bundle</strong>. Learn to recognise every topology from a cartoon.</li>
+  <li>Domain versus motif (independent or not; minimal functional unit; supersecondary structure).</li>
+  <li>Facts per topology: HTH binds DNA; four-helix bundle = 4 helices, 3 loops, hydrophobic interface; hairpin has Gly or Pro; Greek key = 4th strand next to 1st; β sandwich = immunoglobulins; β barrel = porins; β-α-β always right-handed; Rossmann parallel strands; horseshoe = 17 strands + 16 helices.</li>
+  <li>Fold (result) versus folding (process); side chains matter more at the tertiary level.</li>
+</ul>
+
+<h2>7. Questions and answers</h2>
+<dl class="qa">
+  <dt>What is tertiary structure?</dt>
+  <dd>The global three-dimensional structure of a polypeptide chain.</dd>
+  <dt>What did Mirsky and Pauling describe in 1936?</dt>
+  <dd>One uninterrupted chain, folded into a uniquely defined configuration, held by hydrogen bonds (between peptide N and O, and between free amino and carboxyl groups of side chains).</dd>
+  <dt>What plays a bigger role at the tertiary level than at the secondary level?</dt>
+  <dd>The side chains, through their mutual interactions. The backbone interactions mainly build secondary structure.</dd>
+  <dt>What is the difference between protein fold and protein folding?</dt>
+  <dd>The fold is the final 3D tertiary structure; folding is the process of folding the linear chain.</dd>
+  <dt>What is a domain?</dt>
+  <dd>A compact, structurally independent section of a protein that keeps its shape on its own and can occur in otherwise different proteins.</dd>
+  <dt>What is a motif or supersecondary structure?</dt>
+  <dd>A small substructure of two or three secondary structures, not necessarily independent, often an important minimal functional unit; found in many proteins.</dd>
+  <dt>What does the helix-turn-helix motif do, and what should you not confuse it with?</dt>
+  <dd>It binds DNA. Do not confuse it with the helix-loop-helix (bHLH) domain.</dd>
+  <dt>Describe the four-helix bundle.</dt>
+  <dd>Four α helices, usually from one chain, connected by three loops; hydrophobic residues between the helices, polar side chains outside.</dd>
+  <dt>Describe the Greek key.</dt>
+  <dd>Three up-and-down strands connected by hairpins, followed by a longer connection to a 4th strand positioned next to the first.</dd>
+  <dt>Where is the β sandwich typically found, and the β barrel?</dt>
+  <dd>β sandwich: immunoglobulins. β barrel: porins and other transmembrane proteins.</dd>
+  <dt>What is special about the β-α-β motif and the Rossmann fold?</dt>
+  <dd>β-α-β is always right-handed. In the Rossmann fold the strands are parallel to each other, the helices parallel to each other, and the helices antiparallel to the strands.</dd>
+  <dt>Describe the horseshoe example.</dt>
+  <dd>Placental ribonuclease inhibitor (Kobe and Deisenhofer, 1993): a 17-stranded β sheet bent into a horseshoe with 16 α helices on the outer surface.</dd>
+</dl>
+
+<h2>8. To memorize</h2>
+<div class="callout memo"><span class="tag">Learn these by heart</span>
+<ul>
+  <li>Tertiary = global 3D of one chain; Mirsky &amp; Pauling 1936: one chain, unique fold, hydrogen bonds.</li>
+  <li>Tertiary level: side chains interact; secondary level: backbone.</li>
+  <li>Fold = result; folding = process.</li>
+  <li>Domain = compact, independent, reused in different proteins.</li>
+  <li>Motif = supersecondary = 2–3 secondary elements, minimal functional unit, not necessarily independent.</li>
+  <li>α: helix-turn-helix (DNA binding, ≠ bHLH); four-helix bundle (1 chain, 3 loops, hydrophobic inside).</li>
+  <li>β: hairpin (Gly/Pro), Greek key (4th next to 1st), sandwich (immunoglobulins), barrel (porins).</li>
+  <li>α/β: β-α-β always right-handed; Rossmann: parallel strands; horseshoe: 17 strands + 16 helices outside.</li>
+  <li>Exam folds: horseshoe, β barrel, four-helix bundle.</li>
+  <li>Cartoon: cylinder = helix, arrow = strand (points to C end).</li>
+</ul></div>
+
+<h2>9. Mini-quiz</h2>
+<p class="small">Written by Claude in the multiple-choice style of the exam; there is no official quiz for this course. Answer in your head, then click to check.</p>
+<div class="mq-tools"><button class="show" type="button">Show all answers</button><button class="hide" type="button">Hide all answers</button></div>
+<ol class="mq">
+  <li>A cartoon shows four helices side by side, joined by three loops, all in one chain. Which fold is it?
+    <ul class="opts" data-l="a">
+      <li>helix-turn-helix</li>
+      <li>four-helix bundle</li>
+      <li>Rossmann fold</li>
+      <li>horseshoe</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Only helices, four of them, three loops. HTH has two helices; Rossmann and horseshoe also contain strands.</p></div></details></li>
+  <li>A cartoon shows only β strands, standing side by side and closed into a tube. Which fold?
+    <ul class="opts" data-l="a">
+      <li>β sandwich</li>
+      <li>Greek key</li>
+      <li>β barrel</li>
+      <li>β hairpin</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> A β barrel: a large sheet closed into a barrel, found in porins. A sandwich has two flat sheets on top of each other.</p></div></details></li>
+  <li>Which fold has a curved β sheet on the inside and α helices packed against the outer surface?
+    <ul class="opts" data-l="a">
+      <li>horseshoe</li>
+      <li>β barrel</li>
+      <li>four-helix bundle</li>
+      <li>immunoglobulin fold</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> The horseshoe, e.g. placental ribonuclease inhibitor: 17 strands inside, 16 helices outside.</p></div></details></li>
+  <li>Which statement about a domain is correct?
+    <ul class="opts" data-l="a">
+      <li>It always consists of exactly two helices</li>
+      <li>It is structurally independent and keeps its structure outside the complete protein</li>
+      <li>It is never found in more than one protein</li>
+      <li>It is the same as a random coil</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Domains are compact, independent units, and the same domain can occur in otherwise different proteins.</p></div></details></li>
+  <li>Another name for a motif is:
+    <ul class="opts" data-l="a">
+      <li>quaternary structure</li>
+      <li>supersecondary structure</li>
+      <li>primary structure</li>
+      <li>domain architecture</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Supersecondary structure: two or three secondary structures together. It is not necessarily structurally independent.</p></div></details></li>
+  <li>Which motif is known for binding DNA?
+    <ul class="opts" data-l="a">
+      <li>β barrel</li>
+      <li>helix-turn-helix</li>
+      <li>Greek key</li>
+      <li>β hairpin</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> HTH: two helices connected by a short turn. (The zinc finger on page 2.4 also binds DNA.)</p></div></details></li>
+  <li>Why does the short loop of a β hairpin usually contain glycine or proline?
+    <ul class="opts" data-l="a">
+      <li>Because they are charged</li>
+      <li>Because such a short loop needs unusual dihedral angles</li>
+      <li>Because they form disulfide bonds</li>
+      <li>Because they are hydrophobic</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Glycine (no side chain) and proline (ring) allow unusual φ/ψ angles that a tight turn needs.</p></div></details></li>
+  <li>In the Greek key topology, the 4th strand lies next to:
+    <ul class="opts" data-l="a">
+      <li>the first strand</li>
+      <li>the third strand only</li>
+      <li>a helix</li>
+      <li>nothing, it stays separate</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> Three up-and-down strands, then a longer connection back to a 4th strand next to the first.</p></div></details></li>
+  <li>The β sandwich is typically found in:
+    <ul class="opts" data-l="a">
+      <li>porins</li>
+      <li>immunoglobulins</li>
+      <li>collagen</li>
+      <li>ribonuclease inhibitor</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Immunoglobulins (antibodies). Porins = β barrel; ribonuclease inhibitor = horseshoe.</p></div></details></li>
+  <li>Which statement about the β-α-β motif is correct?
+    <ul class="opts" data-l="a">
+      <li>It is always left-handed</li>
+      <li>It is always right-handed, and α/β topologies usually repeat it</li>
+      <li>It contains no helix</li>
+      <li>Its strands are always antiparallel</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Always right-handed. In the Rossmann fold built from it, the strands are parallel.</p></div></details></li>
+  <li>In the Rossmann fold, the α helices are ___ to the β strands.
+    <ul class="opts" data-l="a">
+      <li>parallel</li>
+      <li>antiparallel</li>
+      <li>perpendicular (at a right angle)</li>
+      <li>covalently bonded</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Strands parallel to each other, helices parallel to each other, and helices antiparallel to the strands.</p></div></details></li>
+  <li>At the level of tertiary structure, which part of the amino acids plays a much more active role than at the secondary level?
+    <ul class="opts" data-l="a">
+      <li>the peptide bond</li>
+      <li>the side chains</li>
+      <li>the N-terminus only</li>
+      <li>the backbone hydrogen bonds only</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Side chains interact with each other. Backbone hydrogen bonds mainly build helices and sheets.</p></div></details></li>
+</ol>
+
+<nav class="nav" style="margin-top:40px"><a href="2.02_secondary_structure.html">← 2.2 Secondary structure</a><a href="index.html">Chapter 2 index</a><a href="2.04_interactions_and_quaternary.html">2.4 Interactions and quaternary →</a></nav>
+</main>
+</body>
+</html>

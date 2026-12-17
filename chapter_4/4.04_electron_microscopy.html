@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.4 Electron microscopy</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/draw.js" defer></script>
+<script src="assets/quiz.js" defer></script>
+<style>
+  svg.fig { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  svg.fig text { font-family: inherit; font-size: 13px; fill: var(--ink, #222); }
+  svg.fig .muted { fill: #666; font-size: 12px; }
+  svg.fig .b { font-weight: 700; }
+  .steps li { margin-bottom: 10px; }
+  .steps li strong:first-child { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+
+<nav class="nav"><a href="4.03_nmr.html">← 4.3 NMR</a><a href="index.html">Chapter 4 index</a><a href="4.05_structural_genomics.html">4.5 Structural genomics →</a></nav>
+
+<h1>4.4 Electron microscopy</h1>
+<p class="lede">In one sentence: an electron microscope uses a beam of <strong>electrons</strong> instead of light, and with <strong>cryo-EM</strong> (frozen samples, many pictures from many angles) it can now show large molecular machines almost down to the atom.</p>
+
+<p><strong>Why it matters.</strong> Electron microscopy is the third experimental method. It handles what the other two cannot: big, complex
+assemblies of many molecules, in their natural watery state. This page covers syllabus 4.4 (4.4.1 and 4.4.2).</p>
+
+<!-- ============================================================ -->
+<h2>1. Why electrons, and why EM became important (4.4.1)</h2>
+<p>NMR and X-ray crystallography are established techniques to determine structures at <strong>atomic scale</strong>. But modern molecular
+biology is more and more interested in <strong>complex, multimolecular structures</strong> (many molecules working together). Thanks to better
+experiments and computing, EM has become a powerful method, with resolutions from <strong>molecular</strong> (2–3 nm) to <strong>near atomic</strong> (0.3–0.1 nm).</p>
+<p class="small">Units: a <strong>nanometre</strong> (nm) is 10⁻⁹ m, a billionth of a metre. 1 nm = 10 Å (ångström, page 4.2). So 0.1 nm = 1 Å.</p>
+
+<h3>Advantages and disadvantages</h3>
+<table>
+  <tr><th>Advantages (limits of X-ray and NMR that do not apply)</th><th>Disadvantages</th></tr>
+  <tr><td>
+    <ul>
+      <li><strong>No limit</strong> to the size of structures that can be studied.</li>
+      <li>Only relatively <strong>small amounts</strong> of sample needed.</li>
+      <li><strong>Cryo</strong> methods let molecules be observed in their <strong>native aqueous</strong> (watery, natural) environment.</li>
+    </ul></td>
+  <td>
+    <ul>
+      <li><strong>Very expensive</strong> to buy and maintain.</li>
+      <li>Needs a building with special services.</li>
+      <li>Needs <strong>specialized training</strong>.</li>
+    </ul></td></tr>
+</table>
+
+<h3>Why electrons see more than light</h3>
+<p>EM uses electrons to image the surface or the inside of objects. <strong>Accelerated electrons</strong> (made very fast) behave like a wave with a
+<strong>much smaller wavelength than photons</strong> (particles of light). As with X-rays on page 4.1: a smaller wavelength shows smaller details, so the
+resolution is much better than that of a light microscope.</p>
+
+<table>
+  <tr><th>When</th><th>Who</th><th>What</th></tr>
+  <tr><td>1931</td><td>Ernst <strong>Ruska</strong> (German physicist)</td><td>Built the <strong>first electron microscope</strong>. He knew electrons behave like waves, like light, and reasoned they could image objects with better resolution.</td></tr>
+  <tr><td>1986</td><td>Ruska</td><td>Nobel Prize in <strong>Physics</strong> for electron optics and the design of the first electron microscope.</td></tr>
+  <tr><td>2017</td><td>Jacques <strong>Dubochet</strong>, Joachim <strong>Frank</strong>, Richard <strong>Henderson</strong></td><td>Nobel Prize in <strong>Chemistry</strong> "for developing <strong>cryo-electron microscopy</strong> for the high-resolution structure determination of biomolecules in solution".</td></tr>
+</table>
+
+<h3>How it works</h3>
+<p>Like X-ray crystallography, EM produces 3D <strong>electron density maps</strong> of macromolecules.</p>
+<ol class="steps">
+  <li><strong>Beam.</strong> An electron gun shoots a beam of electrons through the sample.</li>
+  <li><strong>Scattering.</strong> Some electrons pass unchanged (unscattered), others are scattered by the specimen.</li>
+  <li><strong>Lenses.</strong> A lens system (magnetic lenses) collects the electrons and focuses them back: first into an <strong>electron diffraction pattern</strong>, then into an <strong>image</strong>.</li>
+  <li><strong>Recording.</strong> In the viewing area you see either the diffraction pattern or the image, directly, with a <strong>CCD camera</strong> (a digital camera chip), or on photographic film or an imaging plate.</li>
+</ol>
+<svg class="fig" style="max-width:440px" viewBox="0 0 420 305" role="img" aria-label="Electron microscope column: gun, sample, lenses, screen">
+  <rect x="155" y="10" width="110" height="30" rx="5" fill="#ddd" stroke="#555"/><text x="210" y="30" text-anchor="middle" class="b">electron gun</text>
+  <line x1="210" y1="40" x2="210" y2="95" stroke="#36c" stroke-width="3"/>
+  <rect x="160" y="95" width="100" height="10" fill="#f4c9a0" stroke="#a75"/><text x="275" y="104" class="muted">thin sample</text>
+  <line x1="210" y1="105" x2="210" y2="270" stroke="#36c" stroke-width="2"/>
+  <line x1="210" y1="105" x2="170" y2="160" stroke="#36c" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="210" y1="105" x2="250" y2="160" stroke="#36c" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <ellipse cx="210" cy="165" rx="70" ry="10" fill="none" stroke="#555" stroke-width="2"/><text x="290" y="170" class="muted">lenses</text>
+  <ellipse cx="210" cy="215" rx="60" ry="9" fill="none" stroke="#555" stroke-width="2"/>
+  <rect x="130" y="270" width="160" height="12" fill="#a8d4a8" stroke="#555"/><text x="210" y="298" text-anchor="middle" class="muted">screen / CCD camera</text>
+  <text x="110" y="140" class="muted" text-anchor="end">scattered</text><text x="110" y="155" class="muted" text-anchor="end">electrons</text>
+</svg>
+<p class="small">Sketch of the principle (syllabus Figure 4.28): the beam goes through a thin sample and lenses form the image.</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>De moderne biologie wil grote complexen van veel moleculen zien; EM haalt resoluties van <strong>2–3 nm</strong> (moleculair) tot <strong>0,3–0,1 nm</strong>
+(bijna atomair). <strong>Voordelen</strong>: geen limiet op de grootte, weinig staal nodig, met cryo-methodes in de natuurlijke waterige omgeving. <strong>Nadelen</strong>:
+heel duur, speciaal gebouw, gespecialiseerde opleiding. Versnelde elektronen hebben een veel kleinere golflengte dan licht, dus een betere resolutie.
+<strong>Ruska</strong> bouwde de eerste EM in <strong>1931</strong> (Nobel Fysica 1986). <strong>Cryo-EM</strong>: Nobel Chemie <strong>2017</strong> (Dubochet, Frank, Henderson).
+Werking: elektronenbundel door het staal, lenzen maken een diffractiepatroon en een beeld, opgenomen met een CCD-camera of film.</p></div>
+
+<!-- ============================================================ -->
+<h2>2. Types of electron microscopy (4.4.2)</h2>
+<table>
+  <tr><th>Type</th><th>How</th><th>Magnification / resolution</th></tr>
+  <tr><td><strong>TEM</strong><br>transmission electron microscope</td><td>The beam is shot <strong>through a thin object</strong> ("transmission" = going through) and projected onto a <strong>fluorescent screen</strong> (one that lights up where electrons hit). Recorded on film or with a <strong>CCD</strong> (charge-coupled device) camera.</td><td>up to <strong>a million times</strong> or more; resolution up to <strong>0.1 nm</strong>: the atomic structure becomes visible</td></tr>
+  <tr><td><strong>SEM</strong><br>scanning electron microscope</td><td>A focused beam <strong>scans</strong> (moves line by line) across a rectangular area of the specimen.</td><td>up to <strong>100 000 times</strong>; resolution in the <strong>nanometre</strong> range</td></tr>
+  <tr><td><strong>STEM</strong><br>scanning transmission EM</td><td>A mix: shoots the beam <strong>through</strong> a thin sample <strong>and</strong> scans it.</td><td>—</td></tr>
+</table>
+<div class="callout warn"><span class="tag">Trap</span>
+<p><strong>T</strong>EM = <strong>t</strong>hrough (transmission), the higher magnification (≥ 10⁶×, 0.1 nm). <strong>S</strong>EM = <strong>s</strong>cans the surface, lower (10⁵×, nm). Do not swap the numbers.</p></div>
+
+<h3>Cryo-EM and 3D reconstruction, step by step</h3>
+<p><strong>Begin state.</strong> A solution of a protein complex. <strong>Goal:</strong> a 3D structure, while the molecules stay as in water.</p>
+<ol class="steps">
+  <li><strong>Freeze fast.</strong> In <strong>electron cryomicroscopy</strong> the sample is frozen very rapidly as a thin film. The water becomes glass-like instead of
+  forming ice crystals: this is called <strong>vitrification</strong> (from Latin <em>vitrum</em>, glass; Dutch: verglazing).</li>
+  <li><strong>Pick the best images.</strong> Before the analysis, the images with optimal electron exposure are selected.</li>
+  <li><strong>Many angles.</strong> Each image is a flat (2D) projection. To get 3D, enough images must be taken <strong>from different angles</strong>.</li>
+  <li><strong>Combine.</strong> The 2D projections are combined by computer into one 3D reconstruction (syllabus Figure 4.30).</li>
+</ol>
+<svg class="fig" viewBox="0 0 640 215" role="img" aria-label="2D projections from different angles combined into a 3D model">
+  <g transform="translate(20,20)">
+    <rect x="0" y="0" width="90" height="70" fill="#f6f6f6" stroke="#999"/><ellipse cx="45" cy="35" rx="30" ry="14" fill="#7a9"/>
+    <rect x="0" y="90" width="90" height="70" fill="#f6f6f6" stroke="#999"/><ellipse cx="45" cy="125" rx="14" ry="28" fill="#7a9"/>
+    <rect x="110" y="45" width="90" height="70" fill="#f6f6f6" stroke="#999"/><circle cx="155" cy="80" r="22" fill="#7a9"/>
+    <text x="100" y="180" text-anchor="middle" class="muted">2D images from different angles</text>
+  </g>
+  <path d="M240 100 l90 0" stroke="#333" stroke-width="2.5" marker-end="url(#ae)"/><text x="285" y="90" text-anchor="middle" class="muted">combine</text>
+  <g transform="translate(380,30)">
+    <ellipse cx="100" cy="70" rx="70" ry="45" fill="#a8d4a8" stroke="#386"/>
+    <ellipse cx="100" cy="70" rx="30" ry="45" fill="none" stroke="#386" stroke-dasharray="4 3"/>
+    <ellipse cx="100" cy="70" rx="70" ry="18" fill="none" stroke="#386" stroke-dasharray="4 3"/>
+    <text x="100" y="150" text-anchor="middle" class="muted">3D reconstruction</text>
+  </g>
+  <defs><marker id="ae" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#333"/></marker></defs>
+</svg>
+
+<h3>Tomography</h3>
+<p>The most common way to get 3D information by EM is <strong>tomography</strong>. The Greek word <em>tomos</em> means "cross section", a slice. A
+<strong>tomogram</strong> is a 2D image that represents a section (slice) of a 3D object. <strong>Electron (cryo)tomography</strong> is an extension of
+transmission EM: <strong>3D TEM</strong>.</p>
+
+<h3>Example: Arp2/3 and actin</h3>
+<p>The syllabus shows EM images of <strong>actin filament branches</strong> (Volkmann et al., 2001). <strong>Actin</strong> is a protein that forms long
+filaments (polymers of actin units) in the <strong>cytoskeleton</strong> (the internal scaffold of a eukaryotic cell, Dutch: celskelet).
+<strong>Arp2/3</strong> is a protein complex of <strong>7 subunits</strong> that regulates the actin cytoskeleton and makes the branches. A 2D reconstruction serves as a
+reference, a model of the actin filament backbone is fitted onto it, and a 3D reconstruction of the free Arp2/3 complex is shown.</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p><strong>TEM</strong> (transmissie): bundel <strong>door</strong> een dun object op een fluorescerend scherm of CCD; tot een miljoen keer of meer, resolutie tot
+<strong>0,1 nm</strong> (atomen zichtbaar). <strong>SEM</strong> (scanning): een gefocuste bundel <strong>scant</strong> het oppervlak; tot 100 000 keer, resolutie in nm.
+<strong>STEM</strong>: allebei. <strong>Cryo-EM</strong>: het staal wordt razendsnel bevroren als dunne laag (<strong>vitrificatie</strong>), de beste beelden worden gekozen,
+beelden vanuit veel hoeken worden gecombineerd tot 3D. Meest gebruikte 3D-methode: <strong>tomografie</strong> (tomos = doorsnede; een tomogram is een 2D-beeld van een
+snede van een 3D-object); elektronen-cryotomografie = 3D-TEM. Voorbeeld: <strong>Arp2/3</strong> (7 subeenheden) dat vertakkingen maakt in <strong>actine</strong>filamenten van het celskelet.</p></div>
+
+<!-- ============================================================ -->
+<h2>3. Vocabulary</h2>
+<table>
+  <tr><th>Term</th><th>Nederlands</th><th>Meaning</th></tr>
+  <tr><td>electron microscopy (EM)</td><td>elektronenmicroscopie</td><td>imaging with a beam of electrons instead of light</td></tr>
+  <tr><td>nanometre (nm)</td><td>nanometer</td><td>10⁻⁹ m = 10 Å</td></tr>
+  <tr><td>photon</td><td>foton</td><td>particle of light</td></tr>
+  <tr><td>native aqueous environment</td><td>natuurlijke waterige omgeving</td><td>the molecule in water, as in the cell</td></tr>
+  <tr><td>TEM</td><td>transmissie-EM</td><td>beam goes through a thin sample; up to 0.1 nm</td></tr>
+  <tr><td>SEM</td><td>scanning-EM</td><td>beam scans the surface; nm range</td></tr>
+  <tr><td>STEM</td><td>scanning-transmissie-EM</td><td>through the sample and scanning</td></tr>
+  <tr><td>CCD camera</td><td>CCD-camera</td><td>digital camera chip (charge-coupled device)</td></tr>
+  <tr><td>cryo-EM (electron cryomicroscopy)</td><td>cryo-elektronenmicroscopie</td><td>EM of rapidly frozen samples</td></tr>
+  <tr><td>vitrification</td><td>vitrificatie, verglazing</td><td>freezing so fast that water becomes glass-like, no ice crystals</td></tr>
+  <tr><td>tomography / tomogram</td><td>tomografie / tomogram</td><td>3D from slices / 2D image of one slice of a 3D object</td></tr>
+  <tr><td>cytoskeleton</td><td>celskelet</td><td>internal scaffold of the cell (e.g. actin filaments)</td></tr>
+  <tr><td>Arp2/3</td><td>Arp2/3</td><td>7-subunit complex that branches actin filaments</td></tr>
+</table>
+
+<h2>4. What the exam expects</h2>
+<ul>
+  <li>Why EM resolution beats light microscopy (smaller wavelength of electrons).</li>
+  <li>Advantages (no size limit, little sample, native state with cryo) and disadvantages (cost, building, training).</li>
+  <li>The differences between TEM, SEM and STEM with their magnifications and resolutions.</li>
+  <li>Vitrification, the 2D-to-3D reconstruction, tomography and tomogram.</li>
+  <li>Names and years: Ruska 1931 (Nobel Physics 1986); cryo-EM Nobel Chemistry 2017 (Dubochet, Frank, Henderson).</li>
+</ul>
+
+<h2>5. Questions and answers</h2>
+<dl class="qa">
+  <dt>What resolution range can EM reach today?</dt>
+  <dd>From molecular (2–3 nm) to near atomic (0.3–0.1 nm).</dd>
+  <dt>Give three advantages of EM over X-ray and NMR.</dt>
+  <dd>No limit to the structures studied, relatively small sample amounts, and cryo methods let molecules be observed in their native aqueous environment.</dd>
+  <dt>Give the disadvantages of EM.</dt>
+  <dd>Very expensive to buy and maintain, needs a building with special services, and requires specialized training.</dd>
+  <dt>Why is the resolution of an electron microscope better than that of a light microscope?</dt>
+  <dd>Accelerated electrons have a much smaller wavelength than photons.</dd>
+  <dt>Who built the first electron microscope and when?</dt>
+  <dd>Ernst Ruska in 1931; he received the Nobel Prize in Physics in 1986.</dd>
+  <dt>What was the 2017 Nobel Prize in Chemistry for?</dt>
+  <dd>Developing cryo-electron microscopy for high-resolution structure determination of biomolecules in solution (Dubochet, Frank, Henderson).</dd>
+  <dt>What is the difference between TEM and SEM?</dt>
+  <dd>TEM shoots the beam through a thin object (up to a million times, 0.1 nm); SEM scans a focused beam across the surface (up to 100 000 times, nm resolution).</dd>
+  <dt>What is vitrification?</dt>
+  <dd>Rapid freezing of the sample as a thin film, in electron cryomicroscopy.</dd>
+  <dt>How is a 3D structure obtained from EM images?</dt>
+  <dd>Enough images are taken from different angles and combined into a 3D reconstruction.</dd>
+  <dt>What is a tomogram?</dt>
+  <dd>A 2D image that represents a section (slice) of a 3D object; electron (cryo)tomography is 3D TEM.</dd>
+</dl>
+
+<h2>6. To memorize</h2>
+<div class="callout memo"><span class="tag">Learn these by heart</span>
+<ul>
+  <li>EM for large, complex multimolecular structures; 2–3 nm down to 0.3–0.1 nm.</li>
+  <li>Pros: no size limit, little sample, native state (cryo). Cons: expensive, special building, training.</li>
+  <li>Electrons: much smaller wavelength than photons → better resolution.</li>
+  <li>Ruska 1931 first EM; Nobel Physics 1986.</li>
+  <li>Cryo-EM Nobel Chemistry 2017: Dubochet, Frank, Henderson.</li>
+  <li>EM also gives 3D electron density maps; lenses form diffraction pattern, then image; CCD camera.</li>
+  <li>TEM: through thin sample, ≥ 10⁶×, 0.1 nm. SEM: scans surface, 10⁵×, nm. STEM: both.</li>
+  <li>Cryo: vitrification → select best images → many angles → 3D reconstruction.</li>
+  <li>Tomography (tomos = slice); tomogram = 2D section of 3D object; cryotomography = 3D TEM.</li>
+  <li>Example: Arp2/3 (7 subunits) branches actin filaments.</li>
+</ul></div>
+
+<h2>7. Mini-quiz</h2>
+<p class="small">Written by Claude in the multiple-choice style of the exam; there is no official quiz for this course.</p>
+<div class="mq-tools"><button class="show" type="button">Show all answers</button><button class="hide" type="button">Hide all answers</button></div>
+<ol class="mq">
+  <li>Why does an electron microscope reach a better resolution than a light microscope?
+    <ul class="opts" data-l="a"><li>Electrons are heavier than atoms</li><li>Accelerated electrons have a much smaller wavelength than photons</li><li>Electrons are not scattered by the sample</li><li>It uses X-rays</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Smaller wavelength, finer detail; the same idea as X-rays versus visible light.</p></div></details></li>
+  <li>Which is an advantage of EM according to the syllabus?
+    <ul class="opts" data-l="a"><li>It is cheap</li><li>There is no limit to the structures that can be studied</li><li>It needs no training</li><li>It always needs crystals</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Also: small sample amounts and the native aqueous state with cryo. It is expensive and needs training.</p></div></details></li>
+  <li>Who built the first electron microscope?
+    <ul class="opts" data-l="a"><li>Röntgen</li><li>Ruska</li><li>Bragg</li><li>Henderson</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Ernst Ruska, 1931 (Nobel Physics 1986). Henderson shared the 2017 Chemistry prize for cryo-EM.</p></div></details></li>
+  <li>The Nobel Prize in Chemistry 2017 was awarded for…
+    <ul class="opts" data-l="a"><li>the first electron microscope</li><li>cryo-electron microscopy for high-resolution structures of biomolecules in solution</li><li>X-ray diffraction</li><li>AlphaFold</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Dubochet, Frank and Henderson, for cryo-EM.</p></div></details></li>
+  <li>In which type of EM is the beam shot through a thin object onto a fluorescent screen?
+    <ul class="opts" data-l="a"><li>SEM</li><li>TEM</li><li>NMR</li><li>DLS</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Transmission EM: "transmission" means the beam goes through.</p></div></details></li>
+  <li>Which microscope reaches the highest magnification according to the syllabus?
+    <ul class="opts" data-l="a"><li>SEM, up to 100 000×</li><li>TEM, up to a million times or more</li><li>light microscope</li><li>they are all equal</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> TEM: ≥ 10⁶× and 0.1 nm; SEM: up to 10⁵× with nm resolution.</p></div></details></li>
+  <li>A focused electron beam moving across a rectangular area of the specimen describes…
+    <ul class="opts" data-l="a"><li>TEM</li><li>SEM</li><li>tomography</li><li>vitrification</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Scanning EM. STEM combines scanning with transmission through a thin sample.</p></div></details></li>
+  <li>What is vitrification?
+    <ul class="opts" data-l="a"><li>staining the sample with heavy metals</li><li>very rapid freezing of the sample as a thin film</li><li>growing a crystal</li><li>combining 2D images into 3D</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Rapid freezing so the water turns glass-like; the molecules stay in their watery state.</p></div></details></li>
+  <li>How is 3D information obtained in cryo-EM?
+    <ul class="opts" data-l="a"><li>from one single image</li><li>by combining many 2D images taken from different angles</li><li>by measuring spin</li><li>by Bragg's law alone</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Each image is a 2D projection; many angles together give the 3D reconstruction.</p></div></details></li>
+  <li>A tomogram is…
+    <ul class="opts" data-l="a"><li>a 3D crystal lattice</li><li>a 2D image representing a section of a 3D object</li><li>an NMR spectrum</li><li>a list of conformers</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Tomos = slice. Electron (cryo)tomography is the extension of TEM to 3D.</p></div></details></li>
+  <li>Which resolution range does the syllabus give for modern EM?
+    <ul class="opts" data-l="a"><li>1–10 mm</li><li>from 2–3 nm down to 0.3–0.1 nm</li><li>only above 10 nm</li><li>exactly 0.01 nm</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> From molecular (2–3 nm) to near atomic (0.3–0.1 nm, i.e. 3–1 Å).</p></div></details></li>
+  <li>What is Arp2/3, the example in the syllabus?
+    <ul class="opts" data-l="a"><li>a DNA virus</li><li>a 7-subunit protein complex that regulates the actin cytoskeleton and makes filament branches</li><li>an NMR isotope</li><li>an electron gun</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Arp2/3 mediates branches in actin filaments; its 3D shape was reconstructed from EM images.</p></div></details></li>
+</ol>
+
+<nav class="nav" style="margin-top:40px"><a href="4.03_nmr.html">← 4.3 NMR</a><a href="index.html">Chapter 4 index</a><a href="4.05_structural_genomics.html">4.5 Structural genomics →</a></nav>
+</main>
+</body>
+</html>

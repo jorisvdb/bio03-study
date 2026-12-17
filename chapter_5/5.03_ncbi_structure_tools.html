@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5.3 NCBI: MMDB, VAST, CDD, CD-search and CDART</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/quiz.js" defer></script>
+<style>
+  svg.fig { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  svg.fig text { font-family: inherit; font-size: 13px; fill: #222; }
+  svg.fig .muted { fill: #666; font-size: 12px; }
+  svg.fig .b { font-weight: 700; }
+  table.pssm td, table.pssm th { text-align: center; padding: 3px 8px; }
+  table.pssm .hi { background: #d6ecd2; font-weight: 700; }
+  .steps li { margin-bottom: 10px; }
+  .steps li strong:first-child { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+
+<nav class="nav"><a href="5.02_file_formats.html">← 5.2 File formats</a><a href="index.html">Chapter 5 index</a><a href="5.04_pdbsum_dali_scop_cath.html">5.4 PDBsum, DALI, SCOP, CATH →</a></nav>
+
+<h1>5.3 NCBI structure tools: MMDB, VAST, CDD, CD-search and CDART</h1>
+<p class="lede">In one sentence: the NCBI Structure Group offers tools for two jobs: finding <strong>3D structures and similar structures</strong> (MMDB, VAST) and finding <strong>conserved domains</strong> in a protein sequence (CDD, CD-search, CDART).</p>
+
+<p><strong>Why it matters.</strong> Sample exam question 8B asks you to "explain CDD and CD-search", and the practical part asks for the
+<strong>domain composition</strong> of proteins and for available structures. Those are exactly the tools on this page. This page covers
+syllabus section 5.3.</p>
+
+<div class="callout key"><span class="tag">Words from earlier courses, in one line each</span>
+<ul>
+  <li><strong>BLAST</strong> (BIO02 4.8): a program that compares a sequence with a database and lists similar sequences.</li>
+  <li><strong>Multiple sequence alignment</strong> (MSA): several related sequences written under each other so that matching positions are in the same column (Dutch: meervoudige uitlijning).</li>
+  <li><strong>Domain</strong> (page 2.3): a compact part of a protein that folds on its own and can occur in different proteins.</li>
+  <li><strong>Homolog</strong>: a protein with the same evolutionary ancestor (Dutch: homoloog).</li>
+</ul></div>
+
+<!-- ============================================================ -->
+<h2>1. NCBI and Entrez (5.3.1)</h2>
+<p>The <strong>National Library of Medicine</strong> (NLM), on the campus of the National Institutes of Health (<strong>NIH</strong>) in Bethesda,
+Maryland (USA), is the world's largest medical library. The <strong>National Center for Biotechnology Information (NCBI)</strong> was founded in
+<strong>November 1988</strong> as a division of the NLM. Everything is reachable from ncbi.nlm.nih.gov.</p>
+<ul>
+  <li>NCBI provides many online resources, including <strong>GenBank</strong> (DNA sequences) and <strong>PubMed</strong> (scientific literature).</li>
+  <li>The <strong>Entrez system</strong> is the search engine that searches and retrieves data from <strong>34 distinct databases</strong>.</li>
+  <li>The <strong>E-utilities</strong> are the <strong>programming interface</strong> (API: a way for your own program to ask questions) of Entrez. You will use them in the Python scripting course.</li>
+</ul>
+<p>A few rows from the syllabus Table 5.1 (counts of September 2020), to get a feeling for size:</p>
+<table>
+  <tr><th>Entrez database</th><th class="num">Records</th><th>Contents</th></tr>
+  <tr><td>PubMed</td><td class="num">31 471 600</td><td>scientific and medical abstracts/citations</td></tr>
+  <tr><td>Nucleotide</td><td class="num">429 731 711</td><td>DNA and RNA sequences</td></tr>
+  <tr><td>Protein</td><td class="num">874 272 642</td><td>protein sequences</td></tr>
+  <tr><td>Gene</td><td class="num">28 377 759</td><td>information about gene loci</td></tr>
+  <tr><td><strong>Structure</strong></td><td class="num"><strong>167 650</strong></td><td>experimentally determined biomolecular structures</td></tr>
+  <tr><td><strong>Conserved domains</strong></td><td class="num"><strong>59 951</strong></td><td>conserved protein domains</td></tr>
+  <tr><td>PubChem compound</td><td class="num">111 325 418</td><td>chemical data with structures</td></tr>
+</table>
+<p>Note the contrast: hundreds of millions of protein <em>sequences</em>, but only about 168 000 <em>structures</em>. That gap is why structure prediction (chapter 9) matters.</p>
+<p>The <strong>Protein Classification and Structure Group</strong> of NCBI (part of its Information Engineering Branch, IEB) makes the tools of this
+page, at ncbi.nlm.nih.gov/Structure. They focus on <strong>two areas</strong>:</p>
+
+<svg class="fig" viewBox="0 0 700 170" role="img" aria-label="The two areas of the NCBI Structure Group">
+  <rect x="230" y="8" width="240" height="40" rx="8" fill="#2a6fdb"/>
+  <text x="350" y="33" text-anchor="middle" style="fill:#fff" class="b">NCBI Structure Group</text>
+  <line x1="350" y1="48" x2="175" y2="72" stroke="#99a"/><line x1="350" y1="48" x2="525" y2="72" stroke="#99a"/>
+  <rect x="20" y="72" width="310" height="88" rx="8" fill="#eef4ff" stroke="#99b"/>
+  <text x="175" y="94" text-anchor="middle" class="b">1. Macromolecular structures</text>
+  <text x="175" y="118" text-anchor="middle"><tspan class="b">MMDB</tspan>: the structures (from PDB)</text>
+  <text x="175" y="140" text-anchor="middle"><tspan class="b">VAST / VAST+</tspan>: find similar 3D structures</text>
+  <rect x="370" y="72" width="310" height="88" rx="8" fill="#eef8ec" stroke="#8b8"/>
+  <text x="525" y="94" text-anchor="middle" class="b">2. Conserved domains, classification</text>
+  <text x="525" y="114" text-anchor="middle"><tspan class="b">CDD</tspan>: the domain models</text>
+  <text x="525" y="132" text-anchor="middle"><tspan class="b">CD-search</tspan>: which domains are in my sequence?</text>
+  <text x="525" y="150" text-anchor="middle"><tspan class="b">CDART</tspan>: proteins with the same domains</text>
+</svg>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>De <strong>NLM</strong> (NIH-campus, Bethesda) is de grootste medische bibliotheek ter wereld; het <strong>NCBI</strong> werd er in
+<strong>november 1988</strong> opgericht. NCBI heeft o.a. GenBank en PubMed. <strong>Entrez</strong> doorzoekt <strong>34</strong> databanken;
+de <strong>E-utilities</strong> zijn de programmeerinterface. De databank Structure telt ~168 000 structuren, tegenover honderden miljoenen
+eiwitsequenties. De Structure Group werkt op twee gebieden: (1) macromoleculaire structuren (MMDB, VAST) en (2) geconserveerde domeinen en
+classificatie (CDD, CD-search, CDART).</p></div>
+
+<!-- ============================================================ -->
+<h2>2. MMDB and VAST: structures and similar structures (5.3.2, 5.3.3)</h2>
+<h3>MMDB</h3>
+<p><strong>MMDB</strong> (Molecular Modeling Database) holds the experimentally determined structures of proteins, RNA and DNA. It is
+<strong>derived from the PDB</strong>, with <strong>value-added features</strong> (extra information NCBI adds):</p>
+<ul>
+  <li>explicit <strong>chemical graphs</strong> (which atom is bonded to which);</li>
+  <li>computationally identified <strong>3D domains</strong> (compact substructures), used to find similar 3D structures;</li>
+  <li>links to <strong>literature</strong>, to <strong>similar sequences</strong> and to information about the <strong>chemicals bound</strong> to the structure.</li>
+</ul>
+
+<h3>VAST and VAST+</h3>
+<p><strong>VAST</strong> (Vector Alignment Search Tool) is an <strong>algorithm</strong> that finds <strong>similar protein 3D structures</strong>
+("similar structures") using <strong>purely geometric criteria</strong>: it compares shapes, not sequences. Its main use is to find
+<strong>distant homologs</strong> that cannot be recognised by sequence comparison.</p>
+<table>
+  <tr><th></th><th>Compares your structure with…</th></tr>
+  <tr><td><strong>VAST</strong> (original)</td><td>individual protein molecules or individual 3D domains. Still viewable with the "Original VAST" button on a VAST+ page.</td></tr>
+  <tr><td><strong>VAST+</strong> (enhanced)</td><td>whole <strong>macromolecular complexes</strong>: it finds structures that are 3D-similar to your structure's <strong>biological unit</strong> (the assembly of chains that works together in the cell).</td></tr>
+</table>
+<p><strong>How you use it (begin state: you have a PDB ID).</strong></p>
+<ol class="steps">
+  <li><strong>Go to the "VAST+ Similar Structures" page</strong> and enter the PDB accession (for example 4KH1, the syllabus example).</li>
+  <li><strong>Read the list.</strong> The bottom panel lists similar assemblies. VAST and VAST+ were already run on <strong>every protein in MMDB</strong> during data processing, so the answer is ready at once.</li>
+  <li><strong>Filter.</strong> A search box filters the list with simple terms: words in titles or taxonomy, or a PDB code such as 2BE7.</li>
+  <li><strong>Look.</strong> For each aligned molecule you can view the 3D <strong>superposition</strong> (the two structures laid on top of each other) in the <strong>iCn3D</strong> web app, or view the aligned sequences.</li>
+</ol>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p><strong>MMDB</strong>: experimentele structuren van eiwit, RNA en DNA, afgeleid uit de PDB met extra's: chemische grafen, berekende 3D-domeinen,
+links naar literatuur, gelijkaardige sequenties en gebonden chemicaliën. <strong>VAST</strong>: algoritme dat gelijkaardige 3D-structuren vindt op
+<strong>puur geometrische</strong> criteria, om <strong>verre homologen</strong> te vinden die je met sequenties niet ziet. VAST: per molecule of domein;
+<strong>VAST+</strong>: per complex (biologische eenheid). Vooraf berekend voor elk eiwit in MMDB; superpositie bekijken in <strong>iCn3D</strong>.</p></div>
+
+<!-- ============================================================ -->
+<h2>3. CDD: the Conserved Domain Database (5.3.4)</h2>
+<p>Proteins often contain several <strong>domains</strong>, each with its own evolutionary origin and function. A <strong>conserved domain</strong> is
+recognised by a <strong>recurring pattern</strong> in sequences (a motif that keeps coming back in many proteins). </p>
+<p><strong>CDD</strong> (Conserved Domain Database) is a collection of <strong>models</strong> of such domains, each built from a well-annotated
+<strong>multiple sequence alignment</strong>, for ancient domains and for full-length proteins.</p>
+<ul>
+  <li>It contains <strong>more than 50 000 models</strong>, stored as <strong>PSSMs</strong> (see the box), linked to other NCBI databases such as protein sequences and citations.</li>
+  <li>The conserved domains match compact <strong>structural units</strong> and are linked to <strong>3D structures</strong>.</li>
+  <li>Two parts:
+    <ul>
+      <li>a <strong>non-curated</strong> part: domain models <strong>imported</strong> from other sources, such as <strong>Pfam</strong> and <strong>SMART</strong> (two other domain databases);</li>
+      <li>an <strong>NCBI-curated</strong> part: NCBI experts group ancient domains of similar origin and classify them in families.</li>
+    </ul></li>
+</ul>
+
+<div class="callout key"><span class="tag">What is a PSSM?</span>
+<p><strong>PSSM</strong> = <strong>Position-Specific Scoring Matrix</strong> (Dutch: positie-specifieke scorematrix), also called a <strong>profile</strong>.
+Take a multiple sequence alignment of one domain. For every <strong>column</strong> (position), count which amino acids occur there and give each of
+the 20 amino acids a score: <strong>highly conserved</strong> positions (always the same amino acid) get <strong>high</strong> scores for that amino acid, weakly
+conserved positions get low, spread-out scores. A toy example with 4 positions and 3 of the 20 rows:</p>
+<table class="pssm">
+  <tr><th>alignment column</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+  <tr><td style="text-align:left">sequences</td><td>G G G G</td><td>A S T A</td><td>W W W W</td><td>K R K E</td></tr>
+  <tr><th style="text-align:left">score for G</th><td class="hi">+6</td><td>0</td><td>−3</td><td>−2</td></tr>
+  <tr><th style="text-align:left">score for W</th><td>−3</td><td>−3</td><td class="hi">+11</td><td>−3</td></tr>
+  <tr><th style="text-align:left">score for K</th><td>−2</td><td>−1</td><td>−3</td><td>+3</td></tr>
+</table>
+<p class="small">Numbers invented for illustration. Position 1 and 3 are fully conserved (high scores); positions 2 and 4 vary (low scores).
+A new sequence is scored against the PSSM position by position, so it fits well when it has the "right" amino acid at the conserved positions.</p></div>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Eiwitten hebben vaak meerdere <strong>domeinen</strong>, elk met eigen oorsprong en functie. Een <strong>geconserveerd domein</strong> herken je aan een
+terugkerend sequentiepatroon. <strong>CDD</strong> = verzameling modellen gebouwd uit goed geannoteerde meervoudige uitlijningen: <strong>&gt; 50 000
+PSSM's</strong>, gelinkt aan NCBI-databanken en aan 3D-structuren. Niet-gecureerd deel: geïmporteerd uit <strong>Pfam</strong> en <strong>SMART</strong>;
+NCBI-gecureerd deel: oude domeinen gegroepeerd in families. Een <strong>PSSM</strong> (profiel) geeft per positie een score per aminozuur: geconserveerde
+posities krijgen hoge scores.</p></div>
+
+<!-- ============================================================ -->
+<h2>4. CD-search: which domains are in my sequence?</h2>
+<p><strong>CD-search</strong> searches CDD with a <strong>protein (or nucleotide) sequence</strong> to find the <strong>conserved domains</strong> in that
+protein. It uses <strong>RPS-BLAST</strong> (Reverse Position-Specific BLAST), a variant of <strong>PSI-BLAST</strong> (Position-Specific Iterated BLAST).
+To understand "reverse", first look at PSI-BLAST.</p>
+
+<h3>PSI-BLAST, step by step</h3>
+<p><strong>Begin state:</strong> one query sequence and a big sequence database. <strong>Goal:</strong> find also distant relatives that ordinary BLAST misses.</p>
+<ol class="steps">
+  <li><strong>Normal BLAST first.</strong> Search the database with the query sequence.</li>
+  <li><strong>Build a profile.</strong> Make a multiple sequence alignment of the best-scoring hits and turn it into a <strong>PSSM</strong> (high scores for conserved positions).</li>
+  <li><strong>Search again with the profile.</strong> The PSSM is now the <strong>query</strong>. It finds more distant relatives.</li>
+  <li><strong>Repeat (iterate).</strong> Each round adds new hits, which refine the profile, which is used for the next round.</li>
+</ol>
+
+<h3>RPS-BLAST: the same idea turned around</h3>
+<ol class="steps">
+  <li><strong>The profiles already exist.</strong> CDD holds &gt;50 000 pre-calculated PSSMs, one per domain.</li>
+  <li><strong>Your sequence is the query.</strong> RPS-BLAST compares your single sequence with all those PSSMs.</li>
+  <li><strong>One pass.</strong> It reports the significant hits in a single run, <strong>no iteration</strong>.</li>
+  <li><strong>Why "reverse"?</strong> In PSI-BLAST the PSSM is the <strong>query</strong>; in RPS-BLAST the PSSM is the <strong>subject</strong> (the thing searched in the database). The role of the PSSM is reversed.</li>
+</ol>
+
+<svg class="fig" viewBox="0 0 720 190" role="img" aria-label="PSI-BLAST versus RPS-BLAST">
+  <text x="175" y="18" text-anchor="middle" class="b">PSI-BLAST</text>
+  <rect x="20" y="30" width="110" height="34" rx="6" fill="#fff4e0" stroke="#c9a15a"/><text x="75" y="52" text-anchor="middle">PSSM (query)</text>
+  <line x1="130" y1="47" x2="210" y2="47" stroke="#555" stroke-width="2"/><polygon points="210,42 220,47 210,52" fill="#555"/>
+  <rect x="220" y="25" width="120" height="44" rx="6" fill="#eef4ff" stroke="#99b"/><text x="280" y="44" text-anchor="middle">database of</text><text x="280" y="60" text-anchor="middle">sequences</text>
+  <path d="M280 69 C280 110 75 110 75 66" fill="none" stroke="#e08a1e" stroke-width="2" stroke-dasharray="5 3"/><polygon points="70,72 75,62 80,72" fill="#e08a1e"/>
+  <text x="178" y="122" text-anchor="middle" class="muted">new hits refine the profile: repeat</text>
+  <text x="545" y="18" text-anchor="middle" class="b">RPS-BLAST (CD-search)</text>
+  <rect x="390" y="30" width="110" height="34" rx="6" fill="#eef8ec" stroke="#8b8"/><text x="445" y="44" text-anchor="middle">your sequence</text><text x="445" y="59" text-anchor="middle">(query)</text>
+  <line x1="500" y1="47" x2="570" y2="47" stroke="#555" stroke-width="2"/><polygon points="570,42 580,47 570,52" fill="#555"/>
+  <rect x="580" y="20" width="130" height="54" rx="6" fill="#fff4e0" stroke="#c9a15a"/><text x="645" y="40" text-anchor="middle">CDD: &gt;50 000</text><text x="645" y="56" text-anchor="middle">PSSMs (subjects)</text>
+  <text x="545" y="98" text-anchor="middle" class="muted">one pass, no iteration</text>
+  <line x1="360" y1="10" x2="360" y2="140" stroke="#ccc"/>
+  <text x="360" y="172" text-anchor="middle" class="muted">The orange box (the PSSM) swaps sides: query in PSI-BLAST, subject in RPS-BLAST. That swap is the "reverse".</text>
+</svg>
+
+<h3>What a CD-search result shows</h3>
+<p>The syllabus example is human <strong>CDH1</strong> (E-cadherin, a cell-adhesion protein; RefSeq protein accession NP_004351).</p>
+<ul>
+  <li>A <strong>graphical summary</strong> of the sequence, with all detected domains drawn as bars along it: <strong>specific hits</strong> and <strong>superfamilies</strong>, and also specific <strong>binding sites</strong> and <strong>active sites</strong>.</li>
+  <li>Below it, a <strong>list of domain hits</strong>. Click the <strong>+</strong> before a domain name to see: domain name, <strong>accession number</strong> (its ID) with a link to the domain's PSSM, a description, the <strong>position</strong> in your sequence (the <strong>interval</strong>, from residue x to y) and the <strong>E-value</strong> of the hit.</li>
+  <li>The <strong>alignment</strong> of that region of your sequence with the domain model, with <strong>conserved residues coloured red</strong>.</li>
+</ul>
+<p class="small">E-value (general background, from BLAST): the number of hits this good you would expect by pure chance; the smaller, the more convincing.</p>
+
+<div class="callout warn"><span class="tag">Specific hit or superfamily?</span>
+<p>A <strong>specific hit</strong> is a confident match to one particular domain model. A <strong>superfamily</strong> bar groups related models: you know the family
+of domain, but not the exact member. (General background to read the picture; the syllabus only names both.)</p></div>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p><strong>CD-search</strong> zoekt met een eiwit- (of nucleotide)sequentie in CDD naar de geconserveerde domeinen van dat eiwit, met
+<strong>RPS-BLAST</strong>. Bij <strong>PSI-BLAST</strong> maak je eerst met gewone BLAST een uitlijning, daarvan een PSSM, en zoek je opnieuw met die PSSM
+als <strong>query</strong>, herhaald (iteratief). Bij <strong>RPS-BLAST</strong> bestaan de PSSM's al; je sequentie is de query, de PSSM's zijn de
+<strong>subject</strong>: één doorgang, geen iteratie, vandaar "reverse". Resultaat: grafisch overzicht (specifieke hits, superfamilies, bindings- en
+actieve plaatsen), lijst met naam, accessienummer, beschrijving, interval, E-waarde, en de uitlijning met geconserveerde residuen in rood.</p></div>
+
+<!-- ============================================================ -->
+<h2>5. CDART: proteins with the same domain architecture</h2>
+<p>The <strong>domain architecture</strong> of a protein is its set of conserved domains <strong>in a specific order</strong> (for example domain A – domain B –
+domain B – domain C). <strong>CDART</strong> (Conserved Domain Architecture Retrieval Tool) searches the protein database for
+<strong>proteins with a similar domain composition</strong>.</p>
+<ul>
+  <li>Each hit is one <strong>unique domain architecture</strong>; protein sequences with the same architecture are <strong>grouped together</strong>.</li>
+  <li>You can <strong>filter</strong>: include or exclude proteins from specific <strong>taxonomic groups</strong> (groups of organisms), or proteins that contain specific domain superfamilies.</li>
+  <li>The syllabus example is protein NP_081086.</li>
+</ul>
+
+<table>
+  <tr><th>Tool</th><th>Question it answers</th><th>Input → output</th></tr>
+  <tr><td><strong>CDD</strong></td><td>(a database, not a search)</td><td>&gt;50 000 domain models (PSSMs)</td></tr>
+  <tr><td><strong>CD-search</strong></td><td>Which domains are in <em>my</em> protein?</td><td>one sequence → its domains (positions, E-values)</td></tr>
+  <tr><td><strong>CDART</strong></td><td>Which <em>other</em> proteins have the same domains in the same order?</td><td>one sequence → protein groups per architecture</td></tr>
+  <tr><td><strong>VAST / VAST+</strong></td><td>Which structures have a similar <em>3D shape</em>?</td><td>one structure → similar structures</td></tr>
+</table>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>De <strong>domeinarchitectuur</strong> is de set domeinen in een bepaalde volgorde. <strong>CDART</strong> zoekt eiwitten met een gelijkaardige
+domeinsamenstelling; elke hit is één unieke architectuur, eiwitten met dezelfde architectuur worden gegroepeerd; filteren kan op taxonomische groep of
+op domeinsuperfamilie. Onthoud: CDD = de databank, CD-search = welke domeinen zitten in mijn eiwit, CDART = welke andere eiwitten hebben dezelfde
+architectuur, VAST = welke structuren lijken in 3D.</p></div>
+
+<!-- ============================================================ -->
+<h2>6. Vocabulary</h2>
+<table>
+  <tr><th>Term</th><th>Nederlands</th><th>Meaning</th></tr>
+  <tr><td>NLM / NIH</td><td>NLM / NIH</td><td>National Library of Medicine / National Institutes of Health</td></tr>
+  <tr><td>NCBI</td><td>NCBI</td><td>National Center for Biotechnology Information (Nov 1988)</td></tr>
+  <tr><td>Entrez</td><td>Entrez</td><td>NCBI search system over 34 databases</td></tr>
+  <tr><td>E-utilities</td><td>E-utilities</td><td>programming interface (API) to Entrez</td></tr>
+  <tr><td>MMDB</td><td>MMDB</td><td>Molecular Modeling Database: PDB structures with added value</td></tr>
+  <tr><td>VAST / VAST+</td><td>VAST</td><td>Vector Alignment Search Tool: 3D similarity by geometry; + = whole complexes</td></tr>
+  <tr><td>biological unit</td><td>biologische eenheid</td><td>the assembly of chains that works together</td></tr>
+  <tr><td>superposition</td><td>superpositie</td><td>two structures laid on top of each other</td></tr>
+  <tr><td>iCn3D</td><td>iCn3D</td><td>NCBI web app to view 3D structures</td></tr>
+  <tr><td>distant homolog</td><td>verre homoloog</td><td>related protein whose sequence similarity is too low to detect</td></tr>
+  <tr><td>conserved domain</td><td>geconserveerd domein</td><td>domain recognised by a recurring sequence pattern</td></tr>
+  <tr><td>CDD</td><td>CDD</td><td>Conserved Domain Database, &gt;50 000 models</td></tr>
+  <tr><td>PSSM / profile</td><td>PSSM / profiel</td><td>position-specific scoring matrix from an MSA</td></tr>
+  <tr><td>Pfam, SMART</td><td>Pfam, SMART</td><td>external domain databases imported into CDD</td></tr>
+  <tr><td>PSI-BLAST</td><td>PSI-BLAST</td><td>iterative BLAST with a profile as query</td></tr>
+  <tr><td>RPS-BLAST</td><td>RPS-BLAST</td><td>one sequence against many profiles, one pass</td></tr>
+  <tr><td>CD-search</td><td>CD-search</td><td>finds the conserved domains in a sequence</td></tr>
+  <tr><td>domain architecture</td><td>domeinarchitectuur</td><td>the domains of a protein in their order</td></tr>
+  <tr><td>CDART</td><td>CDART</td><td>finds proteins with similar domain architecture</td></tr>
+  <tr><td>E-value</td><td>E-waarde</td><td>expected number of equally good chance hits; small = good</td></tr>
+</table>
+
+<h2>7. What the exam expects</h2>
+<ul>
+  <li><strong>Sample exam question 8B</strong>: "Explain CDD and CD-search." Expected: CDD is a database of &gt;50 000 conserved-domain models (PSSMs) built from multiple sequence alignments, partly curated by NCBI and partly imported (Pfam, SMART); CD-search searches it with a sequence using RPS-BLAST to find the conserved domains in that protein.</li>
+  <li>The difference PSI-BLAST (profile is the query, iterative) versus RPS-BLAST (profile is the subject, one pass).</li>
+  <li>Which tool for which question: MMDB, VAST/VAST+, CDD, CD-search, CDART (table in section 5).</li>
+  <li>Practical part of the sample exam: "give the domain composition of each protein" = run CD-search on the protein (RefSeq accession, e.g. NP_…).</li>
+</ul>
+
+<h2>8. Questions and answers</h2>
+<dl class="qa">
+  <dt>When was NCBI established, and as part of what?</dt>
+  <dd>November 1988, as a division of the National Library of Medicine (NLM) at the NIH.</dd>
+  <dt>What are Entrez and the E-utilities?</dt>
+  <dd>Entrez is the NCBI search and retrieval system over 34 databases; the E-utilities are its programming interface.</dd>
+  <dt>Which two areas does the NCBI Structure Group cover?</dt>
+  <dd>(1) Macromolecular structures (MMDB, VAST) and (2) conserved domains and protein classification (CDD, CD-search, CDART).</dd>
+  <dt>What does MMDB add to the PDB data?</dt>
+  <dd>Explicit chemical graphs, computationally identified 3D domains, links to literature, similar sequences and bound chemicals.</dd>
+  <dt>What does VAST do, and why is it useful?</dt>
+  <dd>It finds similar 3D structures by purely geometric criteria, so it can find distant homologs that sequence comparison cannot recognise.</dd>
+  <dt>What is the difference between VAST and VAST+?</dt>
+  <dd>VAST compares individual molecules or 3D domains; VAST+ compares whole macromolecular complexes (the biological unit).</dd>
+  <dt>What is CDD?</dt>
+  <dd>The Conserved Domain Database: &gt;50 000 domain models (PSSMs) built from well-annotated multiple sequence alignments, linked to 3D structures; partly NCBI-curated, partly imported from Pfam and SMART.</dd>
+  <dt>What is a PSSM?</dt>
+  <dd>A position-specific scoring matrix from a multiple sequence alignment: per position a score for each amino acid; conserved positions get high scores.</dd>
+  <dt>How does PSI-BLAST work?</dt>
+  <dd>A first BLAST search; a PSSM is built from the best hits; the PSSM is used as query for new searches; each round refines the profile.</dd>
+  <dt>Why is RPS-BLAST called "reverse"?</dt>
+  <dd>The PSSMs are pre-calculated and are the subject (database), while the single sequence is the query; in PSI-BLAST the PSSM is the query. It runs in a single pass.</dd>
+  <dt>What do you see in a CD-search result?</dt>
+  <dd>A graphical summary with specific hits, superfamilies, binding and active sites; a domain list with name, accession, PSSM link, description, interval and E-value; and the alignment with conserved residues in red.</dd>
+  <dt>What does CDART find?</dt>
+  <dd>Proteins with a similar domain architecture (same domains in the same order), grouped per architecture and filterable by taxonomy or superfamily.</dd>
+</dl>
+
+<h2>9. To memorize</h2>
+<div class="callout memo"><span class="tag">Learn these by heart</span>
+<ul>
+  <li>NCBI: Nov 1988, division of NLM at NIH (Bethesda). Entrez = 34 databases; E-utilities = API.</li>
+  <li>Structure Group: (1) structures: MMDB, VAST · (2) domains: CDD, CD-search, CDART.</li>
+  <li>MMDB = PDB + chemical graphs, 3D domains, links.</li>
+  <li>VAST = similar 3D structures by geometry → distant homologs; VAST+ = whole complexes; view in iCn3D.</li>
+  <li>CDD: &gt;50 000 PSSMs from MSAs; curated (NCBI) + imported (Pfam, SMART); linked to 3D.</li>
+  <li>PSSM = per-position scores; conserved = high.</li>
+  <li>PSI-BLAST: profile = query, iterative.</li>
+  <li>RPS-BLAST (used by CD-search): sequence = query, PSSMs = subject, one pass.</li>
+  <li>CD-search output: specific hits, superfamilies, sites; name, accession, interval, E-value; conserved residues red.</li>
+  <li>CDART = proteins with the same domain architecture.</li>
+</ul></div>
+
+<h2>10. Mini-quiz</h2>
+<p class="small">Written by Claude in the multiple-choice style of the exam; there is no official quiz for this course. Answer in your head, then click to check.</p>
+<div class="mq-tools"><button class="show" type="button">Show all answers</button><button class="hide" type="button">Hide all answers</button></div>
+<ol class="mq">
+  <li>Which tool finds the conserved domains in your protein sequence?
+    <ul class="opts" data-l="a"><li>VAST</li><li>CD-search</li><li>CDART</li><li>MMDB</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> CD-search searches CDD with your sequence. CDART finds other proteins with the same architecture; VAST compares 3D structures; MMDB is the structure database.</p></div></details></li>
+  <li>Which algorithm does CD-search use?
+    <ul class="opts" data-l="a"><li>PSI-BLAST</li><li>RPS-BLAST</li><li>DALI</li><li>VAST</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Reverse Position-Specific BLAST, a variant of PSI-BLAST.</p></div></details></li>
+  <li>What is "reverse" about RPS-BLAST compared to PSI-BLAST?
+    <ul class="opts" data-l="a"><li>It reads the sequence from C- to N-terminus</li><li>The PSSMs are the subject (pre-calculated database) instead of the query</li><li>It searches DNA instead of protein</li><li>It iterates backwards</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> In PSI-BLAST the profile is the query; in RPS-BLAST your sequence is the query and the profiles are searched. It runs in a single pass, without iteration.</p></div></details></li>
+  <li>Which statement about PSI-BLAST is correct?
+    <ul class="opts" data-l="a"><li>It runs in a single pass</li><li>It builds a PSSM from the best hits of a first BLAST search and uses it iteratively as query</li><li>It compares 3D coordinates</li><li>It only searches CDD</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> PSI-BLAST is iterative: each round refines the profile. "Single pass" describes RPS-BLAST.</p></div></details></li>
+  <li>In a PSSM, a highly conserved position gets:
+    <ul class="opts" data-l="a"><li>a low score for the conserved amino acid</li><li>a high score for the conserved amino acid</li><li>the same score for all 20 amino acids</li><li>no score</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Highly conserved positions get high scores, weakly conserved positions low scores.</p></div></details></li>
+  <li>From which sources does the non-curated part of CDD import domain models?
+    <ul class="opts" data-l="a"><li>SCOP and CATH</li><li>Pfam and SMART</li><li>PDBsum and DALI</li><li>GenBank and PubMed</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Pfam and SMART. SCOP and CATH are structure classifications (page 5.4).</p></div></details></li>
+  <li>VAST finds similar structures using:
+    <ul class="opts" data-l="a"><li>sequence identity only</li><li>purely geometric criteria</li><li>domain architecture</li><li>text mining of literature</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Purely geometric criteria, which lets it find distant homologs that sequence comparison misses.</p></div></details></li>
+  <li>What does VAST+ compare that the original VAST does not?
+    <ul class="opts" data-l="a"><li>DNA sequences</li><li>whole macromolecular complexes (the biological unit)</li><li>single atoms</li><li>PSSMs</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> VAST+ looks for structures 3D-similar to your structure's whole complex; VAST works per molecule or domain.</p></div></details></li>
+  <li>You want proteins that have the same domains in the same order as your protein. Which tool?
+    <ul class="opts" data-l="a"><li>CDART</li><li>CD-search</li><li>MMDB</li><li>Entrez E-utilities</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> CDART retrieves proteins with a similar domain architecture and groups them per architecture.</p></div></details></li>
+  <li>MMDB is:
+    <ul class="opts" data-l="a"><li>a database of homology models</li><li>a database of experimentally resolved structures derived from the PDB, with value-added features</li><li>the NCBI literature database</li><li>a structure prediction server</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> MMDB adds chemical graphs, computed 3D domains and links to literature, similar sequences and bound chemicals.</p></div></details></li>
+  <li>What are the E-utilities?
+    <ul class="opts" data-l="a"><li>an electron-microscopy tool</li><li>the programming interface of the Entrez system</li><li>the E-value calculator of BLAST</li><li>a part of the PDB format</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> They let your own programs (e.g. Python scripts) query the 34 Entrez databases.</p></div></details></li>
+  <li>Which item is <strong>not</strong> shown for a domain hit in the CD-search list?
+    <ul class="opts" data-l="a"><li>accession number and link to the PSSM</li><li>position (interval) in the sequence</li><li>E-value</li><li>the crystal's R-factor</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> CD-search works on sequences; the R-factor is a quality measure of X-ray structures (page 6.1).</p></div></details></li>
+</ol>
+
+<nav class="nav" style="margin-top:40px"><a href="5.02_file_formats.html">← 5.2 File formats</a><a href="index.html">Chapter 5 index</a><a href="5.04_pdbsum_dali_scop_cath.html">5.4 PDBsum, DALI, SCOP, CATH →</a></nav>
+</main>
+</body>
+</html>

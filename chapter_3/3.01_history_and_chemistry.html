@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.1 History of DNA and the chemical structure of nucleic acids</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/draw.js" defer></script>
+<script src="assets/quiz.js" defer></script>
+<style>
+  svg.fig { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  svg.fig text { font-family: inherit; font-size: 13px; fill: #222; }
+  svg.fig .muted { fill: #666; font-size: 12px; }
+  svg.fig .b { font-weight: 700; }
+  .steps li { margin-bottom: 10px; }
+  .steps li strong:first-child { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+
+<nav class="nav"><a href="../chapter_2/2.04_interactions_and_quaternary.html">← 2.4 Interactions and quaternary structure</a><a href="index.html">Chapter 3 index</a><a href="3.02_base_pairs_and_backbone.html">3.2 Base pairs and backbone →</a></nav>
+
+<h1>3.1 History of DNA and the chemical structure of nucleic acids</h1>
+<p class="lede">In one sentence: a nucleic acid (DNA or RNA) is a chain of repeating units, each made of a phosphate, a sugar and one of four bases, and it took about 100 years (1869–1980) to go from "a strange substance in the nucleus" to a right-handed double helix seen atom by atom.</p>
+
+<p><strong>Why it matters.</strong> Chapter 3 is the DNA/RNA twin of chapter 2. Before you can talk about base pairs, grooves, A-, B- and Z-DNA
+or tRNA (pages 3.2 to 3.4), you need the names of the building blocks and the numbering of the sugar atoms (3', 5'). This page covers syllabus
+sections 3.1 and 3.2. The sample exam asks about the Watson–Crick form of DNA (question 6), so the names and years here are useful hooks.</p>
+
+<div class="callout key"><span class="tag">You already know part of this from BIO01</span>
+<p>BIO01 explained DNA as two strands of nucleotides held together by base pairs (A with T, G with C). This page adds the history, the exact
+names (nucleoside versus nucleotide, dAMP …), the notation chemists use (5' CpGpC…, Y, R, p) and the β glycosidic bond.</p></div>
+
+<!-- ============================================================ -->
+<h2>1. A short history of DNA (3.1)</h2>
+<p>The syllabus tells the story through a row of names and years. Read it as a timeline: each step answers one question.</p>
+
+<table>
+  <tr><th>Year</th><th>Who</th><th>What (and the question it answered)</th></tr>
+  <tr><td>1859</td><td>Charles <strong>Darwin</strong></td><td>Book "On the Origin of Species": <strong>natural selection</strong>, survival of the fittest. Founder of the theory of evolution. (How do species change?)</td></tr>
+  <tr><td>1866</td><td>Gregor <strong>Mendel</strong></td><td>A friar (Dutch: monnik) whose breeding experiments with plants make him one of the founders of <strong>genetics</strong>. (How are traits passed on?)</td></tr>
+  <tr><td>1869</td><td>Friedrich <strong>Miescher</strong></td><td>Swiss scientist. Purified a substance from the cell nuclei of <strong>leukocytes</strong> (white blood cells) taken from pus (Dutch: etter). Its properties differed from proteins. He called it <strong>nuclein</strong>, after the nucleus. Later it turned out to carry the hereditary information. The word survives in "deoxyribo<strong>nucleic</strong> acid". <strong>This is where the story of DNA begins.</strong></td></tr>
+  <tr><td>1909</td><td>Phoebus <strong>Levene</strong></td><td><strong>Tetranucleotide theory</strong>: DNA consists of <strong>four nucleotides</strong>. In <strong>1919</strong> he also described how nucleotides are connected in nucleic acids.</td></tr>
+  <tr><td>1946 (syllabus)</td><td><strong>Avery</strong></td><td>Experimental evidence that <strong>DNA is the main component of genes</strong>. (What are genes made of?)</td></tr>
+  <tr><td>1953</td><td>James <strong>Watson</strong> and Francis <strong>Crick</strong></td><td>Discovered that DNA is a <strong>double helix</strong>. The X-ray diffraction image of <strong>Rosalind Franklin</strong> led to their model.</td></tr>
+  <tr><td>1962</td><td>Watson, Crick and Maurice <strong>Wilkins</strong></td><td><strong>Nobel Prize in Physiology or Medicine</strong> "for their discoveries concerning the molecular structure of nucleic acids". (Same year as Kendrew and Perutz's chemistry prize, page 2.1.)</td></tr>
+  <tr><td>1973</td><td>(crystal structures)</td><td>The double helix seen at <strong>atomic resolution</strong> for the first time, in the crystal structures of two small self-pairing RNA fragments, <strong>ApU</strong> and <strong>GpC</strong> (section 3 explains this notation).</td></tr>
+  <tr><td>1980</td><td>(crystal structure)</td><td>The structure of <strong>B-DNA</strong> was published. It removed all doubt that DNA is a <strong>right-handed</strong> double helix.</td></tr>
+  <tr><td>around 1979–1980</td><td>(crystal structure)</td><td>An unusual <strong>left-handed</strong> form, <strong>Z-DNA</strong>, was solved (page 3.3).</td></tr>
+</table>
+
+<div class="callout warn"><span class="tag">Watch the year for Avery</span>
+<p>The syllabus writes <strong>1946</strong> for Avery's evidence that DNA is the main component of genes. Many other books give 1944 for the famous
+Avery experiment. For this course, follow the syllabus: 1946.</p></div>
+
+<div class="callout key"><span class="tag">Memory hook: three helix moments</span>
+<p><strong>1953</strong> model (Watson and Crick, from Franklin's X-ray photo) → <strong>1973</strong> first atomic view (RNA fragments ApU and GpC)
+→ <strong>1980</strong> B-DNA crystal structure proves "right-handed"; Z-DNA, the left-handed exception, is solved around the same time.</p></div>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Darwin (1859) gaf de evolutietheorie, Mendel (1866) de basis van de genetica. Het verhaal van DNA begint in <strong>1869</strong> met
+<strong>Miescher</strong>, die uit kernen van witte bloedcellen (uit etter) een stof zuiverde die hij <strong>nucleïne</strong> noemde.
+<strong>Levene</strong>: tetranucleotidetheorie (1909), vier nucleotiden; in 1919 hoe ze verbonden zijn. <strong>Avery</strong> (1946 volgens de
+cursus): DNA is het hoofdbestanddeel van genen. <strong>Watson en Crick</strong> (1953): dubbele helix, dankzij de röntgenfoto van
+<strong>Rosalind Franklin</strong>; Nobelprijs 1962 samen met Wilkins. 1973: eerste atomair beeld (RNA-fragmenten ApU en GpC). 1980: B-DNA bewijst
+de rechtsdraaiende helix; rond dezelfde tijd het linksdraaiende <strong>Z-DNA</strong>.</p></div>
+
+<!-- ============================================================ -->
+<h2>2. The building blocks: nucleotide = phosphate + sugar + base (3.2)</h2>
+<p><strong>Begin state.</strong> Early in the 20th century, studies of material from the nucleus showed that "nucleic acid" is made of separate
+building blocks called <strong>nucleotides</strong>. <strong>Goal:</strong> name each part.</p>
+
+<ol class="steps">
+  <li><strong>Three parts per building block.</strong> Each unit that repeats in the chain has three parts: a <strong>phosphate group</strong>
+  (a phosphorus atom surrounded by oxygens, carries a − charge), a <strong>sugar</strong>, and one <strong>base</strong>.</li>
+  <li><strong>Sugar + base = nucleoside.</strong> Without the phosphate, the unit is called a <strong>nucleoside</strong> (note the "s").
+  The four nucleosides are <strong>adenosine, guanosine, cytidine</strong> and <strong>thymidine</strong>.</li>
+  <li><strong>Nucleoside + phosphate = nucleotide.</strong> So a nucleotide can be "divided into" a phosphate group and a nucleoside.</li>
+  <li><strong>The sugar</strong> is a <strong>ribose</strong> in RNA and a <strong>deoxyribose</strong> in DNA ("deoxy" = one oxygen less:
+  deoxyribose lacks the O on its 2' carbon). Hence the names: DNA = <strong>deoxyribonucleic acid</strong> (the syllabus also writes
+  "desoxyribonucleic", the older spelling), RNA = <strong>ribonucleic acid</strong>.</li>
+  <li><strong>The bases</strong> are nitrogen-containing rings ("heterocyclic": a ring that contains other atoms than carbon, here N):
+  <strong>adenine, guanine, cytosine</strong> and <strong>thymine</strong> in DNA; in RNA <strong>uracil</strong> replaces thymine.</li>
+</ol>
+
+<svg class="fig" viewBox="0 0 680 205" role="img" aria-label="Nucleotide made of phosphate, sugar and base; nucleoside is sugar plus base">
+  <circle cx="110" cy="95" r="34" fill="#f7d9a8" stroke="#a87b2e"/><text x="110" y="100" text-anchor="middle" class="b">P</text>
+  <text x="110" y="148" text-anchor="middle" class="muted">phosphate</text>
+  <line x1="144" y1="95" x2="200" y2="95" stroke="#555" stroke-width="3"/>
+  <polygon points="240,60 285,75 280,125 230,130 205,95" fill="#cfe0f7" stroke="#4a6fa5"/><text x="245" y="101" text-anchor="middle" class="b">sugar</text>
+  <text x="245" y="148" text-anchor="middle" class="muted">(deoxy)ribose</text>
+  <line x1="283" y1="95" x2="345" y2="95" stroke="#c33" stroke-width="3"/>
+  <text x="315" y="85" text-anchor="middle" class="muted" style="fill:#c33">glycosidic</text>
+  <rect x="345" y="60" width="110" height="70" rx="10" fill="#d8efd0" stroke="#5a9a4a"/><text x="400" y="100" text-anchor="middle" class="b">base</text>
+  <text x="400" y="148" text-anchor="middle" class="muted">A, G, C, T or U</text>
+  <path d="M195 40 H470" stroke="#2a7" stroke-width="2" fill="none"/><path d="M195 34 V46 M470 34 V46" stroke="#2a7" stroke-width="2"/>
+  <text x="332" y="30" text-anchor="middle" fill="#2a7" class="b">nucleoside = sugar + base</text>
+  <path d="M70 172 H470" stroke="#36c" stroke-width="2" fill="none"/><path d="M70 166 V178 M470 166 V178" stroke="#36c" stroke-width="2"/>
+  <text x="270" y="198" text-anchor="middle" fill="#36c" class="b">nucleotide = P + sugar + base</text>
+</svg>
+
+<h3>Names of the nucleotides</h3>
+<p>The names end in <strong>"monophosphate"</strong> (one phosphate). In DNA they start with <strong>d</strong> (or "desoxy", "deoxy") because the sugar is deoxyribose.</p>
+<table>
+  <tr><th>Base</th><th>Nucleoside</th><th>DNA nucleotide</th><th>RNA nucleotide</th></tr>
+  <tr><td>adenine (A)</td><td>adenosine</td><td>deoxyadenosine monophosphate, <strong>dAMP</strong></td><td>adenosine monophosphate, <strong>AMP</strong></td></tr>
+  <tr><td>guanine (G)</td><td>guanosine</td><td>deoxyguanosine monophosphate, <strong>dGMP</strong></td><td>guanosine monophosphate, <strong>GMP</strong></td></tr>
+  <tr><td>cytosine (C)</td><td>cytidine</td><td>deoxycytidine monophosphate, <strong>dCMP</strong></td><td>cytidine monophosphate, <strong>CMP</strong></td></tr>
+  <tr><td>thymine (T) / uracil (U)</td><td>thymidine / uridine</td><td>deoxythymidine monophosphate, <strong>dTMP</strong></td><td>uridine monophosphate, <strong>UMP</strong></td></tr>
+</table>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Een nucleïnezuur is een keten van <strong>nucleotiden</strong>. Elk nucleotide = <strong>fosfaatgroep + suiker + base</strong>. Zonder fosfaat
+heet het een <strong>nucleoside</strong> (adenosine, guanosine, cytidine, thymidine). De suiker is <strong>ribose</strong> in RNA en
+<strong>deoxyribose</strong> (één O minder, op C2') in DNA. De basen zijn stikstofhoudende ringen: A, G, C en T in DNA; in RNA vervangt
+<strong>U</strong> (uracil) de T. DNA-nucleotiden: dAMP, dCMP, dGMP, dTMP; RNA-nucleotiden: AMP, CMP, GMP, UMP.</p></div>
+
+<!-- ============================================================ -->
+<h2>3. Purines and pyrimidines, and how sequences are written (3.2)</h2>
+<p>The bases are <strong>planar</strong> (flat) <strong>aromatic</strong> (flat ring with shared electrons, like benzene) heterocyclic
+molecules. They fall into two groups:</p>
+<table>
+  <tr><th>Group</th><th>Shape</th><th>Members</th><th>One-letter code for the group</th></tr>
+  <tr><td><strong>purines</strong></td><td>two fused rings (bigger)</td><td><strong>adenine, guanine</strong></td><td><strong>R</strong></td></tr>
+  <tr><td><strong>pyrimidines</strong></td><td>one ring (smaller)</td><td><strong>cytosine, thymine</strong> (DNA), <strong>uracil</strong> (RNA)</td><td><strong>Y</strong></td></tr>
+</table>
+
+<svg class="fig" viewBox="0 0 560 150" role="img" aria-label="Purine with two rings and pyrimidine with one ring">
+  <polygon points="90,45 120,30 150,45 150,80 120,95 90,80" fill="#d8efd0" stroke="#5a9a4a" stroke-width="2"/>
+  <polygon points="150,45 180,35 195,62 180,90 150,80" fill="#d8efd0" stroke="#5a9a4a" stroke-width="2"/>
+  <text x="140" y="125" text-anchor="middle" class="b">purine (R): A, G</text>
+  <text x="140" y="143" text-anchor="middle" class="muted">6-ring + 5-ring</text>
+  <polygon points="380,45 410,30 440,45 440,80 410,95 380,80" fill="#fbe0c8" stroke="#c07a3a" stroke-width="2"/>
+  <text x="410" y="125" text-anchor="middle" class="b">pyrimidine (Y): C, T, U</text>
+  <text x="410" y="143" text-anchor="middle" class="muted">one 6-ring</text>
+</svg>
+
+<div class="callout key"><span class="tag">Memory tricks</span>
+<p><strong>Pure As Gold</strong>: <strong>pur</strong>ines are <strong>A</strong> and <strong>G</strong>. <strong>CUT the pie</strong>: C, U, T are
+<strong>py</strong>rimidines. The code letters: pu<strong>R</strong>ine = <strong>R</strong>, p<strong>Y</strong>rimidine = <strong>Y</strong>.
+Do not confuse this R with the side chain R of an amino acid (page 2.1) or with arginine (R).</p></div>
+
+<h3>The chain: linked through 3' and 5'</h3>
+<p>The carbon atoms of the sugar are numbered 1', 2', 3', 4', 5' (say "one prime", "two prime" …; the little stroke "′" is called
+<strong>prime</strong> and tells you this is a sugar atom, not a base atom). The nucleosides form a linear chain through phosphate groups that
+connect the <strong>3'</strong> carbon of one sugar to the <strong>5'</strong> carbon of the next. So every strand has a 5' end and a 3' end.</p>
+
+<svg class="fig" viewBox="0 0 680 150" role="img" aria-label="Chain of sugars linked by phosphates from 3 prime to 5 prime">
+  <g>
+    <polygon points="80,60 115,48 135,78 110,105 75,95" fill="#cfe0f7" stroke="#4a6fa5"/><text x="103" y="82" text-anchor="middle" class="b">S</text>
+    <rect x="70" y="10" width="60" height="26" rx="5" fill="#d8efd0" stroke="#5a9a4a"/><text x="100" y="28" text-anchor="middle">base</text>
+    <line x1="100" y1="36" x2="105" y2="50" stroke="#555" stroke-width="2"/>
+    <text x="66" y="60" text-anchor="end" class="muted">5'</text><text x="140" y="110" class="muted">3'</text>
+    <line x1="135" y1="100" x2="185" y2="100" stroke="#555" stroke-width="2.5"/>
+    <circle cx="200" cy="100" r="15" fill="#f7d9a8" stroke="#a87b2e"/><text x="200" y="105" text-anchor="middle" class="b">p</text>
+    <line x1="215" y1="100" x2="240" y2="75" stroke="#555" stroke-width="2.5"/>
+    <polygon points="250,60 285,48 305,78 280,105 245,95" fill="#cfe0f7" stroke="#4a6fa5"/><text x="273" y="82" text-anchor="middle" class="b">S</text>
+    <rect x="240" y="10" width="60" height="26" rx="5" fill="#d8efd0" stroke="#5a9a4a"/><text x="270" y="28" text-anchor="middle">base</text>
+    <line x1="270" y1="36" x2="275" y2="50" stroke="#555" stroke-width="2"/>
+    <text x="236" y="60" text-anchor="end" class="muted">5'</text><text x="310" y="110" class="muted">3'</text>
+    <line x1="305" y1="100" x2="355" y2="100" stroke="#555" stroke-width="2.5"/>
+    <circle cx="370" cy="100" r="15" fill="#f7d9a8" stroke="#a87b2e"/><text x="370" y="105" text-anchor="middle" class="b">p</text>
+    <line x1="385" y1="100" x2="410" y2="75" stroke="#555" stroke-width="2.5"/>
+    <polygon points="420,60 455,48 475,78 450,105 415,95" fill="#cfe0f7" stroke="#4a6fa5"/><text x="443" y="82" text-anchor="middle" class="b">S</text>
+    <rect x="410" y="10" width="60" height="26" rx="5" fill="#d8efd0" stroke="#5a9a4a"/><text x="440" y="28" text-anchor="middle">base</text>
+    <line x1="440" y1="36" x2="445" y2="50" stroke="#555" stroke-width="2"/>
+    <text x="406" y="60" text-anchor="end" class="muted">5'</text><text x="480" y="110" class="muted">3'</text>
+    <text x="560" y="85" class="muted">… 3' end</text>
+    <text x="20" y="140" class="muted">5' end …</text>
+  </g>
+  <text x="370" y="140" text-anchor="middle" class="muted">S = sugar, p = phosphate group linking 3' of one sugar to 5' of the next</text>
+</svg>
+
+<h3>Writing sequences: A T G C U, Y, R and p</h3>
+<ul>
+  <li><strong>One-letter codes</strong> for the five nucleotides: <strong>A, T, G, C</strong> and <strong>U</strong>.</li>
+  <li><strong>Y</strong> = any pyrimidine, <strong>R</strong> = any purine.</li>
+  <li><strong>p</strong> = a phosphate group. "CpG" means C, then a phosphate, then G. "ApU" is A–phosphate–U: that is why the 1973 RNA fragments are written ApU and GpC.</li>
+</ul>
+<p>An <strong>antiparallel</strong> double helix (the two strands run in opposite directions, one 5'→3', the other 3'→5') can be written as:</p>
+<pre><code>5' CpGpCpApApTpTpCpG
+3' GpCpGpCpTpApApGpC</code></pre>
+<p>or even simpler as <strong>(CGCGAATTCG)₂</strong>: the sequence of one strand with a subscript 2 meaning "two copies of this strand pair with
+each other". That works only for a <strong>self-complementary</strong> sequence (read 5'→3', the second strand is the same as the first).</p>
+
+<div class="callout warn"><span class="tag">A small inconsistency in the syllabus example</span>
+<p>The two lines printed above are copied from the syllabus as written. Notice that they have 9 letters while (CGCGAATTCG)₂ has 10, and the
+two strands are not perfectly complementary at every position. Even CGCGAATTCG itself is not exactly self-complementary (the well-known
+self-complementary sequence is the 12-letter CGCGAATTCGCG, the Dickerson dodecamer of page 3.3; background, not in the syllabus). The point the syllabus wants to make is only the <strong>notation</strong>:
+5' and 3' labels, p for phosphate, and the shortcut (…)₂ for two identical self-pairing strands.</p></div>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>De basen zijn vlakke, aromatische ringen. <strong>Purines</strong> (twee ringen): A en G, code <strong>R</strong>. <strong>Pyrimidines</strong>
+(één ring): C, T en U, code <strong>Y</strong>. De suikeratomen zijn genummerd 1' tot 5' ("prime"). Fosfaatgroepen verbinden de
+<strong>3'</strong>-koolstof van de ene suiker met de <strong>5'</strong>-koolstof van de volgende, dus elke streng heeft een 5'- en een 3'-uiteinde.
+Notatie: A T G C U; <strong>p</strong> = fosfaat (CpG, ApU); een antiparallelle zelfcomplementaire dubbele helix schrijf je kort als
+<strong>(CGCGAATTCG)₂</strong>.</p></div>
+
+<!-- ============================================================ -->
+<h2>4. The glycosidic bond is always β (3.2)</h2>
+<p>The bond between the <strong>sugar</strong> and the <strong>base</strong> is called the <strong>glycosidic bond</strong> (it joins the 1'
+carbon of the sugar to a nitrogen of the base; page 3.2 gives the exact atoms). In nature this bond always has <strong>β stereochemistry</strong>
+("stereochemistry" = how the atoms are arranged in 3D space; β, the Greek letter beta, is the name of one of the two possible arrangements):</p>
+<ul>
+  <li>the base sits <strong>above</strong> the plane of the sugar ring,</li>
+  <li>on the <strong>same side</strong> as the 5' hydroxyl group (the –OH on carbon 5', "hydroxyl" = an O–H group).</li>
+</ul>
+
+<svg class="fig" viewBox="0 0 520 215" role="img" aria-label="Beta nucleoside: base above sugar plane on same side as 5 prime group">
+  <polygon points="170,130 250,150 320,130 300,105 190,105" fill="#cfe0f7" stroke="#4a6fa5" stroke-width="2"/>
+  <text x="245" y="172" text-anchor="middle" class="b">sugar ring (seen from the side)</text>
+  <line x1="190" y1="105" x2="190" y2="45" stroke="#555" stroke-width="2.5"/>
+  <text x="190" y="38" text-anchor="middle">CH₂OH (5')</text>
+  <line x1="300" y1="105" x2="300" y2="55" stroke="#c33" stroke-width="2.5"/>
+  <rect x="265" y="22" width="70" height="30" rx="6" fill="#d8efd0" stroke="#5a9a4a"/><text x="300" y="42" text-anchor="middle" class="b">base</text>
+  <text x="318" y="85" fill="#c33" class="muted" style="fill:#c33">C1' – N (glycosidic)</text>
+  <line x1="120" y1="118" x2="400" y2="118" stroke="#999" stroke-dasharray="5 4"/>
+  <text x="430" y="122" class="muted">ring plane</text>
+  <text x="250" y="202" text-anchor="middle" class="muted">β: base and 5' group both point up, on the same side of the ring</text>
+</svg>
+<p class="small">Simplified sketch of syllabus Figure 3.7. In the syllabus drawing, dashed (interrupted) lines go <strong>down</strong> or away from you, solid lines come <strong>up</strong> or towards you.</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>De binding tussen suiker en base heet de <strong>glycosidische binding</strong> (van C1' van de suiker naar een N van de base). In de natuur
+is ze altijd <strong>β</strong>: de base ligt <strong>boven</strong> het vlak van de suikerring, aan <strong>dezelfde kant</strong> als de
+5'-hydroxylgroep. In de tekening: onderbroken lijnen gaan naar onder/achter, volle lijnen naar boven/voor.</p></div>
+
+<!-- ============================================================ -->
+<h2>5. Vocabulary</h2>
+<table>
+  <tr><th>Term</th><th>Nederlands</th><th>Meaning</th></tr>
+  <tr><td>nuclein</td><td>nucleïne</td><td>Miescher's 1869 name for the substance from cell nuclei (later: DNA)</td></tr>
+  <tr><td>leukocyte</td><td>leukocyt, witte bloedcel</td><td>white blood cell; Miescher's source (from pus)</td></tr>
+  <tr><td>tetranucleotide theory</td><td>tetranucleotidetheorie</td><td>Levene (1909): DNA consists of four nucleotides</td></tr>
+  <tr><td>double helix</td><td>dubbele helix</td><td>two strands wound around each other (Watson and Crick, 1953)</td></tr>
+  <tr><td>nucleotide</td><td>nucleotide</td><td>phosphate + sugar + base</td></tr>
+  <tr><td>nucleoside</td><td>nucleoside</td><td>sugar + base (no phosphate)</td></tr>
+  <tr><td>ribose / deoxyribose</td><td>ribose / deoxyribose</td><td>sugar of RNA / sugar of DNA (one O less, at 2')</td></tr>
+  <tr><td>heterocyclic</td><td>heterocyclisch</td><td>ring containing atoms other than carbon (here N)</td></tr>
+  <tr><td>purine (R)</td><td>purine</td><td>two-ring base: A, G</td></tr>
+  <tr><td>pyrimidine (Y)</td><td>pyrimidine</td><td>one-ring base: C, T, U</td></tr>
+  <tr><td>prime (')</td><td>accent</td><td>marks the number of a sugar atom (1' to 5')</td></tr>
+  <tr><td>antiparallel</td><td>antiparallel</td><td>two strands running in opposite directions (5'→3' and 3'→5')</td></tr>
+  <tr><td>glycosidic bond</td><td>glycosidische binding</td><td>bond between sugar (C1') and base</td></tr>
+  <tr><td>β stereochemistry</td><td>β-configuratie</td><td>base above the sugar plane, same side as the 5' group</td></tr>
+  <tr><td>hydroxyl group</td><td>hydroxylgroep</td><td>an –OH group</td></tr>
+</table>
+
+<h2>6. What the exam expects</h2>
+<ul>
+  <li><strong>Sample exam question 6</strong> starts from "The classical structure of DNA was first described by Watson and Crick in 1953". Know the
+  year, the people (Watson, Crick, Wilkins, Franklin's X-ray image) and the Nobel Prize (1962). Part A to C (the name B-DNA, other forms, its features) is on page 3.3.</li>
+  <li>Match a name to a discovery: Miescher → nuclein (1869); Levene → tetranucleotide theory (1909); Avery → DNA is the main component of genes (1946, syllabus).</li>
+  <li>Nucleoside versus nucleotide; the names dAMP, UMP, …; purine versus pyrimidine and the codes R and Y.</li>
+  <li>Read the notation 5' CpGpC…, ApU, (CGCGAATTCG)₂.</li>
+  <li>The glycosidic bond is β: base above the sugar plane, same side as the 5' hydroxyl.</li>
+</ul>
+
+<h2>7. Questions and answers</h2>
+<dl class="qa">
+  <dt>Who started the story of DNA, when, and what did he call the substance?</dt>
+  <dd>Friedrich Miescher in 1869. He purified it from the nuclei of white blood cells (from pus) and called it nuclein.</dd>
+  <dt>What did Levene's tetranucleotide theory say?</dt>
+  <dd>That DNA consists of four nucleotides (1909). In 1919 he also described how nucleotides are connected.</dd>
+  <dt>What did Avery show, according to the syllabus?</dt>
+  <dd>In 1946 he found experimental evidence that DNA is the main component of genes.</dd>
+  <dt>Whose X-ray image led to the double helix model?</dt>
+  <dd>Rosalind Franklin's X-ray diffraction image. Watson and Crick published the model in 1953 and shared the 1962 Nobel Prize with Wilkins.</dd>
+  <dt>What happened in 1973 and in 1980?</dt>
+  <dd>1973: the double helix was seen at atomic resolution in crystals of the RNA fragments ApU and GpC. 1980: the B-DNA crystal structure removed all doubt that DNA is a right-handed double helix. Around then, left-handed Z-DNA was also solved.</dd>
+  <dt>What is the difference between a nucleoside and a nucleotide?</dt>
+  <dd>A nucleoside is sugar + base. A nucleotide is a nucleoside + a phosphate group.</dd>
+  <dt>Which sugar is in DNA and which in RNA?</dt>
+  <dd>Deoxyribose in DNA, ribose in RNA.</dd>
+  <dt>Which bases are purines and which are pyrimidines?</dt>
+  <dd>Purines (two rings, code R): adenine and guanine. Pyrimidines (one ring, code Y): cytosine, thymine and uracil.</dd>
+  <dt>Through which sugar atoms are the nucleotides linked?</dt>
+  <dd>Through phosphate groups connected to the 3' carbon of one sugar and the 5' carbon of the next.</dd>
+  <dt>What does (CGCGAATTCG)₂ mean?</dt>
+  <dd>A double helix of two identical, self-complementary strands with sequence CGCGAATTCG; the subscript 2 means two copies of the strand.</dd>
+  <dt>What does β stereochemistry of the glycosidic bond mean?</dt>
+  <dd>The base lies above the plane of the sugar ring, on the same side as the 5' hydroxyl group.</dd>
+</dl>
+
+<h2>8. To memorize</h2>
+<div class="callout memo"><span class="tag">Learn these by heart</span>
+<ul>
+  <li>Darwin 1859 (evolution) · Mendel 1866 (genetics) · Miescher 1869 (nuclein, start of DNA story).</li>
+  <li>Levene 1909 tetranucleotide theory (1919: how nucleotides connect) · Avery 1946 (syllabus): DNA = main component of genes.</li>
+  <li>Watson and Crick 1953 double helix, from Franklin's X-ray image; Nobel 1962 with Wilkins.</li>
+  <li>1973 atomic view (ApU, GpC) · 1980 B-DNA proves right-handed · Z-DNA left-handed.</li>
+  <li>Nucleotide = phosphate + sugar + base; nucleoside = sugar + base.</li>
+  <li>DNA: deoxyribose, A G C T. RNA: ribose, A G C U.</li>
+  <li>Purines A, G (R, two rings) · pyrimidines C, T, U (Y, one ring).</li>
+  <li>dAMP, dCMP, dGMP, dTMP (DNA); AMP, CMP, GMP, UMP (RNA).</li>
+  <li>Phosphates link 3' to 5'; p = phosphate; (CGCGAATTCG)₂ = two identical strands.</li>
+  <li>Glycosidic bond (sugar–base) is β: base above sugar plane, same side as 5' OH.</li>
+</ul></div>
+
+<h2>9. Mini-quiz</h2>
+<p class="small">Written by Claude in the multiple-choice style of the exam; there is no official quiz for this course. Answer in your head, then click to check.</p>
+<div class="mq-tools"><button class="show" type="button">Show all answers</button><button class="hide" type="button">Hide all answers</button></div>
+<ol class="mq">
+  <li>Who first purified "nuclein" from cell nuclei, and when?
+    <ul class="opts" data-l="a">
+      <li>Mendel, 1866</li><li>Miescher, 1869</li><li>Levene, 1909</li><li>Avery, 1946</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Miescher, 1869, from the nuclei of leukocytes in pus. Mendel worked on breeding (genetics), Levene on the tetranucleotide theory, Avery showed DNA is the main component of genes.</p></div></details></li>
+  <li>The tetranucleotide theory states that:
+    <ul class="opts" data-l="a">
+      <li>DNA is a double helix</li><li>DNA consists of four nucleotides</li><li>genes are made of protein</li><li>a codon has four letters</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Levene (1909): four nucleotides. The double helix came from Watson and Crick in 1953.</p></div></details></li>
+  <li>Which statement about the double helix is correct?
+    <ul class="opts" data-l="a">
+      <li>Franklin's X-ray diffraction image led Watson and Crick to the model</li>
+      <li>Watson and Crick received the Nobel Prize in Chemistry in 1953</li>
+      <li>The 1980 B-DNA structure showed that DNA is left-handed</li>
+      <li>Wilkins discovered nuclein</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> The prize was in Physiology or Medicine, in 1962 (with Wilkins). B-DNA proved DNA is right-handed; Z-DNA is the left-handed exception. Nuclein was Miescher's.</p></div></details></li>
+  <li>In which molecules was the double helix first seen at atomic resolution (1973)?
+    <ul class="opts" data-l="a">
+      <li>B-DNA dodecamers</li><li>the RNA fragments ApU and GpC</li><li>tRNA</li><li>Z-DNA</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Two self-complementary RNA fragments, ApU and GpC. The B-DNA structure followed in 1980; tRNA was solved in 1974 (page 3.4).</p></div></details></li>
+  <li>A nucleoside consists of:
+    <ul class="opts" data-l="a">
+      <li>phosphate + sugar + base</li><li>sugar + base</li><li>phosphate + base</li><li>two bases joined by hydrogen bonds</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Sugar + base. Add a phosphate and it becomes a nucleotide. Two bases joined by hydrogen bonds form a base pair (page 3.2).</p></div></details></li>
+  <li>Which pair are both purines?
+    <ul class="opts" data-l="a">
+      <li>cytosine and thymine</li><li>adenine and guanine</li><li>adenine and thymine</li><li>uracil and cytosine</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> "Pure As Gold": A and G, the two-ring bases, code R. C, T and U are pyrimidines (one ring, code Y).</p></div></details></li>
+  <li>In a nucleic acid sequence, the letter <strong>Y</strong> stands for:
+    <ul class="opts" data-l="a">
+      <li>any purine</li><li>any pyrimidine</li><li>tyrosine</li><li>a phosphate group</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Y = pyrimidine, R = purine, p = phosphate. Y as tyrosine only applies to protein sequences (page 2.1).</p></div></details></li>
+  <li>What is the DNA nucleotide that carries thymine called?
+    <ul class="opts" data-l="a">
+      <li>UMP</li><li>dTMP</li><li>thymidine</li><li>dUMP</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Deoxythymidine monophosphate, dTMP. Thymidine is the nucleoside (no phosphate). UMP is the RNA nucleotide with uracil.</p></div></details></li>
+  <li>The phosphate groups of a nucleic acid chain connect which sugar atoms?
+    <ul class="opts" data-l="a">
+      <li>1' and 2'</li><li>3' of one sugar and 5' of the next</li><li>2' and 4'</li><li>1' of one sugar and 1' of the next</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> 3' to 5'. That is why each strand has a 5' end and a 3' end. The 1' carbon carries the base (glycosidic bond).</p></div></details></li>
+  <li>What does the notation (CGCGAATTCG)₂ describe?
+    <ul class="opts" data-l="a">
+      <li>a single strand that repeats CGCGAATTCG twice</li>
+      <li>a double helix of two identical self-complementary strands</li>
+      <li>a sequence with two phosphates</li>
+      <li>a triple helix</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The subscript 2 means two copies of the strand pair with each other in an antiparallel double helix.</p></div></details></li>
+  <li>The natural glycosidic bond has β stereochemistry. This means:
+    <ul class="opts" data-l="a">
+      <li>the base is below the sugar plane, opposite the 5' hydroxyl</li>
+      <li>the base is above the sugar plane, on the same side as the 5' hydroxyl</li>
+      <li>the base is in the plane of the sugar</li>
+      <li>the phosphate is attached to the base</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Base above the plane, same side as the 5' OH (syllabus Figure 3.7).</p></div></details></li>
+  <li>Which difference between DNA and RNA is correct?
+    <ul class="opts" data-l="a">
+      <li>DNA has ribose, RNA has deoxyribose</li>
+      <li>DNA has uracil, RNA has thymine</li>
+      <li>DNA has deoxyribose and thymine; RNA has ribose and uracil</li>
+      <li>DNA has no phosphate groups</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> Both a and b are swapped. Both DNA and RNA have phosphate groups in their backbone.</p></div></details></li>
+</ol>
+
+<nav class="nav" style="margin-top:40px"><a href="../chapter_2/2.04_interactions_and_quaternary.html">← 2.4 Interactions and quaternary structure</a><a href="index.html">Chapter 3 index</a><a href="3.02_base_pairs_and_backbone.html">3.2 Base pairs and backbone →</a></nav>
+</main>
+</body>
+</html>

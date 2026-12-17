@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10.1 PyMOL basics</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/draw.js" defer></script>
+<script src="assets/quiz.js" defer></script>
+<style>
+  svg.fig { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  svg.fig text { font-family: inherit; font-size: 13px; }
+  svg.fig text:not([fill]) { fill: var(--ink, #222); }
+  svg.fig .muted { fill: #666; font-size: 12px; }
+  svg.fig .b { font-weight: 700; }
+  table.cmd td:first-child { font-family: Consolas, "Courier New", monospace; white-space: nowrap; }
+  pre.pml { background: #f4f6f8; border-left: 4px solid var(--accent, #2a6f97); padding: 10px 14px; overflow-x: auto; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+
+<nav class="nav"><a href="../chapter_9/9.05_disordered_proteins.html">← 9.5 Disordered proteins</a><a href="index.html">Chapter 10 index</a><a href="10.02_pymol_figure_recipes.html">10.2 PyMOL figure recipes →</a></nav>
+
+<h1>10.1 PyMOL basics</h1>
+<p class="lede">In one sentence: PyMOL is a program that draws a 3D structure from a PDB entry, and you control it with short typed commands that you can save and repeat.</p>
+
+<div class="callout warn"><span class="tag">Background, not syllabus</span>
+<p>The syllabus only says that you make your own figures "in PyMOL" (section 1.2) and shows one PyMOL image (Figure 7.4). The commands on this
+page are general PyMOL knowledge, not syllabus text. They work in current PyMOL versions; menu names can differ slightly between versions.</p></div>
+
+<p><strong>Why it matters.</strong> PyMOL appears twice in this course. First, the <strong>presentation project</strong>: a duo presents a published
+structure with at least two of their own PyMOL figures (10 % of the score, page 10.2). Second, the <strong>open-book part</strong> of the 2019-20 sample
+exam: two PyMOL figures worth 22 of the 40 points, scored on cartoon, colours, sticks, surface, orientation, and a saved <strong>session file</strong> plus a
+<strong>ray-traced PNG</strong>. This page teaches the building blocks; page 10.2 combines them into exam-style recipes.</p>
+
+<!-- ============================================================ -->
+<h2>1. What PyMOL is and how you get it</h2>
+<p><strong>PyMOL</strong> is a <strong>molecular viewer</strong> (a program that shows molecules in 3D and lets you turn, colour and photograph them).
+It reads structure files such as PDB and mmCIF files (page 5.2) and turns the atom coordinates into pictures. It is written in Python, so every
+command can also be used from a Python script.</p>
+<table>
+  <tr><th>Version</th><th>What it is</th></tr>
+  <tr><td><strong>Incentive PyMOL</strong></td><td>the version sold and maintained by the company Schrödinger, with an installer. Students and teachers can ask for a free <strong>educational licence</strong>.</td></tr>
+  <tr><td><strong>Open-source PyMOL</strong></td><td>the free source code; the same commands, but you install it yourself (for example via a package manager such as conda). Fewer extras.</td></tr>
+</table>
+<p>Ask in the practical sessions which version the course uses. Installing is a normal program installation; it is not described further here.</p>
+<div class="callout key"><span class="tag">Idea to keep</span>
+<p>Everything you click in PyMOL can also be typed as a command. Typed commands are better for the exam: you can repeat them exactly, and you can
+paste them into a text file as a record of how you made the figure.</p></div>
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p><strong>PyMOL</strong> is een <strong>moleculaire viewer</strong>: het tekent een 3D-structuur uit een PDB- of mmCIF-bestand. Er is een betalende
+<strong>Incentive</strong>-versie (Schrödinger, gratis <strong>educatieve licentie</strong> voor studenten) en een gratis <strong>open-source</strong>-versie.
+Alles wat je klikt, kan je ook als <strong>commando</strong> typen; dat is herhaalbaar en dus handig voor het examen.</p></div>
+
+<!-- ============================================================ -->
+<h2>2. The PyMOL window</h2>
+<svg class="fig" viewBox="0 0 640 330" role="img" aria-label="Sketch of the PyMOL window">
+  <rect x="10" y="10" width="620" height="310" rx="6" fill="#fff" stroke="#888"/>
+  <rect x="10" y="10" width="620" height="28" fill="#e8ecf0" stroke="#888"/>
+  <text x="20" y="29">File  Edit  Build  Display  Setting  Scene  Movie  …   (menu bar)</text>
+  <rect x="10" y="38" width="620" height="34" fill="#f6f6f6" stroke="#bbb"/>
+  <text x="20" y="60" font-family="Consolas, monospace">PyMOL&gt; fetch 4xr7</text>
+  <text x="400" y="60" class="muted">command line (upper)</text>
+  <rect x="10" y="72" width="440" height="218" fill="#111" stroke="#888"/>
+  <path d="M80 220 C120 120, 180 260, 230 150 S330 110, 380 200" stroke="#6cc04a" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <path d="M120 140 C170 100, 250 200, 300 120" stroke="#3aa0e8" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <text x="140" y="275" fill="#ddd">viewer: the 3D picture (drag to turn)</text>
+  <rect x="450" y="72" width="180" height="218" fill="#f3f3f3" stroke="#888"/>
+  <text x="458" y="92" class="b">object panel</text>
+  <text x="458" y="116">all</text>
+  <text x="458" y="140">4xr7</text>
+  <text x="458" y="164">(pan2)</text>
+  <g font-weight="700">
+    <rect x="530" y="102" width="18" height="18" fill="#d8e4f0" stroke="#789"/><text x="534" y="116">A</text>
+    <rect x="550" y="102" width="18" height="18" fill="#d8e4f0" stroke="#789"/><text x="554" y="116">S</text>
+    <rect x="570" y="102" width="18" height="18" fill="#d8e4f0" stroke="#789"/><text x="574" y="116">H</text>
+    <rect x="590" y="102" width="18" height="18" fill="#d8e4f0" stroke="#789"/><text x="595" y="116">L</text>
+    <rect x="610" y="102" width="18" height="18" fill="#d8e4f0" stroke="#789"/><text x="614" y="116">C</text>
+  </g>
+  <text x="458" y="200" class="muted">name in ( ) = a selection</text>
+  <text x="458" y="220" class="muted">no ( ) = an object</text>
+  <rect x="10" y="290" width="620" height="30" fill="#f6f6f6" stroke="#bbb"/>
+  <text x="20" y="310" font-family="Consolas, monospace">PyMOL&gt; _</text>
+  <text x="400" y="310" class="muted">command line (lower, under viewer)</text>
+</svg>
+<p class="small">Sketch, not a screenshot. Layout differs a little between versions.</p>
+<ul>
+  <li><strong>Viewer</strong>: the black area with the molecule. Left mouse button drag = rotate, right button (or wheel) = zoom, middle button = move.</li>
+  <li><strong>Command line</strong>: the line starting with <code>PyMOL&gt;</code>. Type a command and press Enter.</li>
+  <li><strong>Object panel</strong> (right): one row per object or selection. Clicking the name switches it on or off (visible or hidden).
+  Every row has five buttons:
+    <table>
+      <tr><th>Button</th><th>Stands for</th><th>What it opens</th></tr>
+      <tr><td><strong>A</strong></td><td>Action</td><td>orient, zoom, duplicate, rename, delete, …</td></tr>
+      <tr><td><strong>S</strong></td><td>Show</td><td>add a representation (cartoon, sticks, surface, …)</td></tr>
+      <tr><td><strong>H</strong></td><td>Hide</td><td>remove a representation</td></tr>
+      <tr><td><strong>L</strong></td><td>Label</td><td>write residue names, numbers, chain letters next to atoms</td></tr>
+      <tr><td><strong>C</strong></td><td>Color</td><td>colour this object or selection, incl. "by chain" and "by element"</td></tr>
+    </table></li>
+  <li><strong>Sequence viewer</strong> (Display menu → Sequence): shows the amino acid letters above the picture. Click letters to select residues;
+  this is the easiest way to find residue numbers.</li>
+</ul>
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Het venster heeft een <strong>viewer</strong> (de 3D-tekening; slepen = draaien), een <strong>commandoregel</strong> (<code>PyMOL&gt;</code>) en rechts het
+<strong>objectpaneel</strong> met per rij vijf knoppen: <strong>A</strong>ction, <strong>S</strong>how, <strong>H</strong>ide, <strong>L</strong>abel,
+<strong>C</strong>olor. De <strong>sequentieviewer</strong> (Display → Sequence) toont de aminozuren; klikken selecteert ze.</p></div>
+
+<!-- ============================================================ -->
+<h2>3. Getting a structure in: fetch and load</h2>
+<table class="cmd">
+  <tr><th>Command</th><th>What it does</th></tr>
+  <tr><td>fetch 4xr7</td><td>downloads entry 4XR7 from the PDB (needs internet) and opens it as an object called <code>4xr7</code></td></tr>
+  <tr><td>load C:/data/4xr7.cif</td><td>opens a structure file that is already on your computer (PDB or mmCIF format)</td></tr>
+  <tr><td>remove solvent</td><td>deletes the water molecules (they clutter the picture)</td></tr>
+  <tr><td>delete all</td><td>empties PyMOL completely (start over)</td></tr>
+</table>
+<div class="callout warn"><span class="tag">Trap: the exam's PDB code no longer exists</span>
+<p>The 2019-20 exercise names PDB code <strong>4Q8J</strong> (the Pan2–Pan3 complex). That entry is now <strong>obsolete</strong>: the PDB removed it in
+2015 and replaced it by <strong>4XR7</strong> (same complex, same authors). <code>fetch 4q8j</code> will therefore fail; use <code>fetch 4xr7</code>.
+(Checked in the PDB status records in December 2026. Page 6.2 explains that PDB models are sometimes replaced by improved versions; the old code then becomes "obsolete".)</p></div>
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p><code>fetch</code> haalt een structuur van de PDB (internet nodig), <code>load</code> opent een bestand op je computer. <code>remove solvent</code>
+verwijdert het water. Let op: de examencode <strong>4Q8J</strong> is <strong>verouderd</strong> en vervangen door <strong>4XR7</strong>.</p></div>
+
+<!-- ============================================================ -->
+<h2>4. Objects and selections</h2>
+<p>An <strong>object</strong> is a loaded molecule with its own atoms (<code>4xr7</code>). A <strong>selection</strong> is only a <em>name for a group of
+atoms</em> inside objects; it holds no atoms of its own. Deleting a selection deletes the name, not the atoms. In the object panel a selection's name
+stands in brackets, like <code>(pan2)</code>.</p>
+<pre class="pml">select pan2, chain A
+select linker, chain A and resi 100-120</pre>
+<p>Read the first line as: "make a selection called <code>pan2</code> that holds all atoms of chain A". (The residue numbers in the second line are only
+an example of the syntax.)</p>
+<h3>The selection words you need</h3>
+<table class="cmd">
+  <tr><th>Selection word</th><th>Means</th></tr>
+  <tr><td>chain A</td><td>all atoms of chain A (a chain = one polypeptide or nucleic acid strand; letters as in the PDB file)</td></tr>
+  <tr><td>chain B+C</td><td>chains B and C (the <code>+</code> makes a list)</td></tr>
+  <tr><td>resi 50-80</td><td>residues numbered 50 to 80 (residue = one amino acid or nucleotide in the chain)</td></tr>
+  <tr><td>resn ATP</td><td>residues with the 3-letter name ATP (works for ligands and amino acids, e.g. <code>resn TRP</code>)</td></tr>
+  <tr><td>name CA</td><td>atoms with the atom name CA (the Cα atoms; atom names as in page 5.2)</td></tr>
+  <tr><td>polymer</td><td>protein and nucleic acid chains</td></tr>
+  <tr><td>organic</td><td>small organic molecules such as ligands (not protein, not water)</td></tr>
+  <tr><td>solvent</td><td>water molecules</td></tr>
+  <tr><td>X within 4 of Y</td><td>atoms of X that lie at most 4 Å from any atom of Y (Å = ångström = 0.1 nm)</td></tr>
+  <tr><td>byres (…)</td><td>expand to whole residues: if one atom of a residue is selected, take the whole residue</td></tr>
+  <tr><td>and · or · not</td><td>combine: <code>chain A and not resi 1-20</code></td></tr>
+</table>
+<p>Example that you will need on page 10.2: "the residues of chain B that touch chain A".</p>
+<pre class="pml">select contact, byres (chain B within 4 of chain A)</pre>
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Een <strong>object</strong> bevat atomen (de geladen molecule); een <strong>selectie</strong> is enkel een <strong>naam voor een groep atomen</strong>
+(tussen haakjes in het paneel). Selectiewoorden: <code>chain</code>, <code>resi</code> (nummers), <code>resn</code> (3-letternaam), <code>name</code>
+(atoomnaam), <code>polymer</code>, <code>organic</code> (liganden), <code>solvent</code> (water), <code>within 4 of</code> (binnen 4 Å),
+<code>byres</code> (tot volledige residuen), en <code>and/or/not</code>.</p></div>
+
+<!-- ============================================================ -->
+<h2>5. Representations: show and hide</h2>
+<p>A <strong>representation</strong> is a way of drawing the same atoms. One selection can have several at once (for example cartoon plus sticks).</p>
+<svg class="fig" viewBox="0 0 660 150" role="img" aria-label="Five representations">
+  <g transform="translate(20,20)">
+    <path d="M0 60 L25 30 L50 60 L75 30 L100 60" stroke="#555" stroke-width="1.5" fill="none"/>
+    <text x="50" y="110" text-anchor="middle" class="b">lines</text><text x="50" y="126" text-anchor="middle" class="muted">thin bonds</text>
+  </g>
+  <g transform="translate(150,20)">
+    <path d="M0 60 L25 30 L50 60 L75 30 L100 60" stroke="#6cc04a" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="25" cy="30" r="5" fill="#d33"/><circle cx="75" cy="30" r="5" fill="#33c"/>
+    <text x="50" y="110" text-anchor="middle" class="b">sticks</text><text x="50" y="126" text-anchor="middle" class="muted">bonds as rods</text>
+  </g>
+  <g transform="translate(280,20)">
+    <path d="M0 70 C20 20, 40 20, 50 50 S80 80, 100 30" stroke="#3aa0e8" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M92 22 L108 34 L96 42 Z" fill="#3aa0e8"/>
+    <text x="50" y="110" text-anchor="middle" class="b">cartoon</text><text x="50" y="126" text-anchor="middle" class="muted">helices, arrows</text>
+  </g>
+  <g transform="translate(410,20)">
+    <path d="M5 60 C0 20, 40 5, 60 20 C95 10, 110 55, 90 75 C70 95, 20 90, 5 60 Z" fill="#c9b6e4" stroke="#9a83c0"/>
+    <text x="50" y="110" text-anchor="middle" class="b">surface</text><text x="50" y="126" text-anchor="middle" class="muted">outer skin</text>
+  </g>
+  <g transform="translate(540,20)">
+    <circle cx="30" cy="45" r="18" fill="#888"/><circle cx="55" cy="35" r="16" fill="#d33"/><circle cx="70" cy="58" r="18" fill="#33c"/>
+    <text x="50" y="110" text-anchor="middle" class="b">spheres</text><text x="50" y="126" text-anchor="middle" class="muted">atoms as balls</text>
+  </g>
+</svg>
+<table class="cmd">
+  <tr><th>Command</th><th>What it does</th></tr>
+  <tr><td>hide everything</td><td>remove all representations of everything (blank screen, atoms still loaded)</td></tr>
+  <tr><td>show cartoon</td><td>draw the backbone as a cartoon: helices as spirals, strands as arrows, loops as tubes (page 2.2)</td></tr>
+  <tr><td>show sticks, linker</td><td>draw the atoms of the selection <code>linker</code> as sticks</td></tr>
+  <tr><td>show surface, chain B+C</td><td>draw the molecular surface (the "skin" a probe would touch) of chains B and C</td></tr>
+  <tr><td>show spheres, organic</td><td>draw ligand atoms as balls</td></tr>
+  <tr><td>hide lines</td><td>remove the thin default lines</td></tr>
+  <tr><td>hide sticks, hydro</td><td>hide the hydrogen atoms in the sticks (<code>hydro</code> = hydrogens)</td></tr>
+</table>
+<p>The general pattern is <code>show what, where</code> and <code>hide what, where</code>. Without <code>where</code>, it applies to everything.</p>
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Een <strong>representatie</strong> is een tekenwijze: <strong>lines</strong>, <strong>sticks</strong> (staafjes), <strong>cartoon</strong> (helices en
+pijlen), <strong>surface</strong> (oppervlak) en <strong>spheres</strong> (bollen). Patroon: <code>show wat, waar</code> en <code>hide wat, waar</code>;
+<code>hide everything</code> maakt alles onzichtbaar.</p></div>
+
+<!-- ============================================================ -->
+<h2>6. Colour</h2>
+<table class="cmd">
+  <tr><th>Command</th><th>What it does</th></tr>
+  <tr><td>color marine, chain A</td><td>colour chain A in the named colour "marine" (other names: red, orange, yellow, green, cyan, magenta, salmon, wheat, grey80, white, …)</td></tr>
+  <tr><td>util.cbc</td><td><strong>c</strong>olour <strong>b</strong>y <strong>c</strong>hain: every chain gets its own colour</td></tr>
+  <tr><td>util.cbag linker</td><td><strong>c</strong>olour <strong>b</strong>y <strong>a</strong>tom (element) with <strong>g</strong>reen carbons: C green, O red, N blue, S yellow. <code>cbay</code>, <code>cbac</code>, <code>cbaw</code> use yellow, cyan, white carbons.</td></tr>
+  <tr><td>set cartoon_transparency, 0.5</td><td>make cartoons half see-through (0 = solid, 1 = invisible)</td></tr>
+  <tr><td>set transparency, 0.3</td><td>make surfaces a bit see-through</td></tr>
+  <tr><td>bg_color white</td><td>white background (usual for slides and printed figures)</td></tr>
+</table>
+<div class="callout key"><span class="tag">Order matters</span>
+<p>A later <code>color</code> overwrites an earlier one for the same atoms. So first colour whole chains, then colour the small parts (linker, ligand,
+contact residues) on top, and use "colour by element" last for the sticks.</p></div>
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p><code>color naam, selectie</code> kleurt; <code>util.cbc</code> kleurt per keten; <code>util.cbag</code> kleurt per element met groene koolstof
+(O rood, N blauw). <code>set cartoon_transparency</code> en <code>set transparency</code> maken doorschijnend; <code>bg_color white</code> geeft een witte
+achtergrond. Een latere kleur overschrijft een eerdere: eerst ketens, dan details.</p></div>
+
+<!-- ============================================================ -->
+<h2>7. The view: orient, zoom, turn, get_view</h2>
+<table class="cmd">
+  <tr><th>Command</th><th>What it does</th></tr>
+  <tr><td>orient</td><td>turn and zoom so the whole molecule fills the screen along its longest axis</td></tr>
+  <tr><td>orient linker</td><td>the same, centred on a selection</td></tr>
+  <tr><td>zoom contact, 5</td><td>zoom in on a selection, with 5 Å of space around it</td></tr>
+  <tr><td>turn y, 90</td><td>rotate the camera 90° around the vertical (y) axis; <code>x</code> = horizontal axis, <code>z</code> = axis pointing at you</td></tr>
+  <tr><td>get_view</td><td>prints 18 numbers that describe the current view exactly</td></tr>
+  <tr><td>set_view (…)</td><td>paste those 18 numbers back to return to exactly that view</td></tr>
+</table>
+<p>To copy the orientation of a figure in a paper you mostly rotate by mouse until it looks the same. Then type <code>get_view</code> and keep the
+numbers in your notes, so you can always come back to it.</p>
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p><code>orient</code> zet de molecule mooi in beeld; <code>zoom selectie</code> zoomt in; <code>turn y, 90</code> draait 90°. <code>get_view</code> geeft
+18 getallen die het beeld exact vastleggen; met <code>set_view</code> kom je daar terug.</p></div>
+
+<!-- ============================================================ -->
+<h2>8. Saving the result: ray, png, session</h2>
+<table class="cmd">
+  <tr><th>Command</th><th>What it does</th></tr>
+  <tr><td>ray 2400, 1800</td><td><strong>ray-trace</strong> the picture at 2400 × 1800 pixels: a slower, high-quality drawing with real shadows and smooth edges</td></tr>
+  <tr><td>png C:/work/fig1.png, dpi=300</td><td>save the (ray-traced) picture as a PNG image file; <code>dpi</code> = dots per inch, printing resolution</td></tr>
+  <tr><td>png fig1.png, width=2400, height=1800, dpi=300, ray=1</td><td>ray-trace and save in one command</td></tr>
+  <tr><td>save C:/work/fig1.pse</td><td>save the whole <strong>session</strong>: molecules, selections, colours, representations and view, so PyMOL can reopen it exactly</td></tr>
+</table>
+<div class="callout warn"><span class="tag">Two files, both needed</span>
+<p>The sample-exam rubric gives points for "correct session file <strong>and</strong> ray-traced png image". The <strong>.pse</strong> session lets the
+examiner reopen and check your work; the <strong>.png</strong> is the picture. A PNG saved without <code>ray</code> is just a screenshot of the viewer
+and looks rougher.</p></div>
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p><code>ray</code> maakt een <strong>ray-traced</strong> beeld van hoge kwaliteit; <code>png</code> bewaart het als afbeelding (<code>dpi</code> =
+afdrukresolutie). <code>save naam.pse</code> bewaart de hele <strong>sessie</strong> (moleculen, kleuren, beeld). Op het examen moeten <strong>beide</strong>
+ingediend worden.</p></div>
+
+<!-- ============================================================ -->
+<h2>9. Vocabulary</h2>
+<table>
+  <tr><th>Term</th><th>Nederlands</th><th>Meaning</th></tr>
+  <tr><td>molecular viewer</td><td>moleculaire viewer</td><td>program that shows molecules in 3D</td></tr>
+  <tr><td>object</td><td>object</td><td>a loaded molecule with its own atoms</td></tr>
+  <tr><td>selection</td><td>selectie</td><td>a name for a group of atoms; holds no atoms itself</td></tr>
+  <tr><td>chain</td><td>keten</td><td>one polypeptide or nucleic-acid strand, with a letter</td></tr>
+  <tr><td>residue</td><td>residu</td><td>one amino acid (or nucleotide) in a chain</td></tr>
+  <tr><td>representation</td><td>weergave</td><td>a way to draw atoms: lines, sticks, cartoon, surface, spheres</td></tr>
+  <tr><td>cartoon</td><td>cartoon(weergave)</td><td>backbone drawn as spirals (helix), arrows (strand), tubes (loop)</td></tr>
+  <tr><td>molecular surface</td><td>moleculair oppervlak</td><td>the outer skin of the molecule</td></tr>
+  <tr><td>colour by element</td><td>kleuren per element</td><td>C, O, N, S each their own colour</td></tr>
+  <tr><td>ray tracing</td><td>ray tracing (straalberekening)</td><td>slow, high-quality rendering with shadows</td></tr>
+  <tr><td>session file (.pse)</td><td>sessiebestand</td><td>saved PyMOL state that reopens exactly</td></tr>
+  <tr><td>obsolete entry</td><td>verouderde entry</td><td>PDB entry removed and replaced by a newer code</td></tr>
+</table>
+
+<h2>10. What the exam expects</h2>
+<ul>
+  <li><strong>Open-book exercises</strong> (sample exam 2 and 3, 22 points): make figures like those in a paper: chains as cartoon in colour, a part as
+  sticks in colour, a surface, the same orientation, and hand in a session file and a ray-traced PNG. Recipes: page 10.2.</li>
+  <li><strong>Presentation project</strong>: your own PyMOL figures (at least two), no screenshots from the paper (page 10.2).</li>
+  <li>For the <strong>multiple-choice</strong> theory exam this page is background; the quiz chapter "Practical" lets you practise the commands anyway.</li>
+</ul>
+
+<h2>11. Questions and answers</h2>
+<dl class="qa">
+  <dt>What is the difference between an object and a selection?</dt>
+  <dd>An object holds the atoms of a loaded molecule; a selection is only a name for some of those atoms. Deleting a selection removes the name, not the atoms.</dd>
+  <dt>What do the A, S, H, L, C buttons do?</dt>
+  <dd>Action (orient, rename, delete…), Show (add a representation), Hide (remove one), Label (write names next to atoms), Color.</dd>
+  <dt>How do you get entry 4XR7 into PyMOL?</dt>
+  <dd><code>fetch 4xr7</code> (internet needed), or <code>load</code> a downloaded file.</dd>
+  <dt>Why does <code>fetch 4q8j</code> fail?</dt>
+  <dd>4Q8J is obsolete; the PDB replaced it by 4XR7 in 2015.</dd>
+  <dt>How do you select the residues of chain B that touch chain A?</dt>
+  <dd><code>select contact, byres (chain B within 4 of chain A)</code>.</dd>
+  <dt>Which command colours every chain differently?</dt>
+  <dd><code>util.cbc</code> (colour by chain).</dd>
+  <dt>What does <code>util.cbag</code> do?</dt>
+  <dd>Colours by element with green carbons: oxygen red, nitrogen blue, sulfur yellow.</dd>
+  <dt>How do you keep an exact view?</dt>
+  <dd>Type <code>get_view</code>, save the 18 numbers, and later paste them into <code>set_view</code>.</dd>
+  <dt>What is the difference between a PNG with and without ray tracing?</dt>
+  <dd>With <code>ray</code> the image is recalculated at high quality (smooth, shadows, chosen size); without it, it is a rough copy of the screen.</dd>
+  <dt>Which two files does the exam ask for?</dt>
+  <dd>A session file (.pse) and a ray-traced PNG image.</dd>
+</dl>
+
+<h2>12. To memorize</h2>
+<div class="callout memo"><span class="tag">Learn these by heart</span>
+<ul>
+  <li>Window: viewer, command line, object panel with A S H L C (Action, Show, Hide, Label, Color).</li>
+  <li>Sequence viewer: Display → Sequence; click letters to select residues.</li>
+  <li><code>fetch</code> = from the PDB; <code>load</code> = from a file. 4Q8J is obsolete → use 4XR7.</li>
+  <li>Object = atoms; selection = a name for atoms, shown in ( ).</li>
+  <li>Selection words: chain, resi, resn, name, polymer, organic, solvent, within … of, byres, and/or/not.</li>
+  <li><code>show</code>/<code>hide</code> + lines, sticks, cartoon, surface, spheres; <code>hide everything</code>.</li>
+  <li><code>util.cbc</code> = by chain; <code>util.cbag</code> = by element, green carbons.</li>
+  <li>Later colour overwrites earlier: chains first, details last.</li>
+  <li><code>orient</code>, <code>zoom</code>, <code>turn y, 90</code>; <code>get_view</code>/<code>set_view</code> keep a view.</li>
+  <li><code>bg_color white</code>; <code>ray w, h</code> then <code>png …, dpi=300</code>; <code>save x.pse</code>.</li>
+</ul></div>
+
+<h2>13. Mini-quiz</h2>
+<p class="small">Written by Claude; there is no official quiz for this course. Answer in your head, then click to check.</p>
+<div class="mq-tools"><button class="show" type="button">Show all answers</button><button class="hide" type="button">Hide all answers</button></div>
+<ol class="mq">
+  <li>Which command downloads a structure from the PDB directly into PyMOL?
+    <ul class="opts" data-l="a"><li>load</li><li>fetch</li><li>save</li><li>get_view</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> <code>fetch</code> downloads; <code>load</code> opens a file already on your computer.</p></div></details></li>
+  <li>You type <code>fetch 4q8j</code> and it fails. Why?
+    <ul class="opts" data-l="a"><li>4Q8J is an NMR structure</li><li>4Q8J is obsolete and replaced by 4XR7</li><li>PDB codes must be typed in capitals</li><li>fetch only works for mmCIF files</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The PDB removed 4Q8J in 2015 and replaced it by 4XR7. Capitals do not matter.</p></div></details></li>
+  <li>In the object panel, <code>(contact)</code> is written in brackets. What is it?
+    <ul class="opts" data-l="a"><li>a hidden object</li><li>a selection</li><li>a deleted chain</li><li>a session file</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Brackets mark a selection: a name for atoms, not a copy of them.</p></div></details></li>
+  <li>Which button in the object panel do you use to add a representation such as cartoon?
+    <ul class="opts" data-l="a"><li>A</li><li>S</li><li>H</li><li>L</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> S = Show. H = Hide, A = Action, L = Label.</p></div></details></li>
+  <li>Which selection means "the whole residues of chain B that have an atom within 4 Å of chain A"?
+    <ul class="opts" data-l="a"><li>chain B and chain A</li><li>byres (chain B within 4 of chain A)</li><li>resi 4 and chain B</li><li>chain B+A</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> <code>within 4 of</code> takes nearby atoms, <code>byres</code> completes them to whole residues. "chain B and chain A" is empty (an atom is in one chain only).</p></div></details></li>
+  <li>What does <code>util.cbag</code> do?
+    <ul class="opts" data-l="a"><li>colours every chain differently</li><li>colours by element with green carbon atoms</li><li>makes the background green</li><li>colours by B-factor</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Colour by atom, green carbons. Colour by chain is <code>util.cbc</code>.</p></div></details></li>
+  <li>Which selection word picks small ligand molecules, without protein or water?
+    <ul class="opts" data-l="a"><li>polymer</li><li>solvent</li><li>organic</li><li>hydro</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> organic. polymer = chains, solvent = water, hydro = hydrogens.</p></div></details></li>
+  <li>You first colour a linker orange, then type <code>util.cbc</code>. What happens to the linker?
+    <ul class="opts" data-l="a"><li>it stays orange</li><li>it gets its chain colour again</li><li>it becomes invisible</li><li>it turns green</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> A later colour command overwrites an earlier one. Colour chains first, details last.</p></div></details></li>
+  <li>Which command lets you return to exactly the same view later?
+    <ul class="opts" data-l="a"><li>orient</li><li>zoom</li><li>get_view, then set_view with its numbers</li><li>turn y, 90</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> <code>get_view</code> prints 18 numbers; <code>set_view</code> restores them. <code>orient</code> picks a view by itself.</p></div></details></li>
+  <li>What does <code>ray 2400, 1800</code> do?
+    <ul class="opts" data-l="a"><li>saves a session</li><li>renders a high-quality image of 2400 × 1800 pixels</li><li>rotates 2400°</li><li>selects residues 2400 to 1800</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Ray tracing at that size; save it afterwards with <code>png</code>.</p></div></details></li>
+  <li>Which file lets someone reopen your figure with all colours, selections and the view?
+    <ul class="opts" data-l="a"><li>the .png</li><li>the .pse session</li><li>the .cif file</li><li>the .pdb file</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The session (.pse). The PNG is only the picture; .cif and .pdb are the structure without your choices.</p></div></details></li>
+  <li>Which representation shows helices as spirals and strands as arrows?
+    <ul class="opts" data-l="a"><li>lines</li><li>sticks</li><li>cartoon</li><li>spheres</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> Cartoon draws only the backbone path with secondary structure shapes.</p></div></details></li>
+</ol>
+
+<nav class="nav" style="margin-top:40px"><a href="../chapter_9/9.05_disordered_proteins.html">← 9.5 Disordered proteins</a><a href="index.html">Chapter 10 index</a><a href="10.02_pymol_figure_recipes.html">10.2 PyMOL figure recipes →</a></nav>
+</main>
+</body>
+</html>

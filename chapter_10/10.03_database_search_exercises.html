@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10.3 Database search exercises</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/draw.js" defer></script>
+<script src="assets/quiz.js" defer></script>
+<style>
+  svg.fig { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  svg.fig text { font-family: inherit; font-size: 13px; }
+  svg.fig text:not([fill]) { fill: var(--ink, #222); }
+  svg.fig .muted { fill: #666; font-size: 12px; }
+  svg.fig .b { font-weight: 700; }
+  .steps li { margin-bottom: 8px; }
+  code.acc { background: #eef3e6; padding: 0 3px; }
+</style>
+</head>
+<body>
+<main>
+
+<nav class="nav"><a href="10.02_pymol_figure_recipes.html">← 10.2 PyMOL figure recipes</a><a href="index.html">Chapter 10 index</a><a href="../index.html">All chapters →</a></nav>
+
+<h1>10.3 Database search exercises</h1>
+<p class="lede">In one sentence: every search question has a fixed route (gene → protein → domains → structures → partners), and the answer always needs the <strong>source</strong> and the <strong>accession code</strong>.</p>
+
+<div class="callout warn"><span class="tag">Background, not syllabus</span>
+<p>The tools (CDD and CD-search, MMDB, PDB, SWISS-MODEL repository, MODBASE, AlphaFold database, STRING, IntAct, BioGRID, NCBI Gene) are all named in the
+syllabus and explained on the study pages linked below. The click routes and the accession formats (NP_, Gene ID, AF-…) are general background. Websites
+change their menus, so read the route as "what to look for", not as exact button names. No fixed answers are given: database contents change every month.</p></div>
+
+<p><strong>Why it matters.</strong> Exercise 1 of the 2019-20 open-book part (18 of the 40 points) was a chain of searches about one protein family and
+one protein. Each sub-question asked for a different kind of database. If you know which database answers which question, the rest is careful clicking
+and writing down codes.</p>
+
+<!-- ============================================================ -->
+<h2>1. Which database answers which question</h2>
+<svg class="fig" viewBox="0 0 680 150" role="img" aria-label="Search route from gene to partners">
+  <g font-size="12">
+    <rect x="5" y="30" width="120" height="60" rx="8" fill="#e8f1f8" stroke="#2a6f97"/><text x="65" y="54" text-anchor="middle" class="b">gene</text><text x="65" y="72" text-anchor="middle" class="muted">NCBI Gene</text>
+    <rect x="140" y="30" width="120" height="60" rx="8" fill="#e8f1f8" stroke="#2a6f97"/><text x="200" y="54" text-anchor="middle" class="b">protein</text><text x="200" y="72" text-anchor="middle" class="muted">RefSeq NP_</text>
+    <rect x="275" y="30" width="120" height="60" rx="8" fill="#fff4e0" stroke="#c98a1a"/><text x="335" y="54" text-anchor="middle" class="b">domains</text><text x="335" y="72" text-anchor="middle" class="muted">CD-search / CDD</text>
+    <rect x="410" y="30" width="120" height="60" rx="8" fill="#fff4e0" stroke="#c98a1a"/><text x="470" y="54" text-anchor="middle" class="b">structures</text><text x="470" y="72" text-anchor="middle" class="muted">PDB / MMDB, models</text>
+    <rect x="545" y="30" width="130" height="60" rx="8" fill="#e6f4e6" stroke="#3a8a3a"/><text x="610" y="54" text-anchor="middle" class="b">partners</text><text x="610" y="72" text-anchor="middle" class="muted">STRING, IntAct …</text>
+    <path d="M125 60 H140 M260 60 H275 M395 60 H410 M530 60 H545" stroke="#555" stroke-width="2"/>
+  </g>
+  <text x="340" y="125" text-anchor="middle" class="muted">every arrow = copy one identifier into the next database</text>
+</svg>
+<table>
+  <tr><th>Question</th><th>Where</th><th>What you write down</th><th>Study page</th></tr>
+  <tr><td>official human gene symbol</td><td>NCBI Gene (organism: human)</td><td>the symbol in bold (e.g. "ABC1"), not the aliases</td><td>—</td></tr>
+  <tr><td>protein accession</td><td>NCBI Gene → section with RefSeq products, or NCBI Protein</td><td>a RefSeq protein code <code class="acc">NP_…</code></td><td>—</td></tr>
+  <tr><td>domain composition</td><td>CD-search (or the CDD graphic on the NCBI protein page)</td><td>the domain names in order</td><td><a href="../chapter_5/5.03_ncbi_structure_tools.html">5.3</a></td></tr>
+  <tr><td>experimental structure</td><td>RCSB PDB search, or NCBI Structure (MMDB)</td><td>PDB code (4 characters), method, which part of the protein</td><td><a href="../chapter_5/5.01_pdb.html">5.1</a>, <a href="../chapter_5/5.03_ncbi_structure_tools.html">5.3</a></td></tr>
+  <tr><td>model if no experimental structure</td><td>AlphaFold database, SWISS-MODEL repository, MODBASE</td><td>database name + its code (often the UniProt accession)</td><td><a href="../chapter_9/9.02_homology_modeling.html">9.2</a>, <a href="../chapter_9/9.04_alphafold_and_ai.html">9.4</a></td></tr>
+  <tr><td>interaction partners</td><td>STRING, IntAct, BioGRID, or the interactions section of NCBI Gene</td><td>partner name + the database it came from</td><td><a href="../chapter_8/8.03_ppi_networks.html">8.3</a></td></tr>
+</table>
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Vaste route: <strong>gen</strong> (NCBI Gene, officieel symbool) → <strong>eiwit</strong> (RefSeq <code>NP_</code>) → <strong>domeinen</strong>
+(CD-search/CDD) → <strong>structuren</strong> (PDB of MMDB; anders modellen in AlphaFold DB, SWISS-MODEL repository, MODBASE) →
+<strong>interactiepartners</strong> (STRING, IntAct, BioGRID, NCBI Gene). Schrijf altijd de <strong>bron</strong> en de <strong>code</strong> op.</p></div>
+
+<!-- ============================================================ -->
+<h2>2. Identifiers you must recognise</h2>
+<table>
+  <tr><th>Code looks like</th><th>It is</th><th>Note</th></tr>
+  <tr><td><code class="acc">NP_001234.2</code></td><td>RefSeq protein, curated</td><td>NP = reviewed reference protein; ".2" = version. <code>XP_</code> = predicted (computer-made) record: avoid when an NP_ exists.</td></tr>
+  <tr><td><code class="acc">NM_001234.3</code></td><td>RefSeq messenger RNA</td><td>not a protein accession: the exam asked for the protein</td></tr>
+  <tr><td>a number, e.g. <code class="acc">8737</code></td><td>NCBI Gene ID</td><td>identifies the gene record</td></tr>
+  <tr><td><code class="acc">1ABC</code></td><td>PDB code</td><td>4 characters, first one a digit (page 5.1)</td></tr>
+  <tr><td><code class="acc">Q12345</code>, <code class="acc">P12345</code></td><td>UniProt accession</td><td>used by AlphaFold DB and SWISS-MODEL repository</td></tr>
+  <tr><td><code class="acc">AF-Q12345-F1</code></td><td>AlphaFold database model</td><td>AF + UniProt accession + fragment number</td></tr>
+  <tr><td><code class="acc">cd00180</code>, <code class="acc">pfam00069</code>, <code class="acc">smart00220</code></td><td>CDD domain models</td><td>cd = NCBI-curated, pfam/smart = imported collections (page 5.3)</td></tr>
+</table>
+<p class="small">The numbers above are format examples, not answers.</p>
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p><code>NP_</code> = gecureerd RefSeq-eiwit (gebruik dit), <code>XP_</code> = voorspeld, <code>NM_</code> = mRNA (geen eiwit). Gene ID = getal.
+PDB-code = 4 tekens. UniProt-accessie (bv. Q12345) gebruikt door AlphaFold DB (<code>AF-…-F1</code>) en SWISS-MODEL. CDD-codes: <code>cd</code>,
+<code>pfam</code>, <code>smart</code>.</p></div>
+
+<!-- ============================================================ -->
+<h2>3. Exercise A: a protein family (like sample exam 1a–d)</h2>
+<p><strong>Task:</strong> a scientist wants structural information on the <strong>receptor-interacting serine/threonine kinases</strong> (kinase = enzyme
+that adds a phosphate group to another protein).</p>
+<ol class="steps">
+  <li><strong>Official human gene symbols.</strong> NCBI Gene, search the family name and limit to <em>Homo sapiens</em>. Each hit shows the official
+  symbol in bold and older names under "Also known as". Write down only the official symbols. Trap: one member of a family can have an official symbol
+  that does not follow the family pattern; its family name then only appears among the aliases or in the full name, so read every hit.</li>
+  <li><strong>One protein accession per gene.</strong> On each gene page, go to the section with the RefSeq products (mRNA and protein). Take one
+  <code>NP_</code> code (usually the first isoform, i.e. the first version made from alternative splicing).</li>
+  <li><strong>Domain composition.</strong> Paste each NP_ code into <strong>CD-search</strong> (page 5.3): it compares the protein with the conserved
+  domain models of CDD using RPS-BLAST. List the domain names in order from the start (N-terminus) to the end (C-terminus). For a kinase family you expect
+  a kinase domain in all members, plus different extra domains per member: that difference is the point of the question.</li>
+  <li><strong>Structural information.</strong> For each protein: search the RCSB PDB (or NCBI Structure) with the gene name or UniProt accession and note
+  the PDB codes and which domain each one covers. If there is no experimental structure, look for a model: <strong>AlphaFold database</strong>,
+  <strong>SWISS-MODEL repository</strong>, <strong>MODBASE</strong>. Write the database name and the code for each result.</li>
+</ol>
+<div class="callout key"><span class="tag">What a good answer looks like</span>
+<p>A small table: gene symbol · NP_ accession · domains (N → C) · structures (database + code, experimental or model). Mention for every structure whether it
+is the <strong>whole protein</strong> or <strong>one domain</strong>: most experimental structures cover only a part.</p></div>
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Familie-oefening: in <strong>NCBI Gene</strong> (mens) de officiële symbolen (vetgedrukt, niet de aliassen; let op een lid met een afwijkend symbool),
+per gen één <code>NP_</code>, domeinen via <strong>CD-search</strong> (N- naar C-terminaal), structuren in <strong>PDB/MMDB</strong>, anders modellen in
+<strong>AlphaFold DB</strong>, <strong>SWISS-MODEL repository</strong> of <strong>MODBASE</strong>. Antwoord als tabel, met bron en code, en zeg of een
+structuur het hele eiwit of één domein toont.</p></div>
+
+<!-- ============================================================ -->
+<h2>4. Exercise B: one protein (like sample exam 1e–g, NLRP1)</h2>
+<p><strong>NLRP1</strong> is a human immune-system protein (you do not need its biology). The sample exam asked three things about it.</p>
+<ol class="steps">
+  <li><strong>Domain composition (e).</strong> NCBI Gene "NLRP1" (human) → NP_ code → CD-search. Write the domain names from N- to C-terminus. Expect
+  several different domains, some typical of immune signalling proteins; leucine-rich repeats may appear as several small hits that together form one
+  region. Write them as one region.</li>
+  <li><strong>Experimental structures? Motivate (f).</strong> Search the PDB with "NLRP1" and the UniProt accession. For each hit note the method
+  (X-ray, NMR, EM, page 4.1), the code, and <strong>which domain or part</strong> it covers. "Motivate" means: say whether the whole protein or only
+  pieces have a structure, and from which method. The answer depends on the date: newer entries may exist now than in 2019-20.</li>
+  <li><strong>Four interaction partners with source (g).</strong> STRING (page 8.3): search NLRP1, organism human; the network lists partners with a
+  combined score. IntAct and BioGRID list experimentally shown interactions. The NCBI Gene page also has an interactions section that collects external
+  sources (syllabus Table 8.1). Write each partner with the database it came from, for example "partner X – STRING (score 0.9)" or "partner Y – IntAct".</li>
+</ol>
+<div class="callout warn"><span class="tag">Points are lost on missing sources</span>
+<p>In exercise 1g the answer "should include the name of the interacting protein <strong>and the source</strong> of the information". In 1d: "Give the
+<strong>database source and accession code</strong>". A list of names without sources is incomplete.</p></div>
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Eén eiwit (NLRP1): domeinen via CD-search (N → C; herhalingen als één gebied noteren); structuren in de PDB met methode en welk stuk ze bevatten
+(volledig of enkel domeinen, afhankelijk van de datum); vier partners via <strong>STRING</strong>, <strong>IntAct</strong>, <strong>BioGRID</strong> of
+<strong>NCBI Gene</strong>, telkens <strong>met bron</strong>.</p></div>
+
+<!-- ============================================================ -->
+<h2>5. More practice exercises</h2>
+<p>Same route, other proteins from the course. Work them out and keep your notes; the answers will differ over time.</p>
+<ol class="steps">
+  <li><strong>Lysozyme</strong> (page 7.2): human gene symbol, one NP_, domain(s), two PDB codes with method and resolution (page 6.1: which one is better and why?).</li>
+  <li><strong>p53</strong> (page 9.5): domains via CD-search; which parts have an experimental structure? Compare with the AlphaFold model: where is pLDDT low
+  (page 9.4), and does that match the disordered regions?</li>
+  <li><strong>Haemoglobin</strong>: open entry 4HHB in PDBsum (page 5.4); which chains, which ligands? Then find its SCOP or CATH class (page 5.4).</li>
+  <li><strong>A protein without an experimental structure</strong> of your choice: find a model in the SWISS-MODEL repository and in the AlphaFold
+  database; compare their sequence coverage.</li>
+  <li><strong>Partners</strong> of p53 in STRING (page 9.5 uses the high-confidence cut-off 0.95): how many partners at 0.95 versus the default setting?</li>
+</ol>
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Extra oefeningen met eiwitten uit de cursus: lysozym (symbool, NP_, PDB-codes met resolutie), p53 (domeinen, AlphaFold-pLDDT tegenover wanorde),
+hemoglobine 4HHB in PDBsum en SCOP/CATH, een eiwit zonder experimentele structuur (SWISS-MODEL vs AlphaFold DB), en p53-partners in STRING bij 0,95.</p></div>
+
+<!-- ============================================================ -->
+<h2>6. Vocabulary</h2>
+<table>
+  <tr><th>Term</th><th>Nederlands</th><th>Meaning</th></tr>
+  <tr><td>official gene symbol</td><td>officieel gensymbool</td><td>the approved short name of a gene</td></tr>
+  <tr><td>alias</td><td>alias, andere naam</td><td>older or alternative name of a gene</td></tr>
+  <tr><td>accession number</td><td>toegangsnummer</td><td>stable code of a database record</td></tr>
+  <tr><td>RefSeq</td><td>RefSeq</td><td>NCBI's curated reference sequences (NP_, NM_)</td></tr>
+  <tr><td>isoform</td><td>isovorm</td><td>protein version from alternative splicing of one gene</td></tr>
+  <tr><td>domain composition</td><td>domeinsamenstelling</td><td>the domains of a protein, in order</td></tr>
+  <tr><td>N-terminus / C-terminus</td><td>N-terminaal / C-terminaal uiteinde</td><td>start / end of a protein chain</td></tr>
+  <tr><td>kinase</td><td>kinase</td><td>enzyme that adds a phosphate group to a protein</td></tr>
+  <tr><td>experimental structure</td><td>experimentele structuur</td><td>determined by X-ray, NMR or EM</td></tr>
+  <tr><td>model</td><td>model</td><td>predicted structure (homology modelling, AlphaFold)</td></tr>
+  <tr><td>interaction partner</td><td>interactiepartner</td><td>protein that binds the protein of interest</td></tr>
+  <tr><td>source</td><td>bron</td><td>database the information comes from</td></tr>
+</table>
+
+<h2>7. What the exam expects</h2>
+<ul>
+  <li>Open-book search questions (if your exam has them): official symbols, NP_ accessions, domain composition, structures or models with
+  <strong>database + code</strong>, partners with <strong>source</strong>.</li>
+  <li>For the multiple-choice part: know <strong>which database answers which question</strong> (section 1) and which tools are on pages 5.3, 8.3, 9.2 and 9.4.</li>
+</ul>
+
+<h2>8. Questions and answers</h2>
+<dl class="qa">
+  <dt>Where do you find the official human gene symbol?</dt>
+  <dd>In NCBI Gene (organism human): the symbol in bold; aliases are listed separately.</dd>
+  <dt>Which accession type is a curated protein?</dt>
+  <dd>RefSeq NP_ (XP_ = predicted, NM_ = mRNA).</dd>
+  <dt>How do you get the domain composition?</dt>
+  <dd>Paste the protein accession or sequence into CD-search, which searches CDD with RPS-BLAST; list the domains N → C.</dd>
+  <dt>Where do you look for an experimental structure?</dt>
+  <dd>RCSB PDB or NCBI Structure (MMDB).</dd>
+  <dt>And if there is none?</dt>
+  <dd>Models in the AlphaFold database, SWISS-MODEL repository or MODBASE.</dd>
+  <dt>Name three sources for interaction partners.</dt>
+  <dd>STRING, IntAct, BioGRID (also NCBI Gene's interactions section).</dd>
+  <dt>What must every structure or partner answer include?</dt>
+  <dd>The database (source) and the accession code or score.</dd>
+  <dt>Why say whether a structure covers the whole protein?</dt>
+  <dd>Many experimental structures contain only one domain; the question about NLRP1 asked you to motivate exactly this.</dd>
+  <dt>What does AF-Q12345-F1 mean?</dt>
+  <dd>An AlphaFold database model of UniProt entry Q12345, fragment 1.</dd>
+</dl>
+
+<h2>9. To memorize</h2>
+<div class="callout memo"><span class="tag">Learn these by heart</span>
+<ul>
+  <li>Route: gene → protein → domains → structures → partners.</li>
+  <li>Gene symbol: NCBI Gene, human, bold symbol (not aliases).</li>
+  <li>Protein: RefSeq NP_ (not XP_, not NM_).</li>
+  <li>Domains: CD-search on CDD (RPS-BLAST), N → C.</li>
+  <li>Experimental structures: PDB, NCBI MMDB; note method and covered part.</li>
+  <li>Models: AlphaFold DB (AF-…-F1), SWISS-MODEL repository, MODBASE.</li>
+  <li>Partners: STRING (score), IntAct, BioGRID, NCBI Gene interactions.</li>
+  <li>Always write source + code; partners with source.</li>
+  <li>Answers change with time: give route and date if unsure.</li>
+</ul></div>
+
+<h2>10. Mini-quiz</h2>
+<p class="small">Written by Claude; there is no official quiz for this course. Answer in your head, then click to check.</p>
+<div class="mq-tools"><button class="show" type="button">Show all answers</button><button class="hide" type="button">Hide all answers</button></div>
+<ol class="mq">
+  <li>Which accession is a curated RefSeq <em>protein</em>?
+    <ul class="opts" data-l="a"><li>NM_000546.6</li><li>NP_000537.3</li><li>XP_011523.1</li><li>1TUP</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> NP_ = protein; NM_ = mRNA; XP_ = predicted; 1TUP is a PDB code. (Format examples.)</p></div></details></li>
+  <li>Which tool gives the domain composition of a protein from its sequence?
+    <ul class="opts" data-l="a"><li>STRING</li><li>CD-search</li><li>PyMOL</li><li>MODBASE</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> CD-search searches the CDD domain models with RPS-BLAST (page 5.3).</p></div></details></li>
+  <li>No experimental structure exists for your protein. Where do you look next?
+    <ul class="opts" data-l="a"><li>IntAct</li><li>AlphaFold database or SWISS-MODEL repository</li><li>RefSeq</li><li>CDART</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Model databases; MODBASE is a third. IntAct = interactions, RefSeq = sequences, CDART = domain architectures.</p></div></details></li>
+  <li>Which is <em>not</em> a source of protein interaction partners?
+    <ul class="opts" data-l="a"><li>STRING</li><li>BioGRID</li><li>IntAct</li><li>SWISS-MODEL repository</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> SWISS-MODEL repository stores homology models.</p></div></details></li>
+  <li>Where is the official human gene symbol shown?
+    <ul class="opts" data-l="a"><li>in NCBI Gene, in bold, with aliases listed separately</li><li>in the PDB header</li><li>in the CD-search graphic</li><li>in the AlphaFold model name</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> NCBI Gene.</p></div></details></li>
+  <li>The exam asks for "four interaction partners with the source". Which answer is complete?
+    <ul class="opts" data-l="a"><li>four protein names</li><li>four names, each with the database it came from</li><li>four PDB codes</li><li>the STRING picture</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The source is part of the asked answer.</p></div></details></li>
+  <li>What does <code>AF-Q12345-F1</code> refer to?
+    <ul class="opts" data-l="a"><li>a PDB entry</li><li>an AlphaFold database model of UniProt entry Q12345</li><li>a CDD domain</li><li>a RefSeq mRNA</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> AF + UniProt accession + fragment.</p></div></details></li>
+  <li>A PDB search for a protein returns three entries, each of one domain. What do you write for "is there an experimental structure"?
+    <ul class="opts" data-l="a"><li>yes, the protein is solved</li><li>only parts (domains) are solved, with codes and methods; the full protein is not</li><li>no, domains do not count</li><li>only if it is an NMR structure</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> "Motivate" means saying which part is covered, by which method.</p></div></details></li>
+  <li>Which NCBI resource also lists interactions from external sources such as BioGRID (syllabus Table 8.1)?
+    <ul class="opts" data-l="a"><li>NCBI Gene</li><li>CDART</li><li>VAST</li><li>MMDB</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> NCBI Gene; VAST compares structures, MMDB stores them, CDART searches domain architectures.</p></div></details></li>
+  <li>In a family search, why read every hit instead of only those whose symbol matches the family name?
+    <ul class="opts" data-l="a"><li>because NCBI Gene hides symbols</li><li>because a member can have an official symbol that does not follow the family pattern</li><li>because aliases are the official symbols</li><li>because only mouse genes have symbols</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Its family name may only appear in the full name or among the aliases.</p></div></details></li>
+</ol>
+
+<nav class="nav" style="margin-top:40px"><a href="10.02_pymol_figure_recipes.html">← 10.2 PyMOL figure recipes</a><a href="index.html">Chapter 10 index</a><a href="../index.html">All chapters →</a></nav>
+</main>
+</body>
+</html>

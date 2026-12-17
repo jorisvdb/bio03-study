@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.1 What structural bioinformatics is</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/draw.js" defer></script>
+<script src="assets/quiz.js" defer></script>
+<style>
+  svg.fig { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  svg.fig text { font-family: inherit; font-size: 13px; fill: var(--ink, #222); }
+  svg.fig .muted { fill: #666; font-size: 12px; }
+  svg.fig .b { font-weight: 700; }
+  .steps li { margin-bottom: 10px; }
+  .steps li strong:first-child { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+
+<nav class="nav"><a href="../index.html">← All chapters</a><a href="index.html">Chapter 1 index</a><a href="../chapter_2/2.01_primary_structure.html">2.1 Primary structure →</a></nav>
+
+<h1>1.1 What structural bioinformatics is</h1>
+<p class="lede">In one sentence: structural bioinformatics develops and uses algorithms and methods on <strong>3D structures</strong> of biological molecules (proteins, DNA, RNA, ligands and their complexes) to turn that data into knowledge.</p>
+
+<p><strong>Why it matters.</strong> This short chapter (two syllabus pages) sets the scope of the whole course: which molecules, which
+size scale, and what "bioinformatics" means here. It also describes the presentation project of the practical sessions. At the end
+of this page there is a map of chapters 2 to 9, so you can see where each topic fits.</p>
+
+<!-- ============================================================ -->
+<h2>1. Two views of bioinformatics (1.1)</h2>
+<p>Scientists work in two kinds of "lab":</p>
+<ul>
+  <li>the <strong>wet lab</strong> (natte labo): the real laboratory with test tubes, cells and machines;</li>
+  <li>the <strong>dry lab</strong> (droge labo): the computer.</li>
+</ul>
+<p>Many wet-lab scientists see bioinformatics simply as <strong>using tools</strong>, for example a program for sequence analysis.
+The dry lab defines it more broadly:</p>
+<div class="callout key"><span class="tag">Definition (dry lab)</span>
+<p>Bioinformatics is the <strong>development and application of algorithms and methods</strong> to <strong>convert biological data into knowledge</strong>
+of biological systems. That knowledge often leads to <strong>further experiments</strong>.</p></div>
+<p>An <strong>algorithm</strong> (algoritme) is a fixed recipe of steps that a computer follows to solve a problem.</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>In het natte labo zien veel wetenschappers bio-informatica als "tools gebruiken". In het droge labo (de computer) is de definitie ruimer:
+het <strong>ontwikkelen en toepassen van algoritmen en methoden</strong> om biologische data om te zetten in <strong>kennis</strong> over
+biologische systemen; die kennis leidt vaak tot nieuwe experimenten.</p></div>
+
+<!-- ============================================================ -->
+<h2>2. The three parts, and where structural bioinformatics sits</h2>
+<p>The syllabus divides bioinformatics into three major parts:</p>
+<table>
+  <tr><th>Part</th><th>What</th><th>Examples from the syllabus</th></tr>
+  <tr><td><strong>1. Theory and methods</strong></td><td>the "how": ways of computing</td><td>algorithms, machine learning, ontologies</td></tr>
+  <tr><td><strong>2. Applications</strong></td><td>the tasks you solve with them</td><td>sequence analysis, genome assembly, structure prediction</td></tr>
+  <tr><td><strong>3. Types of data</strong></td><td>what you feed in</td><td>sequences, microarray data, mass spectrometry results</td></tr>
+</table>
+<p>Two words in that table: <strong>machine learning</strong> means a computer learns patterns from examples instead of following hand-written rules;
+an <strong>ontology</strong> is a fixed, agreed list of terms and how they relate (like a structured dictionary).</p>
+
+<div class="callout key"><span class="tag">The key sentence</span>
+<p><strong>Structural bioinformatics</strong> = parts <strong>(1) and (2)</strong> applied to <strong>biological structural information</strong> (part 3).</p></div>
+
+<svg class="fig" viewBox="0 0 640 170" role="img" aria-label="Structural bioinformatics: methods and applications applied to structure data">
+  <rect x="20" y="20" width="170" height="60" rx="8" fill="#eef4ff" stroke="#99b"/>
+  <text x="105" y="46" text-anchor="middle" class="b">1 Theory &amp; methods</text>
+  <text x="105" y="66" text-anchor="middle" class="muted">algorithms, ML, ontologies</text>
+  <rect x="20" y="95" width="170" height="60" rx="8" fill="#eef4ff" stroke="#99b"/>
+  <text x="105" y="121" text-anchor="middle" class="b">2 Applications</text>
+  <text x="105" y="141" text-anchor="middle" class="muted">e.g. structure prediction</text>
+  <path d="M195 50 L300 82 M195 125 L300 93" stroke="#555" stroke-width="2" fill="none"/>
+  <polygon points="300,78 312,88 300,98" fill="#555"/>
+  <rect x="320" y="55" width="300" height="66" rx="8" fill="#dff0d8" stroke="#7aa56f"/>
+  <text x="470" y="80" text-anchor="middle" class="b">3 Data: biological STRUCTURES</text>
+  <text x="470" y="102" text-anchor="middle" class="muted">proteins, DNA, RNA, ligands, complexes</text>
+</svg>
+
+<h3>Which size scale?</h3>
+<p>Biological structure exists on many scales: from <strong>molecules</strong>, to large <strong>complexes</strong> (several molecules stuck together),
+<strong>organelles</strong> (the "organs" inside a cell, such as the nucleus), <strong>cells</strong>, and finally the whole <strong>organism</strong>.
+It is impossible to cover all of them. This course focuses on <strong>molecules</strong>: mainly <strong>proteins, DNA, RNA, ligands</strong> and
+<strong>complexes</strong> of all of these. A <strong>ligand</strong> is a molecule that binds to another (usually bigger) molecule; chapter 8 defines it fully.</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Bio-informatica heeft drie delen: (1) theorie en methoden (algoritmen, machine learning, ontologieën), (2) toepassingen (sequentieanalyse,
+genoomassemblage, structuurvoorspelling) en (3) soorten data (sequenties, microarrays, massaspectrometrie). <strong>Structurele bio-informatica
+= (1) en (2) toegepast op structuurdata (3)</strong>. Structuur bestaat van molecule tot organisme; deze cursus beperkt zich tot
+<strong>moleculen</strong>: eiwitten, DNA, RNA, liganden (moleculen die aan een ander molecuul binden) en complexen daarvan.</p></div>
+
+<!-- ============================================================ -->
+<h2>3. The presentation project (1.2)</h2>
+<div class="callout warn"><span class="tag">Not for BIT@home students</span>
+<p>The syllabus says this project is <strong>not for BIT@home students</strong>. It is described here only so you know what the section is about.</p></div>
+<p>During some practical sessions, next to the <strong>molecular visualization</strong> workshops (drawing molecules in 3D on screen), students work on a
+<strong>personal project</strong>: a published macromolecular structure of their choice, presented to fellow students.</p>
+<ul>
+  <li><strong>Who:</strong> in pairs (duo). The topic needs approval. Idea source: the educational portal of the PDB, <strong>PDB-101</strong> (pdb101.rcsb.org). The PDB (Protein Data Bank) is the big archive of 3D structures, chapter 5.</li>
+  <li><strong>Length:</strong> about <strong>10 minutes</strong> presentation, about <strong>5 minutes</strong> of questions.</li>
+  <li><strong>Content:</strong> an introduction to the topic, at least <strong>two results</strong> from the paper, and a summary or conclusion.</li>
+  <li><strong>Pictures:</strong> only your <strong>own</strong> visualizations made in <strong>PyMOL</strong> (a program that draws molecules in 3D), at least two. <strong>No screenshots</strong> of the structure from the publication.</li>
+  <li><strong>Extra:</strong> secondary information from other sources discussed in the course, such as databases and tools.</li>
+  <li><strong>Upload:</strong> each student uploads the presentation (one and the same file).</li>
+  <li><strong>Grading:</strong> peer review by fellow students with a <strong>rubric</strong> (a scoring grid), which is <strong>formative</strong> (for feedback only); the lecturer gives a <strong>summative</strong> grade (it counts) worth <strong>10%</strong> of the total score.</li>
+</ul>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Het presentatieproject geldt <strong>niet voor BIT@home-studenten</strong>. Voor de anderen: per twee een gepubliceerde structuur voorstellen,
+ongeveer 10 minuten plus 5 minuten vragen; inleiding, minstens twee resultaten, besluit; enkel eigen PyMOL-beelden (minstens twee), geen
+screenshots uit het artikel; aanvullende info uit databanken en tools. Peer review met rubric is formatief; de docent geeft een summatief cijfer van 10%.</p></div>
+
+<!-- ============================================================ -->
+<h2>4. Map of the course</h2>
+<p>The chapters follow one story: first <strong>what</strong> the molecules look like, then <strong>how</strong> we measure and store their shapes,
+then <strong>how good</strong> those shapes are, and finally <strong>what we do</strong> with them (function, interactions, prediction).</p>
+
+<svg class="fig" viewBox="0 0 700 300" role="img" aria-label="Course map chapters 2 to 9">
+  <g>
+    <rect x="10" y="20" width="210" height="70" rx="8" fill="#eef4ff" stroke="#99b"/>
+    <text x="115" y="45" text-anchor="middle" class="b">2 Protein structure</text>
+    <text x="115" y="66" text-anchor="middle" class="muted">4 levels, helices, folds</text>
+    <rect x="10" y="105" width="210" height="70" rx="8" fill="#eef4ff" stroke="#99b"/>
+    <text x="115" y="130" text-anchor="middle" class="b">3 DNA and RNA structure</text>
+    <text x="115" y="151" text-anchor="middle" class="muted">A, B, Z-DNA, tRNA, ribosome</text>
+    <text x="115" y="200" text-anchor="middle" class="b">WHAT the molecules look like</text>
+  </g>
+  <g>
+    <rect x="245" y="20" width="210" height="70" rx="8" fill="#fff4e0" stroke="#c9a15a"/>
+    <text x="350" y="45" text-anchor="middle" class="b">4 Structure determination</text>
+    <text x="350" y="66" text-anchor="middle" class="muted">X-ray, NMR, electron microscopy</text>
+    <rect x="245" y="105" width="210" height="70" rx="8" fill="#fff4e0" stroke="#c9a15a"/>
+    <text x="350" y="130" text-anchor="middle" class="b">5 Databases and formats</text>
+    <text x="350" y="151" text-anchor="middle" class="muted">PDB, mmCIF, SCOP, CATH</text>
+    <rect x="245" y="190" width="210" height="70" rx="8" fill="#fff4e0" stroke="#c9a15a"/>
+    <text x="350" y="215" text-anchor="middle" class="b">6 Quality and validation</text>
+    <text x="350" y="236" text-anchor="middle" class="muted">resolution, R-factor, Ramachandran</text>
+    <text x="350" y="285" text-anchor="middle" class="b">HOW we get and judge shapes</text>
+  </g>
+  <g>
+    <rect x="480" y="20" width="210" height="70" rx="8" fill="#dff0d8" stroke="#7aa56f"/>
+    <text x="585" y="45" text-anchor="middle" class="b">7 Function from structure</text>
+    <text x="585" y="66" text-anchor="middle" class="muted">EC numbers, ProFunc, clefts</text>
+    <rect x="480" y="105" width="210" height="70" rx="8" fill="#dff0d8" stroke="#7aa56f"/>
+    <text x="585" y="130" text-anchor="middle" class="b">8 Interactions</text>
+    <text x="585" y="151" text-anchor="middle" class="muted">MSA, docking, networks</text>
+    <rect x="480" y="190" width="210" height="70" rx="8" fill="#dff0d8" stroke="#7aa56f"/>
+    <text x="585" y="215" text-anchor="middle" class="b">9 Structure prediction</text>
+    <text x="585" y="236" text-anchor="middle" class="muted">homology, AlphaFold, disorder</text>
+    <text x="585" y="285" text-anchor="middle" class="b">WHAT we do with them</text>
+  </g>
+  <path d="M222 100 L243 100 M457 100 L478 100" stroke="#555" stroke-width="2"/>
+</svg>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>De cursus volgt één verhaal: <strong>hoe zien de moleculen eruit</strong> (H2 eiwitten, H3 DNA en RNA), <strong>hoe bepalen, bewaren en
+beoordelen we hun vorm</strong> (H4 structuurbepaling, H5 databanken en formaten, H6 kwaliteit), en <strong>wat doen we ermee</strong>
+(H7 functie, H8 interacties, H9 structuurvoorspelling).</p></div>
+
+<!-- ============================================================ -->
+<h2>5. Vocabulary</h2>
+<table>
+  <tr><th>Term</th><th>Nederlands</th><th>Meaning</th></tr>
+  <tr><td>wet lab / dry lab</td><td>nat labo / droog labo</td><td>laboratory with real samples / work on the computer</td></tr>
+  <tr><td>algorithm</td><td>algoritme</td><td>fixed recipe of steps for a computer</td></tr>
+  <tr><td>machine learning</td><td>machinaal leren</td><td>computer learns patterns from examples</td></tr>
+  <tr><td>ontology</td><td>ontologie</td><td>agreed list of terms and their relations</td></tr>
+  <tr><td>structural bioinformatics</td><td>structurele bio-informatica</td><td>methods + applications applied to structural data</td></tr>
+  <tr><td>complex</td><td>complex</td><td>several molecules bound together</td></tr>
+  <tr><td>organelle</td><td>organel</td><td>compartment inside a cell (e.g. nucleus)</td></tr>
+  <tr><td>ligand</td><td>ligand</td><td>molecule that binds to another (usually bigger) molecule</td></tr>
+  <tr><td>molecular visualization</td><td>moleculaire visualisatie</td><td>drawing molecules in 3D on screen</td></tr>
+  <tr><td>PyMOL</td><td>PyMOL</td><td>program to draw and colour 3D molecular structures</td></tr>
+  <tr><td>PDB-101</td><td>PDB-101</td><td>educational portal of the Protein Data Bank</td></tr>
+  <tr><td>formative / summative</td><td>formatief / summatief</td><td>feedback only / counts for the grade</td></tr>
+  <tr><td>rubric</td><td>rubric, beoordelingsrooster</td><td>grid with criteria and scores</td></tr>
+</table>
+
+<h2>6. What the exam expects</h2>
+<ul>
+  <li>This chapter has no question on the sample exam. In a multiple-choice exam you could meet: the dry-lab definition of bioinformatics, the
+  three parts, and "structural bioinformatics = (1) + (2) on structural data (3)".</li>
+  <li>The focus scale: <strong>molecules</strong> (proteins, DNA, RNA, ligands, complexes), not cells or organisms.</li>
+  <li>The project details are practical information, not exam theory (and not for BIT@home).</li>
+</ul>
+
+<h2>7. Questions and answers</h2>
+<dl class="qa">
+  <dt>How do many wet-lab scientists see bioinformatics?</dt>
+  <dd>Simply as the use of tools, for example for sequence analysis.</dd>
+  <dt>How does the dry lab define bioinformatics?</dt>
+  <dd>The development and application of algorithms and methods to convert biological data into knowledge of biological systems, often leading to further experiments.</dd>
+  <dt>What are the three major parts of bioinformatics?</dt>
+  <dd>(1) Theory and methods, (2) applications, (3) types of data.</dd>
+  <dt>Give an example of each part.</dt>
+  <dd>(1) Algorithms, machine learning, ontologies. (2) Sequence analysis, genome assembly, structure prediction. (3) Sequences, microarray data, mass spectrometry results.</dd>
+  <dt>What is structural bioinformatics?</dt>
+  <dd>Parts (1) and (2) applied to biological structural information (part 3).</dd>
+  <dt>On which scale does this course focus?</dt>
+  <dd>On molecules: mainly proteins, DNA, RNA, ligands and complexes of these. Organelles, cells and organisms are left out.</dd>
+  <dt>Which pictures may be used in the presentation project?</dt>
+  <dd>Only your own molecular visualizations made in PyMOL (at least two); no screenshots of the structure from the publication.</dd>
+  <dt>How much does the project count, and for whom?</dt>
+  <dd>10% of the total score, graded by the lecturer (summative); the peer review is formative. It is not for BIT@home students.</dd>
+  <dt>Where can you look for a structure topic?</dt>
+  <dd>For example the educational portal of the PDB, PDB-101.</dd>
+</dl>
+
+<h2>8. To memorize</h2>
+<div class="callout memo"><span class="tag">Learn these by heart</span>
+<ul>
+  <li>Wet lab: bioinformatics = using tools. Dry lab: developing and applying algorithms and methods to turn biological data into knowledge.</li>
+  <li>That knowledge often leads to further experiments.</li>
+  <li>Three parts: theory and methods · applications · types of data.</li>
+  <li>Structural bioinformatics = (1) + (2) applied to structural information (3).</li>
+  <li>Scales: molecule → complex → organelle → cell → organism.</li>
+  <li>Course focus: proteins, DNA, RNA, ligands and their complexes.</li>
+  <li>Project (not BIT@home): duo, ~10 min + ~5 min questions, own PyMOL images, at least two results.</li>
+  <li>Peer review = formative; lecturer grade = summative, 10%.</li>
+  <li>Course story: what they look like (2–3) → how we get and judge shapes (4–6) → what we do with them (7–9).</li>
+</ul></div>
+
+<h2>9. Mini-quiz</h2>
+<p class="small">Written by Claude in the multiple-choice style of the exam; there is no official quiz for this course. Answer in your head, then click to check.</p>
+<div class="mq-tools"><button class="show" type="button">Show all answers</button><button class="hide" type="button">Hide all answers</button></div>
+<ol class="mq">
+  <li>Which definition of bioinformatics does the syllabus give from the dry-lab point of view?
+    <ul class="opts" data-l="a">
+      <li>The use of ready-made tools for sequence analysis</li>
+      <li>The development and application of algorithms and methods to convert biological data into knowledge of biological systems</li>
+      <li>The storage of DNA sequences in databases</li>
+      <li>Laboratory work with purified proteins</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Option a is how many wet-lab scientists see it: simply the use of tools. The dry-lab definition is broader.</p></div></details></li>
+  <li>Which of these belongs to part 1, "theory and methods"?
+    <ul class="opts" data-l="a">
+      <li>genome assembly</li>
+      <li>machine learning</li>
+      <li>mass spectrometry results</li>
+      <li>structure prediction</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Machine learning is a method. Genome assembly and structure prediction are applications (part 2); mass spectrometry results are data (part 3).</p></div></details></li>
+  <li>"Structure prediction" is an example of which part?
+    <ul class="opts" data-l="a">
+      <li>theory and methods</li>
+      <li>applications</li>
+      <li>types of data</li>
+      <li>none, it is wet-lab work</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The syllabus lists sequence analysis, genome assembly and structure prediction as applications.</p></div></details></li>
+  <li>Structural bioinformatics is best described as:
+    <ul class="opts" data-l="a">
+      <li>part 3 only: collecting structures</li>
+      <li>parts 1 and 2 applied to biological structural information</li>
+      <li>part 2 applied to sequences</li>
+      <li>the study of whole organisms</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Methods and applications, applied to structural data.</p></div></details></li>
+  <li>Which scale is the focus of this course?
+    <ul class="opts" data-l="a">
+      <li>organisms</li>
+      <li>cells</li>
+      <li>organelles</li>
+      <li>molecules and their complexes</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> Mainly proteins, DNA, RNA, ligands and complexes; the other scales are impossible to cover all at once.</p></div></details></li>
+  <li>Which of these is NOT named as a focus molecule of the course?
+    <ul class="opts" data-l="a">
+      <li>proteins</li>
+      <li>RNA</li>
+      <li>ligands</li>
+      <li>whole chromosomes in a karyotype</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> The course names proteins, DNA, RNA, ligands and complexes of these. A karyotype (picture of all chromosomes, BIO02) is a much larger scale.</p></div></details></li>
+  <li>Which data type is listed as an example of part 3?
+    <ul class="opts" data-l="a">
+      <li>ontologies</li>
+      <li>microarray data</li>
+      <li>algorithms</li>
+      <li>genome assembly</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Sequences, microarray data and mass spectrometry results are types of data.</p></div></details></li>
+  <li>In the presentation project, which pictures of the structure are allowed?
+    <ul class="opts" data-l="a">
+      <li>screenshots from the publication</li>
+      <li>only your own PyMOL visualizations</li>
+      <li>any picture from the internet</li>
+      <li>no pictures at all</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> At least two of your own PyMOL images; screenshots of the structure from the paper are not allowed.</p></div></details></li>
+  <li>How is the presentation graded by the lecturer?
+    <ul class="opts" data-l="a">
+      <li>formative, 0%</li>
+      <li>summative, 10% of the total</li>
+      <li>summative, 50% of the total</li>
+      <li>only by fellow students</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Fellow students give formative peer review with a rubric; the lecturer's summative grade counts 10%.</p></div></details></li>
+  <li>What does the dry-lab definition say the knowledge from bioinformatics often leads to?
+    <ul class="opts" data-l="a">
+      <li>new databases only</li>
+      <li>further experiments</li>
+      <li>the end of wet-lab work</li>
+      <li>new algorithms only</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Further experiments, based on the knowledge gained.</p></div></details></li>
+  <li>Which chapter of the course is about measuring 3D structures with X-rays, NMR and electron microscopy?
+    <ul class="opts" data-l="a">
+      <li>chapter 2</li>
+      <li>chapter 4</li>
+      <li>chapter 6</li>
+      <li>chapter 9</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Chapter 4, macromolecular structure determination. Chapter 6 judges the quality of those structures; chapter 9 predicts structures without measuring.</p></div></details></li>
+</ol>
+
+<nav class="nav" style="margin-top:40px"><a href="../index.html">← All chapters</a><a href="index.html">Chapter 1 index</a><a href="../chapter_2/2.01_primary_structure.html">2.1 Primary structure →</a></nav>
+</main>
+</body>
+</html>

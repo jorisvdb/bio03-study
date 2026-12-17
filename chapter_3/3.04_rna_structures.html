@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.4 RNA structures: A-RNA, tRNA, ribozymes and the ribosome</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/draw.js" defer></script>
+<script src="assets/quiz.js" defer></script>
+<style>
+  svg.fig { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  svg.fig text { font-family: inherit; font-size: 13px; fill: #222; }
+  svg.fig .muted { fill: #666; font-size: 12px; }
+  svg.fig .b { font-weight: 700; }
+  .steps li { margin-bottom: 10px; }
+  .steps li strong:first-child { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+
+<nav class="nav"><a href="3.03_dna_forms_drugs_quadruplexes.html">← 3.3 DNA forms, drugs, quadruplexes</a><a href="index.html">Chapter 3 index</a><a href="../chapter_4/4.01_xray_crystallization.html">4.1 X-ray crystallography →</a></nav>
+
+<h1>3.4 RNA structures: A-RNA, bulges, tRNA, ribozymes and the ribosome</h1>
+<p class="lede">In one sentence: double-stranded RNA always takes one rigid A-like helix (A-RNA), single RNA strands fold into complex shapes with mismatches and bulges, like the L-shaped tRNA, and some RNAs even work as enzymes (ribozymes), the biggest one being the ribosome.</p>
+
+<p><strong>Why it matters.</strong> <strong>Sample exam question 5</strong> shows a tRNA structure and asks for the name of the molecule, the purple and orange
+parts and the other parts with their function. Section 4 gives you exactly that. This page covers syllabus sections 3.5.4 to 3.5.7, the last pages of chapter 3.</p>
+
+<!-- ============================================================ -->
+<h2>1. RNA duplexes: one single form, A-RNA (3.5.4)</h2>
+<p>RNA is usually <strong>single-stranded</strong>, but <strong>double-stranded RNA (dsRNA)</strong> forms easily, just like duplex DNA. <strong>Uracil</strong>
+pairs with adenine (<strong>U-A</strong>) the way thymine does in DNA (A-T). The number of known RNA structures has grown markedly in recent years.</p>
+<ul>
+  <li>Duplex RNA is structurally <strong>rather rigid</strong>. Unlike DNA, which has several forms (A, B, Z: its <strong>polymorphism</strong>, "many shapes"),
+  only <strong>one major polymorph</strong> (form) of RNA double helix has been seen.</li>
+  <li>That form looks a lot like A-DNA (page 3.3), so it is called <strong>A-RNA</strong>:
+    <ul>
+      <li>an <strong>11-fold</strong> helix (11 base pairs per turn);</li>
+      <li><strong>narrow, deep major groove</strong> and <strong>wide, shallow minor groove</strong>;</li>
+      <li>base pairs <strong>incline</strong> (lean) towards the helix axis;</li>
+      <li><strong>C3'-endo</strong> sugar puckers (page 3.2);</li>
+      <li>it can bend only slightly (<strong>up to 15°</strong>), not the large-scale bending seen in A-DNA.</li>
+    </ul></li>
+</ul>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>RNA is meestal enkelstrengs, maar dubbelstrengs RNA (<strong>dsRNA</strong>) vormt makkelijk; <strong>U</strong> paart met A zoals T in DNA. RNA-duplexen
+zijn vrij stijf en hebben maar <strong>één vorm</strong> (DNA heeft er meerdere): <strong>A-RNA</strong>, gelijkend op A-DNA: <strong>11 bp per winding</strong>,
+grote groeve smal en diep, kleine groeve breed en ondiep, basenparen hellen naar de as, <strong>C3'-endo</strong>, buigt maximaal ongeveer 15°.</p></div>
+
+<!-- ============================================================ -->
+<h2>2. dsRNA viruses and the Baltimore classification (3.5.4)</h2>
+<p>dsRNA is also the genetic material of the <strong>double-stranded RNA viruses</strong>. They are one of the <strong>7 types</strong> of virus in the
+<strong>Baltimore classification</strong>, a system that groups viruses by <strong>how they make their messenger RNA (mRNA)</strong> (BIO02 chapter 3 used
+the same idea with six classes; this course lists seven).</p>
+<table>
+  <tr><th>Class</th><th>Genome</th><th>Example (syllabus)</th></tr>
+  <tr><td>I</td><td>dsDNA</td><td>herpesviruses (cold sores, Dutch: koortsblaasjes), poxviruses (chickenpox, as written in the syllabus)</td></tr>
+  <tr><td>II</td><td>ssDNA</td><td>parvoviruses (parvovirosis in dogs and cats)</td></tr>
+  <tr><td><strong>III</strong></td><td><strong>dsRNA</strong></td><td><strong>reoviruses</strong> (rotavirus, bluetongue virus)</td></tr>
+  <tr><td>IV</td><td>(+)ssRNA</td><td>picornaviruses (polio), coronaviruses (SARS-CoV-2)</td></tr>
+  <tr><td>V</td><td>(−)ssRNA</td><td>orthomyxoviruses (influenza, flu)</td></tr>
+  <tr><td>VI</td><td>ssRNA-RT</td><td>retroviruses (HIV, AIDS)</td></tr>
+  <tr><td>VII</td><td>dsDNA-RT</td><td>hepadnaviruses (hepatitis B)</td></tr>
+</table>
+<p class="small">ds = double-stranded; ss = single-stranded; (+) = the strand can be read directly as mRNA; (−) = the strand is the complement of mRNA; RT = the virus uses reverse transcriptase (an enzyme that copies RNA into DNA, BIO02).</p>
+
+<div class="callout warn"><span class="tag">Syllabus slip</span>
+<p>The syllabus gives chickenpox as an example of a poxvirus. In most sources chickenpox (waterpokken) is caused by a herpesvirus (varicella-zoster). For
+the exam, know the class numbers and the dsRNA example (class III, reoviruses: rotavirus). If a question tests the chickenpox example, follow the syllabus.</p></div>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>dsRNA is ook het erfelijk materiaal van de <strong>dsRNA-virussen</strong>: klasse <strong>III</strong> van de <strong>Baltimore-classificatie</strong>
+(7 klassen, ingedeeld volgens hoe het virus zijn mRNA maakt). Voorbeeld: <strong>reovirussen</strong> (rotavirus, blauwtongvirus). De andere klassen:
+I dsDNA (herpes), II ssDNA (parvo), IV (+)ssRNA (polio, SARS-CoV-2), V (−)ssRNA (griep), VI ssRNA-RT (HIV), VII dsDNA-RT (hepatitis B).</p></div>
+
+<!-- ============================================================ -->
+<h2>3. Mismatches and bulges in RNA (3.5.5)</h2>
+<p>Inside a normal RNA double helix, RNA easily forms two kinds of irregularity:</p>
+<ul>
+  <li><strong>mismatches</strong>: stable base pairs that are <strong>not complementary</strong> (not the Watson–Crick partners, Dutch: foutparen);</li>
+  <li><strong>extra-helical regions</strong> such as <strong>bulges</strong>: one or more extra bases on one strand that have no partner and stick out of the helix (Dutch: uitstulping).</li>
+</ul>
+<p>They are studied intensively because they occur in large RNAs such as <strong>tRNA</strong>, <strong>mRNA</strong> and <strong>ribosomal RNA</strong>. Examples:</p>
+<ul>
+  <li>an <strong>adenosine bulge</strong> in the RNA genome of the <strong>HIV-1</strong> virus;</li>
+  <li>a <strong>purine bulge</strong> in the <strong>signal recognition particle (SRP)</strong>. SRP is a <strong>ribonucleoprotein</strong> (a complex of protein and RNA) that
+  recognises specific proteins and transports them to the <strong>endoplasmic reticulum</strong> (ER, the membrane network where secreted proteins are made) in
+  eukaryotes, and into the <strong>plasma membrane</strong> in prokaryotes.</li>
+</ul>
+
+<svg class="fig" viewBox="0 0 600 140" role="img" aria-label="RNA helix with a mismatch and a bulge">
+  <line x1="30" y1="45" x2="530" y2="45" stroke="#4a6fa5" stroke-width="4"/>
+  <path d="M30 95 H300 q15 35 30 0 H530" fill="none" stroke="#c07a3a" stroke-width="4"/>
+  <g stroke="#5a9a4a" stroke-width="4"><line x1="60" y1="45" x2="60" y2="95"/><line x1="100" y1="45" x2="100" y2="95"/><line x1="220" y1="45" x2="220" y2="95"/><line x1="260" y1="45" x2="260" y2="95"/><line x1="370" y1="45" x2="370" y2="95"/><line x1="410" y1="45" x2="410" y2="95"/><line x1="450" y1="45" x2="450" y2="95"/></g>
+  <line x1="160" y1="45" x2="160" y2="95" stroke="#e04a4a" stroke-width="4"/>
+  <text x="160" y="30" text-anchor="middle" fill="#e04a4a" class="b">mismatch</text>
+  <circle cx="315" cy="125" r="8" fill="#e08a1e"/>
+  <text x="335" y="132" fill="#e08a1e" class="b">bulge (extra base, no partner)</text>
+</svg>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>RNA vormt makkelijk stabiele <strong>foutparen</strong> (niet-complementaire basenparen) en <strong>bulges</strong> (extra basen zonder partner die uit de
+helix steken). Ze komen voor in grote RNA's (tRNA, mRNA, ribosomaal RNA). Voorbeelden: een <strong>adenosine-bulge</strong> in het RNA-genoom van
+<strong>HIV-1</strong> en een <strong>purine-bulge</strong> in het <strong>SRP</strong> (een eiwit-RNA-complex dat eiwitten naar het ER brengt bij eukaryoten
+en naar het plasmamembraan bij prokaryoten).</p></div>
+
+<!-- ============================================================ -->
+<h2>4. Transfer RNA: the L-shaped adaptor (3.5.6)</h2>
+<p><strong>Reminder (BIO01):</strong> a <strong>tRNA</strong> carries one amino acid to the ribosome and reads one codon (three letters) of the mRNA with its
+<strong>anticodon</strong>. The crystal structure of yeast <strong>phenylalanine tRNA</strong> was solved in <strong>1974</strong>. For more than 20 years it (with a few
+others) was the only known complex RNA structure, until the first ribosome structure.</p>
+
+<p><strong>The shape:</strong> an <strong>L</strong> with <strong>two arms at right angles</strong>. The arms are short <strong>A-RNA helices</strong>, held together by
+extensive base–base interactions.</p>
+
+<svg class="fig" viewBox="0 0 640 330" role="img" aria-label="L-shaped tRNA with acceptor stem, CCA tail, T arm, D stem, anticodon arm and anticodon">
+  <rect x="130" y="40" width="170" height="44" rx="10" fill="#7a55b0"/>
+  <text x="215" y="67" text-anchor="middle" fill="#fff" class="b">acceptor stem</text>
+  <path d="M300 55 q30 -20 55 -10 q20 8 30 -5" fill="none" stroke="#e08a1e" stroke-width="8" stroke-linecap="round"/>
+  <text x="400" y="38" fill="#e08a1e" class="b">3' CCA tail</text>
+  <text x="400" y="56" class="muted">amino acid binds here</text>
+  <rect x="30" y="40" width="100" height="44" rx="10" fill="#3f9b4a"/>
+  <text x="80" y="67" text-anchor="middle" fill="#fff" class="b">T arm</text>
+  <text x="80" y="32" text-anchor="middle" class="muted">5 bp helix</text>
+  <rect x="30" y="110" width="50" height="70" rx="10" fill="#bbb" stroke="#888"/>
+  <text x="55" y="150" text-anchor="middle" class="b">D stem</text>
+  <rect x="30" y="180" width="50" height="100" rx="10" fill="#2f5fbf"/>
+  <text x="55" y="235" text-anchor="middle" fill="#fff" class="b" transform="rotate(-90 55 230)">anticodon arm</text>
+  <path d="M30 280 q25 35 50 0" fill="none" stroke="#2f5fbf" stroke-width="6"/>
+  <rect x="35" y="296" width="40" height="14" fill="#111"/>
+  <text x="95" y="310" class="b">anticodon</text>
+  <text x="95" y="326" class="muted">pairs with the codon of the mRNA</text>
+  <ellipse cx="60" cy="95" rx="42" ry="22" fill="none" stroke="#c33" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="120" y="130" fill="#c33" class="b">elbow</text>
+  <text x="120" y="146" class="muted">extra base–base contacts,</text>
+  <text x="120" y="160" class="muted">mostly non-Watson–Crick</text>
+  <text x="470" y="200" class="b">Two stacks at right angles:</text>
+  <text x="470" y="220">acceptor stem on T arm</text>
+  <text x="470" y="238" class="muted">(horizontal arm)</text>
+  <text x="470" y="262">D stem on anticodon arm</text>
+  <text x="470" y="280" class="muted">(vertical arm)</text>
+</svg>
+<p class="small">Schematic of syllabus Figure 3.24, with the syllabus colours where the text names them: <strong>purple</strong> acceptor stem, <strong>orange</strong> CCA tail, <strong>green</strong> T arm, <strong>blue</strong> anticodon arm, <strong>black</strong> anticodon. The syllabus does not name the colour of the D stem, so it is grey here.</p>
+
+<table>
+  <tr><th>Part</th><th>Colour (syllabus)</th><th>What it is / does</th></tr>
+  <tr><td><strong>acceptor stem</strong></td><td>purple</td><td>holds the CCA tail; stacked on the T arm</td></tr>
+  <tr><td><strong>3' CCA tail</strong></td><td>orange</td><td>the three nucleotides C-C-A at the 3' end: the <strong>binding site for an amino acid</strong></td></tr>
+  <tr><td><strong>T arm</strong></td><td>green</td><td>a short helix of <strong>5 base pairs</strong>; the acceptor stem stacks on it</td></tr>
+  <tr><td><strong>anticodon arm</strong></td><td>blue</td><td>the longer double-helical arm; the short <strong>D stem</strong> helix is stacked upon it</td></tr>
+  <tr><td><strong>anticodon</strong></td><td>black</td><td>in the loop at the far end of the anticodon arm; <strong>fits on the matching codon</strong> of the mRNA</td></tr>
+  <tr><td><strong>elbow region</strong></td><td>–</td><td>where most extra base–base interactions keep the fold together; almost all are <strong>non-Watson–Crick</strong>, including several <strong>triplet</strong> interactions (three bases together)</td></tr>
+</table>
+
+<div class="callout key"><span class="tag">Model answer for sample exam question 5</span>
+<p>(A) A <strong>tRNA</strong> (transfer RNA), L-shaped, two arms at right angles made of short A-RNA helices. (B) Purple = <strong>acceptor stem</strong>, holds the
+3' end; orange = <strong>CCA tail</strong> at the 3' end, the binding site of the amino acid. (C) <strong>T arm</strong> (5 bp helix, acceptor stem stacks on it),
+<strong>D stem</strong> (stacked on the anticodon arm), <strong>anticodon arm</strong> with the <strong>anticodon</strong> in its loop, which pairs with the codon on the mRNA;
+the <strong>elbow</strong> holds the fold with non-Watson–Crick interactions.</p></div>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>De kristalstructuur van gist-<strong>fenylalanine-tRNA</strong> werd in <strong>1974</strong> bepaald; meer dan 20 jaar was dat (met enkele andere) de enige
+complexe RNA-structuur. tRNA is <strong>L-vormig</strong>: twee armen haaks op elkaar, gemaakt van korte A-RNA-helices. De (paarse) <strong>acceptorstam</strong>
+draagt de (oranje) <strong>3'-CCA-staart</strong>, de bindingsplaats van het aminozuur, en ligt gestapeld op de (groene) <strong>T-arm</strong> (5 bp). Op de
+langere (blauwe) <strong>anticodonarm</strong> ligt de <strong>D-stam</strong>; in de lus zit het (zwarte) <strong>anticodon</strong> dat op het codon van het mRNA past.
+In de <strong>elleboog</strong> houden vooral niet-Watson–Crick-contacten de vouw samen.</p></div>
+
+<!-- ============================================================ -->
+<h2>5. Ribozymes: RNA that works as an enzyme (3.5.7)</h2>
+<p><strong>Ribozymes</strong> are <strong>catalytic RNA molecules</strong> ("catalytic" = speeds up a reaction, like an enzyme): they can <strong>cut themselves or other
+RNA molecules</strong>. The syllabus distinguishes four classes:</p>
+<ol>
+  <li><strong>Self-splicing introns</strong></li>
+  <li><strong>Self-cleaving RNAs</strong></li>
+  <li><strong>Ribonuclease P (RNase P)</strong></li>
+  <li><strong>Ribosomal RNA in the ribosome</strong></li>
+</ol>
+
+<h3>1. Self-splicing introns</h3>
+<p><strong>Introns</strong> (also called intergenic regions in the syllabus) are DNA regions of a gene that are <strong>not translated</strong> into protein. They are still
+present in the <strong>pre-mRNA</strong> after transcription but are removed by <strong>splicing</strong> during RNA processing. Usually splicing is done by the
+<strong>spliceosome</strong> (a large RNA–protein complex). In some introns, however, the RNA does the splicing <strong>alone</strong>, without extra proteins:
+<strong>self-splicing</strong>. Their mechanism includes <strong>two transesterifications</strong> (two exchanges of one phosphate bond for another).</p>
+
+<h3>2. Self-cleaving RNAs</h3>
+<p>RNAs that cut their own chain. The best known is the <strong>hammerhead</strong> ribozyme (named after its shape).</p>
+
+<h3>3. RNase P</h3>
+<p><strong>Ribonuclease P</strong> is unique among ribonucleases (enzymes that cut RNA) because it <strong>is a ribozyme</strong>: the RNA does the work.</p>
+<ul>
+  <li>In <strong>bacteria</strong>: two components, the <strong>RNA chain</strong> and <strong>one polypeptide chain</strong>.</li>
+  <li>In <strong>eukaryotes</strong>: an RNA chain plus <strong>9 to 10 proteins</strong>.</li>
+  <li>Syllabus Figure 3.26 shows RNase P with a tRNA substrate bound (PDB 2A64).</li>
+</ul>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p><strong>Ribozymen</strong> zijn katalytische RNA-moleculen die zichzelf of ander RNA kunnen knippen. Vier klassen: (1) <strong>zelfsplitsende
+introns</strong> (het RNA verwijdert het intron zelf, zonder spliceosoom; twee transesterificaties), (2) <strong>zelfknippende RNA's</strong> (bekendste:
+<strong>hammerhead</strong>), (3) <strong>RNase P</strong> (een ribonuclease dat zelf een ribozym is: bij bacteriën RNA + 1 eiwit, bij eukaryoten RNA + 9 à 10
+eiwitten), (4) <strong>ribosomaal RNA</strong> in het ribosoom.</p></div>
+
+<!-- ============================================================ -->
+<h2>6. The ribosome: the biggest ribozyme (3.5.7)</h2>
+<p>The <strong>ribosome</strong> makes proteins in all prokaryotic and eukaryotic cells. It has <strong>two subunits</strong>, each a complex of proteins and
+<strong>ribosomal RNA (rRNA)</strong>. The numbers for the prokaryotic ribosome:</p>
+<table>
+  <tr><th></th><th>Whole ribosome</th><th>Small subunit</th><th>Large subunit</th></tr>
+  <tr><td>Name</td><td><strong>70S</strong></td><td><strong>30S</strong></td><td><strong>50S</strong></td></tr>
+  <tr><td>Contents</td><td>about 2 500 000 Da = 2500 kDa</td><td>about <strong>20 proteins</strong> + one RNA of about <strong>1500 nt</strong></td><td><strong>27 proteins</strong> + a large RNA of about <strong>3000 nt</strong> + the small <strong>5S RNA (122 nt)</strong></td></tr>
+  <tr><td>Job</td><td>passes along the mRNA, which is trapped between the subunits</td><td>controls the <strong>tRNA–mRNA interactions</strong></td><td>controls <strong>peptide transfer</strong>, makes the <strong>peptide bond</strong></td></tr>
+</table>
+<p class="small"><strong>S</strong> = <strong>Svedberg unit</strong>, a measure of how fast a particle sinks (sedimentation rate) when centrifuged; that is why 30S + 50S gives 70S, not 80S.
+<strong>Da</strong> (dalton) = unit of molecular mass; kDa = 1000 Da. <strong>nt</strong> = nucleotides.</p>
+
+<h3>The three tRNA sites: A, P and E</h3>
+<p><strong>Begin state:</strong> a ribosome on an mRNA, with a growing protein chain. <strong>Goal:</strong> add the next amino acid.</p>
+<ol class="steps">
+  <li><strong>P site</strong> (peptidyl site; the syllabus calls it the "peptidylation" site): holds the <strong>peptidyl-tRNA</strong>, the tRNA that carries the growing polypeptide chain.</li>
+  <li><strong>A site</strong> (acceptor or <strong>aminoacyl</strong> site): binds the incoming <strong>aminoacyl-tRNA</strong> (a tRNA with an amino acid covalently attached), complementary to the <strong>next codon</strong>; it carries the new amino acid.</li>
+  <li><strong>E site</strong> (<strong>exit</strong>): here the empty tRNAs are <strong>released</strong> from the subunit.</li>
+</ol>
+
+<svg class="fig" viewBox="0 0 640 220" role="img" aria-label="Ribosome with E, P and A sites on the mRNA">
+  <ellipse cx="300" cy="80" rx="210" ry="65" fill="#d9e6f7" stroke="#4a6fa5"/><text x="300" y="30" text-anchor="middle" class="b">large subunit (50S)</text>
+  <ellipse cx="300" cy="175" rx="190" ry="35" fill="#f2e2c4" stroke="#a87b2e"/><text x="300" y="205" text-anchor="middle" class="b">small subunit (30S)</text>
+  <line x1="50" y1="150" x2="560" y2="150" stroke="#c33" stroke-width="3"/><text x="565" y="154" fill="#c33" class="b">mRNA</text>
+  <g>
+    <rect x="175" y="70" width="70" height="70" rx="6" fill="#fff" stroke="#888"/><text x="210" y="110" text-anchor="middle" class="b">E</text><text x="210" y="132" text-anchor="middle" class="muted" style="font-size:11px">exit</text>
+    <rect x="265" y="70" width="70" height="70" rx="6" fill="#fff" stroke="#7a55b0" stroke-width="2"/><text x="300" y="110" text-anchor="middle" class="b">P</text><text x="300" y="132" text-anchor="middle" class="muted" style="font-size:11px">peptidyl</text>
+    <rect x="355" y="70" width="70" height="70" rx="6" fill="#fff" stroke="#3f9b4a" stroke-width="2"/><text x="390" y="110" text-anchor="middle" class="b">A</text><text x="390" y="132" text-anchor="middle" class="muted" style="font-size:11px">aminoacyl</text>
+  </g>
+  <path d="M300 70 q-10 -20 -50 -25" fill="none" stroke="#7a55b0" stroke-width="5"/><text x="244" y="50" text-anchor="end" fill="#7a55b0" class="muted">growing chain</text>
+  <circle cx="390" cy="78" r="6" fill="#3f9b4a"/>
+</svg>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Het <strong>ribosoom</strong> maakt eiwitten in alle cellen en bestaat uit twee subeenheden van eiwit + <strong>ribosomaal RNA</strong>. Prokaryoot:
+<strong>70S</strong> (ongeveer 2500 kDa) = <strong>30S</strong> (ongeveer 20 eiwitten + RNA van ongeveer 1500 nt; regelt tRNA–mRNA-interactie) +
+<strong>50S</strong> (27 eiwitten + RNA van ongeveer 3000 nt + 5S-RNA van 122 nt; maakt de peptidebinding). S = Svedberg-eenheid (sedimentatiesnelheid).
+Drie tRNA-plaatsen: <strong>P</strong> (peptidyl-tRNA met de groeiende keten), <strong>A</strong> (inkomend aminoacyl-tRNA met het nieuwe aminozuur) en
+<strong>E</strong> (exit: lege tRNA vertrekt).</p></div>
+
+<!-- ============================================================ -->
+<h2>7. Vocabulary</h2>
+<table>
+  <tr><th>Term</th><th>Nederlands</th><th>Meaning</th></tr>
+  <tr><td>dsRNA</td><td>dubbelstrengs RNA</td><td>double-stranded RNA</td></tr>
+  <tr><td>A-RNA</td><td>A-RNA</td><td>the single RNA duplex form: 11 bp/turn, C3'-endo</td></tr>
+  <tr><td>polymorphism</td><td>polymorfie</td><td>existing in several forms (DNA: A, B, Z)</td></tr>
+  <tr><td>Baltimore classification</td><td>Baltimore-classificatie</td><td>7 virus classes by way of mRNA synthesis</td></tr>
+  <tr><td>mismatch</td><td>foutpaar</td><td>non-complementary base pair</td></tr>
+  <tr><td>bulge</td><td>uitstulping</td><td>extra unpaired base(s) sticking out of a helix</td></tr>
+  <tr><td>signal recognition particle (SRP)</td><td>signaalherkenningsdeeltje</td><td>RNA–protein complex that brings proteins to the ER / plasma membrane</td></tr>
+  <tr><td>ribonucleoprotein</td><td>ribonucleoproteïne</td><td>complex of protein and RNA</td></tr>
+  <tr><td>acceptor stem</td><td>acceptorstam</td><td>tRNA arm with the 3' CCA tail</td></tr>
+  <tr><td>CCA tail</td><td>CCA-staart</td><td>3' end of tRNA; amino-acid binding site</td></tr>
+  <tr><td>anticodon</td><td>anticodon</td><td>three tRNA bases that pair with an mRNA codon</td></tr>
+  <tr><td>ribozyme</td><td>ribozym</td><td>catalytic RNA molecule</td></tr>
+  <tr><td>self-splicing intron</td><td>zelfsplitsend intron</td><td>intron removed by the RNA itself, no spliceosome</td></tr>
+  <tr><td>hammerhead ribozyme</td><td>hammerhead-ribozym</td><td>best-known self-cleaving RNA</td></tr>
+  <tr><td>RNase P</td><td>RNase P</td><td>ribonuclease that is itself a ribozyme</td></tr>
+  <tr><td>Svedberg unit (S)</td><td>Svedberg-eenheid</td><td>sedimentation rate during centrifugation</td></tr>
+  <tr><td>A / P / E site</td><td>A- / P- / E-plaats</td><td>aminoacyl, peptidyl, exit site for tRNA</td></tr>
+</table>
+
+<h2>8. What the exam expects</h2>
+<ul>
+  <li><strong>Sample exam question 5</strong>: name the molecule (tRNA), the purple part (acceptor stem) and orange part (3' CCA tail, amino-acid binding site), and the other parts (T arm, D stem, anticodon arm with anticodon). See the model answer in section 4. In multiple choice: "Which part binds the amino acid?", "Which arm contains the anticodon?".</li>
+  <li>A-RNA versus A-DNA (both 11-fold, C3'-endo; A-RNA bends little, only one form).</li>
+  <li>The Baltimore class of dsRNA viruses (III, reoviruses).</li>
+  <li>The four ribozyme classes and one fact about each.</li>
+  <li>Ribosome numbers (70S = 30S + 50S; protein and RNA counts) and the A, P and E sites.</li>
+</ul>
+
+<h2>9. Questions and answers</h2>
+<dl class="qa">
+  <dt>How many forms of RNA double helix exist, and what is it called?</dt>
+  <dd>One major form, A-RNA, which resembles A-DNA.</dd>
+  <dt>Give four features of A-RNA.</dt>
+  <dd>11-fold helix; narrow, deep major groove; wide, shallow minor groove; base pairs inclined towards the axis; C3'-endo puckers; bends only up to about 15°.</dd>
+  <dt>In which Baltimore class are dsRNA viruses, with which example?</dt>
+  <dd>Class III, reoviruses such as rotavirus and bluetongue virus.</dd>
+  <dt>What are mismatches and bulges, and where were bulges seen?</dt>
+  <dd>Mismatches are non-complementary base pairs; bulges are extra unpaired bases sticking out of the helix. An adenosine bulge in the HIV-1 genome and a purine bulge in SRP RNA.</dd>
+  <dt>When was the first tRNA structure solved, and which tRNA?</dt>
+  <dd>In 1974, yeast phenylalanine tRNA.</dd>
+  <dt>Describe the shape of tRNA.</dt>
+  <dd>An L-shape with two arms at right angles, made of short A-RNA helices held together by base–base interactions.</dd>
+  <dt>What does the acceptor stem carry, and what is that for?</dt>
+  <dd>The 3' CCA tail, which is the binding site for the amino acid.</dd>
+  <dt>Where is the anticodon and what does it do?</dt>
+  <dd>In the loop of the anticodon arm; it fits on the corresponding codon of the mRNA.</dd>
+  <dt>Name the four classes of ribozymes.</dt>
+  <dd>Self-splicing introns, self-cleaving RNAs (e.g. hammerhead), RNase P and ribosomal RNA in the ribosome.</dd>
+  <dt>Why is RNase P unique among ribonucleases?</dt>
+  <dd>Because it is a ribozyme: its RNA is catalytic. In bacteria it has one RNA and one protein; in eukaryotes one RNA and 9 to 10 proteins.</dd>
+  <dt>What do the small and large ribosomal subunits do?</dt>
+  <dd>The small (30S) subunit controls tRNA–mRNA interactions; the large (50S) subunit controls peptide transfer and makes the peptide bond.</dd>
+  <dt>What happens at the A, P and E sites?</dt>
+  <dd>A: incoming aminoacyl-tRNA with the new amino acid. P: peptidyl-tRNA with the growing chain. E: tRNAs leave the ribosome.</dd>
+</dl>
+
+<h2>10. To memorize</h2>
+<div class="callout memo"><span class="tag">Learn these by heart</span>
+<ul>
+  <li>dsRNA: only one form, A-RNA: 11-fold, major groove narrow and deep, minor wide and shallow, C3'-endo, bends ≤ 15°.</li>
+  <li>Baltimore: 7 classes by mRNA synthesis; dsRNA = class III (reoviruses: rotavirus, bluetongue).</li>
+  <li>RNA forms stable mismatches and bulges: adenosine bulge in HIV-1, purine bulge in SRP.</li>
+  <li>tRNA (yeast Phe-tRNA, 1974): L-shape, two arms at right angles, short A-RNA helices.</li>
+  <li>Purple acceptor stem + orange 3' CCA tail (amino-acid binding site), stacked on green T arm (5 bp).</li>
+  <li>Blue anticodon arm with D stem stacked on it; black anticodon pairs with mRNA codon; elbow: non-Watson–Crick contacts.</li>
+  <li>Ribozymes = catalytic RNA: self-splicing introns, self-cleaving RNAs (hammerhead), RNase P, rRNA.</li>
+  <li>Self-splicing: no spliceosome, two transesterifications.</li>
+  <li>Ribosome 70S = 30S (≈20 proteins, ≈1500 nt RNA) + 50S (27 proteins, ≈3000 nt + 5S 122 nt); ≈2500 kDa.</li>
+  <li>Sites: A (aminoacyl-tRNA in), P (peptidyl-tRNA, growing chain), E (exit).</li>
+</ul></div>
+
+<h2>11. Mini-quiz</h2>
+<p class="small">Written by Claude in the multiple-choice style of the exam; there is no official quiz for this course. Answer in your head, then click to check.</p>
+<div class="mq-tools"><button class="show" type="button">Show all answers</button><button class="hide" type="button">Hide all answers</button></div>
+<ol class="mq">
+  <li>Which statement about double-stranded RNA is correct?
+    <ul class="opts" data-l="a">
+      <li>it shows the same polymorphism as DNA (A, B and Z forms)</li>
+      <li>only one major form is observed, A-RNA</li>
+      <li>it is a left-handed helix</li>
+      <li>it has C2'-endo puckers like B-DNA</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Duplex RNA is rigid and has one major form, A-RNA, with C3'-endo puckers.</p></div></details></li>
+  <li>Which feature belongs to A-RNA?
+    <ul class="opts" data-l="a">
+      <li>10 bp per turn and a deep minor groove</li>
+      <li>11-fold helix with a narrow, deep major groove</li>
+      <li>large-scale bending, more than A-DNA</li>
+      <li>zigzag backbone</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> A-RNA can bend only up to about 15°, less than A-DNA. 10 bp per turn is B-DNA; zigzag is Z-DNA.</p></div></details></li>
+  <li>In the Baltimore classification, dsRNA viruses such as rotavirus are class:
+    <ul class="opts" data-l="a"><li>I</li><li>III</li><li>IV</li><li>VI</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Class III, reoviruses. I is dsDNA, IV is (+)ssRNA, VI is ssRNA-RT (retroviruses like HIV).</p></div></details></li>
+  <li>The Baltimore classification groups viruses by:
+    <ul class="opts" data-l="a">
+      <li>the shape of their capsid</li>
+      <li>the way they make their mRNA</li>
+      <li>the host they infect</li>
+      <li>their size</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> By their manner of mRNA synthesis, which depends on the type of genome.</p></div></details></li>
+  <li>An extra, unpaired base sticking out of an RNA helix is called a:
+    <ul class="opts" data-l="a"><li>mismatch</li><li>bulge</li><li>quadruplex</li><li>anticodon</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> A bulge (e.g. the adenosine bulge in HIV-1 RNA). A mismatch is a base pair that is not complementary, but still a pair.</p></div></details></li>
+  <li>What does the signal recognition particle (SRP) do?
+    <ul class="opts" data-l="a">
+      <li>it splices introns</li>
+      <li>it recognises specific proteins and brings them to the ER (eukaryotes) or plasma membrane (prokaryotes)</li>
+      <li>it adds the CCA tail to tRNA</li>
+      <li>it is the small subunit of the ribosome</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> SRP is a ribonucleoprotein; its RNA contains a purine bulge.</p></div></details></li>
+  <li>In the tRNA structure, the orange 3' CCA tail is:
+    <ul class="opts" data-l="a">
+      <li>the anticodon</li>
+      <li>the binding site for the amino acid</li>
+      <li>the D stem</li>
+      <li>the site where the mRNA binds</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> It sits at the end of the purple acceptor stem and binds the amino acid. The anticodon (black) pairs with the mRNA.</p></div></details></li>
+  <li>The acceptor stem of tRNA is stacked on:
+    <ul class="opts" data-l="a"><li>the anticodon arm</li><li>the T arm</li><li>the D stem</li><li>the CCA tail</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The T arm (a short 5 bp helix). The D stem is stacked on the anticodon arm; together they form the two arms of the L.</p></div></details></li>
+  <li>The extra interactions in the tRNA elbow region are mostly:
+    <ul class="opts" data-l="a">
+      <li>Watson–Crick pairs</li>
+      <li>non-Watson–Crick, including triplet interactions</li>
+      <li>disulfide bonds</li>
+      <li>covalent bonds to proteins</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Almost all are non-Watson–Crick, with several triplets.</p></div></details></li>
+  <li>Which is <strong>not</strong> one of the four ribozyme classes in the syllabus?
+    <ul class="opts" data-l="a"><li>self-splicing introns</li><li>RNase P</li><li>the spliceosome proteins</li><li>ribosomal RNA</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> The four are self-splicing introns, self-cleaving RNAs, RNase P and rRNA in the ribosome. Self-splicing introns precisely do <em>not</em> need the spliceosome.</p></div></details></li>
+  <li>The best-known self-cleaving RNA is:
+    <ul class="opts" data-l="a"><li>RNase P</li><li>the hammerhead ribozyme</li><li>tRNA</li><li>5S RNA</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Hammerhead.</p></div></details></li>
+  <li>A prokaryotic ribosome (70S) consists of:
+    <ul class="opts" data-l="a">
+      <li>40S + 60S</li><li>30S + 50S</li><li>35S + 35S</li><li>20S + 50S</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> 30S + 50S. Svedberg units measure sedimentation rate, so they do not simply add up (30 + 50 ≠ 70).</p></div></details></li>
+  <li>Which ribosomal site holds the tRNA carrying the growing polypeptide chain?
+    <ul class="opts" data-l="a"><li>A site</li><li>P site</li><li>E site</li><li>the CCA site</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> P (peptidyl) site. The A site receives the incoming aminoacyl-tRNA; tRNAs leave from the E site.</p></div></details></li>
+  <li>Which subunit forms the peptide bond?
+    <ul class="opts" data-l="a"><li>the small subunit</li><li>the large subunit</li><li>the tRNA itself</li><li>the mRNA</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The large subunit controls peptide transfer and peptide bonding; the small subunit controls tRNA–mRNA interactions.</p></div></details></li>
+</ol>
+
+<nav class="nav" style="margin-top:40px"><a href="3.03_dna_forms_drugs_quadruplexes.html">← 3.3 DNA forms, drugs, quadruplexes</a><a href="index.html">Chapter 3 index</a><a href="../chapter_4/4.01_xray_crystallization.html">4.1 X-ray crystallography →</a></nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Process stories</title>
+<link rel="stylesheet" href="cs.css">
+<style>
+main.story { max-width: 780px; }
+.story p.lead { color: var(--muted); }
+.story nav.toc { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; margin: 10px 0 18px; font-size: .9rem; }
+.story nav.toc ol { margin: 4px 0; padding-left: 1.4em; columns: 2; column-gap: 28px; }
+.story nav.toc li { break-inside: avoid; }
+.story nav.toc a { text-decoration: none; }
+.story h2.sec { margin-top: 28px; }
+.story section.st { margin: 14px 0 18px; break-inside: avoid; page-break-inside: avoid; }
+.story section.st h3 { font-size: 1.05rem; margin: 0 0 3px; color: var(--accent); }
+.story .bg { font-size: .85rem; color: var(--muted); margin: 0 0 4px; }
+.story .bg b { color: var(--fg); font-weight: 600; }
+.story section.st p.tx { margin: 0; font-size: 1rem; line-height: 1.6; }
+.story .one { font-size: .88rem; margin: 5px 0 0; padding: 3px 9px; border-left: 4px solid var(--mnemo); background: var(--mnemo-bg); border-radius: 4px; }
+.story .one::before { content: "In one line: "; font-weight: 700; }
+@media (max-width: 600px) { .story nav.toc ol { columns: 1; } }
+@media print {
+  .story nav.toc { display: none; }
+  .story section.st p.tx { font-size: 11.5px; line-height: 1.45; }
+  .story section.st { margin: 8px 0 10px; }
+  .story h2.sec { margin-top: 12px; break-after: avoid; }
+}
+</style>
+</head>
+<body>
+<main class="story">
+<nav class="nav"><a href="../index.html">← All chapters</a><a href="index.html">Cheatsheets</a><a href="process_maps.html">Process maps</a><a href="stories_cards.html">Story cards (print)</a><a href="../quiz/index.html">Quiz</a></nav>
+<h1>The processes as stories</h1>
+<p class="lead">One short story per process or big idea, in the order of the course (chapter 1 is the introduction and has no process). Each story starts from what you (or the lab, or the cell) <b>has</b> and what you <b>want</b>, then tells what happens. Only the main ideas: the study pages and cheatsheets have the details. Dutch words are in brackets (tussen haakjes). Where the syllabus differs from other textbooks, the stories follow the syllabus.</p>
+
+<nav class="toc"><b>Contents</b><ol>
+<li><a href="#s-chain">From a chain of amino acids to two angles</a></li>
+<li><a href="#s-helix">Helices and sheets: the local shapes</a></li>
+<li><a href="#s-fold">Folding into one shape and holding it</a></li>
+<li><a href="#s-topo">Recurring building plans: domains, motifs and folds</a></li>
+<li><a href="#s-dnahist">From nuclein to the double helix</a></li>
+<li><a href="#s-dnaforms">One molecule, three helices: A, B and Z</a></li>
+<li><a href="#s-drugs">How drugs and other molecules grab DNA</a></li>
+<li><a href="#s-trna">tRNA and the ribosome: RNA with a shape</a></li>
+<li><a href="#s-crystal">Growing a protein crystal</a></li>
+<li><a href="#s-xray">From crystal to atomic model</a></li>
+<li><a href="#s-phase">The phase problem and three ways out</a></li>
+<li><a href="#s-nmr">NMR: listening to spinning nuclei</a></li>
+<li><a href="#s-em">Electron microscopy and cryo-EM</a></li>
+<li><a href="#s-sg">Structural genomics: a pipeline for whole genomes</a></li>
+<li><a href="#s-pdb">A structure enters the PDB</a></li>
+<li><a href="#s-formats">Three ways to write down a structure</a></li>
+<li><a href="#s-cdsearch">CD-search: which domains are in my protein?</a></li>
+<li><a href="#s-classify">Sorting all structures into families: SCOP and CATH</a></li>
+<li><a href="#s-quality">Can I trust this X-ray structure?</a></li>
+<li><a href="#s-validate">Checking the geometry of a model</a></li>
+<li><a href="#s-function">Guessing what an unknown protein does</a></li>
+<li><a href="#s-diverge">Same shape, different job; different shape, same job</a></li>
+<li><a href="#s-msa">Reading evolution in an alignment</a></li>
+<li><a href="#s-y2h">Yeast two-hybrid: does protein A touch protein B?</a></li>
+<li><a href="#s-dock">Docking: fitting a ligand into its receptor</a></li>
+<li><a href="#s-network">From interactions to networks</a></li>
+<li><a href="#s-1d">Prediction in 1D: one label per residue</a></li>
+<li><a href="#s-homology">Homology modelling in seven steps</a></li>
+<li><a href="#s-foldrec">Fold recognition and ab initio: no close template</a></li>
+<li><a href="#s-alphafold">How AlphaFold predicts a structure</a></li>
+<li><a href="#s-idp">Proteins without a fixed shape</a></li>
+</ol></nav>
+
+<h2 class="sec">Chapter 2 · Fundamentals of protein structure</h2>
+<section class="st" id="s-chain">
+<h3>1 · From a chain of amino acids to two angles</h3>
+<p class="bg"><b>Has:</b> twenty kinds of amino acids, each a central carbon <b>Cα</b> with an amino group, a carboxyl group, an H and a side chain R. <b>Wants:</b> a chain that can fold into one 3D shape.</p>
+<p class="tx">The ribosome joins amino acids one by one: the carboxyl group of one reacts with the amino group of the next, water leaves, and the new C–N link is the <b>peptide bond</b> (peptidebinding). The chain now has a free amino end, the <b>N-terminus</b>, and a free carboxyl end, the <b>C-terminus</b>. The order of the amino acids is the <b>primary structure</b>. The peptide bond is <b>planar</b> (vlak) and stiff, so the backbone is a row of flat plates hinged at the Cα atoms. Only two bonds per residue can turn: around N–Cα (the angle <b>phi, φ</b>) and around Cα–C (the angle <b>psi, ψ</b>). Side chains bump into each other at many angle combinations (<b>steric hindrance</b>), so only some φ/ψ pairs are possible. Glycine, with only an H as side chain, is the most free; proline, whose side chain closes a ring onto its own N, is stiff. Together the φ and ψ of every residue fix the 3D shape.</p>
+<p class="one">peptide bonds make a flat-plate chain; only φ (N–Cα) and ψ (Cα–C) turn, and they decide the 3D structure.</p>
+</section>
+<section class="st" id="s-helix">
+<h3>2 · Helices and sheets: the local shapes</h3>
+<p class="bg"><b>Has:</b> a backbone full of C=O and N–H groups that want hydrogen-bond partners. <b>Wants:</b> regular local shapes that satisfy those groups: the secondary structure.</p>
+<p class="tx">The <b>Ramachandran plot</b> (Ramachandran, 1963) draws ψ against φ; residues of real proteins sit in the few allowed regions. One way to fold locally is to coil the backbone into a <b>helix</b>. Almost all helices in proteins are <b>right-handed</b>. The common one is the <b>α helix</b>: 3.6 residues per turn, the C=O of each residue hydrogen-bonded to the N–H four residues ahead, side chains pointing outward. Rarer are the <b>3₁₀ helix</b> (3 residues per turn, bond to residue i+3) and the very rare <b>π helix</b> (4.4 per turn, bond to i+5). The other way is the <b>β strand</b>: 5 to 8 residues, almost fully stretched. Strands lie side by side and hydrogen-bond into a <b>β sheet</b>, <b>parallel</b> (all running N→C the same way) or <b>antiparallel</b> (alternating), with mixed sheets much less common; side chains alternate above and below the sheet, and sheets usually twist to the right. Between these regular parts lie <b>loops</b>: short hairpins (4–5 residues) between antiparallel strands, omega loops (6–16), longer extended loops and disordered random coil.</p>
+<p class="one">α helix 3.6/turn i+4 (most common), 3₁₀ i+3, π i+5 (rare); β strands form parallel or antiparallel sheets; loops link them.</p>
+</section>
+<section class="st" id="s-fold">
+<h3>3 · Folding into one shape and holding it</h3>
+<p class="bg"><b>Has:</b> one chain with helices, strands and loops, floating in water. <b>Wants:</b> one compact 3D shape (the tertiary structure, the fold) that stays put.</p>
+<p class="tx">At this level the <b>side chains</b> do the work. The strongest push is the <b>hydrophobic effect</b>: water-fearing side chains pack together in the <b>core</b>, away from water, while charged and polar ones stay on the <b>surface</b>. The backbone inside the core must not stay polar, so its C=O and N–H groups are paired up in helices and sheets. A polar side chain may hide inside only if it makes a <b>hydrogen bond</b>. A charged one may hide only next to an opposite charge, a <b>salt bridge</b> (ion pair). Two cysteines can lock parts together with a covalent <b>disulfide bridge</b> (–S–S–). Extra help comes from modifications and partners: collagen needs hydroxyproline (made with vitamin C), a <b>zinc finger</b> only folds around a zinc ion bound to cysteines (or cysteines and histidines). Many folded proteins then join other chains: that is the <b>quaternary structure</b>, homomeric if the subunits are identical, heteromeric if they differ.</p>
+<p class="one">hydrophobic core, H-bonds, salt bridges and disulfide bridges hold the fold; several chains together = quaternary.</p>
+</section>
+<section class="st" id="s-topo">
+<h3>4 · Recurring building plans: domains, motifs and folds</h3>
+<p class="bg"><b>Has:</b> thousands of proteins that each look unique at first. <b>Wants:</b> names for the pieces that keep coming back.</p>
+<p class="tx">A <b>domain</b> is a compact part of a protein that is structurally independent: it keeps its shape on its own, so the same domain can turn up in otherwise different proteins. A <b>motif</b> or <b>supersecondary structure</b> is smaller, two or three secondary elements in a fixed arrangement, often a minimal functional unit. Some plans: the <b>helix-turn-helix</b> binds DNA; the <b>four-helix bundle</b> packs four helices around a hydrophobic interface; the <b>β hairpin</b> joins two antiparallel strands with a tight turn, often with a glycine or proline; the <b>Greek key</b> has three up-and-down strands and a long jump to a fourth strand next to the first; the <b>β sandwich</b> stacks two sheets (immunoglobulins); the <b>β barrel</b> closes one sheet into a tube (porins); the right-handed <b>β-α-β</b> unit repeats in the <b>Rossmann fold</b>; the <b>horseshoe</b> of the ribonuclease inhibitor bends 17 strands with 16 helices outside. Levitt and Chothia (1976) sorted whole proteins into all α, all β, α/β (mixed) and α+β (separate).</p>
+<p class="one">domain = independent unit; motif = small recurring combination; classes all α, all β, α/β, α+β.</p>
+</section>
+
+<h2 class="sec">Chapter 3 · Fundamentals of DNA and RNA structure</h2>
+<section class="st" id="s-dnahist">
+<h3>5 · From nuclein to the double helix</h3>
+<p class="bg"><b>Has:</b> a substance from the nuclei of white blood cells that nobody understands. <b>Wants:</b> its chemical make-up and its 3D shape.</p>
+<p class="tx">In 1869 Friedrich <b>Miescher</b> purified "<b>nuclein</b>" from pus cells. In 1909 <b>Levene</b> proposed that DNA is built from four nucleotides, and in 1919 he showed how they are linked. <b>Avery</b> showed (1946 in the syllabus) that DNA is the main component of genes. <b>Chargaff</b> found that A and T, and C and G, occur in equal amounts. Each nucleotide has three parts: a <b>phosphate</b>, a <b>sugar</b> (deoxyribose in DNA, ribose in RNA) and a <b>base</b>: the purines A and G, the pyrimidines C and T (U in RNA). Phosphates link the 3′ and 5′ carbons of neighbouring sugars into a strand. Using Rosalind <b>Franklin</b>'s X-ray picture, <b>Watson and Crick</b> (1953) built the double helix: two antiparallel strands held by hydrogen-bonded base pairs, A:T with two H-bonds and G:C with three. They won the Nobel Prize in 1962 with Wilkins. Atomic detail came in 1973 (ApU and GpC), and the 1980 B-DNA crystal confirmed the right-handed helix.</p>
+<p class="one">Miescher nuclein 1869 → Levene four nucleotides → Chargaff A=T, G=C → Watson and Crick double helix 1953.</p>
+</section>
+<section class="st" id="s-dnaforms">
+<h3>6 · One molecule, three helices: A, B and Z</h3>
+<p class="bg"><b>Has:</b> a double helix whose sugars and angles can change. <b>Wants:</b> to tell the three forms apart.</p>
+<p class="tx">The deoxyribose ring is not flat: one atom sticks out, the <b>sugar pucker</b>. Two families dominate: <b>C2′-endo</b> (S) and <b>C3′-endo</b> (N). The base can also turn on the glycosidic bond: <b>anti</b> (its pairing face away from the sugar, normal) or <b>syn</b>. <b>B-DNA</b> is the classic Watson–Crick form: right-handed, <b>10 base pairs per turn</b>, C2′-endo sugars, high-anti bases. <b>A-DNA</b> switches to C3′-endo, which brings the phosphates closer (5.9 instead of 7.0 Å); it is <b>wider</b>, has <b>11 base pairs per turn</b>, tilted base pairs, a hollow centre, a deep narrow major groove and a wide shallow minor groove. <b>Z-DNA</b> (1979) is <b>left-handed</b> with a <b>zigzag</b> backbone, found in alternating C and G with C first. Double-stranded RNA takes only one form, <b>A-RNA</b>, like A-DNA: 11-fold, C3′-endo, narrow deep major groove.</p>
+<p class="one">B = right-handed, 10 bp/turn, C2′-endo; A = wider, 11 bp, C3′-endo; Z = left-handed zigzag, CG repeats.</p>
+</section>
+<section class="st" id="s-drugs">
+<h3>7 · How drugs and other molecules grab DNA</h3>
+<p class="bg"><b>Has:</b> a B-DNA double helix with two grooves and stacked base pairs. <b>Wants:</b> molecules that bind it, for example to fight cancer.</p>
+<p class="tx">There are three main ways. First, <b>intercalation</b>: a flat ring-shaped molecule slides <b>between</b> two base pairs, first seen with <b>ethidium bromide</b> (1975); the cancer drug <b>daunomycin</b> works this way. Second, <b>groove binding</b>: <b>netropsin</b> lies in the <b>minor groove</b> (1985), and such groove binders recognise specific sequences through hydrophobic contacts and hydrogen bonds; major-groove binders are rarer, an example is a third DNA strand that wraps in the major groove to form a <b>triple helix</b>. Third, <b>alkylation</b>: the molecule forms <b>covalent</b> bonds with the bases themselves and distorts the DNA, killing the cell unless the damage is repaired; the platinum drug <b>cisplatin</b> (found in the 1960s, in hospitals since the 1970s) is the famous example. A different shape altogether is the <b>quadruplex</b>: guanine-rich DNA, as in <b>telomeres</b>, stacks four-guanine planes with a Na⁺ or K⁺ ion in the centre.</p>
+<p class="one">intercalation (ethidium bromide, daunomycin), minor-groove binding (netropsin), alkylation (cisplatin); G-quadruplex in telomeres.</p>
+</section>
+<section class="st" id="s-trna">
+<h3>8 · tRNA and the ribosome: RNA with a shape</h3>
+<p class="bg"><b>Has:</b> single-stranded RNA molecules that fold onto themselves. <b>Wants:</b> shapes that carry amino acids and build proteins.</p>
+<p class="tx">RNA pairs with itself into short <b>A-RNA</b> helices, and it easily tolerates mismatches and <b>bulges</b> (extra unpaired bases, as in the HIV-1 genome and the SRP RNA). The <b>tRNA</b> (yeast phenylalanine tRNA, 1974) folds into an <b>L shape</b> of two arms at right angles. The <b>acceptor stem</b> carries the 3′ <b>CCA tail</b>, where the amino acid is attached; it stacks on the <b>T arm</b>. The longer <b>anticodon arm</b>, with the D stem on top, ends in the loop with the <b>anticodon</b> that fits the codon on the mRNA. Some RNAs are enzymes, <b>ribozymes</b>: self-splicing introns, self-cleaving RNAs such as the hammerhead, RNase P, and the ribosomal RNA itself. The bacterial <b>70S ribosome</b> has a small <b>30S</b> subunit that checks tRNA–mRNA matching and a large <b>50S</b> subunit that makes the peptide bond. tRNAs move through three sites: the <b>A site</b> takes the incoming aminoacyl-tRNA, the <b>P site</b> holds the tRNA with the growing chain, and the <b>E site</b> lets the empty tRNA exit.</p>
+<p class="one">tRNA = L shape: acceptor stem + CCA carries the amino acid, anticodon reads mRNA; ribosome sites A → P → E.</p>
+</section>
+
+<h2 class="sec">Chapter 4 · Macromolecular structure determination</h2>
+<section class="st" id="s-crystal">
+<h3>9 · Growing a protein crystal</h3>
+<p class="bg"><b>Has:</b> a pure, concentrated protein in solution. <b>Wants:</b> one large, regular crystal (at least 0.1 mm in all directions) that diffracts X-rays.</p>
+<p class="tx">The usual method is <b>vapor diffusion</b> in a 24-well plate. A well holds the <b>mother liquor</b> (reservoir solution with a <b>precipitant</b>). On a cover slip, 1 µl of that solution is mixed with 1 µl of protein, so the drop has half the precipitant of the reservoir. In the <b>hanging drop</b> the slip hangs upside down over the well; in the <b>sitting drop</b> the drop sits on a small platform. The well is sealed. Water slowly leaves the drop until protein and precipitant become concentrated enough. On the <b>solubility diagram</b>, below the curve the solution is undersaturated and nothing happens. Above it, in the supersaturated zone, there are three layers: the <b>metastable</b> zone where crystals only grow, the <b>labile</b> (nucleation) zone where new nuclei form, and the <b>precipitation</b> zone where the protein just clumps. The best crystals start just above the metastable zone: few nuclei, slow growth, few defects. <b>Seeding</b> skips nucleation by adding crystals (macroseeding), crushed microcrystals (microseeding) or a streak with a horse hair.</p>
+<p class="one">vapor diffusion concentrates the drop; nucleate just above the metastable zone for few, large, good crystals.</p>
+</section>
+<section class="st" id="s-xray">
+<h3>10 · From crystal to atomic model</h3>
+<p class="bg"><b>Has:</b> a good protein crystal. <b>Wants:</b> the x, y, z position of every atom.</p>
+<p class="tx">The crystal is picked up in a nylon loop and <b>flash-cooled</b> in liquid nitrogen to limit X-ray damage. It is placed in an intense beam of X-rays of one wavelength, best at a <b>synchrotron</b>. The crystal scatters the beam into a pattern of <b>spots</b> (reflections) on a detector; it is rotated through 180° to collect them all. <b>Bragg's law</b>, nλ = 2d sinθ, links the angle of a spot to the distance between atom layers. The spots are <b>indexed</b>, and the repeating box of the crystal, the <b>unit cell</b>, and its symmetry, the <b>space group</b>, are found; there are 14 possible lattices, the <b>Bravais lattices</b>, in 7 crystal systems. A <b>Fourier transformation</b> turns spot amplitudes plus phases into an <b>electron density map</b>. The crystallographer fits the amino acids into the density, then <b>refines</b> the model until it matches the data and normal chemistry. The <b>R-factor</b> says how well model and data agree (below 0.25 is well refined); the <b>resolution</b> in ångström (Å) says how much detail is visible.</p>
+<p class="one">crystal → diffraction spots → indexing → (phases) → electron density map → model → refinement (R < 0.25).</p>
+</section>
+<section class="st" id="s-phase">
+<h3>11 · The phase problem and three ways out</h3>
+<p class="bg"><b>Has:</b> thousands of measured spots, each a wave with a known strength (amplitude). <b>Wants:</b> the electron density, which needs both amplitude and phase of every wave.</p>
+<p class="tx">The detector only records how strong each spot is, not where its wave is in its cycle (the <b>phase</b>). Without phases there is no map: this is the <b>phase problem</b>. Three tricks recover them. <b>Multiple isomorphous replacement (MIR)</b>: soak the crystal in heavy atoms such as gold, mercury, lead or platinum, or co-crystallise with them; "isomorphous" means the crystal keeps the same shape and cell, so the differences between data sets reveal the phases. <b>Single- or multi-wavelength anomalous diffraction (SAD/MAD)</b>: build heavy atoms into the protein itself, usually <b>selenium</b> by letting the cell use <b>selenomethionine</b> instead of methionine, and use their special (anomalous) scattering. <b>Molecular replacement</b>: if a similar structure is already solved, place it in the new unit cell with 3 rotation angles and 3 translations and use it as a first guess. Low-resolution NMR structures can also help. With phases, the first map and model can be built.</p>
+<p class="one">phases are lost → MIR (heavy-atom soak), SAD/MAD (selenomethionine) or molecular replacement (known similar structure).</p>
+</section>
+<section class="st" id="s-nmr">
+<h3>12 · NMR: listening to spinning nuclei</h3>
+<p class="bg"><b>Has:</b> a small protein in solution, labelled with isotopes. <b>Wants:</b> its structure without growing a crystal.</p>
+<p class="tx">Some atomic nuclei <b>spin</b>, and a spinning charge acts like a tiny magnet. In a strong magnetic field (B₀) such a nucleus lines up in one of two ways, spin-up or spin-down, with a small energy difference. <b>Radio waves</b> of exactly the right frequency make it flip: this <b>resonance absorption</b> gives the peaks of the NMR spectrum. For proteins the useful nuclei are ¹H, ¹³C, ¹⁵N and ³¹P, so the protein is made in <b>E. coli</b> with stable isotopes. The sample must be concentrated and free of dust, in a thin glass tube, in a magnet of for example 21.2 tesla (900 MHz). From the data about 100 possible structures are calculated, and the 10 or 20 with the fewest errors are kept as the <b>NMR ensemble</b> of <b>conformers</b>; the <b>RMSD</b> between them shows how precise the structure is, and the chain ends usually spread out most. NMR suits small, partly disordered or flexible proteins that will not crystallise; X-ray is complete and fast for proteins that do form crystals.</p>
+<p class="one">nuclei flip in a magnet when hit by radio waves; NMR gives an ensemble of 10–20 conformers for small proteins in solution.</p>
+</section>
+<section class="st" id="s-em">
+<h3>13 · Electron microscopy and cryo-EM</h3>
+<p class="bg"><b>Has:</b> large complexes that are hard to crystallise. <b>Wants:</b> their 3D shape, ideally close to atomic detail.</p>
+<p class="tx">Electrons have a much smaller wavelength than light, so an electron microscope sees far smaller things; <b>Ruska</b> built the first in 1931 (Nobel 1986). In a <b>TEM</b> (transmission EM) the beam goes through a thin sample onto a screen or camera, up to a million times magnified and 0.1 nm resolution; a <b>SEM</b> (scanning EM) scans a focused beam over the surface, up to 100 000 times; a <b>STEM</b> does both. In <b>cryo-EM</b> the sample is frozen so fast in a thin film that the water becomes glass-like (<b>vitrification</b>), so molecules stay in their watery state. Many 2D images from different angles are combined into a 3D map; <b>tomography</b> builds a 3D object from 2D slice images. Dubochet, Frank and Henderson won the 2017 Nobel Prize in Chemistry for cryo-EM. EM has no size limit and needs little sample, but the machines are very expensive and need special buildings and training.</p>
+<p class="one">electrons see more than light; cryo-EM freezes molecules in glass-like ice and combines many 2D images into 3D.</p>
+</section>
+<section class="st" id="s-sg">
+<h3>14 · Structural genomics: a pipeline for whole genomes</h3>
+<p class="bg"><b>Has:</b> complete genome sequences with thousands of proteins of unknown structure. <b>Wants:</b> many structures fast, especially new folds.</p>
+<p class="tx">Large projects ran pipelines from gene to structure: Japan's <b>Protein 3000</b> (2002–2007, over 2500 from RIKEN) and the US <b>Protein Structure Initiative</b> (PSI-1 2000–2005, PSI-2 2005–2010), which by 2010 had about 4800 structures, 4100 of them unique (under 30% identity to known ones). The NYSGRC example is the yeast enzyme <b>MDD</b>. Targets were picked where no similar structure existed. The gene was expressed in E. coli with a <b>6xHis tag</b>. The protein was checked with <b>dynamic light scattering (DLS)</b>, which measures laser light scattered by molecules in solution: <b>monodisperse</b> (one size, good for crystals) or <b>polydisperse</b> (mixed sizes, aggregates). Its mass was checked with MALDI. It was made with <b>selenomethionine</b>, crystallised, and solved by <b>MAD</b>. MDD turned out to be a new fold, an α/β dimer with a deep cleft and a P-loop that may bind ATP. Critics said the ~600 million dollars bought coordinates but too little knowledge of function.</p>
+<p class="one">target selection → expression with His tag → DLS check → SeMet crystal → MAD → new fold; costly, little function info.</p>
+</section>
+
+<h2 class="sec">Chapter 5 · Databases and data representation</h2>
+<section class="st" id="s-pdb">
+<h3>15 · A structure enters the PDB</h3>
+<p class="bg"><b>Has:</b> a solved structure in a lab. <b>Wants:</b> a public, permanent record that anyone can find.</p>
+<p class="tx">The <b>Protein Data Bank</b> began in 1971 at Brookhaven with 7 structures. Since 1998 the <b>RCSB</b> manages it, and since 2003 the <b>wwPDB</b> keeps one worldwide archive with partners <b>RCSB PDB</b> (USA), <b>PDBe</b> (Europe) and <b>PDBj</b> (Japan), joined by <b>BMRB</b> for NMR data (2006) and <b>EMDB</b> for electron microscopy (2022). Scientists deposit through <b>OneDep</b>, the joint system for deposition, biocuration and validation; the entry gets a four-character <b>PDB ID</b>. On rcsb.org you type that ID, or text in double quotes, or combine searches with AND/OR/NOT in <b>Advanced Search</b>. The <b>structure summary page</b> shows literature, macromolecules and ligands; the <b>annotations</b> tab adds SCOP and CATH domains, the <b>sequence</b> tab aligns each chain to UniProt with secondary structure and binding sites, and the <b>experiment</b> tab lists the data from deposition. As a rule the PDB holds experimental structures, not calculated models.</p>
+<p class="one">deposit via OneDep → PDB ID → search on rcsb.org → summary, annotations, sequence and experiment tabs.</p>
+</section>
+<section class="st" id="s-formats">
+<h3>16 · Three ways to write down a structure</h3>
+<p class="bg"><b>Has:</b> atoms with coordinates plus all the information about the experiment. <b>Wants:</b> a file format that computers can exchange.</p>
+<p class="tx">The classic <b>PDB format</b> is a set of fixed-column text lines of at most <b>80 characters</b>; the first 6 columns name the record type, such as HEADER, SOURCE, REMARK or <b>ATOM</b>. An ATOM line holds the atom number, atom name, residue name, chain letter, residue number and x, y, z coordinates, plus occupancy and B-factor. The format is simple and popular but <b>frozen</b> since 2012 (version 3.30). Its successor is <b>PDBx/mmCIF</b>, based on the crystallographers' CIF and the STAR syntax, the official wwPDB format since <b>2014</b>. Every data name starts with an <b>underscore</b> and splits into <b>category.attribute</b>, e.g. _audit_conform.dict_name; data appear as key–value pairs or as tables after a <b>loop_</b>; # starts a comment; coordinates sit in the ATOM_SITE category; and there is no limit on atoms or chains, so huge complexes no longer need split entries. <b>PDBML</b> writes the same data as <b>XML</b> tags, in three forms: fully marked up, without atom records, or with compact atom records.</p>
+<p class="one">PDB format = fixed 80-column records (frozen); mmCIF = _category.attribute, loop_ tables, official; PDBML = XML.</p>
+</section>
+<section class="st" id="s-cdsearch">
+<h3>17 · CD-search: which domains are in my protein?</h3>
+<p class="bg"><b>Has:</b> one protein sequence. <b>Wants:</b> the conserved domains it contains.</p>
+<p class="tx">NCBI's <b>Conserved Domain Database (CDD)</b> holds over 50 000 domain models, each a <b>PSSM</b> (position-specific scoring matrix): a table built from a multiple sequence alignment that gives every position its own score per amino acid, high where the family is conserved. Part is curated by NCBI, part is imported from Pfam and SMART. To understand the search, start with <b>PSI-BLAST</b>: a BLAST search finds similar sequences, a PSSM is built from them, and that PSSM is used as the <b>query</b> for the next round, again and again. <b>RPS-BLAST</b> ("reverse") turns this round: your sequence is the query, and it is compared in <b>one pass</b> against a database of ready-made PSSMs, which are now the <b>subject</b>. <b>CD-search</b> uses RPS-BLAST on CDD and draws the hits along your sequence, with the domain name, accession, interval, e-value and binding or active sites. <b>CDART</b> then looks the other way: it finds proteins with the same <b>domain architecture</b>, the same set of domains in the same order.</p>
+<p class="one">CDD = PSSMs of domains; CD-search = RPS-BLAST of your sequence against them; CDART = proteins with the same domain order.</p>
+</section>
+<section class="st" id="s-classify">
+<h3>18 · Sorting all structures into families: SCOP and CATH</h3>
+<p class="bg"><b>Has:</b> tens of thousands of structures, many related, some only distantly. <b>Wants:</b> a classification that shows which are related and which just look alike.</p>
+<p class="tx">Comparing structures finds relatives that sequences miss, because in distant relatives <b>structure is more conserved than sequence</b>. Tools such as <b>DALI</b> (distance matrices) and NCBI's <b>VAST</b> do the comparing. <b>SCOP</b> (Murzin, 1995, largely by hand) has four levels. Bottom-up: a <b>family</b> shares clear common origin (sequence identity or extremely similar structure and function); a <b>superfamily</b> groups families with low identity but similar structure and function, so probably related; a <b>fold</b> groups superfamilies with the same secondary elements in the same arrangement and connections; a <b>class</b> groups folds by their secondary structure type. SCOP2 replaces the tree by a network. <b>CATH</b> (1997, semi-automatic) has four main levels top-down: <b>Class</b> (secondary structure content), <b>Architecture</b> (orientation in space, ignoring connections), <b>Topology</b> (orientation plus connections), <b>Homologous superfamily</b> (evidence of common ancestry), plus a fifth S-level for sequence families with over 35% identity.</p>
+<p class="one">SCOP: family → superfamily → fold → class; CATH: Class → Architecture → Topology → Homologous superfamily (+ S).</p>
+</section>
+
+<h2 class="sec">Chapter 6 · Structure quality and validation</h2>
+<section class="st" id="s-quality">
+<h3>19 · Can I trust this X-ray structure?</h3>
+<p class="bg"><b>Has:</b> a PDB entry that looks convincing on screen. <b>Wants:</b> to know how reliable it is before using it.</p>
+<p class="tx">Remember that every structure is a <b>model</b> of experimental data and has errors: <b>systematic errors</b> (wrong interpretation, affecting accuracy) and <b>random errors</b> (limits of measurement, affecting precision). Look first at the header. The <b>resolution</b> in Å tells how much detail the density shows: the lower the number, the sharper the atoms. The <b>R-factor</b> measures how well the model's calculated diffraction matches the observed spots: below 0.25 is a good refined structure, 0.40–0.60 is what a random structure would give. Because R can be pushed down during refinement, <b>Brünger's free R</b> (R<sub>free</sub>) sets aside 5–10% of the data as a <b>test set</b> that is never used in refinement, while the other 90–95% are the <b>working set</b>; R<sub>free</sub> is the honest check. Per atom, the <b>B-factor</b> shows positional uncertainty; atoms above about 40 are unreliable. Rules of thumb: resolution 2.0 Å or better, R 0.2 or less, and recent. NMR entries give no such numbers in the header: check stereochemistry instead (PROCHECK-NMR).</p>
+<p class="one">resolution ≤ 2.0 Å, R ≤ 0.2 (R<sub>free</sub> on a 5–10% test set), B-factor > 40 = unreliable atom.</p>
+</section>
+<section class="st" id="s-validate">
+<h3>20 · Checking the geometry of a model</h3>
+<p class="bg"><b>Has:</b> a model, experimental or predicted. <b>Wants:</b> to find the parts that are probably wrong.</p>
+<p class="tx">Errors range from serious to small: a <b>completely wrong model</b> (the chain follows the wrong path, e.g. 1PHY corrected as 2PHY), <b>wrong connectivity</b> between correct secondary elements (1PTE, corrected as 3PTE), <b>frame-shift</b> errors where residues slip one position until a compensating error, and finally wrong main- or side-chain conformations. Geometry checks compare the model with what high-resolution structures show is normal. The strongest is the <b>Ramachandran plot</b> of φ and ψ for every residue: points belong in the favoured regions; glycine may sit almost anywhere, proline only in a narrow range. Side-chain angles χ1 and χ2 have preferred values called <b>rotamers</b>, shown in χ1–χ2 plots. <b>PROCHECK</b> computes all this, easiest by uploading the model to PDBsum ("Generate"). <b>ProSa-web</b> gives a <b>z-score</b> for overall quality compared with all known structures, and an <b>energy plot</b> along the sequence (averaged over 40 residues) where positive values point to problem regions.</p>
+<p class="one">error types: wrong fold > wrong connections > frame shift > wrong conformation; check with Ramachandran, PROCHECK, ProSa.</p>
+</section>
+
+<h2 class="sec">Chapter 7 · Structural and functional assignment</h2>
+<section class="st" id="s-function">
+<h3>21 · Guessing what an unknown protein does</h3>
+<p class="bg"><b>Has:</b> a new structure (or a good model) of a protein with no known function. <b>Wants:</b> a likely function.</p>
+<p class="tx">"Function" has three levels: <b>biochemical</b> (which chemical interaction), <b>biological</b> (role in the cell) and <b>phenotypic</b> (role in the organism). For enzymes the <b>EC numbers</b> classify the reaction in four levels, from 7 main classes (EC 1 oxidoreductases to EC 7 translocases). Start with the sequence: above about 40–50% identity proteins usually share function, below that you need more evidence, and remember that database annotations copied by similarity can be wrong; <b>Swiss-Prot</b> is manually reviewed, <b>TrEMBL</b> is automatic. Then use the structure. <b>ProFunc</b> runs sequence methods (BLAST, InterProScan), structure methods (fold matching with DALI, helix-turn-helix search, nests, clefts) and <b>3D templates</b> of known active sites and binding sites. The <b>largest cleft</b> is often the active site, because a cleft positions the substrate and shields it from water; <b>SURFNET</b> finds clefts by fitting spheres between atoms, and <b>P2Rank</b> predicts ligand-binding pockets with machine learning. Motif tools (PROSITE, ELM, ConSurf) look for small conserved patterns.</p>
+<p class="one">sequence > 40–50% identity → probably same function; otherwise fold, templates, clefts (largest = active site), motifs.</p>
+</section>
+<section class="st" id="s-diverge">
+<h3>22 · Same shape, different job; different shape, same job</h3>
+<p class="bg"><b>Has:</b> the rule "similar structure means similar function". <b>Wants:</b> to know where the rule breaks.</p>
+<p class="tx">Divergence: <b>lysozyme</b> and <b>α-lactalbumin</b> share 40% identity and a similar structure, but only lysozyme is an enzyme (an O-glycosyl hydrolase); in α-lactalbumin the catalytic residues have changed, and it instead regulates galactosyl transferase through its sugar-binding site. Even more extreme: <b>δ-I</b> and <b>δ-II crystallin</b> are 94% identical, yet only δ-II is an enzyme (a lyase). The other way round, the <b>globins</b> kept their fold and function with few conserved residues: a bacterial (<i>Vitreoscilla</i>) and a lamprey (<i>Petromyzon</i>) hemoglobin share only 8% identity. Convergence: <b>subtilisin</b> and <b>chymotrypsin</b> have no sequence similarity and unrelated folds, yet both evolved the same <b>Ser-His-Asp catalytic triad</b> in 3D to cut peptide bonds; such proteins are <b>analogues</b>. Lesson: active-site residues are often more conserved than the overall fold, and similarity alone is never proof.</p>
+<p class="one">divergence: lysozyme vs α-lactalbumin (similar, different job); convergence: subtilisin vs chymotrypsin (different, same triad).</p>
+</section>
+
+<h2 class="sec">Chapter 8 · Macromolecular interactions</h2>
+<section class="st" id="s-msa">
+<h3>23 · Reading evolution in an alignment</h3>
+<p class="bg"><b>Has:</b> a multiple sequence alignment (MSA) of one protein family. <b>Wants:</b> clues about structure, function and binding surfaces.</p>
+<p class="tx">Three kinds of positions carry information. <b>Conserved positions</b> never changed during evolution, so they matter: usually in the structural core or the active site. <b>Tree determinants</b> are conserved within each subfamily but differ between subfamilies, the branches of the family tree; they often mark the surface where each subfamily binds its own partners. Swapping them between Ras-family subfamilies even swapped binding specificity, and in the Ran–Rcc1 complex many predicted tree determinants lie in the interface. <b>Correlated mutations</b> are pairs of positions that change together: when one residue mutated, a neighbour compensated to keep the protein stable, for example V→I paired with F→L. Pairs that co-vary usually touch in 3D, so they predict contacts within a protein and, across two proteins, the interaction surface (DnaK). Co-evolution methods such as MetaPSICOV2, CCMPred and GREMLIN do this best, but less well for all-α and membrane proteins.</p>
+<p class="one">MSA gives conserved positions, tree determinants and correlated mutations; the last two point to interaction surfaces.</p>
+</section>
+<section class="st" id="s-y2h">
+<h3>24 · Yeast two-hybrid: does protein A touch protein B?</h3>
+<p class="bg"><b>Has:</b> two proteins and a yeast cell. <b>Wants:</b> a yes/no test for a direct, binary interaction.</p>
+<p class="tx">A transcription factor needs two parts: one that binds DNA and one that switches on transcription. In the <b>yeast two-hybrid</b> system these parts are split. Protein A, the <b>bait</b>, is fused to the <b>DNA-binding domain</b>. Protein B, the <b>prey</b>, is fused to the <b>activation domain</b>. Both fusions are made in the same yeast cell. On their own the two halves do nothing. Only if bait and prey bind each other are the two halves brought together into a working transcription factor, which then switches on a <b>reporter gene</b>. Reporter on means: A and B interact. This classic method, used since the late 1980s, tests one pair at a time; mass spectrometry after co-immunoprecipitation can map a whole <b>interactome</b>. Computers add predictions from genomes: genes that stay <b>neighbours</b> across genomes, genes that are <b>fused</b> into one in another organism, genes with the same presence/absence pattern across species (<b>phylogenetic profiling</b>), similar phylogenetic trees, and correlated mutations.</p>
+<p class="one">bait on DNA-binding domain + prey on activation domain; binding rebuilds the transcription factor → reporter on.</p>
+</section>
+<section class="st" id="s-dock">
+<h3>25 · Docking: fitting a ligand into its receptor</h3>
+<p class="bg"><b>Has:</b> the 3D structures of a receptor (target) and a ligand. <b>Wants:</b> the shape of the complex they form.</p>
+<p class="tx">Emil Fischer's <b>lock and key</b> (1894) says a substrate must fit its binding site. A <b>ligand</b> (Latin ligare, to bind) is any molecule that binds another non-covalently; the larger partner is the <b>target</b> or <b>receptor</b>. Binding is driven by fit in <b>shape</b> and in <b>electrostatics</b>. Docking has two parts: a <b>search strategy</b> that tries many positions and orientations (shape matching, systematic search, conformational ensembles or fragment-based methods), and a <b>scoring function</b> that ranks them. <b>Rigid-body docking</b> keeps both molecules fixed: fast, good for screening large libraries, but less accurate. <b>Flexible docking</b> lets the ligand, the receptor or both change shape, at more computing cost. Popular programs are <b>AutoDock</b> (open source, with AutoGrid for the grids; Vina computes grids itself), GOLD, DOCK and FlexX; protein–protein servers include <b>ClusPro</b>, PyDockWeb and ZDOCK. The blind test for docking is <b>CAPRI</b>; AlphaFold 3 now also predicts complexes.</p>
+<p class="one">docking = search strategy + scoring function; rigid is fast for screening, flexible is costlier but more realistic.</p>
+</section>
+<section class="st" id="s-network">
+<h3>26 · From interactions to networks</h3>
+<p class="bg"><b>Has:</b> thousands of known protein–protein interactions (PPIs). <b>Wants:</b> to see which proteins matter most in the cell.</p>
+<p class="tx">Interactions differ: in an <b>obligate</b> interaction the proteins cannot work or are unstable alone (cathepsin D); in a <b>non-obligate</b> one they can exist apart and meet when needed, permanently (antigen–antibody), intermediately, or <b>transiently</b>, weak or strong (triggered by e.g. GTP). Put them in a graph: <b>nodes</b> are proteins, <b>edges</b> are interactions, undirected for physical contact, directed for signalling, weighted for confidence. A <b>hub</b> has very many partners; hubs are more conserved and more often essential (the <b>centrality–lethality</b> principle). A <b>bottleneck</b> may have few partners but lies on many shortest paths between parts of the network (high <b>betweenness</b>), a bridge for information. <b>Modules</b> are densely connected groups, often complexes or pathways, or "disease modules". Interacting proteins often share function: <b>guilt by association</b>. Data come from IMEx members such as IntAct, BioGRID, MatrixDB and InnateDB, queried together via PSICQUIC, and are exchanged as SIF, PSI-MI XML, MITAB or XGMML for Cytoscape.</p>
+<p class="one">nodes = proteins, edges = interactions; hubs have many partners, bottlenecks bridge modules; guilt by association.</p>
+</section>
+
+<h2 class="sec">Chapter 9 · Structure prediction</h2>
+<section class="st" id="s-1d">
+<h3>27 · Prediction in 1D: one label per residue</h3>
+<p class="bg"><b>Has:</b> only an amino acid sequence. <b>Wants:</b> a first, simple picture of its structure.</p>
+<p class="tx">Prediction in 1D squeezes the 3D structure into a <b>string</b> with one symbol per residue. Three kinds exist. <b>Secondary structure prediction</b> labels each residue helix (H), strand (S) or coil, because stretches of residues prefer certain structures; it is a pattern-recognition problem that became routine with PSI-BLAST profiles and Hidden Markov Models (tools: PSIPRED, JPred4, PredictProtein, SSPro, JUFO). <b>Solvent accessibility prediction</b> labels each residue <b>buried</b> or <b>exposed</b>, classically from hydrophobicity. <b>Transmembrane helix prediction</b> looks for stretches that cross the membrane: non-polar, 12–35 residues long (typically about 20), connected by globular parts shorter than 60 residues, with the positively charged Arg and Lys mostly on the inside (the <b>positive-inside rule</b>); tools include TMHMM, Phobius, TOPCONS and DeepTMHMM, and for β-barrels PRED-TMBB2 and BOCTOPUS, reaching close to 80% accuracy. Progress in all prediction is measured blind in <b>CASP</b>.</p>
+<p class="one">1D = secondary structure, solvent accessibility, transmembrane helices (≈20 non-polar residues, positive inside).</p>
+</section>
+<section class="st" id="s-homology">
+<h3>28 · Homology modelling in seven steps</h3>
+<p class="bg"><b>Has:</b> a target sequence and a known structure of a similar sequence. <b>Wants:</b> a 3D model of the target.</p>
+<p class="tx">It works because structure changes more slowly than sequence in evolution. 1 <b>Template recognition</b>: BLAST the target against the PDB; in the safe zone (e.g. 50% identity over 150 residues) a template is found. 2 <b>Alignment correction</b>: improve the alignment with a multiple alignment and profiles; a third sequence can bridge two that align badly, and the template structure shows where an Ala should not face a Glu in the core. 3 <b>Backbone generation</b>: copy the template's backbone coordinates for aligned residues. 4 <b>Loop modelling</b>: insertions and deletions are moved into loops, which are built from known loops in the PDB (knowledge-based) or by energy minimisation. 5 <b>Side chains</b>: pick rotamers from libraries, guided by the backbone. 6 <b>Optimisation</b>: alternate rotamer prediction and energy minimisation. 7 <b>Validation</b>: Ramachandran plot, PROCHECK. Above 90% identity the model rivals a crystal structure; below 25% errors are large. Tools: <b>SWISS-MODEL</b> (automatic) and <b>MODELLER</b> (more control); models are stored in the SWISS-MODEL repository and MODBASE, not in the PDB.</p>
+<p class="one">template → alignment → backbone → loops → side chains → optimisation → validation; SWISS-MODEL, MODELLER.</p>
+</section>
+<section class="st" id="s-foldrec">
+<h3>29 · Fold recognition and ab initio: no close template</h3>
+<p class="bg"><b>Has:</b> a sequence without a recognisable relative in the PDB. <b>Wants:</b> still a 3D structure, or at least its fold.</p>
+<p class="tx">Often a "new" protein turns out to have a well-known fold: about 100 folds cover half of all superfamilies, and folds such as the TIM barrel appear in more than 20 superfamilies. <b>Fold recognition</b> (threading, the inverse folding problem) asks which known fold fits the sequence best, even without sequence similarity. Biologists look for distant homology with sensitive tools (PSI-BLAST, HMMs, profile–profile alignment); physicists thread the sequence onto each fold and score the energy. Servers: <b>Phyre2</b>, <b>MUSTER</b>, GenTHREADER. Why do unrelated-looking proteins share folds? Divergent evolution, convergent evolution, a limited number of possible folds, or a wrong analysis (SCOP, CATH and Dali agree only 60% of the time). <b>Ab initio</b> prediction uses only the sequence and physics, which needs simplification: <b>Rosetta</b> builds structures from 9-residue fragments of known proteins and searches for low free energy; <b>Rosetta@home</b> uses volunteers' computers. Ab initio helps annotate genes without homologues and choose targets for structural genomics.</p>
+<p class="one">fold recognition = which known fold fits (threading, Phyre2); ab initio = from sequence alone (Rosetta fragments).</p>
+</section>
+<section class="st" id="s-alphafold">
+<h3>30 · How AlphaFold predicts a structure</h3>
+<p class="bg"><b>Has:</b> a protein sequence and the huge databases of sequences and structures. <b>Wants:</b> an accurate 3D model and an honest idea of how sure it is.</p>
+<p class="tx">DeepMind's <b>AlphaFold</b> beat all teams in CASP 2018 and 2020. It takes three inputs: a <b>multiple sequence alignment</b> of related sequences (the key input), a <b>pair representation</b> of all residue pairs made from the target sequence, and optional <b>templates</b> from the PDB. The core network, the <b>Evoformer</b>, repeated 48 times, lets the MSA and the pair representation update each other until it knows which residues relate. The <b>structure module</b> then gives each residue a rotation and translation in 3D, a small network adds side-chain χ angles, and a <b>relaxation</b> (energy minimisation) fixes small violations; feeding outputs back in, <b>recycling</b>, improves accuracy. Two scores judge the model: <b>pLDDT</b> (0–100, per residue, local confidence, stored in the B-factor column) and <b>PAE</b> (predicted aligned error between pairs of residues, for the relative position of domains). <b>AlphaFold 3</b> (2024) replaces the Evoformer by a simpler pairformer and the structure module by a <b>diffusion</b> module, and predicts complexes with DNA, RNA and ligands. <b>ESMFold</b> uses a protein language model and needs no MSA.</p>
+<p class="one">MSA + pair representation + templates → Evoformer ×48 → structure module → model; pLDDT = local, PAE = relative.</p>
+</section>
+<section class="st" id="s-idp">
+<h3>31 · Proteins without a fixed shape</h3>
+<p class="bg"><b>Has:</b> the old belief that a protein must fold to work. <b>Wants:</b> to understand proteins that work while (partly) unfolded.</p>
+<p class="tx"><b>Intrinsically disordered proteins</b> (IDPs, also IUPs) contain regions without a stable tertiary structure: the backbone and its angles keep changing over time. Such <b>intrinsically disordered regions</b> (IDRs) are a second kind of building block next to folded domains, and they are common: 44% of human protein-coding genes have disordered segments longer than 30 amino acids. Instead of the rigid <b>lock and key</b>, a disordered part may <b>fold as it binds</b>, moulding itself to its partner (the gene regulator CREB), or keep <b>shifting shape</b> even when bound (Sic1, whose six phosphate groups take turns in the binding site). Calcineurin has a disordered region of 95 residues; p53 combines an ordered DNA-binding domain with disordered regions that bind more than 100 partners. <b>Disorder predictors</b> are trained on missing regions in X-ray structures (PONDR, DISOPRED) or on high B-factors (GlobPlot, DisEMBL); IUPred and PrDOS are others. Databases: <b>DisProt</b> (about 1700 curated proteins), <b>D²P²</b> (precomputed predictions for millions of proteins) and <b>MobiDB</b>.</p>
+<p class="one">IDPs work unfolded: fold-as-you-bind (CREB) or shape-shifting (Sic1); predict with PONDR/IUPred, look up in DisProt/MobiDB.</p>
+</section>
+
+</main>
+</body>
+</html>

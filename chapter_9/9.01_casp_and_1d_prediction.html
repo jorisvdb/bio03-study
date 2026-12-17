@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9.1 Structure prediction: the approaches, CASP, and prediction in 1D</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/draw.js" defer></script>
+<script src="assets/quiz.js" defer></script>
+<style>
+  svg.fig { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  svg.fig text { font-family: inherit; font-size: 13px; fill: var(--ink, #222); }
+  svg.fig .muted { fill: #666; font-size: 12px; }
+  svg.fig .b { font-weight: 700; }
+  svg.fig .mono { font-family: Consolas, monospace; font-size: 15px; }
+  .steps li { margin-bottom: 10px; }
+  .steps li strong:first-child { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+
+<nav class="nav"><a href="../chapter_8/8.03_ppi_networks.html">← 8.3 PPI networks</a><a href="index.html">Chapter 9 index</a><a href="9.02_homology_modeling.html">9.2 Homology modeling →</a></nav>
+
+<h1>9.1 Structure prediction: the approaches, CASP, and prediction in 1D</h1>
+<p class="lede">In one sentence: predicting a 3D structure from a sequence is done by homology modeling, fold recognition, ab initio or deep learning, the methods are tested blind in CASP, and the simplest version of the problem writes one structural letter or number per residue (prediction in 1D).</p>
+
+<p><strong>Why it matters.</strong> Experiments (chapter 4) cannot solve every protein. Chapter 9 is about getting a structure from the sequence alone.
+This page covers syllabus 9.1 and 9.2. <strong>Sample exam question 11</strong> asks for three methods of structure prediction in 1D
+(section 3 to 5 of this page).</p>
+
+<!-- ============================================================ -->
+<h2>1. Which approach when? (9.1)</h2>
+<p><strong>Begin state.</strong> You have a protein <strong>sequence</strong> (1D: a row of letters). <strong>Goal:</strong> its <strong>3D structure</strong>,
+including the type of <strong>fold</strong> (the overall 3D arrangement of the chain) it forms. Is it a new fold or an existing fold? The answer decides the method:</p>
+
+<svg class="fig" viewBox="0 0 720 250" role="img" aria-label="Decision tree for choosing a structure prediction method">
+  <rect x="250" y="10" width="220" height="40" rx="8" fill="#eef4ff" stroke="#99b"/>
+  <text x="360" y="35" text-anchor="middle" class="b">sequence of the protein</text>
+  <rect x="10" y="100" width="220" height="56" rx="8" fill="#fff" stroke="#999"/>
+  <text x="120" y="122" text-anchor="middle">homologous structure</text><text x="120" y="142" text-anchor="middle">in the PDB?</text>
+  <rect x="250" y="100" width="220" height="56" rx="8" fill="#fff" stroke="#999"/>
+  <text x="360" y="122" text-anchor="middle">adopts an existing fold,</text><text x="360" y="142" text-anchor="middle">which one fits best?</text>
+  <rect x="490" y="100" width="220" height="56" rx="8" fill="#fff" stroke="#999"/>
+  <text x="600" y="122" text-anchor="middle">no information</text><text x="600" y="142" text-anchor="middle">available</text>
+  <rect x="10" y="190" width="220" height="44" rx="8" fill="#d7ecd2" stroke="#7a7"/>
+  <text x="120" y="210" text-anchor="middle" class="b">comparative / homology</text><text x="120" y="226" text-anchor="middle" class="b">modeling (9.2)</text>
+  <rect x="250" y="190" width="220" height="44" rx="8" fill="#fde7b0" stroke="#cb8"/>
+  <text x="360" y="217" text-anchor="middle" class="b">fold recognition (9.3)</text>
+  <rect x="490" y="190" width="220" height="44" rx="8" fill="#f6c6c6" stroke="#b77"/>
+  <text x="600" y="217" text-anchor="middle" class="b">ab initio (9.3)</text>
+  <g stroke="#555" stroke-width="1.6" fill="none">
+    <path d="M360 50 V75 H120 V100 M360 75 V100 M360 75 H600 V100"/>
+    <path d="M120 156 V190 M360 156 V190 M600 156 V190"/>
+  </g>
+</svg>
+<p class="small">Own drawing of the three questions in syllabus 9.1. In recent years <strong>AlphaFold</strong> (deep learning) has advanced the state of the art beyond these classic routes (page 9.4).</p>
+
+<table>
+  <tr><th>Situation</th><th>Method</th></tr>
+  <tr><td>Homologous structures exist in the PDB</td><td><strong>comparative</strong> or <strong>homology modeling</strong></td></tr>
+  <tr><td>The sequence adopts an existing fold; which one fits best?</td><td><strong>fold recognition</strong></td></tr>
+  <tr><td>No information is available</td><td><strong>ab initio</strong> prediction (Latin: "from the beginning")</td></tr>
+  <tr><td>Last few years</td><td><strong>AlphaFold</strong> and similar methods, using <strong>deep learning</strong> (neural networks with many layers)</td></tr>
+</table>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Doel: de 3D-structuur (en het type <strong>vouw</strong>) uit de sequentie voorspellen. Bestaat er een homologe structuur in de PDB → <strong>homologie- of
+vergelijkende modellering</strong>. Neemt de sequentie een bestaande vouw aan → <strong>vouwherkenning</strong> (fold recognition). Geen informatie →
+<strong>ab initio</strong>. Recent heeft <strong>AlphaFold</strong> met deep learning de stand van de techniek sterk verbeterd.</p></div>
+
+<!-- ============================================================ -->
+<h2>2. Testing the methods blind: CASP, CAFASP and CAPRI (9.1)</h2>
+<p>How do you know which prediction method is best? You test them on proteins whose structure <strong>nobody has seen yet</strong>.</p>
+<ol class="steps">
+  <li><strong>Collect targets.</strong> An <strong>independent group</strong> collects protein targets (sequences) <strong>several months before</strong> their
+  structures are available. The targets are <strong>NMR</strong> and <strong>X-ray</strong> structures (of one or more domains) that are already determined but
+  <strong>not yet published</strong>, or whose determination is expected soon.</li>
+  <li><strong>Predict.</strong> The groups predict the 3D structures from the amino acid sequence and send their results to a server.</li>
+  <li><strong>Compare.</strong> The predictions are compared independently with the real structures, in a quantitative way (with numbers).</li>
+  <li><strong>Discuss.</strong> Results are ranked and reviewed at the <strong>biennial</strong> (every two years) <strong>Asilomar</strong> meeting (predictioncenter.org).</li>
+</ol>
+
+<table>
+  <tr><th>Experiment</th><th>Full name</th><th>What it tests</th></tr>
+  <tr><td><strong>CASP</strong></td><td>Critical Assessment of Structure Prediction</td><td>prediction of the 3D structure (folding) of single proteins; research groups take longer</td></tr>
+  <tr><td><strong>CAFASP</strong></td><td>Critical Assessment of <strong>Fully Automated</strong> Structure Prediction</td><td>the same, but predictions are collected <strong>automatically</strong> from registered prediction <strong>servers</strong>, within a <strong>short</strong> time</td></tr>
+  <tr><td><strong>CAPRI</strong></td><td>Critical Assessment of PRediction of Interactions</td><td><strong>docking</strong> algorithms that predict the structure of <strong>protein-protein complexes</strong> (page 8.2). Based on the CASP model, but it <strong>starts from the 3D structures</strong> of the individual proteins.</td></tr>
+</table>
+
+<div class="callout warn"><span class="tag">CASP or CAPRI?</span>
+<p>CASP starts from a <strong>sequence</strong> and tests <strong>folding</strong> prediction. CAPRI starts from <strong>3D structures</strong> of the partners and tests
+<strong>docking</strong> of a complex. CAFASP is CASP for <strong>automatic servers</strong>.</p></div>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Methoden worden blind getest. Een onafhankelijke groep verzamelt maanden vooraf doelwitten: X-ray- en NMR-structuren die nog niet gepubliceerd zijn. Groepen
+voorspellen uit de sequentie, de vergelijking gebeurt onafhankelijk en kwantitatief, de resultaten worden besproken op de tweejaarlijkse
+<strong>Asilomar</strong>-meeting. <strong>CASP</strong>: structuurvoorspelling (vouwen). <strong>CAFASP</strong>: hetzelfde, volledig automatisch via servers,
+in korte tijd. <strong>CAPRI</strong>: docking van eiwitcomplexen, vertrekkend van de 3D-structuren van de afzonderlijke eiwitten.</p></div>
+
+<!-- ============================================================ -->
+<h2>3. What "prediction in 1D" means (9.2)</h2>
+<p>Structure prediction in 1D is <strong>accurate</strong> and <strong>important</strong>. It is an <strong>extreme simplification</strong> of the prediction
+problem: it <strong>projects the 3D structure into 1D</strong>, as a <strong>string</strong> (a row of symbols) of structural assignments, one per residue.</p>
+
+<svg class="fig" viewBox="0 0 720 150" role="img" aria-label="A sequence with a 1D string of secondary structure and accessibility under it">
+  <text x="20" y="40" class="b">sequence</text>
+  <text x="20" y="80" class="b">secondary structure</text>
+  <text x="20" y="120" class="b">accessibility</text>
+  <g class="mono">
+    <text x="200" y="40">M K L A E V L K K A G T P S V I V F V L G</text>
+    <text x="200" y="80"><tspan fill="#c33">H H H H H H H H H</tspan> <tspan fill="#666">- - - -</tspan> <tspan fill="#36c">S S S S S S S</tspan></text>
+    <text x="200" y="120">e e b b e b b e e e e e e b e b b b b e</text>
+  </g>
+  <text x="200" y="143" class="muted">H = helix, S = sheet (strand), - = coil or loop; b = buried, e = exposed (made-up example)</text>
+</svg>
+
+<p>Each residue gets one symbol, for example H for helix or S for sheet (the syllabus's letters), or a number for how <strong>accessible</strong> it is to
+water. Such strings of per-residue assignments are essentially 1D. The syllabus distinguishes <strong>three methods</strong>:</p>
+<div class="callout key"><span class="tag">Three methods of 1D prediction (sample exam Q11)</span>
+<ol>
+  <li><strong>secondary structure prediction</strong></li>
+  <li><strong>solvent accessibility prediction</strong></li>
+  <li><strong>transmembrane helix prediction</strong></li>
+</ol></div>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Voorspelling in 1D is nauwkeurig en belangrijk: een extreme vereenvoudiging die de 3D-structuur projecteert op een <strong>reeks</strong> van één symbool per
+residu (H = helix, S = sheet, of een getal voor toegankelijkheid). Drie methoden: <strong>secundaire structuur</strong>, <strong>toegankelijkheid voor
+oplosmiddel</strong> en <strong>transmembraanhelices</strong>.</p></div>
+
+<!-- ============================================================ -->
+<h2>4. Secondary structure and solvent accessibility (9.2.1, 9.2.2)</h2>
+<h3>Secondary structure prediction</h3>
+<p><strong>Basic idea:</strong> stretches of successive residues have a <strong>preference</strong> for certain secondary structures (page 2.2: helix,
+strand, loop). So the prediction becomes a <strong>pattern classification problem</strong>, solved with <strong>pattern recognition algorithms</strong>. The
+goal: decide for every residue whether it lies in a <strong>helix</strong>, a <strong>strand</strong>, or <strong>neither</strong> (a coil or loop).</p>
+
+<div class="callout key"><span class="tag">An apparent contradiction</span>
+<p>About <strong>67 out of 100</strong> residues can be exchanged in a protein <strong>without</strong> changing its structure. On the other hand, exchanging
+only a <strong>few</strong> residues can often <strong>destabilise</strong> the structure. The explanation is simple: <strong>evolution has explored all the
+"neutral" mutations</strong> that do not affect the structure. So the variation you see between related sequences shows which changes are harmless.</p></div>
+
+<p>The <strong>breakthrough</strong> for large-scale routine searches came with <strong>PSI-BLAST</strong> (a BLAST search that is repeated with a
+position-specific scoring profile, page 5.3) and <strong>Hidden Markov Models</strong> (HMM; <em>background, not explained in the syllabus:</em> a statistical
+model that describes a whole family of sequences position by position). Popular tools and servers (Table 9.1):</p>
+<p><strong>PredictProtein</strong>, <strong>PSIPRED</strong>, <strong>JPred4</strong>, <strong>SSPro</strong>, <strong>JUFO</strong>.</p>
+
+<h3>Solvent accessibility prediction</h3>
+<p>The idea: if you could predict the secondary-structure pieces accurately, you could predict the whole 3D structure by trying the different ways to fit
+these pieces into 3D space. One <strong>criterion</strong> to judge the solutions is the predicted <strong>solvent accessibility</strong>
+(<strong>solvent</strong> = the surrounding water; accessibility = can water reach the residue?).</p>
+<ul>
+  <li>In its simplest form there are <strong>two states</strong>: <strong>buried</strong> (inside the structure) or <strong>exposed</strong> (at the surface).</li>
+  <li>The classical method is <strong>based on hydrophobicity</strong>: water-fearing residues tend to be buried, water-loving ones exposed (page 2.4).</li>
+  <li>Accessibility can be measured by <strong>rolling a water molecule</strong> (drawn as a ball) over the protein surface (syllabus Figure 9.1): the parts the ball can touch are accessible.</li>
+</ul>
+
+<svg class="fig" viewBox="0 0 600 170" role="img" aria-label="Water ball rolling over a protein surface; buried and exposed residues">
+  <path d="M40 140 Q80 70 140 95 Q190 40 250 85 Q300 50 360 90 Q420 60 470 100 Q520 80 560 140 Z" fill="#e8e0f5" stroke="#776"/>
+  <circle cx="190" cy="40" r="18" fill="#a9d1f5" stroke="#3a7bd5"/><text x="190" y="45" text-anchor="middle" class="b">H₂O</text>
+  <circle cx="300" cy="35" r="18" fill="#a9d1f5" stroke="#3a7bd5" opacity="0.5"/>
+  <path d="M215 35 Q250 15 280 30" fill="none" stroke="#3a7bd5" stroke-width="2"/><polygon points="276,25 286,32 274,36" fill="#3a7bd5"/>
+  <circle cx="250" cy="90" r="9" fill="#4caf50"/><text x="250" y="115" text-anchor="middle" class="muted">exposed</text>
+  <circle cx="300" cy="125" r="9" fill="#e08a1e"/><text x="300" y="155" text-anchor="middle" class="muted">buried</text>
+</svg>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p><strong>Secundaire structuur</strong>: opeenvolgende residuen hebben een voorkeur voor helix, streng of lus; voorspellen is dus een
+<strong>patroonclassificatie</strong>-probleem. Ongeveer <strong>67 op 100</strong> residuen kun je vervangen zonder de structuur te veranderen, maar enkele
+vervangingen kunnen ze destabiliseren: de evolutie heeft alle neutrale mutaties al uitgeprobeerd. Doorbraak: <strong>PSI-BLAST</strong> en <strong>HMM</strong>.
+Tools: PredictProtein, PSIPRED, JPred4, SSPro, JUFO. <strong>Toegankelijkheid</strong>: twee toestanden, <strong>begraven</strong> of <strong>blootgesteld</strong>;
+klassiek op basis van <strong>hydrofobiciteit</strong>; gemeten door een watermolecule over het oppervlak te rollen.</p></div>
+
+<!-- ============================================================ -->
+<h2>5. Transmembrane helix prediction (9.2.3)</h2>
+<p><strong>Transmembrane</strong> (TM) proteins cross the <strong>membrane</strong> (the fatty layer around a cell, Dutch: membraan). They are still a big
+challenge for experiments: they <strong>do not crystallise</strong> and are also <strong>difficult for NMR</strong>. So prediction is valuable.</p>
+<p>Two main classes of membrane proteins:</p>
+<ul>
+  <li>proteins that put <strong>α-helices</strong> through the membrane (<strong>TM helices</strong>);</li>
+  <li>proteins that form <strong>pores</strong> through <strong>β-strands</strong> (β-barrels, page 2.3).</li>
+</ul>
+<p>The newest algorithms reach an accuracy <strong>close to 80%</strong>, for both α-helical and β-barrel TM proteins (Tsirigos et al., 2018).</p>
+
+<h3>Four observations used to predict TM helices</h3>
+<ol class="steps">
+  <li><strong>Length and polarity.</strong> TM helices are mostly <strong>non-polar</strong> and between <strong>12 and 35 residues</strong> long, typically <strong>~20</strong>.</li>
+  <li><strong>Short loops between them.</strong> The globular regions between membrane helices are typically <strong>shorter than 60</strong> residues.</li>
+  <li><strong>Positive-inside rule.</strong> Most TM proteins have a specific distribution of the <strong>positively charged</strong> amino acids <strong>Arg</strong>
+  and <strong>Lys</strong>: more of them on the <strong>inside</strong> (the cytoplasm side) of the membrane (Nilsson and von Heijne, 1990). This tells which way the protein sits in the membrane.</li>
+  <li><strong>Long regions look different.</strong> Long globular regions (&gt;60 amino acids) differ in composition from shorter regions.</li>
+</ol>
+
+<svg class="fig" viewBox="0 0 700 220" role="img" aria-label="Membrane with three helices, loops and positive charges inside">
+  <rect x="20" y="70" width="660" height="80" fill="#fdf1d6" stroke="#cb8"/>
+  <text x="30" y="62" class="muted">outside</text><text x="30" y="172" class="muted">inside (cytoplasm)</text>
+  <text x="600" y="115" class="muted">membrane</text>
+  <g fill="#f6c6c6" stroke="#b55">
+    <rect x="140" y="60" width="34" height="100" rx="14"/><rect x="300" y="60" width="34" height="100" rx="14"/><rect x="460" y="60" width="34" height="100" rx="14"/>
+  </g>
+  <g fill="none" stroke="#555" stroke-width="2.5">
+    <path d="M60 195 Q100 200 157 160"/>
+    <path d="M157 60 Q230 10 317 60"/>
+    <path d="M317 160 Q390 210 477 160"/>
+    <path d="M477 60 Q540 25 600 40"/>
+  </g>
+  <g font-weight="700" fill="#2a5bd7">
+    <text x="95" y="190">+</text><text x="125" y="180">+</text><text x="365" y="195">+</text><text x="395" y="198">+</text><text x="430" y="190">+</text>
+  </g>
+  <text x="225" y="25" class="muted">loop &lt; 60 residues</text>
+  <text x="157" y="215" text-anchor="middle" class="muted">TM helix: 12–35, ~20 residues, non-polar</text>
+  <text x="690" y="205" text-anchor="end" class="b" fill="#2a5bd7">+ = Arg, Lys: positive inside</text>
+</svg>
+<p class="small">Own drawing after syllabus Figure 9.2.</p>
+
+<h3>Tools (Table 9.2)</h3>
+<table>
+  <tr><th>Kind of protein</th><th>Tools</th></tr>
+  <tr><td>α-helical</td><td><strong>TMHMM2</strong>, <strong>MEMSAT3</strong></td></tr>
+  <tr><td>α-helical + signal peptide</td><td><strong>Phobius</strong>, <strong>MEMSAT-SVM</strong>, <strong>TOPCONS2</strong>, <strong>DeepTMHMM</strong></td></tr>
+  <tr><td>β-barrels</td><td><strong>PRED-TMBB2</strong>, <strong>BOCTOPUS</strong></td></tr>
+</table>
+<p class="small"><em>Background, not explained in the syllabus:</em> a <strong>signal peptide</strong> is a short stretch at the start of a protein that sends
+it to the membrane or out of the cell. It is also hydrophobic, so a predictor must not mistake it for a TM helix.</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Transmembraaneiwitten kristalliseren niet en zijn moeilijk voor NMR. Twee klassen: <strong>TM-helices</strong> (α) en <strong>poriën uit β-strengen</strong>
+(β-barrels). Nieuwste algoritmen: bijna <strong>80%</strong> juist. Regels: TM-helices zijn <strong>apolair</strong>, <strong>12–35</strong> residuen (meestal
+<strong>~20</strong>); lussen ertussen meestal <strong>&lt; 60</strong> residuen; <strong>positive-inside rule</strong>: Arg en Lys zitten vooral aan de
+<strong>binnenkant</strong>; lange globulaire stukken (&gt;60) hebben een andere samenstelling. Tools: TMHMM2, MEMSAT3; met signaalpeptide Phobius, MEMSAT-SVM,
+TOPCONS2, DeepTMHMM; β-barrels PRED-TMBB2, BOCTOPUS.</p></div>
+
+<!-- ============================================================ -->
+<h2>6. Vocabulary</h2>
+<table>
+  <tr><th>Term</th><th>Nederlands</th><th>Meaning</th></tr>
+  <tr><td>fold</td><td>vouw</td><td>overall 3D arrangement of the chain</td></tr>
+  <tr><td>homology / comparative modeling</td><td>homologiemodellering</td><td>build a model from a known related structure</td></tr>
+  <tr><td>fold recognition</td><td>vouwherkenning</td><td>find which known fold the sequence adopts</td></tr>
+  <tr><td>ab initio</td><td>ab initio, vanaf nul</td><td>prediction without a template</td></tr>
+  <tr><td>deep learning</td><td>deep learning</td><td>learning with neural networks of many layers</td></tr>
+  <tr><td>CASP / CAFASP</td><td>CASP / CAFASP</td><td>blind tests of (fully automated) structure prediction</td></tr>
+  <tr><td>CAPRI</td><td>CAPRI</td><td>blind test of docking complexes</td></tr>
+  <tr><td>biennial</td><td>tweejaarlijks</td><td>every two years</td></tr>
+  <tr><td>prediction in 1D</td><td>1D-voorspelling</td><td>one structural symbol per residue</td></tr>
+  <tr><td>pattern classification</td><td>patroonclassificatie</td><td>sorting items into classes from patterns</td></tr>
+  <tr><td>neutral mutation</td><td>neutrale mutatie</td><td>change that does not affect the structure</td></tr>
+  <tr><td>solvent accessibility</td><td>toegankelijkheid voor oplosmiddel</td><td>whether water can reach the residue</td></tr>
+  <tr><td>buried / exposed</td><td>begraven / blootgesteld</td><td>inside / at the surface</td></tr>
+  <tr><td>transmembrane (TM)</td><td>transmembraan</td><td>crossing the membrane</td></tr>
+  <tr><td>positive-inside rule</td><td>positive-inside-regel</td><td>Arg and Lys mostly on the inside</td></tr>
+  <tr><td>signal peptide</td><td>signaalpeptide</td><td>short address label at the start of a protein</td></tr>
+</table>
+
+<h2>7. What the exam expects</h2>
+<ul>
+  <li><strong>Sample exam question 11</strong>: three methods for structure prediction in 1D: <strong>secondary structure, solvent accessibility,
+  transmembrane helix</strong> prediction. In MC: pick the odd one out (e.g. homology modeling is 3D, not 1D).</li>
+  <li>Which approach when: homologue in PDB → homology modeling; existing fold → fold recognition; nothing → ab initio.</li>
+  <li>CASP vs CAFASP vs CAPRI: what each tests and from what it starts; the Asilomar meeting.</li>
+  <li>The four TM-helix rules (12–35 / ~20 residues, loops &lt;60, positive-inside, long regions differ) and the ~80% accuracy.</li>
+  <li>Recognise tool names: PSIPRED, JPred4, PredictProtein (secondary structure); TMHMM2, Phobius, TOPCONS2, DeepTMHMM (TM α); PRED-TMBB2, BOCTOPUS (β-barrel).</li>
+</ul>
+
+<h2>8. Questions and answers</h2>
+<dl class="qa">
+  <dt>Which method do you use when homologous structures are present in the PDB?</dt>
+  <dd>Comparative or homology modeling.</dd>
+  <dt>And when the sequence adopts an existing fold but you do not know which one? And when no information is available?</dt>
+  <dd>Fold recognition; ab initio prediction.</dd>
+  <dt>How does CASP work?</dt>
+  <dd>An independent group collects target sequences months before their (X-ray or NMR) structures are published; groups predict the structures and send them in; predictions are compared quantitatively and discussed at the biennial Asilomar meeting.</dd>
+  <dt>How does CAFASP differ from CASP?</dt>
+  <dd>CAFASP collects predictions automatically from registered servers within a short time; CASP predictions take longer.</dd>
+  <dt>How does CAPRI differ from CASP?</dt>
+  <dd>CAPRI tests docking of protein-protein complexes and starts from the 3D structures of the individual proteins; CASP tests folding prediction from sequence.</dd>
+  <dt>What is structure prediction in 1D?</dt>
+  <dd>An extreme simplification that projects the 3D structure into a string with one structural assignment per residue (e.g. H/S or an accessibility number).</dd>
+  <dt>Name the three methods of 1D prediction.</dt>
+  <dd>Secondary structure prediction, solvent accessibility prediction and transmembrane helix prediction.</dd>
+  <dt>How can 67 of 100 residues be exchanged without changing the structure, while a few exchanges destabilise it?</dt>
+  <dd>Evolution has already explored all the neutral mutations that do not affect the structure.</dd>
+  <dt>What was the breakthrough for large-scale secondary structure prediction?</dt>
+  <dd>The development of PSI-BLAST and Hidden Markov Models (HMM).</dd>
+  <dt>What are the two states in simple solvent accessibility prediction, and on what is the classical method based?</dt>
+  <dd>Buried or exposed; based on hydrophobicity.</dd>
+  <dt>Why are transmembrane proteins hard for experiments?</dt>
+  <dd>They do not crystallise and are difficult to determine by NMR.</dd>
+  <dt>What is the positive-inside rule?</dt>
+  <dd>Most TM proteins have more positively charged residues (Arg, Lys) on the inside of the membrane.</dd>
+  <dt>How long are TM helices?</dt>
+  <dd>Between 12 and 35 residues, typically about 20, and mostly non-polar.</dd>
+</dl>
+
+<h2>9. To memorize</h2>
+<div class="callout memo"><span class="tag">Learn these by heart</span>
+<ul>
+  <li>Homologue in PDB → homology modeling; existing fold → fold recognition; nothing → ab initio; now also AlphaFold (deep learning).</li>
+  <li>CASP = structure prediction, blind, targets = unpublished X-ray/NMR structures; biennial Asilomar meeting.</li>
+  <li>CAFASP = fully automated servers, short time. CAPRI = docking of complexes, starts from 3D structures.</li>
+  <li>1D prediction = string of one assignment per residue; extreme simplification, accurate and important.</li>
+  <li>Three 1D methods: secondary structure, solvent accessibility, transmembrane helices.</li>
+  <li>Secondary structure = pattern classification: helix, strand or neither (coil/loop).</li>
+  <li>67/100 residues exchangeable; evolution explored all neutral mutations; breakthrough PSI-BLAST + HMM.</li>
+  <li>Tools: PredictProtein, PSIPRED, JPred4, SSPro, JUFO.</li>
+  <li>Accessibility: buried vs exposed, classically from hydrophobicity; rolling water ball.</li>
+  <li>TM: don't crystallise; helices or β-barrels; ~80%; 12–35 (~20) non-polar; loops &lt;60; positive-inside (Arg, Lys).</li>
+  <li>TM tools: TMHMM2, MEMSAT3 | Phobius, MEMSAT-SVM, TOPCONS2, DeepTMHMM | PRED-TMBB2, BOCTOPUS.</li>
+</ul></div>
+
+<h2>10. Mini-quiz</h2>
+<p class="small">Written by Claude in the multiple-choice style of the exam; there is no official quiz for this course. Answer in your head, then click to check.</p>
+<div class="mq-tools"><button class="show" type="button">Show all answers</button><button class="hide" type="button">Hide all answers</button></div>
+<ol class="mq">
+  <li>Which of these is <strong>not</strong> a method of structure prediction in 1D?
+    <ul class="opts" data-l="a">
+      <li>secondary structure prediction</li>
+      <li>solvent accessibility prediction</li>
+      <li>transmembrane helix prediction</li>
+      <li>homology modeling</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> Homology modeling builds a full 3D model. The three 1D methods are a, b and c (sample exam Q11).</p></div></details></li>
+  <li>A protein sequence has a clear homologue with a known structure in the PDB. Which approach is most appropriate?
+    <ul class="opts" data-l="a">
+      <li>ab initio</li>
+      <li>fold recognition</li>
+      <li>homology (comparative) modeling</li>
+      <li>docking</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> With a homologous template, homology modeling. Fold recognition is for an existing fold without a recognisable homologue; ab initio when no information is available.</p></div></details></li>
+  <li>What kind of targets are used in CASP?
+    <ul class="opts" data-l="a">
+      <li>old structures from the PDB with known coordinates</li>
+      <li>X-ray and NMR structures that are determined but not yet published, or expected soon</li>
+      <li>only AlphaFold models</li>
+      <li>random sequences that do not fold</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The test must be blind: nobody may know the answer yet. Targets are collected months before the structures become available.</p></div></details></li>
+  <li>What is special about CAFASP compared with CASP?
+    <ul class="opts" data-l="a">
+      <li>it tests docking of complexes</li>
+      <li>predictions are collected automatically from registered servers within a short time</li>
+      <li>it only uses NMR structures</li>
+      <li>it is held every ten years</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Fully Automated. Option a describes CAPRI.</p></div></details></li>
+  <li>CAPRI differs from CASP because CAPRI:
+    <ul class="opts" data-l="a">
+      <li>starts from the amino acid sequence only</li>
+      <li>tests docking algorithms and starts from the 3D structures of the individual proteins</li>
+      <li>tests secondary structure prediction</li>
+      <li>does not compare with experimental structures</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Critical Assessment of PRediction of Interactions: complexes, from known single structures.</p></div></details></li>
+  <li>Where are CASP results ranked and reviewed?
+    <ul class="opts" data-l="a">
+      <li>at the annual PDB meeting in Brookhaven</li>
+      <li>at the biennial Asilomar meeting</li>
+      <li>in the SCOP database</li>
+      <li>at CERN</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Every two years, at Asilomar (predictioncenter.org).</p></div></details></li>
+  <li>Secondary structure prediction is treated as which kind of problem?
+    <ul class="opts" data-l="a">
+      <li>an energy minimisation problem</li>
+      <li>a pattern classification problem</li>
+      <li>a phase problem</li>
+      <li>a docking problem</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Stretches of residues prefer certain structures, so each residue is classified as helix, strand or neither with pattern recognition algorithms.</p></div></details></li>
+  <li>About 67 of 100 residues can be exchanged without changing the structure. The syllabus explains this as:
+    <ul class="opts" data-l="a">
+      <li>proteins have no fixed structure</li>
+      <li>evolution has explored all the neutral mutations that do not affect the structure</li>
+      <li>only glycine matters for the structure</li>
+      <li>secondary structure does not depend on sequence</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The variation seen in nature is the harmless variation; a few other exchanges can still destabilise the protein.</p></div></details></li>
+  <li>Which developments made large-scale routine secondary structure prediction possible?
+    <ul class="opts" data-l="a">
+      <li>X-ray crystallography and NMR</li>
+      <li>PSI-BLAST and Hidden Markov Models</li>
+      <li>AutoDock and GOLD</li>
+      <li>SCOP and CATH</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> PSI-BLAST and HMMs.</p></div></details></li>
+  <li>The classical method for solvent accessibility prediction is based on:
+    <ul class="opts" data-l="a">
+      <li>hydrophobicity</li>
+      <li>the B-factor</li>
+      <li>the molecular weight</li>
+      <li>the number of cysteines</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> Hydrophobic residues tend to be buried, others exposed: two states, buried or exposed.</p></div></details></li>
+  <li>Which length is typical for a transmembrane helix?
+    <ul class="opts" data-l="a">
+      <li>about 5 residues</li>
+      <li>about 20 residues (range 12–35), mostly non-polar</li>
+      <li>more than 60 residues, mostly charged</li>
+      <li>exactly 3.6 residues</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> 12–35, typically ~20, non-polar. 3.6 is the number of residues per turn of an α-helix (page 2.2), not a length.</p></div></details></li>
+  <li>The positive-inside rule says that:
+    <ul class="opts" data-l="a">
+      <li>Asp and Glu are mostly on the inside of the membrane</li>
+      <li>Arg and Lys are mostly on the inside of the membrane</li>
+      <li>TM helices are positively charged</li>
+      <li>β-barrels have their positive residues outside</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The positively charged Arg and Lys are concentrated on the inside; this tells the orientation of the protein in the membrane. Asp and Glu are negative.</p></div></details></li>
+  <li>Which tools predict β-barrel transmembrane proteins?
+    <ul class="opts" data-l="a">
+      <li>TMHMM2 and MEMSAT3</li>
+      <li>PRED-TMBB2 and BOCTOPUS</li>
+      <li>PSIPRED and JPred4</li>
+      <li>ClusPro and ZDOCK</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> TMHMM2 and MEMSAT3 are for α-helical TM proteins; PSIPRED and JPred4 for secondary structure; ClusPro and ZDOCK are docking servers.</p></div></details></li>
+  <li>Why is transmembrane prediction important?
+    <ul class="opts" data-l="a">
+      <li>TM proteins are easy to crystallise, so predictions are only a check</li>
+      <li>TM proteins do not crystallise and are difficult for NMR</li>
+      <li>TM proteins have no secondary structure</li>
+      <li>TM proteins are always disordered</li>
+    </ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Experiments struggle with them, so prediction fills the gap; new algorithms reach close to 80% accuracy.</p></div></details></li>
+</ol>
+
+<nav class="nav" style="margin-top:40px"><a href="../chapter_8/8.03_ppi_networks.html">← 8.3 PPI networks</a><a href="index.html">Chapter 9 index</a><a href="9.02_homology_modeling.html">9.2 Homology modeling →</a></nav>
+</main>
+</body>
+</html>

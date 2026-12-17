@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.5 Structural genomics and dynamic light scattering</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/draw.js" defer></script>
+<script src="assets/quiz.js" defer></script>
+<style>
+  svg.fig { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  svg.fig text { font-family: inherit; font-size: 13px; fill: var(--ink, #222); }
+  svg.fig .muted { fill: #666; font-size: 12px; }
+  svg.fig .b { font-weight: 700; }
+  .steps li { margin-bottom: 10px; }
+  .steps li strong:first-child { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+
+<nav class="nav"><a href="4.04_electron_microscopy.html">← 4.4 Electron microscopy</a><a href="index.html">Chapter 4 index</a><a href="../chapter_5/5.01_pdb.html">5.1 The Protein Data Bank →</a></nav>
+
+<h1>4.5 Structural genomics and dynamic light scattering</h1>
+<p class="lede">In one sentence: once whole genomes were known, big <strong>structural genomics</strong> projects tried to solve protein structures on an industrial scale, with a pipeline from gene to structure in which <strong>dynamic light scattering</strong> checks whether a protein sample is fit to crystallize.</p>
+
+<p><strong>Why it matters.</strong> These projects filled the PDB with thousands of new structures and new folds, and they built the
+automated pipelines still used today. Sample exam question 13 asks what <strong>dynamic light scattering</strong> (DLS) is and what it is used for: that is
+section 3. This page covers syllabus 4.5 (4.5.1 to 4.5.3). Note: the syllabus (in 9.5) calls structural genomics "the next chapter"; it means this section.</p>
+
+<!-- ============================================================ -->
+<h2>1. Structural genome projects (4.5.1)</h2>
+<p>The complete <strong>genomes</strong> (all the DNA of an organism) of humans, mice, fruit flies, roundworms, fungi, archaea and important disease-causing
+bacteria became available, and many more are added every year. That was a big challenge for structural biology: thousands of new proteins without a known
+shape. X-ray crystallographers, NMR spectroscopists and computational biologists did <strong>large-scale structure determinations</strong> to get an overview of
+the "protein structure universe". These <strong>structural genomics</strong> (SG) projects delivered many experimental structures and an even larger number of
+<strong>calculated models</strong> of related structures.</p>
+
+<div class="callout key"><span class="tag">The wwPDB and the rule about models</span>
+<p>The <strong>worldwide Protein Data Bank (wwPDB)</strong> is the central archive for X-ray and NMR structures of proteins, nucleic acids and other macromolecular
+complexes. The atomic coordinates of more than <strong>180 000</strong> experimentally determined structures can be downloaded for free. General rule:
+<strong>the PDB does not contain calculated models</strong> of structures (chapter 5 and chapter 9 come back to this).</p></div>
+
+<h3>The big projects</h3>
+<table>
+  <tr><th>Project</th><th>Where, when</th><th>Numbers from the syllabus</th></tr>
+  <tr><td><strong>Protein 3000</strong></td><td>Japan, 2002–2007</td><td>Goal: at least <strong>3000</strong> structures. More than 2500 came from the <strong>RIKEN</strong> Structural Genomics/Proteomics Initiative (<strong>RSGI</strong>); another 500 from other centres.</td></tr>
+  <tr><td><strong>PSI-1</strong> (Protein Structure Initiative, phase 1)</td><td>USA, by the NIGMS (National Institute of General Medical Sciences), 2000–2005, about <strong>$270 million</strong></td><td>Main goal: <strong>develop methods</strong> to streamline structure determination. About <strong>1200</strong> structures, of which about <strong>700 unique</strong> (less than 30% similar to known structures).</td></tr>
+  <tr><td><strong>PSI-2</strong></td><td>2005–2010, <strong>$325 million</strong></td><td>Used and optimized the PSI-1 pipeline. Centres grew to <strong>14</strong>, adding the PSI Materials Repository (PSI-MR, 2006) and the PSI Structural Genomics Knowledge Base (<strong>PSI-SGKB</strong>, 2008). By August 2010: <strong>4800</strong> structures, <strong>4100 unique</strong> (less than 30% sequence identity with known proteins).</td></tr>
+</table>
+<ul>
+  <li>PSI groups included the <strong>New York Structural Genomics Research Consortium</strong> (NYSGRC, large-scale) and the Center for Eukaryotic Structural Genomics (specialized).</li>
+  <li>At the time, the PSI consortia delivered the <strong>majority of the targets for CASP</strong> (the structure-prediction competition of chapter 9).</li>
+  <li>The <strong>PSI SGKB</strong> portal holds ID codes, sequences, links (external URLs) and annotations. Other PSI data portals: <strong>TargetDB</strong> and <strong>PepcDB</strong> (with protocols).</li>
+</ul>
+<p class="small">"Unique" here means: a new structure that is less than 30% identical in sequence to any structure already known, so it adds something new.</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Toen volledige genomen beschikbaar kwamen, begonnen <strong>structural genomics</strong>-projecten structuren op grote schaal te bepalen, om een overzicht van het
+"eiwitstructuur-universum" te krijgen. De <strong>wwPDB</strong> is het centrale archief (meer dan 180 000 experimentele structuren, gratis); regel: <strong>geen berekende
+modellen in de PDB</strong>. <strong>Protein 3000</strong> (Japan, 2002–2007, doel: minstens 3000 structuren, meer dan 2500 van RIKEN/RSGI). <strong>PSI</strong> (VS, NIGMS):
+<strong>PSI-1</strong> 2000–2005, $270 miljoen, methodes ontwikkelen, ±1200 structuren (±700 uniek); <strong>PSI-2</strong> 2005–2010, $325 miljoen, 14 centra, PSI-MR en
+PSI-SGKB; tegen augustus 2010 4800 structuren (4100 uniek, &lt; 30% identiteit). PSI leverde de meeste CASP-doelwitten.</p></div>
+
+<!-- ============================================================ -->
+<h2>2. NYSGRC case study: the MDD pipeline (4.5.2)</h2>
+<p>The first structures of the NYSGRC were proteins of <strong>baker's yeast</strong>, <em>Saccharomyces cerevisiae</em>: an intensely studied eukaryote with a fully
+known genome and many genes that have a human counterpart (homolog).</p>
+<p><strong>How targets were chosen.</strong> The yeast proteins were run through <strong>automated comparative modeling</strong> (building models from known related
+structures). Every yeast protein that was close enough to an existing PDB structure to be modelled was set aside. What remained were yeast proteins
+<strong>without any structural information</strong>: those were the interesting targets.</p>
+
+<p>The example: <strong>MDD</strong>, mevalonate-5-diphosphate decarboxylase, an enzyme of the <strong>sterol/isoprenoid biosynthesis</strong> pathway (the chain of
+reactions that builds sterols such as cholesterol). It was used to develop a structural genomics <strong>pipeline</strong> (syllabus Figure 4.34).</p>
+
+<h3>The pipeline, step by step</h3>
+<ol class="steps">
+  <li><strong>Express.</strong> The yeast MDD gene (<strong>396</strong> amino acids) was expressed in <strong>E. coli</strong> as a <strong>fusion protein</strong> with an
+  <strong>N-terminal hexa-histidine tag (6xHis)</strong>: six histidines stuck to the start of the protein. <em>(Background, not in the syllabus: such a tag makes the
+  protein easy to purify, because it sticks to a column that binds histidines.)</em></li>
+  <li><strong>Characterize.</strong> The recombinant (made from a foreign gene) MDD was checked with <strong>dynamic light scattering</strong> (DLS, section 3) and with
+  <strong>mass spectrometry</strong> (<strong>MALDI</strong>, a way to weigh molecules very precisely).</li>
+  <li><strong>Screen.</strong> Crystallization screenings tested a wide range of conditions until crystals that diffract were found.</li>
+  <li><strong>Label.</strong> MDD was produced with <strong>selenomethionine (SeMet)</strong> built in, then crystallized.</li>
+  <li><strong>Solve.</strong> The structure was solved with <strong>MAD</strong> (multi-wavelength anomalous diffraction, page 4.2).</li>
+  <li><strong>Interpret.</strong> MDD is an <strong>α/β domain with a deep gap</strong> (cleft). It forms a <strong>symmetrical dimer</strong> (two identical copies); each monomer has
+  <strong>three antiparallel β-sheets</strong> and three sets of α-helices. The sequence alignment shows <strong>conserved segments at the gap</strong>. A possible
+  <strong>ATP-binding site</strong> or <strong>P-loop</strong> lies on the surface inside the cavity. Electrostatic calculations show a <strong>positively charged site</strong> in the
+  cavity: a candidate to bind the <strong>negatively charged substrate</strong> mevalonate-5-diphosphate (opposite charges attract).</li>
+  <li><strong>Compare.</strong> Compared with the PDB in 2000, no similar structures were found: MDD suggested a <strong>novel protein fold</strong>.</li>
+  <li><strong>Model the family.</strong> Homology modeling with <strong>MODPIPE</strong> and MDD as template gave models for all known and possible MDDs, plus several small
+  kinases such as <strong>galactokinase</strong> (GK) and <strong>homoserine kinase</strong> (HSK). One experimental structure → many models.</li>
+</ol>
+
+<svg class="fig" viewBox="0 0 720 110" role="img" aria-label="Structural genomics pipeline">
+  <defs><marker id="ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#333"/></marker></defs>
+  <g>
+    <rect x="5" y="25" width="95" height="50" rx="8" fill="#eef4ff" stroke="#99b"/><text x="52" y="47" text-anchor="middle" class="b">target</text><text x="52" y="64" text-anchor="middle" class="muted">no structure yet</text>
+    <rect x="120" y="25" width="95" height="50" rx="8" fill="#eef4ff" stroke="#99b"/><text x="167" y="47" text-anchor="middle" class="b">express</text><text x="167" y="64" text-anchor="middle" class="muted">E. coli, 6xHis</text>
+    <rect x="235" y="25" width="95" height="50" rx="8" fill="#fff4d6" stroke="#c9a640"/><text x="282" y="47" text-anchor="middle" class="b">check</text><text x="282" y="64" text-anchor="middle" class="muted">DLS, MALDI</text>
+    <rect x="350" y="25" width="95" height="50" rx="8" fill="#eef4ff" stroke="#99b"/><text x="397" y="47" text-anchor="middle" class="b">crystallize</text><text x="397" y="64" text-anchor="middle" class="muted">screens, SeMet</text>
+    <rect x="465" y="25" width="95" height="50" rx="8" fill="#eef4ff" stroke="#99b"/><text x="512" y="47" text-anchor="middle" class="b">solve</text><text x="512" y="64" text-anchor="middle" class="muted">MAD phasing</text>
+    <rect x="580" y="25" width="135" height="50" rx="8" fill="#eef4ff" stroke="#99b"/><text x="647" y="47" text-anchor="middle" class="b">analyse + model</text><text x="647" y="64" text-anchor="middle" class="muted">new fold; MODPIPE</text>
+    <line x1="100" y1="50" x2="117" y2="50" stroke="#333" stroke-width="2" marker-end="url(#ap)"/><line x1="215" y1="50" x2="232" y2="50" stroke="#333" stroke-width="2" marker-end="url(#ap)"/><line x1="330" y1="50" x2="347" y2="50" stroke="#333" stroke-width="2" marker-end="url(#ap)"/><line x1="445" y1="50" x2="462" y2="50" stroke="#333" stroke-width="2" marker-end="url(#ap)"/><line x1="560" y1="50" x2="577" y2="50" stroke="#333" stroke-width="2" marker-end="url(#ap)"/>
+  </g>
+  <text x="360" y="100" text-anchor="middle" class="muted">MDD (yeast) through the NYSGRC pipeline; after syllabus Figure 4.34</text>
+</svg>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Het NYSGRC begon met eiwitten van bakkersgist (<em>S. cerevisiae</em>). Doelwitten: gisteiwitten waarvoor nog geen enkele structurele informatie bestond (na
+automatisch vergelijkend modelleren). Voorbeeld <strong>MDD</strong> (enzym van de sterol/isoprenoïdsynthese, 396 aminozuren): tot expressie gebracht in <strong>E. coli</strong>
+met een <strong>N-terminale 6xHis-tag</strong>, gecontroleerd met <strong>DLS</strong> en massaspectrometrie (<strong>MALDI</strong>), kristallisatie-screens, met
+<strong>selenomethionine</strong>, opgelost met <strong>MAD</strong>. Resultaat: een α/β-domein met een diepe spleet, symmetrische dimeer, een mogelijke ATP-bindingsplaats
+(<strong>P-loop</strong>) en een positief geladen plek voor het negatief geladen substraat. Geen gelijkaardige structuur in de PDB (2000): een <strong>nieuwe vouwing</strong>.
+Met <strong>MODPIPE</strong> werden daarna modellen gemaakt voor alle MDD's en enkele kleine kinasen.</p></div>
+
+<!-- ============================================================ -->
+<h2>3. Dynamic light scattering (DLS)</h2>
+<p><strong>Begin state.</strong> You have a purified protein in solution. <strong>Goal:</strong> know, before you spend weeks on crystallization, whether the molecules are
+all alike and loose, or clumped together.</p>
+<ol class="steps">
+  <li><strong>Shine a laser.</strong> DLS shines <strong>laser light</strong> through the solution.</li>
+  <li><strong>Measure the scattering.</strong> The dissolved macromolecules <strong>scatter</strong> the light. DLS measures that scattered light.</li>
+  <li><strong>Read the result.</strong> From it you get:
+    <ul>
+      <li>the <strong>hydrodynamic dimensions</strong>: the size of the molecules as they move through the liquid;</li>
+      <li>the <strong>polydispersity</strong>: whether the particles have one size or many sizes;</li>
+      <li><strong>aggregation</strong> effects: whether molecules stick together into clumps (aggregates).</li>
+    </ul></li>
+  <li><strong>Why it matters.</strong> These are important parameters for <strong>crystallization</strong>: a good crystal needs a pure, homogeneous sample (page 4.1).</li>
+</ol>
+<svg class="fig" viewBox="0 0 640 215" role="img" aria-label="DLS result: monodisperse one peak versus polydisperse several peaks">
+  <g transform="translate(30,10)">
+    <line x1="0" y1="140" x2="260" y2="140" stroke="#333"/><line x1="0" y1="140" x2="0" y2="10" stroke="#333"/>
+    <path d="M20 140 C80 140 100 20 120 20 S160 140 220 140" fill="#cfe0f7" stroke="#36c" stroke-width="2"/>
+    <text x="130" y="185" text-anchor="middle" class="b">monodisperse = homogeneous</text>
+    <text x="130" y="200" text-anchor="middle" class="muted">one size: good for crystallization</text>
+    <text x="258" y="158" text-anchor="end" class="muted">particle size →</text>
+  </g>
+  <g transform="translate(350,10)">
+    <line x1="0" y1="140" x2="260" y2="140" stroke="#333"/><line x1="0" y1="140" x2="0" y2="10" stroke="#333"/>
+    <path d="M10 140 C40 140 50 60 65 60 S90 140 110 140 C130 140 140 90 160 90 S190 140 205 140 C215 140 225 40 235 40 S250 140 258 140" fill="#f7d0c6" stroke="#c33" stroke-width="2"/>
+    <text x="130" y="185" text-anchor="middle" class="b">polydisperse = heterogeneous</text>
+    <text x="130" y="200" text-anchor="middle" class="muted">many sizes, aggregates</text>
+    <text x="258" y="158" text-anchor="end" class="muted">particle size →</text>
+  </g>
+</svg>
+<p class="small">The two typical results of syllabus Figure 4.35 (drawn as simple size curves): left a <strong>monodispersed</strong> or homogeneous mixture, right a <strong>polydispersed</strong> or heterogeneous mixture.</p>
+
+<div class="callout warn"><span class="tag">Do not confuse</span>
+<p>DLS uses <strong>laser light</strong> on a <strong>solution</strong> to check the sample. X-ray diffraction uses <strong>X-rays</strong> on a <strong>crystal</strong> to find the
+structure. DLS does not give a structure; it tells you whether the sample is worth crystallizing.</p></div>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p><strong>Dynamische lichtverstrooiing (DLS)</strong> meet <strong>laserlicht</strong> dat verstrooid wordt door opgeloste macromoleculen. Je leert er de
+<strong>hydrodynamische afmetingen</strong> (grootte in oplossing), de <strong>polydispersiteit</strong> (één of veel groottes) en <strong>aggregatie</strong> (klonteren) uit:
+belangrijk om te weten of een eiwit zal kristalliseren. Resultaat: <strong>monodispers</strong> (homogeen, één piek, goed) of <strong>polydispers</strong> (heterogeen, meerdere
+groottes).</p></div>
+
+<!-- ============================================================ -->
+<h2>4. Impact and criticism (4.5.3)</h2>
+<table>
+  <tr><th>Impact (2006)</th><th>Criticism</th></tr>
+  <tr><td>About <strong>2/3</strong> of the world's structural genomics data came from PSI centres. They delivered <strong>20% new Pfam families</strong> (versus 5% from non-SG work) and <strong>16% new SCOP folds and superfamilies</strong> (versus 4% non-SG).
+  <p class="small">Pfam = a database of protein families; SCOP = a classification of protein structures (page 5.4).</p></td>
+  <td>The structural biology community believes the main result of PSI, PDB structures with coordinates, does <strong>not outweigh the cost</strong> (about <strong>$600 million</strong>). Moreover, structures alone <strong>do not contain enough functional information</strong> about the proteins.</td></tr>
+</table>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p><strong>Impact</strong> (2006): ongeveer 2/3 van alle structural-genomics-data kwam van PSI; 20% nieuwe Pfam-families (5% buiten SG) en 16% nieuwe SCOP-vouwingen en
+-superfamilies (4% buiten SG). <strong>Kritiek</strong>: het resultaat (structuren met coördinaten in de PDB) weegt niet op tegen de kost (±$600 miljoen), en een structuur
+alleen zegt te weinig over de functie van een eiwit.</p></div>
+
+<!-- ============================================================ -->
+<h2>5. Vocabulary</h2>
+<table>
+  <tr><th>Term</th><th>Nederlands</th><th>Meaning</th></tr>
+  <tr><td>genome</td><td>genoom</td><td>all the DNA of an organism</td></tr>
+  <tr><td>structural genomics</td><td>structurele genomica</td><td>determining protein structures on a genome-wide, large scale</td></tr>
+  <tr><td>wwPDB</td><td>wwPDB</td><td>worldwide Protein Data Bank, central archive of experimental structures</td></tr>
+  <tr><td>calculated model</td><td>berekend model</td><td>a predicted structure, not measured; not in the PDB</td></tr>
+  <tr><td>PSI</td><td>PSI</td><td>Protein Structure Initiative (USA, NIGMS)</td></tr>
+  <tr><td>unique structure</td><td>unieke structuur</td><td>&lt; 30% sequence identity with known structures</td></tr>
+  <tr><td>target</td><td>doelwit</td><td>protein chosen for structure determination</td></tr>
+  <tr><td>fusion protein / 6xHis tag</td><td>fusie-eiwit / His-tag</td><td>protein with an extra piece attached; here six histidines at the N-terminus</td></tr>
+  <tr><td>MALDI</td><td>MALDI</td><td>a kind of mass spectrometry (weighing molecules)</td></tr>
+  <tr><td>P-loop</td><td>P-loop</td><td>possible ATP-binding loop</td></tr>
+  <tr><td>dimer</td><td>dimeer</td><td>complex of two protein chains</td></tr>
+  <tr><td>MODPIPE</td><td>MODPIPE</td><td>automated homology modeling pipeline</td></tr>
+  <tr><td>dynamic light scattering (DLS)</td><td>dynamische lichtverstrooiing</td><td>laser light scattered by molecules in solution: size, polydispersity, aggregation</td></tr>
+  <tr><td>hydrodynamic dimensions</td><td>hydrodynamische afmetingen</td><td>size of a molecule moving in liquid</td></tr>
+  <tr><td>monodisperse / polydisperse</td><td>monodispers / polydispers</td><td>one size, homogeneous / many sizes, heterogeneous</td></tr>
+  <tr><td>aggregation</td><td>aggregatie, klontering</td><td>molecules sticking together</td></tr>
+</table>
+
+<h2>6. What the exam expects</h2>
+<ul>
+  <li><strong>Sample exam question 13</strong>: explain dynamic light scattering and what it is used for: laser light scattered by dissolved macromolecules → hydrodynamic
+  size, polydispersity, aggregation → judge whether a protein sample is suitable for crystallization (monodisperse is good).</li>
+  <li>That the PDB holds experimental structures and, as a rule, no calculated models.</li>
+  <li>The big projects (Protein 3000, PSI-1, PSI-2) with their main numbers, and the meaning of "unique".</li>
+  <li>The steps of a structural genomics pipeline (MDD example) and the techniques used at each step.</li>
+  <li>Impact and criticism.</li>
+</ul>
+
+<h2>7. Questions and answers</h2>
+<dl class="qa">
+  <dt>Why did structural genomics projects start?</dt>
+  <dd>Complete genomes made thousands of new proteins known; the projects determined structures on a large scale to get an overview of the protein structure universe.</dd>
+  <dt>What does the wwPDB contain, and what not?</dt>
+  <dd>Experimentally determined structures (X-ray, NMR, and more) of proteins, nucleic acids and complexes; as a general rule no calculated models.</dd>
+  <dt>What was the goal of the Japanese Protein 3000 project and who delivered most structures?</dt>
+  <dd>At least 3000 structures (2002–2007); more than 2500 came from RIKEN's RSGI.</dd>
+  <dt>What was the primary goal of PSI-1?</dt>
+  <dd>Developing methods to streamline the structure determination process (2000–2005, about $270 million).</dd>
+  <dt>How many structures had PSI determined by August 2010?</dt>
+  <dd>4800, of which 4100 unique (less than 30% sequence identity with known proteins).</dd>
+  <dt>Why was yeast chosen by the NYSGRC?</dt>
+  <dd>It is an intensely studied eukaryote with a fully known genome and many homologous human genes.</dd>
+  <dt>Which techniques were used in the MDD pipeline?</dt>
+  <dd>Expression in E. coli with an N-terminal 6xHis tag, DLS and MALDI mass spectrometry, crystallization screens, selenomethionine labeling, MAD phasing, then MODPIPE homology modeling.</dd>
+  <dt>What did the MDD structure reveal?</dt>
+  <dd>An α/β domain with a deep cleft, a symmetrical dimer, a possible ATP-binding P-loop and a positive site for the negative substrate; a novel fold at the time.</dd>
+  <dt>What is dynamic light scattering?</dt>
+  <dd>A technique that measures laser light scattered by dissolved macromolecules to find their hydrodynamic size, polydispersity and aggregation.</dd>
+  <dt>What is DLS used for in crystallography?</dt>
+  <dd>To check whether a protein sample is homogeneous (monodisperse) and not aggregated, which matters for crystallization.</dd>
+  <dt>What is the main criticism of structural genomics?</dt>
+  <dd>The PDB coordinates do not outweigh the cost (about $600 million), and structures alone give too little functional information.</dd>
+</dl>
+
+<h2>8. To memorize</h2>
+<div class="callout memo"><span class="tag">Learn these by heart</span>
+<ul>
+  <li>Structural genomics = large-scale structure determination after the genome projects.</li>
+  <li>wwPDB: central archive, &gt; 180 000 experimental structures, free; no calculated models.</li>
+  <li>Protein 3000: Japan 2002–2007, ≥ 3000 structures, mostly RIKEN RSGI.</li>
+  <li>PSI-1 2000–2005, $270 M, methods; ~1200 structures, ~700 unique (&lt; 30%).</li>
+  <li>PSI-2 2005–2010, $325 M, 14 centres, PSI-MR + PSI-SGKB; 4800 structures, 4100 unique (Aug 2010); most CASP targets.</li>
+  <li>NYSGRC: yeast targets without structural info; MDD (396 aa).</li>
+  <li>Pipeline: E. coli + 6xHis → DLS + MALDI → screens → SeMet → MAD → analysis → MODPIPE models.</li>
+  <li>MDD: α/β with deep cleft, dimer, P-loop, positive site; novel fold.</li>
+  <li>DLS: laser light scattering → hydrodynamic size, polydispersity, aggregation; monodisperse = homogeneous = good.</li>
+  <li>Impact: 2/3 of SG data, 20% new Pfam families, 16% new SCOP folds. Criticism: ~$600 M, little functional info.</li>
+</ul></div>
+
+<h2>9. Mini-quiz</h2>
+<p class="small">Written by Claude in the multiple-choice style of the exam; there is no official quiz for this course.</p>
+<div class="mq-tools"><button class="show" type="button">Show all answers</button><button class="hide" type="button">Hide all answers</button></div>
+<ol class="mq">
+  <li>What does dynamic light scattering measure?
+    <ul class="opts" data-l="a"><li>X-rays diffracted by a crystal</li><li>laser light scattered by dissolved macromolecules</li><li>radio waves absorbed by nuclei</li><li>electrons passing through a thin sample</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> DLS: laser light, molecules in solution. The other options are X-ray crystallography, NMR and TEM.</p></div></details></li>
+  <li>Which information does DLS <strong>not</strong> give?
+    <ul class="opts" data-l="a"><li>hydrodynamic dimensions</li><li>polydispersity</li><li>aggregation</li><li>the atomic 3D structure</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> DLS checks the sample; it does not determine the structure.</p></div></details></li>
+  <li>A DLS result shows one narrow peak. What does that mean?
+    <ul class="opts" data-l="a"><li>a polydisperse, heterogeneous sample</li><li>a monodisperse, homogeneous sample: promising for crystallization</li><li>the protein is aggregated</li><li>the protein is unfolded</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> One size of particle = monodisperse. Several peaks would mean polydisperse or aggregated.</p></div></details></li>
+  <li>As a general rule, the PDB…
+    <ul class="opts" data-l="a"><li>contains only calculated models</li><li>does not contain calculated models</li><li>contains only NMR structures</li><li>charges for downloads</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The PDB is an archive of experimental structures; models go elsewhere (chapter 9).</p></div></details></li>
+  <li>What was the primary goal of PSI-1?
+    <ul class="opts" data-l="a"><li>to solve exactly 3000 structures</li><li>to develop methods to streamline structure determination</li><li>to build AlphaFold</li><li>to sequence the yeast genome</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Methods first. "3000 structures" was the goal of the Japanese Protein 3000 project.</p></div></details></li>
+  <li>In structural genomics, a "unique" structure has…
+    <ul class="opts" data-l="a"><li>more than 90% identity to a known structure</li><li>less than 30% sequence identity with known structures</li><li>no side chains</li><li>been solved by NMR</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Less than 30% similarity, so it adds new structural knowledge.</p></div></details></li>
+  <li>Which institute delivered most of the Protein 3000 structures?
+    <ul class="opts" data-l="a"><li>NIGMS</li><li>RIKEN (RSGI)</li><li>NYSGRC</li><li>CERN</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> More than 2500 of them came from the RIKEN Structural Genomics/Proteomics Initiative.</p></div></details></li>
+  <li>Why did the NYSGRC choose yeast proteins without known structural homologs?
+    <ul class="opts" data-l="a"><li>because they are the easiest to crystallize</li><li>because those proteins could not be modelled, so a new structure adds the most information</li><li>because yeast has no human homologs</li><li>because they are all enzymes</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Proteins within modelling distance of known structures were set aside; the rest had no structural information at all.</p></div></details></li>
+  <li>How was the MDD structure solved?
+    <ul class="opts" data-l="a"><li>molecular replacement with a known MDD</li><li>MAD with selenomethionine-labeled protein</li><li>NMR only</li><li>cryo-EM</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> SeMet was built in and the phases came from multi-wavelength anomalous diffraction. Molecular replacement was impossible: no similar structure existed.</p></div></details></li>
+  <li>Which tool used MDD as a template to model related proteins?
+    <ul class="opts" data-l="a"><li>MODPIPE</li><li>DLS</li><li>MALDI</li><li>TargetDB</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> MODPIPE produced homology models for all MDDs and some small kinases (galactokinase, homoserine kinase).</p></div></details></li>
+  <li>What was the main criticism of the PSI?
+    <ul class="opts" data-l="a"><li>it produced too few structures</li><li>its results did not outweigh the cost (~$600 million) and gave too little functional information</li><li>it only studied DNA</li><li>its structures were all wrong</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Cost versus benefit, and structures alone say little about function.</p></div></details></li>
+  <li>Which figure does the syllabus give (2006) for new SCOP folds and superfamilies from PSI centres?
+    <ul class="opts" data-l="a"><li>4%</li><li>16%</li><li>20%</li><li>66%</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> 16% (versus 4% from non-SG work). 20% is the figure for new Pfam families; about 2/3 is PSI's share of all SG data.</p></div></details></li>
+</ol>
+
+<nav class="nav" style="margin-top:40px"><a href="4.04_electron_microscopy.html">← 4.4 Electron microscopy</a><a href="index.html">Chapter 4 index</a><a href="../chapter_5/5.01_pdb.html">5.1 The Protein Data Bank →</a></nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheatsheet 7 – Function assignment</title>
+<link rel="stylesheet" href="cs.css">
+</head>
+<body>
+<main>
+<nav class="nav"><a href="../index.html">All chapters</a><a href="index.html">Cheatsheets</a><a href="../chapter_7/index.html">Chapter 7 pages</a><a href="cs6_quality.html">← 6 Quality</a><a href="cs8_interactions.html">8 Interactions →</a></nav>
+<h1>7 · Function assignment</h1>
+<div class="anims"><b>Watch first: animations</b>
+<p class="note">There is no animation for this chapter. <a href="../animations/index.html">All animations</a> cover proteins, structure determination, interactions and prediction.</p></div>
+
+<div class="kapstok"><b>Kapstok – map of this chapter</b>
+<p>Goal: guess what a protein <b>does</b> from its sequence or 3D structure. "Function" has three meanings; enzymes get an EC code; annotations can be wrong. Similar sequence or structure usually, but not always, means similar function. Click a name to jump to its card.</p>
+<ul class="tree">
+  <li><a href="#c-transfer">Transfer function from similar sequences (40–50 % rule)</a>
+    <ul>
+      <li><a href="#c-aspects">Three meanings of function</a> · <a href="#c-ec">EC numbers</a> · <a href="#c-annotation">trust annotations?</a></li>
+      <li><a href="#c-profunc">ProFunc: many methods on one server</a> · <a href="#c-p2rank">P2Rank: ligand pockets</a></li>
+    </ul></li>
+  <li><a href="#c-folds">Structure and function: a limited number of folds</a>
+    <ul>
+      <li><a href="#c-divergence">Divergence: same family, different function</a></li>
+      <li><a href="#c-convergence">Convergence: different fold, same function</a></li>
+      <li><a href="#c-identity">Identity is no guarantee: 8 %, 40 %, 94 %</a></li>
+    </ul></li>
+  <li><a href="#c-infer">Inferring function: sequence or structure</a>
+    <ul>
+      <li><a href="#c-3dtools">3D comparison: PDBeFold, VAST</a> · <a href="#c-motifs">motifs: PROSITE, ELM, ConSurf</a></li>
+      <li><a href="#c-clefts">Clefts: the largest one is the active site (SURFNET, PDBePISA)</a></li>
+    </ul></li>
+  <li><a href="#c-traps">Quick traps</a></li>
+</ul></div>
+
+<h2 class="sec">A · What is function, and how do tools predict it? (7.1–7.2)<small>Study page <a href="../chapter_7/7.01_protein_function.html">7.1</a>.</small></h2>
+<div class="grid">
+
+<div class="card" id="c-transfer">
+<p class="crumb">Chapter 7 › <b>Transfer from similar sequences</b></p>
+<h2>Similar sequence → same function? Above ~40–50 %</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 140" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <defs><linearGradient id="q7g" x1="0" x2="1"><stop offset="0" stop-color="#d1342f"/><stop offset=".45" stop-color="#e3a33b"/><stop offset="1" stop-color="#2fa37a"/></linearGradient></defs>
+  <rect x="30" y="50" width="460" height="18" rx="9" fill="url(#q7g)"/>
+  <g fill="currentColor" font-size="10.5" text-anchor="middle"><text x="30" y="86">0 %</text><text x="260" y="86">50 %</text><text x="490" y="86">100 %</text></g>
+  <rect x="214" y="40" width="46" height="38" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="237" y="32" text-anchor="middle" fill="currentColor" font-weight="700">~40–50 %</text>
+  <text x="120" y="108" text-anchor="middle" fill="#d1342f" font-weight="700">functions diverge more often</text>
+  <text x="120" y="124" text-anchor="middle" fill="currentColor" font-size="10">→ extra evidence: domains, active site, 3D, experiment</text>
+  <text x="390" y="108" text-anchor="middle" fill="#2fa37a" font-weight="700">often same molecular function</text>
+  <text x="390" y="124" text-anchor="middle" fill="currentColor" font-size="10">→ function can often be transferred</text>
+  <text x="260" y="16" text-anchor="middle" fill="currentColor">sequence identity = % aligned positions with the same amino acid</text>
+</svg>
+</figure>
+<ol class="steps">
+  <li>Find similar sequences with known function</li>
+  <li>Assume function was conserved in evolution</li>
+  <li>Works for structure; harder for function</li>
+</ol>
+<p class="trap">A function (e.g. an active site) can depend on a few residues that act together in 3D. Sequence methods may miss them; structure comparison can find them, even between non-homologous proteins.</p>
+</div>
+
+<div class="card" id="c-aspects">
+<p class="crumb">What function means › <b>Three aspects</b></p>
+<h2>Three meanings of "function" (Table 7.1)</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 170" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <circle cx="120" cy="86" r="78" fill="#8e6cc0" fill-opacity=".12" stroke="#8e6cc0" stroke-width="2"/>
+  <circle cx="120" cy="100" r="50" fill="#4a7fb5" fill-opacity=".15" stroke="#4a7fb5" stroke-width="2"/>
+  <circle cx="120" cy="116" r="27" fill="#2fa37a" fill-opacity=".25" stroke="#2fa37a" stroke-width="2"/>
+  <g fill="currentColor" text-anchor="middle" font-size="10" font-weight="700"><text x="120" y="120">molecule</text><text x="120" y="70">cell</text><text x="120" y="26">organism</text></g>
+  <g fill="currentColor">
+    <text x="220" y="34" font-weight="700" fill="#8e6cc0">phenotypic</text><text x="320" y="34">role in the whole organism</text>
+    <text x="320" y="48" font-size="10">phenotype = visible traits</text><text x="320" y="61" font-size="10">(no example in the syllabus)</text>
+    <text x="220" y="82" font-weight="700" fill="#4a7fb5">biological</text><text x="320" y="82">role within the cell</text>
+    <text x="320" y="96" font-size="10">fluorescent tag + microscopy</text>
+    <text x="220" y="130" font-weight="700" fill="#2fa37a">biochemical</text><text x="320" y="130">chemical interactions</text>
+    <text x="320" y="144" font-size="10">in vitro reaction with purified protein</text>
+  </g>
+</svg>
+</figure>
+<p class="mnemo">From small to large: molecule → cell → organism = biochemical → biological → phenotypic.</p>
+</div>
+
+<div class="card" id="c-ec">
+<p class="crumb">What function means › <b>EC numbers</b></p>
+<h2>Enzymes: EC number, 4 levels, 7 classes</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 200" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <g font-family="Consolas, monospace" font-size="22" font-weight="700" text-anchor="middle">
+    <text x="150" y="34" fill="#d1342f">3</text><text x="175" y="34" fill="currentColor">.</text><text x="200" y="34" fill="#e07a3f">2</text><text x="225" y="34" fill="currentColor">.</text><text x="250" y="34" fill="#4a7fb5">1</text><text x="275" y="34" fill="currentColor">.</text><text x="300" y="34" fill="#8e6cc0">17</text>
+  </g>
+  <text x="100" y="32" text-anchor="end" fill="currentColor" font-weight="700">EC</text>
+  <g fill="currentColor" font-size="10" text-anchor="middle">
+    <text x="150" y="52" fill="#d1342f">class of reaction</text><text x="225" y="66" fill="#e07a3f">2nd: substrate, group, bond …</text><text x="300" y="52" fill="#8e6cc0">details</text>
+  </g>
+  <g font-size="10.5">
+    <rect x="10" y="80" width="500" height="112" rx="8" fill="#8a8f98" fill-opacity=".08" stroke="#8a8f98"/>
+    <g fill="currentColor">
+      <text x="22" y="100"><tspan font-weight="700">1 Oxidoreductases</tspan> – 2nd: the substrate acted on</text>
+      <text x="22" y="118"><tspan font-weight="700">2 Transferases</tspan> – 2nd: the group transferred</text>
+      <text x="22" y="136"><tspan font-weight="700">3 Hydrolases</tspan> – 2nd: the type of bond</text>
+      <text x="22" y="154"><tspan font-weight="700">4 Lyases</tspan> – 2nd: the type of bond</text>
+      <text x="270" y="100"><tspan font-weight="700">5 Isomerases</tspan> – 2nd: type of reorganization</text>
+      <text x="270" y="118"><tspan font-weight="700">6 Ligases</tspan> – 2nd: type of bond formed</text>
+      <text x="270" y="136"><tspan font-weight="700">7 Translocases</tspan> – (not given)</text>
+      <text x="270" y="160" font-size="10">ENZYME database (Bairoch 2000)</text>
+      <text x="270" y="174" font-size="10">= enzyme nomenclature (naming)</text>
+      <text x="22" y="182" font-size="10">Example: 3.2.1.17 is lysozyme (background).</text>
+    </g>
+  </g>
+</svg>
+</figure>
+<p class="mnemo">"Oh The Hungry Little Insects Like Tea" = 1 Oxidoreductases, 2 Transferases, 3 Hydrolases, 4 Lyases, 5 Isomerases, 6 Ligases, 7 Translocases.</p>
+<p class="trap">Lyases (4) <b>break</b> bonds, ligases (6) <b>join</b>. Enzymes are easier to classify because the <b>reactions</b> are classified, not the proteins; they are overrepresented in the PDB.</p>
+</div>
+
+<div class="card" id="c-annotation">
+<p class="crumb">What function means › <b>Annotation</b></p>
+<h2>Do not trust every annotation</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 140" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <rect x="10" y="10" width="500" height="120" rx="10" fill="#8a8f98" fill-opacity=".08" stroke="#8a8f98"/>
+  <text x="260" y="30" text-anchor="middle" fill="currentColor" font-weight="700">UniProtKB (UniProt Knowledgebase)</text>
+  <rect x="30" y="44" width="215" height="74" rx="8" fill="#e3a33b" fill-opacity=".15" stroke="#e3a33b" stroke-width="2"/>
+  <text x="137" y="66" text-anchor="middle" fill="currentColor" font-weight="700">TrEMBL</text>
+  <text x="137" y="84" text-anchor="middle" fill="currentColor">automatic, not reviewed</text>
+  <text x="137" y="102" text-anchor="middle" fill="currentColor">lower quality: use with care</text>
+  <rect x="275" y="44" width="215" height="74" rx="8" fill="#2fa37a" fill-opacity=".15" stroke="#2fa37a" stroke-width="2"/>
+  <text x="382" y="66" text-anchor="middle" fill="currentColor" font-weight="700">Swiss-Prot</text>
+  <text x="382" y="84" text-anchor="middle" fill="currentColor">manual, reviewed</text>
+  <text x="382" y="102" text-anchor="middle" fill="currentColor">high-quality sequence + function</text>
+</svg>
+</figure>
+<p class="trap">Many functions were derived only by sequence similarity and some are known to be wrong. Do not trust a <b>putative</b> (assumed) function without experimental confirmation.</p>
+</div>
+
+<div class="card" id="c-profunc">
+<p class="crumb">Prediction servers › <b>ProFunc</b></p>
+<h2>ProFunc: three groups of methods on one 3D structure</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 190" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <rect x="190" y="6" width="140" height="30" rx="8" fill="#8a8f98" fill-opacity=".15" stroke="#8a8f98" stroke-width="2"/>
+  <text x="260" y="26" text-anchor="middle" fill="currentColor" font-weight="700">submit a 3D structure</text>
+  <path d="M260 36 V46 M90 46 H430 M90 46 V56 M260 46 V56 M430 46 V56" stroke="currentColor" stroke-width="1.5" fill="none"/>
+  <rect x="10" y="58" width="160" height="124" rx="8" fill="#4a7fb5" fill-opacity=".13" stroke="#4a7fb5" stroke-width="2"/>
+  <rect x="180" y="58" width="160" height="124" rx="8" fill="#e07a3f" fill-opacity=".13" stroke="#e07a3f" stroke-width="2"/>
+  <rect x="350" y="58" width="160" height="124" rx="8" fill="#2fa37a" fill-opacity=".13" stroke="#2fa37a" stroke-width="2"/>
+  <g fill="currentColor" font-weight="700" text-anchor="middle"><text x="90" y="78">sequence-based</text><text x="260" y="78">structure-based</text><text x="430" y="78">3D templates</text></g>
+  <g fill="currentColor" font-size="10.5">
+    <text x="20" y="100">BLAST, FASTA</text><text x="20" y="118">InterProScan</text><text x="20" y="136">Superfamily</text><text x="20" y="154">residue conservation</text>
+    <text x="190" y="100">MSDfold, DALI (fold)</text><text x="190" y="118">HTH motif (DNA binding)</text><text x="190" y="136">nests: ion site of ≥ 3 aa</text><text x="190" y="154">surface clefts</text>
+    <text x="360" y="100">compare with PDB:</text><text x="360" y="118">· active sites</text><text x="360" y="136">· ligand binding sites</text><text x="360" y="154">· DNA binding sites</text>
+  </g>
+</svg>
+</figure>
+<p class="mnemo">Laskowski et al. 2005. Example to explore: PDB entry 5p21. A nest = anion or cation binding site made by 3 or more amino acids.</p>
+<p class="trap">Exam: put a method in the right column. DALI/fold matching = structure-based; InterProScan = sequence-based; "known active sites" = template.</p>
+</div>
+
+<div class="card" id="c-p2rank">
+<p class="crumb">Prediction servers › <b>P2Rank</b></p>
+<h2>P2Rank: machine learning finds ligand pockets</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <path d="M40 120 C30 60 70 20 130 30 C150 34 150 60 170 62 C190 64 190 24 240 22 C300 20 320 70 300 90 C285 104 300 118 280 130 C250 146 200 120 180 132 C150 150 60 150 40 120 Z" fill="#8a8f98" fill-opacity=".2" stroke="#8a8f98" stroke-width="2"/>
+  <circle cx="160" cy="52" r="12" fill="#d1342f" fill-opacity=".55"/>
+  <circle cx="290" cy="104" r="9" fill="#e3a33b" fill-opacity=".6"/>
+  <circle cx="78" cy="126" r="7" fill="#4a7fb5" fill-opacity=".6"/>
+  <g font-size="10.5" font-weight="700"><text x="146" y="22" fill="#d1342f">pocket 1: 0.92</text><text x="280" y="88" fill="#e07a3f" text-anchor="end">pocket 2: 0.41</text><text x="90" y="130" fill="#4a7fb5">pocket 3: 0.08</text></g>
+  <g fill="currentColor" font-size="10.5">
+    <text x="345" y="30">no template search:</text>
+    <text x="345" y="46">scores the shape (geometry)</text>
+    <text x="345" y="62">and physicochemical properties</text>
+    <text x="345" y="78">of surface regions</text>
+    <text x="345" y="100">→ a probability per pocket</text>
+    <text x="345" y="120">uses: annotation, drug targets,</text>
+    <text x="345" y="136">docking (chapter 8)</text>
+  </g>
+</svg>
+<figcaption>Made-up probabilities, to show the idea.</figcaption>
+</figure>
+<p class="mnemo">Krivák and Hoksza 2018. Ligand = substrate, cofactor or inhibitor that binds the protein. ProFunc and P2Rank also work on high-confidence AlphaFold models.</p>
+<p class="trap">P2Rank does <b>not</b> look for known sites (that is what template methods do).</p>
+</div>
+
+</div>
+
+<h2 class="sec">B · How structure relates to function (7.3)<small>Classic examples the exam likes. Study page <a href="../chapter_7/7.02_structure_and_function.html">7.2</a>.</small></h2>
+<div class="grid">
+
+<div class="card" id="c-folds">
+<p class="crumb">Structure and function › <b>Limited folds</b></p>
+<h2>Only a limited number of folds exist</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <rect x="10" y="10" width="160" height="60" rx="8" fill="#8e6cc0" fill-opacity=".13" stroke="#8e6cc0" stroke-width="2"/>
+  <text x="90" y="34" text-anchor="middle" fill="currentColor" font-weight="700">why limited?</text>
+  <text x="90" y="50" text-anchor="middle" fill="currentColor" font-size="10">physical-chemical limits</text>
+  <text x="90" y="63" text-anchor="middle" fill="currentColor" font-size="10">+ evolutionary selection</text>
+  <rect x="190" y="10" width="320" height="130" rx="8" fill="#8a8f98" fill-opacity=".08" stroke="#8a8f98"/>
+  <g fill="currentColor">
+    <text x="204" y="34"><tspan font-weight="700" fill="#e07a3f">α/β folds</tspan> → overrepresented in enzymes</text>
+    <text x="204" y="60"><tspan font-weight="700" fill="#d1342f">all-α</tspan> and <tspan font-weight="700">small folds</tspan> → usually non-enzymes</text>
+    <text x="204" y="86"><tspan font-weight="700" fill="#2fa37a">top 5 most versatile folds</tspan></text>
+    <text x="204" y="102">   (used for many functions) → α/β or α+β</text>
+    <text x="204" y="128" font-size="10">fold = overall 3D arrangement of helices and strands</text>
+  </g>
+  <text x="90" y="98" text-anchor="middle" fill="currentColor" font-size="10">most folds have a</text>
+  <text x="90" y="112" text-anchor="middle" fill="currentColor" font-size="10">homologous family, but</text>
+  <text x="90" y="126" text-anchor="middle" fill="currentColor" font-size="10">great diversity inside it</text>
+</svg>
+</figure>
+<p class="trap">Inside one homologous family you expect related functions, but this is not always the case.</p>
+</div>
+
+<div class="card" id="c-divergence">
+<p class="crumb">Structure and function › <b>Divergence</b></p>
+<h2>Divergence: lysozyme vs α-lactalbumin</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 170" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <path d="M260 160 V120 M260 120 L130 70 M260 120 L390 70" stroke="#8a8f98" stroke-width="3" fill="none"/>
+  <text x="270" y="150" fill="currentColor" font-size="10">common ancestor</text>
+  <rect x="40" y="10" width="180" height="62" rx="8" fill="#2fa37a" fill-opacity=".13" stroke="#2fa37a" stroke-width="2"/>
+  <text x="130" y="28" text-anchor="middle" fill="currentColor" font-weight="700">lysozyme</text>
+  <text x="130" y="44" text-anchor="middle" fill="currentColor" font-size="10">catalytic residues kept → enzyme</text>
+  <text x="130" y="58" text-anchor="middle" fill="currentColor" font-size="10">(cuts sugar chains, EC 3)</text>
+  <rect x="300" y="10" width="180" height="62" rx="8" fill="#e07a3f" fill-opacity=".13" stroke="#e07a3f" stroke-width="2"/>
+  <text x="390" y="28" text-anchor="middle" fill="currentColor" font-weight="700">α-lactalbumin</text>
+  <text x="390" y="44" text-anchor="middle" fill="currentColor" font-size="10">catalytic residues altered</text>
+  <text x="390" y="58" text-anchor="middle" fill="currentColor" font-size="10">→ no enzyme, a regulator</text>
+  <text x="105" y="112" text-anchor="middle" fill="currentColor" font-weight="700">40 % identity,</text><text x="105" y="126" text-anchor="middle" fill="currentColor" font-weight="700">similar structure</text>
+  <text x="400" y="104" fill="currentColor" font-size="10">sugar binding site kept:</text>
+  <text x="400" y="118" fill="currentColor" font-size="10">regulates the specificity</text>
+  <text x="400" y="132" fill="currentColor" font-size="10">of galactosyl transferase</text>
+</svg>
+</figure>
+<p class="mnemo">Divergent = growing apart (uit elkaar): one ancestor, two different jobs.</p>
+<p class="trap">Opposite case, the globins: Vitreoscilla (bacterium) and Petromyzon (sea lamprey) hemoglobins share only <b>8 %</b> identity, yet fold and function are identical.</p>
+</div>
+
+<div class="card" id="c-convergence">
+<p class="crumb">Structure and function › <b>Convergence</b></p>
+<h2>Convergence: subtilisin vs chymotrypsin</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 184" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <path d="M30 120 C20 50 90 20 150 40 C210 60 220 130 160 150 C110 165 40 160 30 120 Z" fill="#4a7fb5" fill-opacity=".15" stroke="#4a7fb5" stroke-width="2"/>
+  <path d="M325 60 L370 22 L440 30 L500 80 L470 150 L390 155 L340 130 Z" fill="#8e6cc0" fill-opacity=".15" stroke="#8e6cc0" stroke-width="2"/>
+  <g font-weight="700" text-anchor="middle" font-size="9.5">
+    <circle cx="110" cy="80" r="11" fill="#e3a33b"/><text x="110" y="84" fill="#111">S</text>
+    <circle cx="135" cy="100" r="11" fill="#d1342f"/><text x="135" y="104" fill="#fff">H</text>
+    <circle cx="112" cy="122" r="11" fill="#2fa37a"/><text x="112" y="126" fill="#fff">D</text>
+    <circle cx="400" cy="80" r="11" fill="#e3a33b"/><text x="400" y="84" fill="#111">S</text>
+    <circle cx="425" cy="100" r="11" fill="#d1342f"/><text x="425" y="104" fill="#fff">H</text>
+    <circle cx="402" cy="122" r="11" fill="#2fa37a"/><text x="402" y="126" fill="#fff">D</text>
+  </g>
+  <g fill="currentColor" font-weight="700" text-anchor="middle"><text x="110" y="16">subtilisin</text><text x="400" y="16">chymotrypsin (trypsin)</text></g>
+  <text x="260" y="78" text-anchor="middle" fill="currentColor" font-size="10">no sequence identity</text>
+  <text x="260" y="92" text-anchor="middle" fill="currentColor" font-size="10">unrelated folds</text>
+  <text x="260" y="116" text-anchor="middle" fill="currentColor" font-weight="700">same 3D triad</text>
+  <text x="260" y="130" text-anchor="middle" fill="currentColor" font-size="10">Ser-His-Asp</text>
+  <text x="260" y="176" text-anchor="middle" fill="currentColor" font-size="10">both endopeptidases: hydrolyse peptide bonds inside a chain</text>
+</svg>
+</figure>
+<p class="mnemo">Convergent = coming together (naar elkaar toe): nature found the same answer twice. Such proteins are <b>analogues</b>.</p>
+<p class="trap">Syllabus slip: heading says "trypsin and subtilisin", text compares subtilisin and chymotrypsin. Both pairs = convergent evolution.</p>
+</div>
+
+<div class="card" id="c-identity">
+<p class="crumb">Structure and function › <b>Identity is no guarantee</b></p>
+<h2>Sequence identity vs function: the four examples</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 170" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <line x1="30" y1="80" x2="490" y2="80" stroke="currentColor" stroke-width="2"/>
+  <g fill="currentColor" font-size="10" text-anchor="middle"><text x="30" y="96">0 %</text><text x="260" y="96">50 %</text><text x="490" y="96">100 %</text></g>
+  <circle cx="30" cy="80" r="7" fill="#8e6cc0"/>
+  <circle cx="67" cy="80" r="7" fill="#2fa37a"/>
+  <circle cx="214" cy="80" r="7" fill="#d1342f"/>
+  <circle cx="462" cy="80" r="7" fill="#d1342f"/>
+  <g font-size="10">
+    <text x="30" y="20" fill="#8e6cc0" font-weight="700">0 %: subtilisin / chymotrypsin</text>
+    <text x="30" y="34" fill="currentColor">→ SAME function (convergence)</text>
+    <path d="M30 38 V72" stroke="#8e6cc0"/>
+    <text x="74" y="124" fill="#2fa37a" font-weight="700">8 %: globins</text>
+    <text x="74" y="138" fill="currentColor">→ SAME fold and function</text>
+    <path d="M67 88 V114" stroke="#2fa37a"/>
+    <text x="214" y="48" fill="#d1342f" font-weight="700" text-anchor="middle">40 %: lysozyme / α-lactalbumin</text>
+    <text x="214" y="62" fill="currentColor" text-anchor="middle">→ DIFFERENT function</text>
+    <text x="500" y="124" fill="#d1342f" font-weight="700" text-anchor="end">94 %: δ-I / δ-II crystallin</text>
+    <text x="500" y="138" fill="currentColor" text-anchor="end">→ DIFFERENT function</text>
+    <text x="500" y="152" fill="currentColor" text-anchor="end">(non-enzyme vs lyase, EC 4)</text>
+    <path d="M462 88 V114" stroke="#d1342f"/>
+  </g>
+</svg>
+</figure>
+<p class="trap">δ-crystallin is the "remarkable exception": even 94 % identity does not guarantee the same function.</p>
+</div>
+
+</div>
+
+<h2 class="sec">C · Inferring function (7.4)<small>Sequence-based or structure-based. Study page <a href="../chapter_7/7.02_structure_and_function.html">7.2</a>.</small></h2>
+<div class="grid">
+
+<div class="card" id="c-infer">
+<p class="crumb">Inferring function › <b>Two types of methods</b></p>
+<h2>Sequence-based or structure-based (three ways)</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 170" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <rect x="180" y="6" width="160" height="28" rx="8" fill="#8a8f98" fill-opacity=".15" stroke="#8a8f98" stroke-width="2"/>
+  <text x="260" y="25" text-anchor="middle" fill="currentColor" font-weight="700">infer function</text>
+  <path d="M260 34 V44 M90 44 H390 M90 44 V54 M390 44 V54" stroke="currentColor" stroke-width="1.5" fill="none"/>
+  <rect x="10" y="56" width="160" height="50" rx="8" fill="#4a7fb5" fill-opacity=".13" stroke="#4a7fb5" stroke-width="2"/>
+  <text x="90" y="76" text-anchor="middle" fill="currentColor" font-weight="700">sequence-based</text>
+  <text x="90" y="94" text-anchor="middle" fill="currentColor" font-size="10">&gt; 40 % identity → same function</text>
+  <rect x="290" y="56" width="200" height="28" rx="8" fill="#e07a3f" fill-opacity=".13" stroke="#e07a3f" stroke-width="2"/>
+  <text x="390" y="75" text-anchor="middle" fill="currentColor" font-weight="700">structure-based</text>
+  <path d="M390 84 V94 M300 94 H480 M300 94 V102 M390 94 V102 M480 94 V102" stroke="currentColor" stroke-width="1.5" fill="none"/>
+  <g font-size="10" text-anchor="middle">
+    <rect x="252" y="104" width="96" height="60" rx="6" fill="#e07a3f" fill-opacity=".08" stroke="#e07a3f"/>
+    <text x="300" y="122" fill="currentColor" font-weight="700">1 compare</text><text x="300" y="136" fill="currentColor">known structures</text><text x="300" y="150" fill="currentColor">CATH, SCOP</text>
+    <rect x="352" y="104" width="76" height="60" rx="6" fill="#e07a3f" fill-opacity=".08" stroke="#e07a3f"/>
+    <text x="390" y="122" fill="currentColor" font-weight="700">2 motifs</text><text x="390" y="136" fill="currentColor">known active</text><text x="390" y="150" fill="currentColor">site patterns</text>
+    <rect x="432" y="104" width="84" height="60" rx="6" fill="#e07a3f" fill-opacity=".08" stroke="#e07a3f"/>
+    <text x="474" y="122" fill="currentColor" font-weight="700">3 ab initio</text><text x="474" y="136" fill="currentColor">only this</text><text x="474" y="150" fill="currentColor">structure (clefts)</text>
+  </g>
+</svg>
+</figure>
+<p class="trap">Ab initio = "from the beginning": uses only the solved structure itself, no comparison with others.</p>
+</div>
+
+<div class="card" id="c-3dtools">
+<p class="crumb">Structure-based › <b>Compare in 3D</b></p>
+<h2>Compare proteins in 3D: PDBeFold and VAST</h2>
+<table class="mini">
+  <tr><th>tool</th><th>how it compares</th></tr>
+  <tr><td><b>PDBeFold</b></td><td>Secondary Structure Matching (<b>SSM</b>); pairwise and multiple comparisons, 3D alignments</td></tr>
+  <tr><td><b>VAST</b></td><td>Vector Alignment Search Tool: compares the spatial coordinates of 3D structures (NCBI, page 5.3)</td></tr>
+  <tr><td>CATH, SCOP</td><td>structural classifications to find proteins of known structure and function (chapter 5)</td></tr>
+</table>
+<figure class="svg">
+<svg viewBox="0 0 520 90" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <g fill="none" stroke-width="7" stroke-linecap="round">
+    <path d="M60 30 h50 M140 30 l30 20 l30 -20 M230 30 h50" stroke="#4a7fb5"/>
+    <path d="M62 62 h48 M142 62 l28 16 l30 -16 M232 62 h48" stroke="#e07a3f" stroke-opacity=".8"/>
+  </g>
+  <g fill="currentColor" font-size="10.5"><text x="300" y="34">protein A: helix – strands – helix</text><text x="300" y="66">protein B: same elements, same order</text><text x="300" y="84" font-size="10">→ SSM matches the secondary structures</text></g>
+</svg>
+</figure>
+<p class="trap">Syllabus slip: 7.4 says VAST was "discussed in 5.4.4"; it is <b>5.3.3</b>.</p>
+</div>
+
+<div class="card" id="c-motifs">
+<p class="crumb">Structure-based › <b>Motifs</b></p>
+<h2>Search with motifs: PROSITE, ELM, ConSurf</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 120" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <g font-family="Consolas, monospace" font-size="13">
+    <text x="20" y="30" fill="currentColor">...G<tspan fill="#d1342f" font-weight="700">D</tspan>SGGP...<tspan fill="#d1342f" font-weight="700">H</tspan>C...</text>
+    <text x="20" y="54" fill="currentColor">...A<tspan fill="#d1342f" font-weight="700">D</tspan>SGGP...<tspan fill="#d1342f" font-weight="700">H</tspan>C...</text>
+  </g>
+  <text x="20" y="80" fill="currentColor" font-size="10">active-site residues are often more conserved</text>
+  <text x="20" y="94" fill="currentColor" font-size="10">than the residues of the global fold</text>
+  <text x="20" y="112" fill="currentColor" font-size="10">(made-up sequences)</text>
+  <g fill="currentColor" font-size="10.5">
+    <text x="270" y="24"><tspan font-weight="700">PROSITE</tspan>: profiles and patterns →</text>
+    <text x="270" y="38">domains, families, functional sites</text>
+    <text x="270" y="62"><tspan font-weight="700">ELM</tspan>: Eukaryotic Linear Motif resource</text>
+    <text x="270" y="76">(eukaryote = cells with a nucleus)</text>
+    <text x="270" y="100"><tspan font-weight="700">ConSurf</tspan>: maps evolution (phylogeny)</text>
+    <text x="270" y="114">onto the surface → functional regions</text>
+  </g>
+</svg>
+</figure>
+<p class="trap">Motif search can find proteins with similar function but a <b>different fold</b> (like the Ser-His-Asp triad). The catch: you need detailed knowledge of the active site.</p>
+</div>
+
+<div class="card" id="c-clefts">
+<p class="crumb">Ab initio › <b>Clefts</b></p>
+<h2>The ligand binds in the largest cleft</h2>
+<figure class="svg">
+<svg viewBox="0 0 520 170" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+  <path d="M20 150 L20 70 C40 40 70 30 100 40 L120 90 L150 95 L170 40 C200 20 240 30 250 60 L262 70 L274 60 C290 40 320 50 330 70 L330 150 Z" fill="#2fa37a" fill-opacity=".25" stroke="#2fa37a" stroke-width="2"/>
+  <g fill="#d1342f" fill-opacity=".8"><circle cx="135" cy="78" r="9"/><circle cx="125" cy="62" r="7"/><circle cx="145" cy="60" r="7"/></g>
+  <g fill="none" stroke="#4a7fb5" stroke-width="1.5" stroke-dasharray="3 2"><circle cx="135" cy="72" r="18"/><circle cx="262" cy="64" r="6"/></g>
+  <text x="135" y="20" text-anchor="middle" fill="currentColor" font-weight="700">largest cleft = active site</text>
+  <text x="262" y="20" text-anchor="middle" fill="currentColor" font-size="10">small cleft</text>
+  <path d="M262 24 V56" stroke="currentColor" stroke-width="1"/>
+  <g fill="currentColor" font-size="10.5">
+    <text x="350" y="40"><tspan font-weight="700">why a cleft?</tspan></text>
+    <text x="350" y="56">1 accurate positioning</text>
+    <text x="350" y="70">   → faster catalysis</text>
+    <text x="350" y="86">2 substrate shielded</text>
+    <text x="350" y="100">   from the solvent (water)</text>
+    <text x="350" y="124"><tspan fill="#4a7fb5" font-weight="700">SURFNET</tspan>: fits spheres</text>
+    <text x="350" y="138">between atoms → clefts</text>
+    <text x="350" y="152">(PDBsum Clefts page)</text>
+  </g>
+</svg>
+<figcaption>Schematic after syllabus Figure 7.4: sulfodiimine (red) in the deep cleft of MMP7 (PDB 1MMR).</figcaption>
+</figure>
+<p class="mnemo">Laskowski 1996: the ligand site is often the largest cleft, and often much larger than any other. PDBePISA (PDBe, EMBL-EBI) explores interfaces between molecules.</p>
+</div>
+
+</div>
+
+<h2 class="sec">D · Quick check<small>Short traps from the whole chapter.</small></h2>
+<div class="grid">
+
+<div class="card" id="c-traps">
+<p class="crumb">Whole chapter › <b>Quick traps</b></p>
+<h2>Quick traps of the whole chapter</h2>
+<table class="mini">
+  <tr><td>transfer function by sequence</td><td>above ~40–50 % identity; below: extra evidence</td></tr>
+  <tr><td>three aspects</td><td>biochemical (in vitro) · biological (cell, fluorescent tag) · phenotypic (organism)</td></tr>
+  <tr><td>EC</td><td>4 levels, 7 classes; lyase 4 breaks, ligase 6 joins; ENZYME database = names</td></tr>
+  <tr><td>TrEMBL vs Swiss-Prot</td><td>automatic, unreviewed vs manual, reviewed</td></tr>
+  <tr><td>ProFunc columns</td><td>sequence · structure (DALI, HTH, nests, clefts) · templates (known sites)</td></tr>
+  <tr><td>P2Rank</td><td>machine learning, pockets from shape + chemistry, probability per pocket, no templates</td></tr>
+  <tr><td>α/β folds</td><td>enzymes; all-α and small folds: non-enzymes</td></tr>
+  <tr><td>8 / 40 / 94 %</td><td>globins same · lysozyme vs α-lactalbumin different · δ-crystallins different</td></tr>
+  <tr><td>convergence</td><td>subtilisin vs chymotrypsin: no identity, same Ser-His-Asp triad (analogues)</td></tr>
+  <tr><td>PDBeFold / VAST</td><td>SSM / spatial coordinates (VAST in 5.3.3, not 5.4.4)</td></tr>
+  <tr><td>SURFNET / PDBePISA</td><td>spheres in clefts / interfaces</td></tr>
+</table>
+</div>
+
+</div>
+
+<nav class="nav"><a href="../index.html">All chapters</a><a href="index.html">Cheatsheets</a><a href="cs6_quality.html">← 6 Quality</a><a href="cs8_interactions.html">8 Interactions →</a></nav>
+</main>
+</body>
+</html>

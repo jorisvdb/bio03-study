@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BIO03 Quiz Trainer</title>
+<link rel="stylesheet" href="app.css">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#2a6fdb">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BIO03">
+<script>if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(function () {});</script>
+</head>
+<body>
+<div id="banner" class="banner" hidden></div>
+<main id="app"><p>Loading questions…</p></main>
+
+<script>
+  window.QBANK = window.QBANK || [];
+  window.QCONCEPTS = window.QCONCEPTS || {};
+  window.QMISSING = [];
+  window.QERRORS = [];
+  function qmiss(e) { window.QMISSING.push(e.target.getAttribute('src')); }
+  window.addEventListener('error', function (e) {
+    var f = (e && e.filename) || '';
+    if (f.indexOf('/data/') >= 0 || f === '' ) window.QERRORS.push((f ? f.split('/').pop() + ': ' : '') + (e.message || 'script error'));
+  });
+</script>
+<script src="data/ch1.js" onerror="qmiss(event)"></script>
+<script src="data/ch2.js" onerror="qmiss(event)"></script>
+<script src="data/ch3.js" onerror="qmiss(event)"></script>
+<script src="data/ch4.js" onerror="qmiss(event)"></script>
+<script src="data/ch5.js" onerror="qmiss(event)"></script>
+<script src="data/ch6.js" onerror="qmiss(event)"></script>
+<script src="data/ch7.js" onerror="qmiss(event)"></script>
+<script src="data/ch8.js" onerror="qmiss(event)"></script>
+<script src="data/ch9.js" onerror="qmiss(event)"></script>
+<script src="data/ch10.js" onerror="qmiss(event)"></script>
+<script src="data/sample.js" onerror="qmiss(event)"></script>
+<script src="data/typein_1.js" onerror="qmiss(event)"></script>
+<script src="data/typein_2.js" onerror="qmiss(event)"></script>
+<script src="data/typein_3.js" onerror="qmiss(event)"></script>
+<script src="pics/cs_pics.js"></script>
+<script src="pics/proc_bio03.js"></script>
+<script src="pics/picmap.js"></script>
+<script src="carvoice/manifest.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.2 From diffraction pattern to atomic model</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/draw.js" defer></script>
+<script src="assets/quiz.js" defer></script>
+<style>
+  svg.fig { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  svg.fig text { font-family: inherit; font-size: 13px; fill: var(--ink, #222); }
+  svg.fig .muted { fill: #666; font-size: 12px; }
+  svg.fig .b { font-weight: 700; }
+  .steps li { margin-bottom: 10px; }
+  .steps li strong:first-child { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+
+<nav class="nav"><a href="4.01_xray_crystallization.html">← 4.1 X-rays and crystallization</a><a href="index.html">Chapter 4 index</a><a href="4.03_nmr.html">4.3 NMR →</a></nav>
+
+<h1>4.2 From diffraction pattern to atomic model</h1>
+<p class="lede">In one sentence: the crystal is turned in an intense X-ray beam, the spots are measured, the missing <strong>phases</strong> are recovered with a trick, and a model of atoms is fitted into the resulting map and refined.</p>
+
+<p><strong>Why it matters.</strong> This is where a "structure" really comes from, and it explains words you will meet in every PDB file:
+<strong>resolution</strong>, <strong>R-factor</strong>, unit cell, space group. Chapter 6 builds on it to judge how good a structure is. This page covers
+syllabus 4.2.3 and 4.2.4. Sample exam question 7 asks for the general name of the 14 unit-cell types (<strong>Bravais lattices</strong>) and
+three methods to solve the <strong>phase problem</strong>.</p>
+
+<!-- ============================================================ -->
+<h2>1. Collecting the diffraction pattern (4.2.3)</h2>
+<p><strong>Begin state.</strong> You have a good crystal in a drop (page 4.1). <strong>Goal:</strong> record all the spots it makes in an X-ray beam.</p>
+<ol class="steps">
+  <li><strong>Mount.</strong> Take the crystal out of the drop with a small (nylon) <strong>loop</strong>.</li>
+  <li><strong>Flash-cool.</strong> Freeze it very quickly in <strong>liquid nitrogen</strong> (flash-cooling). This limits the <strong>damage</strong> the X-rays do to the crystal.</li>
+  <li><strong>Beam.</strong> Put it in front of an intense beam of <strong>monochromatic</strong> X-rays ("one colour": all with the same wavelength λ).</li>
+  <li><strong>Spots.</strong> The crystal scatters the X-rays into a pattern of <strong>spots</strong>, also called <strong>reflections</strong>, recorded on a screen (detector) behind the crystal.</li>
+  <li><strong>Rotate.</strong> One image of spots is not enough to reconstruct the whole crystal structure. The crystal is turned step by step over <strong>180°</strong>, with an image at each step.</li>
+</ol>
+
+<h3>Where do the X-rays come from?</h3>
+<table>
+  <tr><th>Source</th><th>What the syllabus says</th></tr>
+  <tr><td><strong>in-house</strong> X-ray diffractometer</td><td>Some labs have their own machine (e.g. Ghent University) to check crystal quality, and sometimes to solve the structure.</td></tr>
+  <tr><td><strong>synchrotron</strong></td><td>The best and most used source: a <strong>particle accelerator</strong>, a ring in which tiny charged particles are sped up. Usually a <strong>national facility</strong> with several <strong>beamlines</strong> (experiment stations around the ring) collecting data around the clock, seven days a week. In Europe: Grenoble (France), Hamburg (Germany), Trieste (Italy).</td></tr>
+</table>
+<p>The syllabus adds that the largest synchrotron in the world, since 2008, is the 27 km <strong>Large Hadron Collider</strong> (LHC) of CERN in
+Switzerland. <em>(Note: the LHC is usually described as a particle collider for physics rather than an X-ray source; for the exam, follow the syllabus.)</em></p>
+
+<h3>Three uses of a synchrotron</h3>
+<ol>
+  <li>producing fast particles used in an experiment <strong>outside</strong> the ring;</li>
+  <li>producing fast particles that <strong>collide inside</strong> the ring;</li>
+  <li>producing <strong>synchrotron radiation</strong>: fast particles (including electrons) forced into a <strong>curved path</strong> by a magnetic field give off radiation.</li>
+</ol>
+<p>For X-rays, <strong>electron</strong> synchrotrons are used: large <strong>bending magnets</strong> force the electrons around the ring; the X-ray beams they emit go to
+the beamlines around the storage ring.</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Het kristal wordt met een lusje uit de druppel gehaald en <strong>flash-gekoeld</strong> in vloeibare stikstof om stralingsschade te beperken. Dan in een
+intense, <strong>monochromatische</strong> röntgenbundel: er ontstaan <strong>vlekken</strong> (reflecties) op een detector. Eén beeld volstaat niet; het kristal
+wordt stap voor stap <strong>180°</strong> gedraaid. Bron: eigen toestel in het lab, of beter een <strong>synchrotron</strong> (deeltjesversneller, nationale faciliteit
+met bundellijnen; Grenoble, Hamburg, Triëst). Drie doelen van een synchrotron: snelle deeltjes voor een experiment buiten de ring, botsingen in de ring, en
+<strong>synchrotronstraling</strong> (elektronen in een bocht door magneten).</p></div>
+
+<!-- ============================================================ -->
+<h2>2. From spots to a 3D map, and the shape of a crystal (4.2.4)</h2>
+<p>Now the data are analysed:</p>
+<ul>
+  <li><strong>Indexing</strong>: the crystallographer labels every spot, so it is known which spot belongs to which set of planes in the crystal (syllabus Figure 4.15).</li>
+  <li><strong>Fourier transformation</strong>: a mathematical technique that turns the 2D images of spots into a 3D map of <strong>electron density</strong> (where the electrons are, and so where the atoms are). For an informatician: it converts "which waves, how strong" into "what does the object look like".</li>
+</ul>
+
+<h3>Unit cell, translational symmetry and space group</h3>
+<ul>
+  <li>The <strong>unit cell</strong> (Dutch: eenheidscel) is the repeating pattern of the crystal lattice: a box that, repeated over and over, builds the whole lattice.</li>
+  <li>All crystals have <strong>translational symmetry</strong>: regular stacking of that box in three directions (move one box-length and everything looks the same).</li>
+  <li>The three <strong>unit vectors a, b and c</strong> are the edges of the unit cell.</li>
+  <li>Some crystals also have other symmetry (for example a rotation that leaves the contents unchanged). The <strong>space group</strong> (Dutch: ruimtegroep) is the collection of all symmetry operations of the unit cell.</li>
+</ul>
+<svg class="fig" viewBox="0 0 600 210" role="img" aria-label="Unit cell repeated into a lattice">
+  <g stroke="#bbb">
+    <line x1="40" y1="40" x2="40" y2="190"/><line x1="100" y1="40" x2="100" y2="190"/><line x1="160" y1="40" x2="160" y2="190"/><line x1="220" y1="40" x2="220" y2="190"/><line x1="280" y1="40" x2="280" y2="190"/>
+    <line x1="40" y1="40" x2="280" y2="40"/><line x1="40" y1="90" x2="280" y2="90"/><line x1="40" y1="140" x2="280" y2="140"/><line x1="40" y1="190" x2="280" y2="190"/>
+  </g>
+  <g fill="#e08a1e"><circle cx="70" cy="65" r="8"/><circle cx="130" cy="65" r="8"/><circle cx="190" cy="65" r="8"/><circle cx="250" cy="65" r="8"/>
+  <circle cx="70" cy="115" r="8"/><circle cx="130" cy="115" r="8"/><circle cx="190" cy="115" r="8"/><circle cx="250" cy="115" r="8"/>
+  <circle cx="70" cy="165" r="8"/><circle cx="130" cy="165" r="8"/><circle cx="190" cy="165" r="8"/><circle cx="250" cy="165" r="8"/></g>
+  <rect x="100" y="90" width="60" height="50" fill="none" stroke="#c33" stroke-width="3"/>
+  <text x="160" y="28" text-anchor="middle" class="muted">crystal lattice (seen from above)</text>
+  <g transform="translate(380,40)">
+    <polygon points="20,60 120,60 120,150 20,150" fill="#eef4ff" stroke="#c33" stroke-width="2"/>
+    <polygon points="20,60 60,20 160,20 120,60" fill="#dde8fa" stroke="#c33" stroke-width="2"/>
+    <polygon points="120,60 160,20 160,110 120,150" fill="#ccdcf5" stroke="#c33" stroke-width="2"/>
+    <text x="70" y="170" text-anchor="middle" class="b">a</text><text x="150" y="140" class="b">b</text><text x="0" y="110" class="b">c</text>
+    <text x="90" y="-5" text-anchor="middle" class="b">one unit cell</text>
+  </g>
+</svg>
+<p class="small">The red box is one unit cell; stacking it in all directions gives the lattice. a, b and c are its edges.</p>
+
+<h3>The 14 Bravais lattices</h3>
+<p>The <strong>Bravais lattices</strong> are the <strong>14 possible 3D arrangements of points</strong> that describe the orderly arrangement of atoms in
+a crystal, named after <strong>Auguste Bravais</strong>, who discovered them in <strong>1848</strong>. They are grouped into <strong>7 crystal systems</strong>:</p>
+<p style="text-align:center"><strong>cubic · tetragonal · hexagonal · rhombohedral · orthorhombic · monoclinic · triclinic</strong></p>
+<p>A familiar example: the <strong>Atomium</strong> in Brussels shows the unit cell of an <strong>iron</strong> (Fe) crystal, magnified billions of times. It is a
+<strong>cubic body-centered</strong> lattice: a cube with an atom on each corner plus one in the centre.</p>
+<svg class="fig" style="max-width:240px" viewBox="0 0 220 180" role="img" aria-label="Cubic body-centered unit cell like the Atomium">
+  <g stroke="#777" stroke-width="2" fill="none">
+    <polygon points="40,70 140,70 140,170 40,170"/><polygon points="80,30 180,30 180,130 80,130"/>
+    <line x1="40" y1="70" x2="80" y2="30"/><line x1="140" y1="70" x2="180" y2="30"/><line x1="140" y1="170" x2="180" y2="130"/><line x1="40" y1="170" x2="80" y2="130"/>
+    <line x1="40" y1="70" x2="180" y2="130" stroke-dasharray="3 3"/><line x1="140" y1="70" x2="80" y2="130" stroke-dasharray="3 3"/>
+  </g>
+  <g fill="#9aa">
+    <circle cx="40" cy="70" r="9"/><circle cx="140" cy="70" r="9"/><circle cx="140" cy="170" r="9"/><circle cx="40" cy="170" r="9"/>
+    <circle cx="80" cy="30" r="9"/><circle cx="180" cy="30" r="9"/><circle cx="180" cy="130" r="9"/><circle cx="80" cy="130" r="9"/>
+  </g>
+  <circle cx="110" cy="100" r="11" fill="#e08a1e"/>
+</svg>
+<p class="small">Cubic body-centered: 8 corner atoms (grey) + 1 centre atom (orange), the shape of the Atomium.</p>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>De vlekken worden gelabeld (<strong>indexing</strong>) en met een <strong>Fouriertransformatie</strong> omgezet van 2D-beelden naar een 3D-kaart van de
+<strong>elektronendichtheid</strong>. De <strong>eenheidscel</strong> is het blokje dat, steeds herhaald, het hele kristal vormt; alle kristallen hebben
+<strong>translatiesymmetrie</strong>; a, b en c zijn de ribben. De <strong>ruimtegroep</strong> is de verzameling symmetrie-operaties van de eenheidscel.
+De <strong>14 Bravais-roosters</strong> (Bravais, 1848) zijn alle mogelijke 3D-puntpatronen, in <strong>7 kristalsystemen</strong>: kubisch, tetragonaal, hexagonaal,
+rhomboëdrisch, orthorombisch, monoklien, triklien. Het <strong>Atomium</strong> = kubisch lichaamsgecentreerde cel van ijzer.</p></div>
+
+<!-- ============================================================ -->
+<h2>3. The phase problem and three ways to solve it</h2>
+<p>To get an interpretable electron density map, you need to know two things about every wave behind every spot:</p>
+<ul>
+  <li><strong>amplitude</strong> (Dutch: amplitude): how <strong>high</strong> the wave is. You can measure it: it is how <strong>bright</strong> the spot is.</li>
+  <li><strong>phase</strong> (Dutch: fase): <strong>where</strong> in its up-and-down cycle the wave is, how far it is shifted. Two waves are <strong>in phase</strong> when their tops line up and <strong>out of phase</strong> when the top of one meets the bottom of the other.</li>
+</ul>
+<svg class="fig" viewBox="0 0 640 150" role="img" aria-label="Waves in phase and out of phase">
+  <g transform="translate(20,20)">
+    <path d="M0 40 q25 -40 50 0 t50 0 t50 0 t50 0 t50 0" fill="none" stroke="#36c" stroke-width="2.5"/>
+    <path d="M0 40 q25 -40 50 0 t50 0 t50 0 t50 0 t50 0" fill="none" stroke="#e08a1e" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="125" y="105" text-anchor="middle" class="b">in phase: tops together</text>
+  </g>
+  <g transform="translate(350,20)">
+    <path d="M0 40 q25 -40 50 0 t50 0 t50 0 t50 0 t50 0" fill="none" stroke="#36c" stroke-width="2.5"/>
+    <path d="M0 40 q25 40 50 0 t50 0 t50 0 t50 0 t50 0" fill="none" stroke="#e08a1e" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="125" y="105" text-anchor="middle" class="b">out of phase: top meets bottom</text>
+  </g>
+</svg>
+<div class="callout key"><span class="tag">The phase problem</span>
+<p>A diffraction spot stands for a point in the lattice and a wave with an <strong>amplitude</strong> and a <strong>phase</strong>. The detector only records
+brightness, so the <strong>phase is lost</strong>: it cannot be determined directly in the diffraction experiment, but it is <strong>needed</strong> to build the
+model and solve the structure. This is the <strong>phase problem</strong>.</p></div>
+
+<table>
+  <tr><th>Method</th><th>Idea</th><th>Details from the syllabus</th></tr>
+  <tr><td><strong>MIR</strong><br>multiple isomorphous replacement</td><td>Add <strong>heavy atoms</strong> to the crystal and compare the spots with and without them.</td><td>Heavy atoms such as gold (Au), mercury (Hg), lead (Pb), platinum (Pt), by <strong>soaking</strong> the crystal in a solution of them or by <strong>co-crystallisation</strong> (crystallising protein and heavy atom together). <strong>Isomorphous</strong> ("same shape") means the crystal shape and the unit cell distances stay the same; the scattering from the protein atoms is unchanged.</td></tr>
+  <tr><td><strong>SAD / MAD</strong><br>single- / multi-wavelength anomalous diffraction</td><td>Use the <strong>anomalous</strong> (unusual) diffraction of X-rays by heavy atoms built into the protein, at one (single) or several (multi) wavelengths.</td><td>Usually <strong>selenium</strong>, by making the protein with <strong>selenomethionine</strong> instead of methionine (methionine with its S atom replaced by Se).</td></tr>
+  <tr><td><strong>molecular replacement</strong></td><td>Borrow phases from an <strong>already solved homologous structure</strong> (a related protein, Dutch: homoloog).</td><td>Place that model in the right orientation and position in the unknown unit cell: <strong>3 rotation angles</strong> to orient it, <strong>3 translational parameters</strong> to place it.</td></tr>
+</table>
+<div class="callout warn"><span class="tag">Do not mix them up</span>
+<p>MIR and SAD/MAD both use heavy atoms. MIR: heavy atoms <strong>soaked in or co-crystallised</strong>, compare crystals. SAD/MAD: heavy atom <strong>built into the protein</strong> (selenomethionine) and its <strong>anomalous</strong> signal. Molecular replacement uses <strong>no</strong> heavy atoms, but a known similar structure. Page 4.3 adds that a low-resolution NMR structure can also help solve the phase problem.</p></div>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Elke vlek is een golf met een <strong>amplitude</strong> (hoogte, meetbaar als helderheid) en een <strong>fase</strong> (verschuiving in de cyclus). De detector
+meet alleen de helderheid, dus de fase gaat verloren, maar je hebt ze nodig: het <strong>faseprobleem</strong>. Drie oplossingen: <strong>MIR</strong> (zware atomen
+zoals Au, Hg, Pb, Pt door soaken of co-kristallisatie; isomorf = celvorm blijft gelijk), <strong>SAD/MAD</strong> (anomale diffractie van zware atomen in het
+eiwit, meestal seleen via <strong>selenomethionine</strong>) en <strong>moleculaire vervanging</strong> (een gekende homologe structuur plaatsen met 3 rotaties en 3 translaties).</p></div>
+
+<!-- ============================================================ -->
+<h2>4. Building and refining the model; resolution</h2>
+<p>Once the first phases and the electron density map exist, an <strong>initial model</strong> is built: atoms are placed in the density (syllabus Figure 4.19).
+Then comes <strong>refinement</strong> (Dutch: verfijning).</p>
+<div class="callout key"><span class="tag">Goal of refinement</span>
+<p>An <strong>atomic model</strong> that <strong>best matches the experimental data AND</strong> obeys known <strong>stereochemistry</strong> (the normal
+bond lengths and angles of molecules in 3D).</p></div>
+<ul>
+  <li>The <strong>R-factor</strong> measures the <strong>agreement</strong> between the crystallographic model and the experimental diffraction data. A well-refined
+  structure typically has <strong>R &lt; 0.25</strong>. Lower is better. (Chapter 6 adds the free R-factor and B-factors.)</li>
+  <li>From the electron density you get the 3D <strong>coordinates</strong> of the atoms up to a certain <strong>resolution</strong>, given in
+  <strong>ångström</strong>, written <strong>Å</strong> (say "ongstrom"): 1 Å = 10⁻¹⁰ m, a ten-billionth of a metre, about the size of an atom.
+  Resolution is the <strong>size of the smallest feature</strong> you can still see in the map. <strong>A smaller number is better.</strong></li>
+</ul>
+
+<h3>What a resolution means (syllabus Table 4.1)</h3>
+<table>
+  <tr><th>Resolution (Å)</th><th>Meaning</th></tr>
+  <tr><td>&gt; 4.0</td><td>Individual coordinates meaningless. Only secondary structure elements can be determined.</td></tr>
+  <tr><td>3.0 – 4.0</td><td>Fold possibly correct, but errors very likely. Many side chains placed with the wrong <strong>rotamer</strong> (a preferred side-chain shape).</td></tr>
+  <tr><td>2.5 – 3.0</td><td>Fold likely correct, but some surface loops may be wrong. Long thin side chains (Lys, Glu, Gln…) and small ones (Ser, Val, Thr…) likely to have wrong rotamers.</td></tr>
+  <tr><td>2.0 – 2.5</td><td>As 2.5–3.0 but far fewer wrong rotamers. Many small errors can be detected. Fold normally correct, few errors in surface loops. <strong>Water molecules and small ligands become visible.</strong></td></tr>
+  <tr><td>1.5 – 2.0</td><td>Few residues with a wrong rotamer. Folds rarely incorrect, even in surface loops.</td></tr>
+  <tr><td>0.5 – 1.5</td><td>Almost no errors. <strong>Individual atoms can be resolved.</strong> Rotamer libraries and geometry studies are made from these structures.</td></tr>
+</table>
+<svg class="fig" viewBox="0 0 640 70" role="img" aria-label="Resolution scale: smaller number is better">
+  <defs><linearGradient id="rs" x1="0" x2="1"><stop offset="0" stop-color="#a8d4a8"/><stop offset="1" stop-color="#f4b0a0"/></linearGradient></defs>
+  <rect x="20" y="15" width="600" height="25" fill="url(#rs)" stroke="#999"/>
+  <text x="30" y="58">0.5 Å: single atoms</text><text x="250" y="58">2.0 Å: water visible</text><text x="610" y="58" text-anchor="end">&gt;4 Å: only helices/strands</text>
+</svg>
+
+<div class="callout nl"><span class="tag">Samenvatting</span>
+<p>Na de eerste fasen wordt een <strong>beginmodel</strong> in de dichtheidskaart gebouwd en <strong>verfijnd</strong>. Doel: een atoommodel dat het best past bij
+de meetgegevens <strong>én</strong> voldoet aan de gekende stereochemie. De <strong>R-factor</strong> meet hoe goed model en data overeenkomen; goed verfijnd:
+<strong>&lt; 0,25</strong>. De <strong>resolutie</strong> in <strong>ångström</strong> (1 Å = 10⁻¹⁰ m) is het kleinste detail dat je nog ziet: hoe <strong>kleiner</strong>, hoe beter.
+&gt; 4 Å: alleen secundaire structuur; rond 2 Å: watermoleculen zichtbaar; &lt; 1,5 Å: individuele atomen.</p></div>
+
+<!-- ============================================================ -->
+<h2>5. Vocabulary</h2>
+<table>
+  <tr><th>Term</th><th>Nederlands</th><th>Meaning</th></tr>
+  <tr><td>flash-cooling</td><td>flash-koelen</td><td>very fast freezing in liquid nitrogen to limit X-ray damage</td></tr>
+  <tr><td>monochromatic</td><td>monochromatisch</td><td>all of one wavelength</td></tr>
+  <tr><td>reflection (spot)</td><td>reflectie, vlek</td><td>one spot of the diffraction pattern</td></tr>
+  <tr><td>synchrotron</td><td>synchrotron</td><td>ring-shaped particle accelerator; intense X-ray source</td></tr>
+  <tr><td>beamline</td><td>bundellijn</td><td>experiment station around a synchrotron ring</td></tr>
+  <tr><td>indexing</td><td>indexeren</td><td>labelling each spot</td></tr>
+  <tr><td>Fourier transformation</td><td>fouriertransformatie</td><td>maths that turns spot data into a 3D electron density map</td></tr>
+  <tr><td>electron density</td><td>elektronendichtheid</td><td>where the electrons (and so the atoms) are</td></tr>
+  <tr><td>unit cell</td><td>eenheidscel</td><td>repeating box of the lattice; edges a, b, c</td></tr>
+  <tr><td>space group</td><td>ruimtegroep</td><td>all symmetry operations of the unit cell</td></tr>
+  <tr><td>Bravais lattices</td><td>Bravais-roosters</td><td>the 14 possible 3D point lattices, in 7 crystal systems</td></tr>
+  <tr><td>amplitude / phase</td><td>amplitude / fase</td><td>height of a wave / where it is in its cycle</td></tr>
+  <tr><td>phase problem</td><td>faseprobleem</td><td>phases are needed but cannot be measured</td></tr>
+  <tr><td>isomorphous</td><td>isomorf</td><td>same crystal shape and unit cell</td></tr>
+  <tr><td>refinement</td><td>verfijning</td><td>improving the model to fit data and stereochemistry</td></tr>
+  <tr><td>R-factor</td><td>R-factor</td><td>agreement model vs data; good &lt; 0.25</td></tr>
+  <tr><td>resolution, ångström (Å)</td><td>resolutie, ångström</td><td>smallest visible detail; 1 Å = 10⁻¹⁰ m</td></tr>
+  <tr><td>rotamer</td><td>rotameer</td><td>a preferred shape (set of angles) of a side chain</td></tr>
+</table>
+
+<h2>6. What the exam expects</h2>
+<ul>
+  <li><strong>Sample exam question 7</strong>: (A) the general name of the 14 unit-cell types = <strong>Bravais lattices</strong>; (B) three methods to recover the lost
+  phases = <strong>MIR</strong>, <strong>SAD/MAD</strong> and <strong>molecular replacement</strong>. In MC form: "Which is not a method to solve the phase problem?"</li>
+  <li>Why the crystal is flash-cooled and rotated over 180°; synchrotron versus in-house source.</li>
+  <li>Unit cell, translational symmetry, a/b/c, space group, the 7 crystal systems.</li>
+  <li>Goal of refinement, R-factor threshold (&lt; 0.25), the unit Å and what different resolutions mean.</li>
+</ul>
+
+<h2>7. Questions and answers</h2>
+<dl class="qa">
+  <dt>Why is the crystal flash-cooled in liquid nitrogen?</dt>
+  <dd>To limit the damage caused by the X-rays during exposure.</dd>
+  <dt>Why must the crystal be rotated?</dt>
+  <dd>One image of spots is not enough to reconstruct the whole structure; the crystal is rotated gradually over 180° to collect all information.</dd>
+  <dt>What is the best and most used X-ray source?</dt>
+  <dd>A synchrotron (particle accelerator), usually a national facility with beamlines running day and night.</dd>
+  <dt>Name the three purposes of synchrotrons.</dt>
+  <dd>Fast particles for an experiment outside the ring; fast particles that collide inside the ring; synchrotron radiation from particles forced into a curved path by magnets.</dd>
+  <dt>Which mathematical technique turns spot images into a 3D electron density map?</dt>
+  <dd>Fourier transformation.</dd>
+  <dt>What is a unit cell and what is the space group?</dt>
+  <dd>The unit cell is the repeating box of the lattice with edges a, b, c. The space group is the collection of all symmetry operations of the unit cell.</dd>
+  <dt>How many Bravais lattices and crystal systems are there?</dt>
+  <dd>14 Bravais lattices (Bravais, 1848) in 7 crystal systems: cubic, tetragonal, hexagonal, rhombohedral, orthorhombic, monoclinic, triclinic.</dd>
+  <dt>What is the phase problem?</dt>
+  <dd>Each spot is a wave with amplitude and phase; the phase cannot be measured in the experiment but is needed to calculate the map and solve the structure.</dd>
+  <dt>Give three methods to obtain the phases.</dt>
+  <dd>Multiple isomorphous replacement (heavy atoms soaked in or co-crystallised), single/multi-wavelength anomalous diffraction (e.g. selenomethionine), and molecular replacement (a known homologous structure, 3 rotations + 3 translations).</dd>
+  <dt>What is the goal of refinement?</dt>
+  <dd>An atomic model that best matches the experimental data and also complies with known stereochemistry.</dd>
+  <dt>What R-factor does a well-refined structure have?</dt>
+  <dd>Below 0.25.</dd>
+  <dt>From which resolution do water molecules and small ligands become visible?</dt>
+  <dd>Around 2.0–2.5 Å. Below 1.5 Å individual atoms can be resolved.</dd>
+</dl>
+
+<h2>8. To memorize</h2>
+<div class="callout memo"><span class="tag">Learn these by heart</span>
+<ul>
+  <li>Loop → flash-cool in liquid N₂ (limits damage) → monochromatic beam → spots → rotate 180°.</li>
+  <li>Best source: synchrotron (Grenoble, Hamburg, Trieste); syllabus: largest = LHC (CERN, 2008, 27 km).</li>
+  <li>Synchrotron purposes: particles outside ring, collisions inside ring, synchrotron radiation.</li>
+  <li>Indexing + Fourier transformation → 3D electron density map.</li>
+  <li>Unit cell (edges a, b, c), translational symmetry, space group = symmetry operations.</li>
+  <li>14 Bravais lattices (1848) in 7 systems: cubic, tetragonal, hexagonal, rhombohedral, orthorhombic, monoclinic, triclinic. Atomium = cubic body-centered iron.</li>
+  <li>Phase problem: amplitude measured, phase lost.</li>
+  <li>Phase solutions: MIR (Au, Hg, Pb, Pt), SAD/MAD (selenomethionine), molecular replacement (3 rotations + 3 translations).</li>
+  <li>Refinement: fit the data AND stereochemistry; R-factor &lt; 0.25.</li>
+  <li>Resolution in Å (10⁻¹⁰ m), smaller = better: &gt;4 only SSE; ~2 water visible; &lt;1.5 single atoms.</li>
+</ul></div>
+
+<h2>9. Mini-quiz</h2>
+<p class="small">Written by Claude in the multiple-choice style of the exam; there is no official quiz for this course.</p>
+<div class="mq-tools"><button class="show" type="button">Show all answers</button><button class="hide" type="button">Hide all answers</button></div>
+<ol class="mq">
+  <li>Why is a protein crystal flash-cooled in liquid nitrogen before data collection?
+    <ul class="opts" data-l="a"><li>to make it grow bigger</li><li>to limit damage from the X-rays</li><li>to remove the phases</li><li>to dissolve the precipitant</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Flash-cooling limits radiation damage during exposure.</p></div></details></li>
+  <li>Why is the crystal rotated during data collection?
+    <ul class="opts" data-l="a"><li>to cool it evenly</li><li>one image is not enough; rotating over 180° collects all the needed spots</li><li>to change the wavelength</li><li>to index the spots automatically</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Each orientation shows only part of the spots; the full set needs a 180° rotation.</p></div></details></li>
+  <li>What is the general name for the 14 types of unit cells compatible with crystals?
+    <ul class="opts" data-l="a"><li>space groups</li><li>Bravais lattices</li><li>Miller planes</li><li>rotamers</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The 14 Bravais lattices, grouped in 7 crystal systems (sample exam Q7A). A space group is the set of symmetry operations of a unit cell.</p></div></details></li>
+  <li>Which is <strong>not</strong> one of the 7 crystal systems?
+    <ul class="opts" data-l="a"><li>monoclinic</li><li>tetragonal</li><li>pentagonal</li><li>triclinic</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> The seven are cubic, tetragonal, hexagonal, rhombohedral, orthorhombic, monoclinic and triclinic.</p></div></details></li>
+  <li>The Atomium in Brussels represents which unit cell?
+    <ul class="opts" data-l="a"><li>cubic body-centered iron</li><li>hexagonal ice</li><li>NaCl</li><li>triclinic protein</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> A body-centered cubic unit cell of an iron crystal.</p></div></details></li>
+  <li>What exactly is lost in the "phase problem"?
+    <ul class="opts" data-l="a"><li>the amplitude of each wave</li><li>the phase of each wave; the detector only records brightness</li><li>the wavelength of the X-rays</li><li>the unit cell size</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The amplitude can be measured (spot brightness); the phase cannot, yet it is needed to build the map.</p></div></details></li>
+  <li>Which is <strong>not</strong> a method to solve the phase problem?
+    <ul class="opts" data-l="a"><li>multiple isomorphous replacement</li><li>multi-wavelength anomalous diffraction</li><li>molecular replacement</li><li>vapor diffusion</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> Vapor diffusion is a crystallization method (page 4.1).</p></div></details></li>
+  <li>A protein is produced with selenomethionine instead of methionine. Which phasing method is this for?
+    <ul class="opts" data-l="a"><li>molecular replacement</li><li>SAD/MAD</li><li>NMR</li><li>refinement</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Single/multi-wavelength anomalous diffraction uses heavy atoms built into the protein, usually selenium.</p></div></details></li>
+  <li>In molecular replacement, how many parameters place the known model in the unit cell?
+    <ul class="opts" data-l="a"><li>3 rotations only</li><li>3 translations only</li><li>3 rotation angles + 3 translational parameters</li><li>14, one per Bravais lattice</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> 3 rotation angles to orient it, 3 translations to put it in place.</p></div></details></li>
+  <li>"Isomorphous" in MIR means…
+    <ul class="opts" data-l="a"><li>the heavy atoms change the crystal shape</li><li>the crystal shape and unit cell distances stay the same</li><li>only one wavelength is used</li><li>the protein is unfolded</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Same shape: the heavy atoms are added without changing the crystal or the protein scattering.</p></div></details></li>
+  <li>What is the goal of refinement?
+    <ul class="opts" data-l="a"><li>make the R-factor as high as possible</li><li>a model that best matches the data AND complies with known stereochemistry</li><li>remove all water molecules</li><li>grow a larger crystal</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Both conditions. A lower R-factor (good: &lt; 0.25) means better agreement.</p></div></details></li>
+  <li>Which structure is most detailed?
+    <ul class="opts" data-l="a"><li>4.5 Å</li><li>3.2 Å</li><li>2.4 Å</li><li>1.2 Å</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> The smaller the number, the better the resolution. At 0.5–1.5 Å individual atoms can be resolved.</p></div></details></li>
+  <li>At a resolution worse than 4 Å you can still determine…
+    <ul class="opts" data-l="a"><li>individual atom positions</li><li>water molecules</li><li>secondary structure elements</li><li>the correct rotamer of every side chain</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> Above 4 Å coordinates are meaningless, but helices and strands can be seen.</p></div></details></li>
+</ol>
+
+<nav class="nav" style="margin-top:40px"><a href="4.01_xray_crystallization.html">← 4.1 X-rays and crystallization</a><a href="index.html">Chapter 4 index</a><a href="4.03_nmr.html">4.3 NMR →</a></nav>
+</main>
+</body>
+</html>

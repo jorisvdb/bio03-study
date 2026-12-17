@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BIO03 steps on one page</title>
+<style>
+@page { size: A4 landscape; margin: 5mm; }
+* { box-sizing: border-box; }
+html { background: #8a8f98; }
+body { margin: 0; font: 10.4pt/1.22 "Arial Narrow", "Roboto Condensed", Arial, sans-serif; color: #111; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.bar { font: 13px/1.4 system-ui, sans-serif; color: #fff; padding: 8px 12px; }
+.bar a { color: #fff; }
+.sheet { width: 287mm; height: 200mm; margin: 0 auto 12px; background: #fff; padding: 2mm; overflow: hidden;
+  column-count: 5; column-gap: 3mm; column-rule: .2mm solid #ccc; column-fill: auto; box-shadow: 0 2px 12px #0006; }
+@media print { html { background: #fff; } .bar { display: none; } .sheet { margin: 0; box-shadow: none; padding: 0; width: 287mm; height: 200mm; break-after: page; page-break-after: always; } .sheet:last-of-type { break-after: auto; page-break-after: auto; } }
+h1 { font-size: 12pt; margin: 0 0 1mm; }
+h1 small { font-weight: 400; color: #555; font-size: 8.5pt; }
+h2 { font-size: 10.5pt; margin: 1.6mm 0 .6mm; padding: .4mm 1.2mm; color: #fff; border-radius: .7mm; break-after: avoid; }
+ol { margin: 0 0 1mm; padding-left: 4.4mm; break-inside: avoid; }
+ol::before { content: attr(data-t); display: block; margin-left: -4.4mm; font-weight: 700; }
+ol li::marker { font-weight: 700; color: #555; }
+li { margin: 0; }
+p { margin: 0 0 .6mm; }
+.g { color: #444; font-style: italic; margin: 0 0 .3mm; }
+.t { color: #b3261e; }
+.t::before { content: "⚠ "; }
+.c1 { background: #5d6875; } .c2 { background: #3b7dd8; } .c3 { background: #d14b5a; } .c4 { background: #2e9d6a; } .c5 { background: #8e5cc7; }
+.c6 { background: #c27c0e; } .c7 { background: #2b8a9a; } .c8 { background: #b5487e; } .c9 { background: #4a5fc1; }
+</style>
+</head>
+<body>
+<div class="bar"><a href="index.html">← Cheatsheets</a> · BIO03 steps on two A4 pages (landscape). Print: Ctrl+P → Landscape, Scale 100 %, tick “Background graphics”.</div>
+<div class="sheet">
+
+<h1>BIO03 – the steps (1/2) <small>· chapters 1–5 · every process in order · ⚠ = exam trap</small></h1>
+
+<h2 class="c1">1 · Introduction</h2>
+<ol data-t="The course story">
+<li>what structures look like (ch 2–3)</li>
+<li>how we get and judge them (ch 4–6)</li>
+<li>what we do with them (ch 7–9)</li>
+</ol>
+<p class="t">Dry lab = developing algorithms and methods; wet lab = only using the tools.</p>
+
+<h2 class="c2">2 · Protein structure</h2>
+<p class="g">Begin: a chain of amino acids → goal: one 3D shape that works.</p>
+<ol data-t="Four levels">
+<li>primary: the amino acid sequence</li>
+<li>secondary: local shape, backbone H-bonds</li>
+<li>tertiary: 3D of one chain, side chains</li>
+<li>quaternary: several chains (subunits)</li>
+</ol>
+<ol data-t="Peptide bond">
+<li>COOH + NH₂ → C–N + H₂O</li>
+<li>bond is planar, does not turn</li>
+<li>chain runs N-terminus → C-terminus</li>
+</ol>
+<ol data-t="Why only a few shapes">
+<li>flat peptide plates, joined at Cα</li>
+<li>only φ (N–Cα) and ψ (Cα–C) turn</li>
+<li>side chains bump: steric hindrance</li>
+<li>allowed φ/ψ decide the 3D structure</li>
+</ol>
+<ol data-t="Ramachandran plot (1963)">
+<li>φ on x, ψ on y</li>
+<li>white: sterically forbidden</li>
+<li>dark: allowed (helices, strands)</li>
+<li>glycine may lie outside</li>
+</ol>
+<ol data-t="Helices">
+<li>α: 3.6 residues/turn, C=O(i)→N–H(i+4)</li>
+<li>3₁₀: 3 residues/turn, i+3</li>
+<li>π: 4.4 residues/turn, i+5, rare</li>
+</ol>
+<p class="t">Almost all helices right-handed. Hairpin 4–5, omega 6–16, extended loop &gt; 16 residues.</p>
+<ol data-t="Four stabilisers">
+<li>hydrophobic effect (inside dry)</li>
+<li>hydrogen bonds</li>
+<li>salt bridges (ion pairs)</li>
+<li>disulfide bonds (Cys–Cys, covalent)</li>
+</ol>
+
+<h2 class="c3">3 · DNA and RNA structure</h2>
+<p class="g">Begin: four bases on a sugar-phosphate chain → goal: a double helix.</p>
+<ol data-t="Build a strand">
+<li>sugar + base = nucleoside</li>
+<li>+ phosphate = nucleotide</li>
+<li>phosphates link 3' to 5'</li>
+</ol>
+<ol data-t="Pair the strands">
+<li>Chargaff 1952: A = T, C = G</li>
+<li>purine pairs with pyrimidine</li>
+<li>A:T 2 H-bonds, G:C 3</li>
+<li>sugars on one side → two grooves</li>
+</ol>
+<ol data-t="Sugar pucker">
+<li>five ring angles τ0–τ4</li>
+<li>atom out on base side = endo</li>
+<li>C2'-endo (S): purines, B-DNA</li>
+<li>C3'-endo (N): pyrimidines, A-forms</li>
+</ol>
+<ol data-t="B-DNA → A-DNA">
+<li>sugar becomes C3'-endo</li>
+<li>phosphates closer: 5.9 Å (B 7.0)</li>
+<li>pairs twisted and tilted</li>
+<li>wider: 11 bp per turn (B 10)</li>
+</ol>
+<p class="t">Z-DNA: left-handed zigzag, alternating C/G. dsRNA has one form: A-RNA.</p>
+<ol data-t="Drug binds DNA">
+<li>intercalation: flat ring between pairs</li>
+<li>groove binder: netropsin, minor groove</li>
+<li>alkylation: covalent bond, cisplatin</li>
+</ol>
+<ol data-t="Ribosome sites">
+<li>A: aminoacyl-tRNA comes in</li>
+<li>P: peptidyl-tRNA holds the chain</li>
+<li>E: empty tRNA exits</li>
+</ol>
+
+<h2 class="c4">4 · Structure determination</h2>
+<p class="g">Begin: a pure protein → goal: atom coordinates (X-ray, NMR, EM).</p>
+<ol data-t="X-ray pipeline">
+<li>grow a crystal</li>
+<li>collect the diffraction pattern</li>
+<li>compute the electron density map</li>
+<li>fit an atomic model</li>
+<li>refine (R &lt; 0.25)</li>
+</ol>
+<ol data-t="Hanging drop (vapor diffusion)">
+<li>reservoir 0.5–1 ml in a 24-well plate</li>
+<li>drop: 1 µl liquor + 1 µl protein</li>
+<li>seal cover slip upside down</li>
+<li>water leaves the drop as vapor</li>
+<li>drop becomes supersaturated → crystals</li>
+</ol>
+<ol data-t="Solubility zones (low → high)">
+<li>undersaturated: no crystals</li>
+<li>metastable: existing nuclei only grow</li>
+<li>labile: nuclei form (nucleation)</li>
+<li>precipitation: protein falls out</li>
+</ol>
+<p class="t">Ideal: nuclei just above the metastable zone. Seeding = add nuclei in the metastable zone.</p>
+<ol data-t="Collect the data">
+<li>pick crystal with a nylon loop</li>
+<li>flash-cool in liquid nitrogen</li>
+<li>monochromatic X-ray beam</li>
+<li>record spots (reflections)</li>
+<li>rotate step by step over 180°</li>
+</ol>
+<ol data-t="Phase problem">
+<li>spot brightness = amplitude, measured</li>
+<li>phase is lost</li>
+<li>MIR: soak heavy atoms (Au, Hg, Pb, Pt)</li>
+<li>SAD/MAD: selenomethionine, anomalous signal</li>
+<li>molecular replacement: known homologue, 3 rot + 3 transl</li>
+</ol>
+<ol data-t="NMR principle">
+<li>nucleus spins → tiny magnet</li>
+<li>in B₀: spin-up or spin-down</li>
+<li>radio wave of right frequency → flip</li>
+<li>absorption vs frequency → spectrum</li>
+</ol>
+<ol data-t="NMR conformers">
+<li>~100 conformations fit the data</li>
+<li>keep 10–20 with fewest errors</li>
+<li>superimpose; ends most disordered</li>
+<li>RMSD between them = accuracy</li>
+</ol>
+<ol data-t="Cryo-EM">
+<li>freeze fast as thin film: vitrification</li>
+<li>select best-exposed images</li>
+<li>images from many angles</li>
+<li>combine 2D → 3D reconstruction</li>
+</ol>
+<ol data-t="Structural genomics (MDD, NYSGRC)">
+<li>express in E. coli with 6xHis tag</li>
+<li>check: DLS + MALDI</li>
+<li>crystallization screens</li>
+<li>SeMet label → MAD → structure</li>
+<li>novel fold → MODPIPE models</li>
+</ol>
+<ol data-t="DLS">
+<li>shine laser through solution</li>
+<li>measure scattered light</li>
+<li>size, polydispersity, aggregation</li>
+</ol>
+
+<h2 class="c5">5 · Databases and formats</h2>
+<p class="g">Begin: a structure somewhere → goal: find it, read it, compare it.</p>
+<ol data-t="RCSB basic search">
+<li>4-character ID → Structure Summary Page</li>
+<li>phrase in "double quotes"</li>
+<li>unsure? wait for the drop-down</li>
+<li>refine by attribute, sort results</li>
+</ol>
+<ol data-t="VAST+ similar structures">
+<li>enter PDB accession (e.g. 4KH1)</li>
+<li>list of similar assemblies, precomputed</li>
+<li>filter with simple terms</li>
+<li>view superposition in iCn3D</li>
+</ol>
+<ol data-t="PSI-BLAST">
+<li>normal BLAST search</li>
+<li>MSA of best hits → PSSM</li>
+<li>search again with the PSSM</li>
+<li>iterate: profile refines</li>
+</ol>
+<ol data-t="RPS-BLAST (CD-search)">
+<li>CDD holds &gt; 50 000 PSSMs</li>
+<li>your sequence is the query</li>
+<li>compared with all PSSMs</li>
+<li>one pass, no iteration</li>
+</ol>
+<ol data-t="SCOP (1995, manual)">
+<li>family: clear common origin</li>
+<li>superfamily: probable common origin</li>
+<li>fold: same core structure</li>
+<li>class: all α, all β, α/β, α+β</li>
+</ol>
+<p class="t">CATH (1997, semi-automated): Class, Architecture, Topology (= fold), Homologous superfamily.</p>
+</div>
+
+<div class="sheet">
+
+<h1>BIO03 – the steps (2/2) <small>· chapters 6–9 · every process in order · ⚠ = exam trap</small></h1>
+
+<h2 class="c6">6 · Quality and validation</h2>
+<p class="g">Begin: a structure = a model with errors → goal: know how far to trust it.</p>
+<ol data-t="R-factor">
+<li>compute pattern from the model</li>
+<li>compare with observed reflections</li>
+<li>sum the difference: R</li>
+<li>&lt; 0.25 good; random 0.40–0.60</li>
+</ol>
+<ol data-t="Rfree (Brünger)">
+<li>hide 5–10 % as test set</li>
+<li>refine on working set (90–95 %)</li>
+<li>compute R on the test set</li>
+</ol>
+<ol data-t="Choose an X-ray structure">
+<li>resolution ≤ 2.0 Å</li>
+<li>R-factor ≤ 0.2</li>
+<li>most recent</li>
+<li>B &gt; 40: atom unreliable</li>
+</ol>
+<p class="t">NMR files: no resolution, no R → read paper, PROCHECK-NMR.</p>
+<ol data-t="Errors, most → least serious">
+<li>completely wrong model (1PHY → 2PHY)</li>
+<li>wrong chain connectivity (1PTE → 3PTE)</li>
+<li>frame shift</li>
+<li>wrong main/side-chain conformation</li>
+</ol>
+<ol data-t="Ramachandran check">
+<li>plot φ against ψ per residue</li>
+<li>dots cluster in favourable regions</li>
+<li>dots in disallowed regions → suspect</li>
+<li>glycine free, proline narrow</li>
+</ol>
+<ol data-t="ProSa-web">
+<li>upload PDB file or code + chain</li>
+<li>z-score: global, vs all PDB chains</li>
+<li>energy plot: positive = problem (40-res window)</li>
+<li>3D: blue → red, red worst</li>
+</ol>
+
+<h2 class="c7">7 · Function assignment</h2>
+<p class="g">Begin: a protein of unknown function → goal: a reliable guess.</p>
+<ol data-t="Infer function">
+<li>&gt; 40–50 % identity: transfer function</li>
+<li>else: compare structures (CATH, SCOP)</li>
+<li>or search motifs (PROSITE, ELM)</li>
+<li>or ab initio: clefts (SURFNET)</li>
+<li>confirm by experiment</li>
+</ol>
+<p class="t">8 % globins same function; 40 % lysozyme/α-lactalbumin different; 94 % δ-crystallins different.</p>
+<ol data-t="EC classes 1 → 7">
+<li>oxidoreductases, transferases, hydrolases</li>
+<li>lyases (break), isomerases</li>
+<li>ligases (join), translocases</li>
+</ol>
+<ol data-t="ProFunc">
+<li>submit a 3D structure</li>
+<li>sequence methods (BLAST, InterProScan)</li>
+<li>structure methods (DALI, nests, clefts)</li>
+<li>templates (known sites in PDB)</li>
+</ol>
+<ol data-t="Active site in a cleft">
+<li>SURFNET fits spheres between atoms</li>
+<li>largest cleft = usually ligand site</li>
+<li>positions substrate, shields from water</li>
+</ol>
+
+<h2 class="c8">8 · Interactions</h2>
+<p class="g">Begin: one protein → goal: where it touches, and whom.</p>
+<ol data-t="Read an MSA">
+<li>conserved column: core or active site</li>
+<li>tree determinant: constant per subfamily</li>
+<li>correlated pair: 3D neighbours</li>
+</ol>
+<ol data-t="Compensatory mutation">
+<li>V and F touch</li>
+<li>V → I: clash</li>
+<li>F → L: fits again</li>
+<li>MSA: V…F or I…L</li>
+</ol>
+<ol data-t="Yeast two-hybrid">
+<li>bait X on DNA-binding domain</li>
+<li>prey Y on activation domain</li>
+<li>X binds Y: factor rebuilt</li>
+<li>reporter gene on</li>
+</ol>
+<ol data-t="Partners on the computer">
+<li>genomic: gene neighbouring, gene fusion</li>
+<li>genomic: phylogenetic profiling</li>
+<li>sequence: similar trees</li>
+<li>sequence: correlated mutations</li>
+</ol>
+<ol data-t="Docking">
+<li>search strategy: many poses</li>
+<li>scoring function: rank them</li>
+<li>rigid first (fast screening)</li>
+<li>flexible: more realistic, more cost</li>
+</ol>
+<ol data-t="Classify a PPI">
+<li>can't live apart: obligate (cathepsin D)</li>
+<li>permanent: antigen–antibody</li>
+<li>intermediate: reversible, membrane</li>
+<li>transient: weak (pH) / strong (GTP)</li>
+</ol>
+<p class="t">Hub = many partners (centrality-lethality). Bottleneck = many shortest paths (betweenness).</p>
+
+<h2 class="c9">9 · Structure prediction</h2>
+<p class="g">Begin: a sequence → goal: a trustworthy 3D model.</p>
+<ol data-t="Which method">
+<li>homologue in PDB → homology modelling</li>
+<li>known fold → fold recognition</li>
+<li>nothing → ab initio</li>
+<li>now: AlphaFold (deep learning)</li>
+</ol>
+<ol data-t="CASP">
+<li>collect unpublished target structures</li>
+<li>groups predict from sequence</li>
+<li>compare in numbers</li>
+<li>discuss at Asilomar (biennial)</li>
+</ol>
+<ol data-t="1D prediction (Q11)">
+<li>secondary structure</li>
+<li>solvent accessibility</li>
+<li>transmembrane helices</li>
+</ol>
+<p class="t">TM helix 12–35 (~20) residues, loops &lt; 60, Arg/Lys inside.</p>
+<ol data-t="Homology modelling">
+<li>template recognition + alignment</li>
+<li>alignment correction (MSA)</li>
+<li>backbone generation</li>
+<li>loop modelling</li>
+<li>side-chain modelling (rotamers)</li>
+<li>model optimization (iterate)</li>
+<li>model validation</li>
+</ol>
+<p class="t">Models in SWISS-MODEL repository and MODBASE, not the PDB.</p>
+<ol data-t="Rosetta (ab initio)">
+<li>9-residue fragments from PDB</li>
+<li>switch local shapes</li>
+<li>keep lowest free energy</li>
+</ol>
+<ol data-t="AlphaFold2">
+<li>MSA + residue pairs (+ templates)</li>
+<li>Evoformer × 48</li>
+<li>structure module: rotate + translate</li>
+<li>χ angles, relaxation</li>
+<li>recycle outputs</li>
+</ol>
+<p class="t">pLDDT: per residue, higher better. PAE: per pair, Å, lower better.</p>
+<ol data-t="Bind with disorder">
+<li>lock-and-key: folded first</li>
+<li>fold as you bind: CREB</li>
+<li>shape shifting: Sic1 (6 phosphates)</li>
+</ol>
+</div>
+</body>
+</html>
