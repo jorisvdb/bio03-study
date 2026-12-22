@@ -54,7 +54,7 @@ A PDB file is a collection of record types; one record can take several lines.</
 
 <h3>The line rules</h3>
 <ol class="steps">
-  <li><strong>At most 80 characters per line.</strong> The last character must be an end-of-line. (The 80 comes from old punched cards; general background, not in the syllabus.)</li>
+  <li><strong>At most 80 characters per line.</strong> The last character must be an end-of-line.</li>
   <li><strong>The first 6 columns name the record</strong>, left-aligned and padded with spaces: <code>ATOM&nbsp;&nbsp;</code>, <code>HEADER</code>, <code>REMARK</code>. So every line is <strong>self-identifying</strong>: you know what it is by reading its first 6 characters.</li>
   <li><strong>End-of-line</strong> depends on the system: either <strong>CR LF</strong> (carriage return <code>\r</code> followed by line feed <code>\n</code>, Windows style) or only <strong>LF</strong> (<code>\n</code>, Unix style).</li>
   <li><strong>Allowed characters</strong> are a fixed set (syllabus Figure 5.7) plus space. <strong>Greek letters are written in full</strong>: "alpha", not α.</li>
@@ -77,23 +77,21 @@ ATOM      3  C   MET A   1      13.011  14.732   2.630  1.00 17.02           C</
   <tr><td>22</td><td>chain letter</td><td><code>A</code></td></tr>
   <tr><td>23–26</td><td>residue number</td><td><code>1</code></td></tr>
   <tr><td>31–38, 39–46, 47–54</td><td>x, y, z coordinates in Å (ångström, 10⁻¹⁰ m), 3 decimals</td><td><code>11.104 13.207 2.100</code></td></tr>
-  <tr><td>55–60, 61–66</td><td><strong>occupancy</strong> (how often the atom sits at this position, 1.00 = always; general background) and <strong>B-factor</strong> (2 decimals)</td><td><code>1.00 20.31</code>; the B-factor (last number column) is explained on page 6.1</td></tr>
-  <tr><td>77–78</td><td>element symbol</td><td><code>N</code></td></tr>
+  <tr><td>61–66</td><td><strong>B-factor</strong> (2 decimals)</td><td><code>20.31</code> (last number column); explained on page 6.1</td></tr>
 </table>
-<p class="small">The exact column numbers come from the PDB format guide (general background); the syllabus itself names the fields and says they are "at well-defined column positions".</p>
+<p class="small"><em>(Achtergrond, niet te kennen.)</em> The exact column numbers come from the PDB format guide; the syllabus itself names the fields and says they are "at well-defined column positions".</p>
 
 <div class="callout key"><span class="tag">Why this matters for a programmer</span>
 <p>Because positions are fixed, a parser reads <code>line[30:38]</code> for x, not "the 7th word". Fields can touch each other when numbers get large,
-so splitting on spaces is a classic bug. The fixed width is also the format's <strong>limit</strong>: an atom number has only 5 columns
-(at most 99 999 atoms) and a chain only 1 letter. Very large structures therefore had to be <strong>split</strong> over several PDB entries. That is one reason the
-wwPDB moved to mmCIF (section 2). (The column-limit explanation is general background; the syllabus says mmCIF has "no limitations… no split entries!".)</p></div>
+so splitting on spaces is a classic bug. <em>(Achtergrond, niet te kennen.)</em> The fixed width is also the format's <strong>limit</strong>: an atom number has only 5 columns
+and a chain only 1 letter. Very large structures therefore had to be <strong>split</strong> over several PDB entries. That is why the syllabus says mmCIF has "no limitations… no split entries!".</p></div>
 
 <div class="callout nl"><span class="tag">Samenvatting</span>
 <p>De PDB werd in <strong>1971</strong> opgericht door <strong>Walter Hamilton</strong> in <strong>Brookhaven</strong>, met <strong>7 structuren</strong>.
 Het PDB-formaat is eenvoudig en nog steeds populair, maar sinds versie <strong>3.30 (2012)</strong> <strong>bevroren</strong>. Het bestaat uit records met
 <strong>vaste kolommen</strong>: max. <strong>80 tekens</strong> per regel, de eerste <strong>6 kolommen</strong> geven de recordnaam (HEADER, SOURCE, REMARK,
 ATOM), regeleinde CR+LF of alleen LF, Griekse letters voluit ("alpha"). Een ATOM-regel bevat: recordnaam, atoomnummer, atoomnaam, residunaam, ketenletter,
-residunummer en x, y, z (3 decimalen), daarna bezetting en B-factor.</p></div>
+residunummer en x, y, z (3 decimalen), verder op de regel de B-factor.</p></div>
 
 <!-- ============================================================ -->
 <h2>2. The PDBx/mmCIF format (5.2.2)</h2>
@@ -148,7 +146,7 @@ ATOM 3 C C  MET A 1 13.011 14.732 2.630
 
 <div class="callout key"><span class="tag">How to recognise them at a glance (sample exam 8A)</span>
 <p><strong>Lines starting with HEADER / REMARK / ATOM in fixed columns</strong> → <strong>PDB format</strong>.<br>
-<strong>Lines starting with <code>_category.attribute</code>, <code>loop_</code>, <code>data_</code> and <code>#</code></strong> → <strong>PDBx/mmCIF</strong>.<br>
+<strong>Lines starting with <code>_category.attribute</code>, <code>loop_</code> and <code>#</code></strong> → <strong>PDBx/mmCIF</strong>.<br>
 <strong>Tags in angle brackets</strong> <code>&lt;PDBx:…&gt;</code> → <strong>PDBML/XML</strong>.</p></div>
 
 <div class="callout nl"><span class="tag">Samenvatting</span>
@@ -191,11 +189,11 @@ Data Dictionary. Drie vormen: (1) volledig gemarkeerd, (2) zonder atoomrecords, 
 <h2>4. The three formats side by side</h2>
 <table>
   <tr><th></th><th>PDB format</th><th>PDBx/mmCIF</th><th>PDBML/XML</th></tr>
-  <tr><td>Origin</td><td>1971, Hamilton, Brookhaven</td><td>CIF (Hall 1991, IUCr) → mmCIF</td><td>XML version of the PDB data (2005)</td></tr>
+  <tr><td>Origin</td><td>1971, Hamilton, Brookhaven</td><td>CIF (Hall 1991, IUCr) → mmCIF</td><td>XML version of the PDB data</td></tr>
   <tr><td>Status</td><td><strong>frozen</strong> since v3.30 (2012); still popular</td><td><strong>official</strong> wwPDB working format; standard archive format since 2014</td><td>alternative representation</td></tr>
   <tr><td>Structure of the text</td><td>fixed columns, max 80 characters, record name in columns 1–6</td><td><code>_category.attribute</code> names, key–value or <code>loop_</code> tables</td><td>nested XML tags</td></tr>
   <tr><td>Coordinates in</td><td><code>ATOM</code> records</td><td><code>ATOM_SITE</code> category</td><td><code>atom_site</code> elements</td></tr>
-  <tr><td>Size limits</td><td>yes (fixed widths) → large structures split</td><td><strong>none</strong>, no split entries</td><td>none, but verbose</td></tr>
+  <tr><td>Size limits</td><td>yes (fixed widths) → large structures split</td><td><strong>none</strong>, no split entries</td><td>verbose: many lines per atom</td></tr>
   <tr><td>Defined by</td><td>PDB file format guide</td><td>PDBx Exchange Data Dictionary</td><td>XML schema of the PDB Exchange Data Dictionary</td></tr>
 </table>
 
@@ -242,7 +240,7 @@ benoemde items en tabellen, geen limieten. PDBML: dezelfde data in XML, drie vor
   <dt>What are the line rules of a PDB file?</dt>
   <dd>At most 80 characters per line, ending with an end-of-line (CR LF or LF); the first 6 columns hold the left-aligned record name; Greek letters are written in full.</dd>
   <dt>Which fields does an ATOM record contain?</dt>
-  <dd>Record name, atom number, atom name, residue name, chain letter, residue number and x, y, z coordinates (followed by occupancy and B-factor).</dd>
+  <dd>Record name, atom number, atom name, residue name, chain letter, residue number and x, y, z coordinates (later on the line: the B-factor).</dd>
   <dt>What is CIF and for what was it first made?</dt>
   <dd>The Crystallographic Information File (Hall et al. 1991, IUCr), to archive crystallographic experiments and results of small organic molecules; used for Acta Crystallographica.</dd>
   <dt>Since when is PDBx/mmCIF the standard PDB archive format?</dt>

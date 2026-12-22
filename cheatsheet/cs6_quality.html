@@ -175,7 +175,7 @@
   <li>Calculate R on the hidden test set</li>
   <li>= independent check, hard to manipulate</li>
 </ol>
-<p class="mnemo">Like a student: R = score on last year's exam they practised; Rfree = score on questions they never saw (training vs test set).</p>
+<p class="mnemo">Like a student: R = score on last year's exam they practised; Rfree = score on questions they never saw.</p>
 <p class="trap">Rfree is calculated <b>the same way</b> as R and measures the same thing; only the data differ (the hidden test set).</p>
 </div>
 
@@ -245,7 +245,7 @@
     <text x="82" y="127" fill="currentColor" font-size="10">residue on the density of the next one, until a compensating error</text>
     <rect x="100" y="140" width="410" height="38" rx="8" fill="#2fa37a" fill-opacity=".2" stroke="#2fa37a" stroke-width="2"/>
     <text x="112" y="156" fill="currentColor" font-weight="700">4 · wrong main-chain or side-chain conformation</text>
-    <text x="112" y="171" fill="currentColor" font-size="10">wrong shape fitted; matters in the active site</text>
+    <text x="112" y="171" fill="currentColor" font-size="10">wrong shape fitted; effect depends on where it occurs</text>
   </g>
 </svg>
 </figure>
@@ -315,23 +315,21 @@
   <line x1="155" y1="10" x2="155" y2="180" stroke="#8a8f98" stroke-dasharray="3 3"/><line x1="60" y1="95" x2="250" y2="95" stroke="#8a8f98" stroke-dasharray="3 3"/>
   <ellipse cx="100" cy="40" rx="36" ry="24" fill="#4a7fb5" fill-opacity=".35"/>
   <ellipse cx="108" cy="112" rx="26" ry="20" fill="#d1342f" fill-opacity=".3"/>
-  <ellipse cx="185" cy="72" rx="14" ry="12" fill="#2fa37a" fill-opacity=".35"/>
-  <g fill="currentColor"><circle cx="95" cy="38" r="2.5"/><circle cx="104" cy="44" r="2.5"/><circle cx="88" cy="34" r="2.5"/><circle cx="110" cy="36" r="2.5"/><circle cx="106" cy="114" r="2.5"/><circle cx="112" cy="108" r="2.5"/><circle cx="100" cy="118" r="2.5"/><circle cx="116" cy="116" r="2.5"/><circle cx="183" cy="70" r="2.5"/></g>
+  <g fill="currentColor"><circle cx="95" cy="38" r="2.5"/><circle cx="104" cy="44" r="2.5"/><circle cx="88" cy="34" r="2.5"/><circle cx="110" cy="36" r="2.5"/><circle cx="106" cy="114" r="2.5"/><circle cx="112" cy="108" r="2.5"/><circle cx="100" cy="118" r="2.5"/><circle cx="116" cy="116" r="2.5"/></g>
   <circle cx="215" cy="150" r="4" fill="#e07a3f"/><circle cx="200" cy="30" r="4" fill="#e07a3f"/>
-  <g fill="currentColor" font-size="10.5" font-weight="700"><text x="100" y="20" text-anchor="middle">β</text><text x="80" y="116">α</text><text x="194" y="64">L</text></g>
+  <g fill="currentColor" font-size="10.5" font-weight="700"><text x="100" y="20" text-anchor="middle">β</text><text x="80" y="116">α</text></g>
   <text x="155" y="198" text-anchor="middle" fill="currentColor">φ (phi, around N–Cα) −180° → +180°</text>
   <text x="30" y="95" text-anchor="middle" fill="currentColor" transform="rotate(-90 30 95)">ψ (psi, around Cα–C)</text>
   <g fill="currentColor" font-size="10.5">
     <text x="270" y="30"><tspan fill="#4a7fb5" font-weight="700">β region</tspan>: strands (top left)</text>
     <text x="270" y="50"><tspan fill="#d1342f" font-weight="700">α region</tspan>: right-handed helices</text>
-    <text x="270" y="70"><tspan fill="#2fa37a" font-weight="700">L</tspan>: small left-handed region</text>
     <text x="270" y="96"><tspan fill="#e07a3f" font-weight="700">● in white area</tspan>: disallowed,</text>
     <text x="270" y="110">steric hindrance → suspicious</text>
     <text x="270" y="140">Glycine (only H): may lie outside</text>
     <text x="270" y="156">Proline (ring): only a narrow range</text>
   </g>
 </svg>
-<figcaption>Schematic; region positions are general knowledge (the syllabus figure shows the real plot).</figcaption>
+<figcaption><em>(Achtergrond, niet te kennen.)</em> Schematic: where the α and β regions lie is not in the syllabus (the syllabus figure shows the real plot).</figcaption>
 </figure>
 <ol class="steps">
   <li>Plot φ (x) against ψ (y)</li>

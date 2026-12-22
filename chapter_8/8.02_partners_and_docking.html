@@ -116,7 +116,7 @@ information (syllabus Figure 8.5). Results of some of these methods are present 
 <h3>Based on sequences</h3>
 <ul>
   <li>Multiple sequence alignments (MSA, page 8.1) are used by the next two methods (Figure 8.5-5).</li>
-  <li><strong>Similar phylogenetic trees</strong>: interacting proteins tend to have similar family trees, because they evolved together (Figure 8.5-6).</li>
+  <li><strong>Similar phylogenetic trees</strong>: interacting proteins tend to have similar family trees (Figure 8.5-6). <em>(Achtergrond, niet te kennen.)</em> They evolved together.</li>
   <li><strong>Correlated mutations between two MSAs</strong>: if many positions in protein A change together with positions in protein B, that is an indicator of interaction (Figure 8.5-7).</li>
 </ul>
 
@@ -159,10 +159,9 @@ explore this steric (shape) and electrostatic complementarity and to <strong>pre
   <tr><th></th><th>Rigid-body docking</th><th>Flexible docking</th></tr>
   <tr><td>flexibility</td><td>neither ligand nor receptor can change shape</td><td>several conformations (shapes) of the ligand, the receptor, or both are allowed</td></tr>
   <tr><td>speed</td><td><strong>fastest</strong></td><td>more computing cost</td></tr>
-  <tr><td>quality</td><td>limited specificity and accuracy</td><td>more realistic</td></tr>
-  <tr><td>typical use</td><td>first screening, e.g. of a database of small molecules</td><td>closer study of good candidates</td></tr>
+  <tr><td>quality</td><td>limited specificity and accuracy</td><td>—</td></tr>
+  <tr><td>typical use</td><td>first screening, e.g. of a database of small molecules</td><td>—</td></tr>
 </table>
-<p class="small">"More realistic" and "closer study of good candidates" for flexible docking are general background; the syllabus only says flexible docking allows several conformations at greater computational expense.</p>
 
 <h3>Four types of search algorithms</h3>
 <ol>
@@ -299,7 +298,7 @@ Docking<strong>servers</strong> (upload aparte .pdb-bestanden): <strong>ClusPro<
       <li>a transcriptional activation domain</li>
       <li>a DNA-binding domain</li>
       <li>the reporter gene</li>
-      <li>a fluorescent tag</li>
+      <li>the prey protein</li>
     </ul>
     <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Bait → DNA-binding domain; prey → activation domain.</p></div></details></li>
   <li>What is the read-out that shows that bait and prey interact in Y2H?
@@ -392,7 +391,7 @@ Docking<strong>servers</strong> (upload aparte .pdb-bestanden): <strong>ClusPro<
     <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> ClusPro. STRING is an interaction database, PSIPRED predicts secondary structure, SWISS-MODEL builds homology models.</p></div></details></li>
   <li>What do you upload to a protein docking server?
     <ul class="opts" data-l="a">
-      <li>one FASTA file with both sequences joined</li>
+      <li>one text file with both sequences joined</li>
       <li>the structures of the interacting proteins as separate .pdb files</li>
       <li>a multiple sequence alignment</li>
       <li>the electron density map</li>

@@ -69,7 +69,7 @@ carry exactly the same amino acid) against the <strong>number of aligned residue
   <text x="25" y="140" text-anchor="middle" transform="rotate(-90 25 140)">% identical residues (0 – 100)</text>
   <text x="62" y="25" text-anchor="end" class="muted">100</text><text x="62" y="254" text-anchor="end" class="muted">0</text>
 </svg>
-<p class="small">Redrawn after syllabus Figure 9.3. With few aligned residues you need a very high identity; with long alignments the curve flattens out (around 20–25 %). Below the curve is the "twilight zone": the alignment may be pure chance.</p>
+<p class="small">Redrawn after syllabus Figure 9.3. With few aligned residues you need a very high identity; with long alignments the curve flattens out (around 20–25 %). Below the curve is the "twilight zone". <em>(Achtergrond, niet te kennen.)</em> There the alignment may be pure chance.</p>
 
 <p><strong>Worked example from the syllabus.</strong> Your target A is 150 amino acids long. You compare it with all sequences of known structure in the
 PDB (the database of experimental structures, chapter 5) using <strong>BLAST</strong> (the standard program that finds similar sequences).
@@ -119,7 +119,7 @@ structure in the PDB. Two kinds of matrix (table of numbers) are used:</p>
   <tr><td><strong>residue exchange matrix</strong></td><td>a 20 × 20 table: one row and one column per amino acid. Each cell says how likely it is that those two amino acids should be aligned (put opposite each other). The <strong>diagonal</strong> (same amino acid, conserved) has the highest values; swaps between amino acids with similar properties (e.g. <strong>F to Y</strong>, two ring-carrying amino acids) score higher than swaps between very different ones.</td></tr>
   <tr><td><strong>alignment matrix</strong></td><td>a table whose two axes are the <strong>two sequences</strong> being aligned. Each cell holds the exchange-matrix value for that pair of residues. Aligning = finding the best <strong>path</strong> through this table, from the upper-left corner to the lower-right corner.</td></tr>
 </table>
-<p class="small">For an informatics reader: the alignment matrix is the dynamic-programming grid; the exchange matrix supplies its cell scores.</p>
+<p class="small"><em>(Achtergrond, niet te kennen.)</em> For an informatics reader: the alignment matrix is the dynamic-programming grid; the exchange matrix supplies its cell scores.</p>
 
 <h3>Step 2: alignment correction</h3>
 <p>In practice you run BLAST against the PDB on a web server and get templates with alignments. Where the identity is very low, two sequences can be hard

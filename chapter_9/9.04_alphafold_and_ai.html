@@ -100,7 +100,7 @@ voorspelt de χ-hoeken van de zijketens; <strong>relaxatie</strong> (energiemini
 
 <h3>pLDDT: local confidence, per residue</h3>
 <ul>
-  <li>The <strong>pLDDT</strong> (the name stands for "predicted local distance difference test"; general background, not in the syllabus) is a <strong>per-residue</strong> confidence score, computed for its Cα, on a scale of <strong>0–100</strong>; higher is better.</li>
+  <li>The <strong>pLDDT</strong> is a <strong>per-residue</strong> confidence score, computed for its Cα, on a scale of <strong>0–100</strong>; higher is better.</li>
   <li>It measures <strong>local, intra-domain</strong> confidence: is this part locally correct, e.g. is an individual domain correct?</li>
   <li>Prediction files store the pLDDT values in the <strong>B-factor column</strong> (the column that in experimental files holds the atom's position uncertainty, chapter 6). So "colour by B-factor" in a viewer shows the pLDDT.</li>
 </ul>
@@ -156,7 +156,7 @@ uitlijnt; toont of de <strong>domeinen ten opzichte van elkaar</strong> goed lig
   <tr><td>Core network</td><td><strong>Evoformer</strong>, heavy MSA processing</td><td>a simpler <strong>pairformer</strong> module; less MSA processing</td></tr>
   <tr><td>Building 3D</td><td><strong>structure module</strong> working on per-amino-acid frames and side-chain torsion angles</td><td>a <strong>diffusion module</strong> that directly predicts <strong>raw atom coordinates</strong></td></tr>
 </table>
-<p class="small"><strong>Diffusion</strong>, in computing terms (general background): a generative method that starts from random noise and removes the noise step by step until a clean result appears; image generators work the same way. Here the "image" is the set of atom positions.</p>
+<p class="small"><em>(Achtergrond, niet te kennen.)</em> <strong>Diffusion</strong>, in computing terms: a generative method that starts from random noise and removes the noise step by step until a clean result appears; image generators work the same way. Here the "image" is the set of atom positions.</p>
 <p>Because AlphaFold 3 predicts complexes, it can predict <strong>interactions</strong> (chapter 8 mentions it next to docking). It is available
 through the <strong>AlphaFold Server</strong>.</p>
 
@@ -179,7 +179,7 @@ De Evoformer is vervangen door een eenvoudigere <strong>pairformer</strong> (min
 <h3>Other networks</h3>
 <ul>
   <li><strong>RoseTTAFold</strong> and <strong>OmegaFold</strong>: other machine-learning methods for highly accurate structure prediction of <strong>single-chain</strong> proteins.</li>
-  <li><strong>Alternative conformations.</strong> One sequence can take more than one shape, and that can inform function. It is unclear whether such networks can really predict alternative conformations. <strong>Cfold</strong> is a recent network, a new version of AlphaFold trained on a <strong>conformational split</strong> of the PDB (the PDB divided into groups by conformation, so it learns from one shape and is tested on another; this explanation is general background), to generate alternative conformations.</li>
+  <li><strong>Alternative conformations.</strong> One sequence can take more than one shape, and that can inform function. It is unclear whether such networks can really predict alternative conformations. <strong>Cfold</strong> is a recent network, a new version of AlphaFold trained on a <strong>conformational split</strong> of the PDB (<em>(Achtergrond, niet te kennen.)</em> the PDB divided into groups by conformation, so it learns from one shape and is tested on another), to generate alternative conformations.</li>
 </ul>
 
 <h3>Where to access them (Table 9.4)</h3>
@@ -293,7 +293,7 @@ AlphaFold-database (EMBL-EBI), Colab, GitHub, AlphaFold Server (AF3); ESM Metage
     <ul class="opts" data-l="a"><li>pLDDT</li><li>PAE</li><li>R-factor</li><li>z-score</li></ul>
     <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> PAE (predicted aligned error) is pairwise and judges relative positions. pLDDT is local, per residue.</p></div></details></li>
   <li>Where are pLDDT values stored in an AlphaFold prediction file?
-    <ul class="opts" data-l="a"><li>in the occupancy column</li><li>in the B-factor column</li><li>in the HEADER record</li><li>in a separate PAE file</li></ul>
+    <ul class="opts" data-l="a"><li>in the REMARK records</li><li>in the B-factor column</li><li>in the HEADER record</li><li>in a separate PAE file</li></ul>
     <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> In the B-factor column; colouring by B-factor in a viewer shows the confidence.</p></div></details></li>
   <li>A region has pLDDT below 50. How should you interpret it?
     <ul class="opts" data-l="a"><li>as a very confident helix</li><li>as a disorder prediction rather than a structure prediction</li><li>as an experimental error</li><li>as a ligand</li></ul>

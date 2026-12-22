@@ -80,7 +80,7 @@
   <tr><td><b>Sequence</b></td><td>Protein Feature View: chain aligned to UniProtKB, with rows for secondary structure, outliers, disulfides, binding sites, mutations, domains…</td></tr>
   <tr><td><b>Experiment</b></td><td>data captured at deposition with <b>OneDep</b> (one system for deposition, biocuration, validation)</td></tr>
 </table>
-<p class="trap">Entity = one molecule type; instance (chain) = one copy. Spike is a trimer: 1 entity, chains A, B, C (background).</p>
+<p class="trap">Entity = one molecule type; instance (chain) = one copy.</p>
 </div>
 
 </div>
@@ -96,16 +96,15 @@
   <rect x="4" y="18" width="46" height="66" fill="#d1495b" fill-opacity=".15"/>
   <rect x="193" y="18" width="152" height="66" fill="#3a86ff" fill-opacity=".12"/>
   <g fill="currentColor"><text x="6" y="32">HEADER&#160;&#160;&#160;&#160;TRANSFERASE&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;01-JAN-20&#160;&#160;&#160;1ABC</text><text x="6" y="48">REMARK&#160;&#160;&#160;2&#160;RESOLUTION.&#160;&#160;&#160;&#160;2.10&#160;ANGSTROMS.</text><text x="6" y="64">ATOM&#160;&#160;&#160;&#160;&#160;&#160;1&#160;&#160;N&#160;&#160;&#160;MET&#160;A&#160;&#160;&#160;1&#160;&#160;&#160;&#160;&#160;&#160;11.104&#160;&#160;13.207&#160;&#160;&#160;2.100</text><text x="6" y="80">ATOM&#160;&#160;&#160;&#160;&#160;&#160;2&#160;&#160;CA&#160;&#160;MET&#160;A&#160;&#160;&#160;1&#160;&#160;&#160;&#160;&#160;&#160;12.560&#160;&#160;13.300&#160;&#160;&#160;2.350</text></g>
-  <g font-family="sans-serif" font-size="10"><text x="6" y="104" fill="#d1495b">columns 1–6: record name</text><text x="193" y="104" fill="#3a86ff">cols 31–54: x, y, z in Å</text><text x="6" y="12" fill="currentColor">made-up example</text></g>
+  <g font-family="sans-serif" font-size="10"><text x="6" y="104" fill="#d1495b">columns 1–6: record name</text><text x="193" y="104" fill="#3a86ff">x, y, z coordinates</text><text x="6" y="12" fill="currentColor">made-up example</text></g>
 </svg>
 </figure>
 <table class="mini">
   <tr><td>history</td><td>1971 Hamilton, Brookhaven, 7 structures; guide Callaway 1996</td></tr>
   <tr><td>status</td><td><b>frozen</b>: last version 3.30 (2012); still popular</td></tr>
   <tr><td>line rules</td><td>≤ 80 chars; record name cols 1–6; end CR LF or LF; Greek letters in full ("alpha")</td></tr>
-  <tr><td>ATOM fields</td><td>record, atom number, atom name, residue name, chain, residue number, x y z (+ occupancy, B-factor)</td></tr>
+  <tr><td>ATOM fields</td><td>record, atom number, atom name, residue name, chain, residue number, x y z (further on the line: B-factor)</td></tr>
 </table>
-<p class="trap">Fixed widths limit atoms and chains → big structures were split (background). Never split on spaces.</p>
 </div>
 
 <div class="card" id="c-mmcif">
@@ -113,7 +112,7 @@
 <h2>PDBx/mmCIF: _category.attribute and loop_</h2>
 <figure class="svg">
 <svg viewBox="0 0 520 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="monospace" font-size="10.5">
-  <g fill="currentColor"><text x="6" y="16">data_1ABC</text><text x="6" y="30" fill="#888"># comment</text>
+  <g fill="currentColor"><text x="6" y="30" fill="#888"># comment</text>
     <text x="6" y="44"><tspan fill="#d1495b">_audit_conform</tspan>.<tspan fill="#3a86ff">dict_name</tspan>  mmcif_pdbx.dic</text>
     <text x="6" y="58">_struct.title  'Example kinase'</text>
     <text x="6" y="72" fill="#2a9d8f" font-weight="700">loop_</text><text x="6" y="86">_atom_site.group_PDB</text><text x="6" y="100">_atom_site.Cartn_x</text><text x="6" y="114">ATOM 1 N N MET A 1 11.104 …</text></g>
@@ -135,8 +134,8 @@
 <table class="mini">
   <tr><th></th><th>PDB</th><th>PDBx/mmCIF</th><th>PDBML</th></tr>
   <tr><td>looks like</td><td>HEADER, ATOM in fixed columns</td><td>_cat.attr, loop_, #</td><td>&lt;PDBx:atom_site&gt; tags</td></tr>
-  <tr><td>status</td><td>frozen 2012 (3.30)</td><td>official, standard since 2014</td><td>XML version (2005)</td></tr>
-  <tr><td>limits</td><td>yes → split entries</td><td>none</td><td>none, but verbose</td></tr>
+  <tr><td>status</td><td>frozen 2012 (3.30)</td><td>official, standard since 2014</td><td>XML version</td></tr>
+  <tr><td>limits</td><td>yes → split entries</td><td>none</td><td>verbose: many lines per atom</td></tr>
   <tr><td>coordinates</td><td>ATOM records</td><td>ATOM_SITE</td><td>atom_site elements</td></tr>
 </table>
 <p class="mnemo">PDBML comes in 3 forms: fully marked-up · without atom records · space-efficient atom records.</p>
@@ -334,7 +333,7 @@
 <svg viewBox="0 0 520 170" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="10.5">
   <g stroke-width="2"><rect x="10" y="4" width="500" height="28" rx="6" fill="#d6e4fb" stroke="#5b85c9"/><rect x="10" y="36" width="500" height="28" rx="6" fill="#e6f4ef" stroke="#2a9d8f"/><rect x="10" y="68" width="500" height="28" rx="6" fill="#fff3c4" stroke="#d4b23a"/><rect x="10" y="100" width="500" height="28" rx="6" fill="#fdf0e2" stroke="#e08a1e"/><rect x="10" y="132" width="500" height="28" rx="6" fill="#f8d3da" stroke="#d1495b"/></g>
   <g fill="currentColor"><text x="20" y="23"><tspan font-weight="700">C Class</tspan>: secondary structure composition (mainly α, mainly β, α and β)</text>
-  <text x="20" y="55"><tspan font-weight="700">A Architecture</tspan>: 3D orientation of SSEs, <tspan font-weight="700">ignoring connections</tspan> (barrel, sandwich, roll)</text>
+  <text x="20" y="55"><tspan font-weight="700">A Architecture</tspan>: 3D orientation of SSEs, <tspan font-weight="700">ignoring connections</tspan></text>
   <text x="20" y="87"><tspan font-weight="700">T Topology</tspan>: orientation + connections = the <tspan font-weight="700">fold</tspan></text>
   <text x="20" y="119"><tspan font-weight="700">H Homologous superfamily</tspan>: evidence of evolutionary relationship</text>
   <text x="20" y="151"><tspan font-weight="700">S sequence family</tspan> (5th level): &gt; 35% sequence identity</text></g>

@@ -94,7 +94,7 @@ window.QCONCEPTS = Object.assign(window.QCONCEPTS || {}, {
   // ---------------- PDB format ----------------
   { id: "c5-x09", ch: 5, source: "extra", concept: "ch5:pdbformat", type: "mc", shuffle: true,
     q: "A text fragment has lines starting with <code>HEADER</code>, <code>REMARK</code> and <code>ATOM</code>, with data at fixed column positions. Which format is it?",
-    options: ["PDB format", "PDBx/mmCIF", "PDBML/XML", "FASTA"],
+    options: ["PDB format", "PDBx/mmCIF", "PDBML/XML", "VAST+ output"],
     answer: 0,
     explain: "Fixed-format records with the record name in the first 6 columns are the PDB format (sample-exam question 8A). mmCIF uses <code>_category.attribute</code> and <code>loop_</code>; PDBML uses XML tags.",
     page: P2 },
@@ -117,7 +117,7 @@ window.QCONCEPTS = Object.assign(window.QCONCEPTS || {}, {
     q: "Who founded the Protein Data Bank, and how many structures did it hold at the start?",
     options: ["Walter Hamilton at Brookhaven National Laboratory, 1971; 7 structures",
               "Hall at the IUCr, 1991; 700 structures",
-              "Murzin at Cambridge, 1995; 7 structures",
+              "Murzin, 1995; 7 structures",
               "The RCSB, 1998; 70 structures"],
     answer: 0,
     explain: "Hall created CIF (1991); Murzin created SCOP (1995); the RCSB took over management in 1998.",
@@ -125,13 +125,13 @@ window.QCONCEPTS = Object.assign(window.QCONCEPTS || {}, {
   { id: "c5-x13", ch: 5, source: "extra", concept: "ch5:pdbformat", type: "order",
     q: "Put the fields of an ATOM record in the order they appear on the line.",
     items: ["record name (ATOM)", "atom number", "atom name", "residue name", "chain letter", "residue number", "x, y, z coordinates"],
-    explain: "After the coordinates come occupancy and the B-factor (page 6.1).",
+    explain: "Further on the line comes the B-factor (page 6.1).",
     page: P2 },
 
   // ---------------- mmCIF ----------------
   { id: "c5-x14", ch: 5, source: "extra", concept: "ch5:mmcif", type: "mc", shuffle: true,
     q: "A fragment starts with <code>loop_</code> followed by lines like <code>_atom_site.Cartn_x</code>. Which format?",
-    options: ["PDBx/mmCIF", "PDB format", "PDBML/XML", "STAR format of NMR data"],
+    options: ["PDBx/mmCIF", "PDB format", "PDBML/XML", "VAST+ output"],
     answer: 0,
     explain: "<code>loop_</code> starts a table in mmCIF, and names of the form <code>_category.attribute</code> are mmCIF data names.",
     page: P2 },
@@ -170,9 +170,9 @@ window.QCONCEPTS = Object.assign(window.QCONCEPTS || {}, {
     page: P2 },
   { id: "c5-x19", ch: 5, source: "extra", concept: "ch5:mmcif", type: "mc", shuffle: true,
     q: "In which mmCIF category are the atomic coordinates stored?",
-    options: ["ATOM_SITE", "AUDIT_CONFORM", "STRUCT", "HEADER"],
+    options: ["ATOM_SITE", "AUDIT_CONFORM", "PDBX_DATABASE_RELATED", "HEADER"],
     answer: 0,
-    explain: "ATOM_SITE, column by column, similar to the PDB format but separated by spaces instead of fixed positions. HEADER is a PDB-format record.",
+    explain: "ATOM_SITE, column by column, similar to the PDB format. HEADER is a PDB-format record.",
     page: P2 },
 
   // ---------------- PDBML ----------------
