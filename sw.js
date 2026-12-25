@@ -2,7 +2,7 @@
    Stores the whole site on the phone except the animation audio, which is stored the first time it plays.
    Pages come from the phone first (fast, works offline); a new version of the site gets a new VERSION,
    the phone then downloads everything again in the background and uses it from the next start. */
-var VERSION = 'dc8e9e2f56';
+var VERSION = '3c06fa50a4';
 var CORE = 'bio03-core-' + VERSION;
 var EXTRA = 'bio03-extra';
 var FILES = [
@@ -16,6 +16,7 @@ var FILES = [
 "animations/player.js",
 "animations/prediction.html",
 "animations/proteins.html",
+"animations/pucker.html",
 "animations/scenes_determination.js",
 "animations/scenes_interactions.js",
 "animations/scenes_prediction.js",

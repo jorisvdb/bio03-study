@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sugar pucker: endo and exo</title>
+<link rel="stylesheet" href="anim.css">
+<style>
+#pk { display: block; width: 100%; height: 430px; }
+.sl { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; align-items: center; margin: 10px 0; max-width: 700px; }
+</style>
+</head>
+<body>
+<main>
+<nav class="nav"><a href="../index.html">← All chapters</a><a href="index.html">Animations</a><a href="../chapter_3/3.02_base_pairs_and_backbone.html">Page 3.2 Base pairs and backbone</a><a href="../cheatsheet/cs3_nucleic.html#c-pucker">Cheatsheet 3</a></nav>
+<h1>Sugar pucker: endo and exo</h1>
+<p class="lede">One sugar of the DNA chain, seen from the side. The ring is not flat (Dutch: niet vlak): which atom sticks out, and to which side? Press <b>▶ Play</b>, or click a step. <span class="note">Simplified, no voice.</span></p>
+<div class="tabs">
+  <button data-s><b>1 · Flat ring</b><small>does not really exist</small></button>
+  <button data-s><b>2 · C2'-endo</b><small>2' to the base side</small></button>
+  <button data-s><b>3 · C2'-exo</b><small>2' to the other side</small></button>
+  <button data-s><b>4 · C3'-endo</b><small>3' to the base side</small></button>
+  <button data-s><b>5 · C3'-exo</b><small>3' to the other side</small></button>
+</div>
+<div class="stage"><canvas id="pk" role="img" aria-label="Sugar ring in 3D with one atom moving above or below the plane of the ring"></canvas></div>
+<div class="ctrl"><button id="hp" class="play">▶ Play</button> <label><input id="tau" type="checkbox"> show the angles τ0–τ4</label></div>
+<div class="text" id="txt" aria-live="polite"></div>
+<ul class="legend">
+  <li><i style="background:#B5D4F4"></i>carbon atoms of the sugar (1' to 5')</li>
+  <li><i style="background:#F7C1C1"></i>oxygen of the ring (O4')</li>
+  <li><i style="background:#F0997B"></i>atom that sticks out most</li>
+  <li><i style="background:#C0DD97"></i>base</li>
+  <li><i style="background:#88878055"></i>plane of the ring</li>
+</ul>
+<div class="sl">
+<label for="ht">From the side ↔ from above</label><input id="ht" type="range" step="any" min="0" max="90" value="9">
+<label for="hr">Turn</label><input id="hr" type="range" step="any" min="-180" max="180" value="0">
+</div>
+</main>
+<script>
+(function () {
+const cv = document.getElementById('pk'), g = cv.getContext('2d'), el = id => document.getElementById(id);
+const D = Math.PI / 180, H = 430, BIG = .65, SMALL = -.16;
+let W = 680;
+// Ring order O4', C1', C2', C3', C4': bond i runs from atom i to atom i+1 and carries τi (syllabus Figure 3.11A).
+const RING = [90, 18, -54, -126, 162].map(a => [Math.cos(a * D), Math.sin(a * D)]), NAME = ["O4'", "1'", "2'", "3'", "4'"];
+const STEPS = [
+ { z2: 0, z3: 0, top: 0, h: '1 · A flat ring (imaginary)', en: 'All five ring atoms lie in one plane, and all five angles τ0–τ4 would be 0°. A real sugar is never like this: it is <b>puckered</b>. Look where the base and carbon 5\' are: both <b>above</b> the plane. That is the side that counts.', nl: 'Een platte ring bestaat niet echt. Let op de base en de 5\': die zitten allebei boven het vlak. Die kant bepaalt de naam.' },
+ { z2: BIG, z3: SMALL, top: 2, h: "2 · C2'-endo", en: 'Carbon 2\' sticks out most, to the <b>same side</b> as the base and the C4\'–C5\' bond: <b>endo</b>. Carbon 3\' moves a little to the other side; usually two atoms leave the plane, and the one that is furthest out gives the name.', nl: "De 2' steekt het verst uit, aan dezelfde kant als de base en de 5': endo. De 3' gaat een klein beetje naar de andere kant." },
+ { z2: -BIG, z3: -SMALL, top: 2, h: "3 · C2'-exo", en: 'The same carbon 2\', but now it sticks out to the <b>other side</b>, away from the base: <b>exo</b>.', nl: "Dezelfde 2', maar nu aan de andere kant, weg van de base: exo." },
+ { z2: SMALL, z3: BIG, top: 3, h: "4 · C3'-endo", en: 'Now carbon 3\' sticks out most, on the <b>same side</b> as the base: <b>endo</b> again, but with another atom in the name.', nl: "Nu steekt de 3' het verst uit, aan de kant van de base: weer endo, maar met een ander atoom in de naam." },
+ { z2: -SMALL, z3: -BIG, top: 3, h: "5 · C3'-exo", en: 'Carbon 3\' sticks out to the <b>other side</b>, away from the base: <b>exo</b>. So the name is always: <b>which atom</b> + <b>which side</b>.', nl: "De 3' steekt uit aan de andere kant: exo. De naam is dus altijd: welk atoom + welke kant." }];
+let z2 = 0, z3 = 0, step = 0, raf = 0, clock = 0, last = 0, cap = -1;
+function size() { const r = window.devicePixelRatio || 1; W = cv.clientWidth || 680; cv.width = W * r; cv.height = H * r; g.setTransform(r, 0, 0, r, 0, 0); }
+function draw() {
+ const t = el('ht').value * D, rot = el('hr').value * D, k = Math.min(145, W / 4.4), items = [];
+ const P = (x, y, z) => { const X = x * Math.cos(rot) - y * Math.sin(rot), Y = x * Math.sin(rot) + y * Math.cos(rot); return { x: W / 2 + k * X, y: H * .58 - k * (Y * Math.sin(t) + z * Math.cos(t)), d: -Y * Math.cos(t) + z * Math.sin(t) }; };
+ const fg = getComputedStyle(document.body).color;
+ const line = (a, b, c, w) => items.push({ d: (a.d + b.d) / 2 - 5, f() { g.strokeStyle = c; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke(); } });
+ const ball = (p, r, fill, edge, s) => items.push({ d: p.d, f() { g.fillStyle = fill; g.strokeStyle = edge; g.lineWidth = 1.5; g.beginPath(); g.arc(p.x, p.y, r, 0, 7); g.fill(); g.stroke(); text(s, p.x, p.y, '#2C2C2A', 14); } });
+ const text = (s, x, y, c, px) => { g.fillStyle = c; g.font = '700 ' + px + 'px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, x, y); };
+ g.clearRect(0, 0, W, H);
+ const plane = [[-1.35, -1.2], [1.35, -1.2], [1.35, 1.25], [-1.35, 1.25]].map(q => P(q[0], q[1], 0));
+ g.fillStyle = 'rgba(136,135,128,.2)'; g.strokeStyle = '#888780'; g.lineWidth = 1; g.setLineDash([5, 4]); g.beginPath(); plane.forEach((q, i) => i ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y)); g.closePath(); g.fill(); g.stroke(); g.setLineDash([]);
+ const zs = [0, 0, z2, z3, 0], A = RING.map((q, i) => P(q[0], q[1], zs[i]));
+ const top = STEPS[step].top;
+ for (let i = 0; i < 5; i++) line(A[i], A[(i + 1) % 5], '#378ADD', 6);
+ const c5 = P(RING[4][0] * 1.35, RING[4][1] * 1.35, .85), base = P(RING[1][0] * 1.4, RING[1][1] * 1.4, .85);
+ line(A[4], c5, '#888780', 5); line(A[1], base, '#888780', 5);
+ if (top) { const f = P(RING[top][0], RING[top][1], 0); items.push({ d: 9, f() { g.strokeStyle = '#D85A30'; g.lineWidth = 2.5; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(f.x, f.y); g.lineTo(A[top].x, A[top].y); g.stroke(); g.setLineDash([]); } }); }
+ A.forEach((p, i) => { p.d += i === top && top ? 10 : 0; ball(p, i === top && top ? 21 : 17, i === 0 ? '#F7C1C1' : i === top ? '#F0997B' : '#B5D4F4', i === 0 ? '#A32D2D' : i === top ? '#993C1D' : '#185FA5', NAME[i]); });
+ ball(c5, 17, '#B5D4F4', '#185FA5', "5'");
+ items.push({ d: base.d, f() { g.fillStyle = '#C0DD97'; g.strokeStyle = '#3B6D11'; g.lineWidth = 1.5; g.fillRect(base.x - 32, base.y - 17, 64, 34); g.strokeRect(base.x - 32, base.y - 17, 64, 34); text('base', base.x, base.y, '#2C2C2A', 14); } });
+ items.sort((a, b) => a.d - b.d).forEach(o => o.f());
+ if (el('tau').checked) for (let i = 0; i < 5; i++) { const a = RING[i], b = RING[(i + 1) % 5], m = P((a[0] + b[0]) * .5 * .72, (a[1] + b[1]) * .5 * .72, (zs[i] + zs[(i + 1) % 5]) / 2 * .72); text('τ' + i, m.x, m.y, fg, 16); }
+}
+function go(i) {
+ step = i;
+ document.querySelectorAll('[data-s]').forEach((b, j) => b.classList.toggle('on', j === i));
+ if (cap !== i) { cap = i; const s = STEPS[i]; el('txt').innerHTML = '<h2>' + s.h + '</h2><p>' + s.en + '</p><p class="nl">' + s.nl + '</p>'; }
+}
+let playing = false;
+function loop(now) {
+ const dt = Math.min(.1, Math.max(0, (now - last) / 1000)); last = now;
+ const s = STEPS[step], u = 1 - Math.exp(-dt * 4);
+ z2 += (s.z2 - z2) * u; z3 += (s.z3 - z3) * u;
+ if (playing) { clock += dt; el('hr').value = 28 * Math.sin(clock * .7); go(Math.floor(clock / 6.5) % STEPS.length); }
+ draw();
+ raf = playing || Math.abs(s.z2 - z2) + Math.abs(s.z3 - z3) > .002 ? requestAnimationFrame(loop) : 0;
+}
+function run() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); } }
+function set(on) { playing = on; el('hp').textContent = on ? '⏸ Pause' : '▶ Play'; run(); }
+el('hp').onclick = () => { if (!playing) clock = step * 6.5; set(!playing); };
+document.querySelectorAll('[data-s]').forEach((b, i) => b.onclick = () => { set(false); go(i); run(); });
+['ht', 'hr'].forEach(i => el(i).oninput = () => { if (i === 'hr' && playing) set(false); draw(); });
+// The angle labels overlap in the flat side view, so tilt the ring when they are switched on.
+el('tau').onchange = () => { el('ht').value = el('tau').checked ? 50 : 9; draw(); };
+document.addEventListener('keydown', e => { if (e.code === 'Space' && !/^(BUTTON|INPUT|A)$/.test(e.target.tagName)) { e.preventDefault(); el('hp').click(); } });
+window.addEventListener('resize', () => { size(); draw(); });
+size(); go(0); draw();
+})();
+</script>
+</body>
+</html>
