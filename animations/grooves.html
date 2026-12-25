@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Major and minor groove</title>
+<link rel="stylesheet" href="anim.css">
+<style>
+#hx { display: block; width: 100%; height: 480px; }
+.sl { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; align-items: center; margin: 10px 0; max-width: 700px; }
+</style>
+</head>
+<body>
+<main>
+<nav class="nav"><a href="../index.html">← All chapters</a><a href="index.html">Animations</a><a href="../chapter_3/3.02_base_pairs_and_backbone.html">Page 3.2 Base pairs and backbone</a><a href="../cheatsheet/cs3_nucleic.html#c-basepairs">Cheatsheet 3</a></nav>
+<h1>Major and minor groove</h1>
+<p class="lede">Why does the double helix have one wide and one narrow groove (Dutch: groeve)? Press <b>▶ Play</b>, or click a step. With the sliders you can add base pairs, tilt and turn the helix yourself. <span class="note">Simplified, no voice.</span></p>
+<div class="tabs">
+  <button data-s><b>1 · One pair</b><small>from above</small></button>
+  <button data-s><b>2 · Four pairs</b><small>tilted</small></button>
+  <button data-s><b>3 · Fourteen pairs</b><small>from the side, turning</small></button>
+</div>
+<div class="stage"><canvas id="hx" role="img" aria-label="Turning double helix with the major groove in orange and the minor groove in purple"></canvas></div>
+<div class="ctrl"><button id="hp" class="play">▶ Play</button></div>
+<div class="text" id="txt" aria-live="polite"></div>
+<ul class="legend">
+  <li><i style="background:#D85A30"></i>major groove (large)</li>
+  <li><i style="background:#7F77DD"></i>minor groove (small)</li>
+  <li><i style="background:#378ADD"></i>sugars, with the backbone between them</li>
+  <li><i style="background:#97C459"></i>base pair</li>
+</ul>
+<div class="sl">
+<label for="hn">Number of pairs</label><input id="hn" type="range" min="1" max="14" value="1">
+<label for="ht">From the side ↔ from above</label><input id="ht" type="range" step="any" min="0" max="90" value="90">
+<label for="hr">Turn</label><input id="hr" type="range" step="any" min="0" max="360" value="0">
+</div>
+<p class="note">This is the shape of B-DNA. In A-DNA and A-RNA the major groove is narrow and deep, and the minor groove wide and shallow (pages 3.3 and 3.4).</p>
+</main>
+<script>
+(function(){
+const cv=document.getElementById('hx'),g=cv.getContext('2d'),el=id=>document.getElementById(id);
+const R=10,RISE=3.4,D=Math.PI/180,TW=34.3*D,HALF=62.5*D;
+let W=680;const H=480;
+function size(){const r=window.devicePixelRatio||1;W=cv.clientWidth||680;cv.width=W*r;cv.height=H*r;g.setTransform(r,0,0,r,0,0);}
+function draw(nf){
+ nf=nf||+el('hn').value;const n=Math.round(nf),many=nf>4.5,t=el('ht').value*D,rot=el('hr').value*D;
+ const k=Math.min(13.5,420/((nf-1)*RISE*Math.cos(t)+2*R*Math.sin(t)+4)),items=[];
+ const P=(a,r,z)=>{const X=r*Math.cos(a),Y=r*Math.sin(a);return{x:W/2+k*X,y:H/2-k*(Y*Math.sin(t)+z*Math.cos(t)),d:-Y*Math.cos(t)+z*Math.sin(t)}};
+ const line=(a,b,c,w,o)=>items.push({d:(a.d+b.d)/2,f(){g.globalAlpha=o;g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke();}});
+ let prev=null;
+ for(let i=0;i<n;i++){
+  const z=(i-(nf-1)/2)*RISE,th=-Math.PI/2+rot+i*TW;
+  const Q=(m,p)=>P(th+Math.atan2(p,m),Math.hypot(m,p),z);
+  const c=[Q(2.5,-6),Q(2.5,6),Q(-3,6),Q(-3,-6)];
+  items.push({d:P(0,0,z).d,f(){g.globalAlpha=1;g.fillStyle='#97C459';g.strokeStyle='#3B6D11';g.lineWidth=1;g.beginPath();c.forEach((q,j)=>j?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.closePath();g.fill();g.stroke();}});
+  const s=[P(th-HALF,R,z),P(th+HALF,R,z)];
+  line(Q(1.5,-6),s[0],'#888780',3,1);line(Q(1.5,6),s[1],'#888780',3,1);
+  const d0=P(0,0,z).d;
+  const arc=(a0,a1,col)=>{const N=36,runs=[];let cur=null;for(let j=0;j<=N;j++){const q=P(a0+(a1-a0)*j/N,R,z),fr=q.d-d0>-1;if(!cur||cur.fr!==fr){if(cur)cur.p.push(q);cur={fr,p:[q]};runs.push(cur);}else cur.p.push(q);}
+   runs.forEach(u=>{if(many&&!u.fr)return;const w=many?Math.max(4,RISE*k*Math.cos(t)*.94):7;
+    items.push({d:many?1000+z*.01:d0+(u.fr?R*.6*Math.cos(t):-R*.6*Math.cos(t)),f(){g.globalAlpha=many?.5:u.fr?.9:.3;g.strokeStyle=col;g.lineWidth=w;g.beginPath();u.p.forEach((q,j)=>j?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.stroke();}});});};
+  arc(th-HALF,th+HALF,'#7F77DD');arc(th+HALF,th-HALF+2*Math.PI,'#D85A30');
+  s.forEach((q,j)=>{items.push({d:q.d+.6+(many&&q.d-d0>-1?2000:0),f(){g.globalAlpha=1;g.fillStyle='#378ADD';g.strokeStyle='#0C447C';g.lineWidth=1;g.beginPath();g.arc(q.x,q.y,many?8:12,0,7);g.fill();g.stroke();}});
+   if(prev){const b=th+(j?HALF:-HALF);let u=P(b-TW,R,z-RISE);for(let m=1;m<=4;m++){const v=P(b-TW+TW*m/4,R,z-RISE+RISE*m/4);v.d+=.3;if(many&&v.d-d0>-1)v.d+=4000;line(u,v,'#185FA5',6,1);u=v;}}});
+  prev=s;
+ }
+ g.clearRect(0,0,W,H);items.sort((a,b)=>a.d-b.d).forEach(o=>o.f());g.globalAlpha=1;
+}
+const STEPS=[
+ {n:1,t:90,h:'1 · One base pair, seen from above',en:'You look straight down the helix. The green bar is one flat base pair. The two sugars (blue) sit at its two ends, but both lean to the <b>same long edge</b>. So the space between them is large on one side (<b>major groove</b>) and small on the other side (<b>minor groove</b>).',nl:'Eén basenpaar van bovenaf. De twee suikers zitten aan dezelfde kant van het paar: aan de ene kant is er veel ruimte (grote groeve), aan de andere kant weinig (kleine groeve).'},
+ {n:4,t:35,h:'2 · Four base pairs, tilted',en:'More pairs are stacked on top. Each pair is turned a little further than the one below it, so the large and the small side turn along. The dark blue lines are the two sugar–phosphate backbones.',nl:'Elk paar ligt boven op het vorige en is een stukje verder gedraaid. De grote en de kleine kant draaien dus mee.'},
+ {n:14,t:8,h:'3 · Fourteen base pairs, seen from the side',en:'All the small sides together form one narrow band around the helix: the <b>minor groove</b> (purple). All the large sides together form one wide band: the <b>major groove</b> (orange). The two backbones are the borders between the bands.',nl:'Alle kleine kanten samen vormen een smalle band rond de helix (kleine groeve), alle grote kanten samen een brede band (grote groeve). De twee kettingen zijn de randen.'}];
+const mix=(a,b,u)=>{u=Math.min(1,Math.max(0,u));return a+(b-a)*u*u*(3-2*u);};
+const HOLD=[5,5],MOVE=[3.5,4.5];
+let raf=0,q=0,last=0,cap=-1;
+function caption(i){
+ document.querySelectorAll('[data-s]').forEach((b,j)=>b.classList.toggle('on',j===i));
+ if(i===cap)return;cap=i;const s=STEPS[i];
+ el('txt').innerHTML='<h2>'+s.h+'</h2><p>'+s.en+'</p><p class="nl">'+s.nl+'</p>';
+}
+function show(){
+ const a=HOLD[0],b=a+MOVE[0],c=b+HOLD[1],d=c+MOVE[1];
+ const nf=q<c?mix(1,4,(q-a)/MOVE[0]):mix(4,14,(q-c)/MOVE[1]),t=q<c?mix(90,35,(q-a)/MOVE[0]):mix(35,8,(q-c)/MOVE[1]);
+ el('hn').value=Math.round(nf);el('ht').value=t;el('hr').value=q>d?((q-d)*24)%360:0;
+ caption(q<a?0:q<c?1:2);draw(nf);
+}
+function stop(){cancelAnimationFrame(raf);raf=0;el('hp').textContent='▶ Play';}
+function play(){el('hp').textContent='⏸ Pause';last=performance.now();
+ raf=requestAnimationFrame(function step(now){q+=Math.max(0,now-last)/1000;last=now;show();raf=requestAnimationFrame(step);});}
+el('hp').onclick=()=>raf?stop():play();
+document.querySelectorAll('[data-s]').forEach((b,i)=>b.onclick=()=>{stop();q=[0,HOLD[0]+MOVE[0],HOLD[0]+MOVE[0]+HOLD[1]+MOVE[1]][i];show();});
+['hn','ht','hr'].forEach(i=>el(i).oninput=()=>{stop();draw();});
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&!/^(BUTTON|INPUT|A)$/.test(e.target.tagName)){e.preventDefault();el('hp').click();}});
+window.addEventListener('resize',()=>{size();draw();});
+size();show();
+})();
+</script>
+</body>
+</html>
