@@ -295,34 +295,34 @@ Docking<strong>servers</strong> (upload aparte .pdb-bestanden): <strong>ClusPro<
 <ol class="mq">
   <li>In a yeast two-hybrid experiment, the "bait" protein is fused to:
     <ul class="opts" data-l="a">
-      <li>a transcriptional activation domain</li>
+      <li>the prey protein</li>
       <li>a DNA-binding domain</li>
       <li>the reporter gene</li>
-      <li>the prey protein</li>
+      <li>a transcriptional activation domain</li>
     </ul>
     <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Bait → DNA-binding domain; prey → activation domain.</p></div></details></li>
   <li>What is the read-out that shows that bait and prey interact in Y2H?
     <ul class="opts" data-l="a">
       <li>the yeast cells die</li>
+      <li>the DNA is cut</li>
       <li>a reporter gene is activated</li>
       <li>the bait protein is degraded</li>
-      <li>the DNA is cut</li>
     </ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The interaction rebuilds a working transcription factor, which turns on the reporter gene.</p></div></details></li>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> The interaction rebuilds a working transcription factor, which turns on the reporter gene.</p></div></details></li>
   <li>Which method is based on genomic information, not on sequence alignments?
     <ul class="opts" data-l="a">
-      <li>similar phylogenetic trees</li>
       <li>correlated mutations between two MSAs</li>
-      <li>phylogenetic profiling</li>
+      <li>similar phylogenetic trees</li>
       <li>tree determinants</li>
+      <li>phylogenetic profiling</li>
     </ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> Phylogenetic profiling looks at presence/absence of genes across species. Options a and b use MSAs; d belongs to interface prediction (page 8.1).</p></div></details></li>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> Phylogenetic profiling looks at presence/absence of genes across species. Options a and b use MSAs; c belongs to interface prediction (page 8.1).</p></div></details></li>
   <li>In some organisms two interacting proteins are made from two genes, in others from one gene. Which method uses this?
     <ul class="opts" data-l="a">
       <li>gene fusion</li>
       <li>conservation of gene neighbouring</li>
-      <li>yeast two-hybrid</li>
       <li>docking</li>
+      <li>yeast two-hybrid</li>
     </ul>
     <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> Gene fusion. Gene neighbouring is about genes staying next to each other, not merging into one.</p></div></details></li>
   <li>Who introduced the lock-and-key concept, and when?
@@ -336,65 +336,65 @@ Docking<strong>servers</strong> (upload aparte .pdb-bestanden): <strong>ClusPro<
   <li>Which statement about a ligand is correct?
     <ul class="opts" data-l="a">
       <li>it always binds covalently to the receptor</li>
+      <li>it can only be a small drug molecule</li>
       <li>it binds another molecule through non-covalent interactions and can be of any size</li>
       <li>it is always bigger than the receptor</li>
-      <li>it can only be a small drug molecule</li>
     </ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Non-covalent (H-bonds, van der Waals, ionic), any size. The receptor/target is typically the bigger one.</p></div></details></li>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> Non-covalent (H-bonds, van der Waals, ionic), any size. The receptor/target is typically the bigger one.</p></div></details></li>
   <li>Docking combines which two components?
     <ul class="opts" data-l="a">
-      <li>a crystal and an X-ray beam</li>
       <li>a search strategy and a scoring function</li>
-      <li>a bait and a prey</li>
       <li>a template and a target sequence</li>
+      <li>a crystal and an X-ray beam</li>
+      <li>a bait and a prey</li>
     </ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Search many poses, score each one.</p></div></details></li>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> Search many poses, score each one.</p></div></details></li>
   <li>Which type of docking is fastest and suited for a first screening of a small-molecule database?
     <ul class="opts" data-l="a">
-      <li>flexible docking</li>
-      <li>rigid-body docking</li>
       <li>fragment-based NMR</li>
       <li>ab initio folding</li>
+      <li>flexible docking</li>
+      <li>rigid-body docking</li>
     </ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Rigid-body docking ignores flexibility: fast, but less specific and accurate.</p></div></details></li>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> Rigid-body docking ignores flexibility: fast, but less specific and accurate.</p></div></details></li>
   <li>Which of these is <strong>not</strong> one of the four types of docking search algorithms in the syllabus?
     <ul class="opts" data-l="a">
-      <li>shape matching</li>
-      <li>systematic search</li>
       <li>fragment-based methods</li>
+      <li>shape matching</li>
       <li>phylogenetic profiling</li>
+      <li>systematic search</li>
     </ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> The four are shape matching, systematic search, conformational ensemble methods and fragment-based methods. Phylogenetic profiling finds partners from genomes.</p></div></details></li>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> The four are shape matching, systematic search, conformational ensemble methods and fragment-based methods. Phylogenetic profiling finds partners from genomes.</p></div></details></li>
   <li>What does AutoGrid do?
     <ul class="opts" data-l="a">
-      <li>it pre-calculates the grids that describe the target protein</li>
       <li>it predicts secondary structure</li>
-      <li>it is a commercial docking server</li>
+      <li>it pre-calculates the grids that describe the target protein</li>
       <li>it aligns sequences</li>
+      <li>it is a commercial docking server</li>
     </ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> AutoDock then docks the ligand to those grids. AutoDock Vina no longer needs this step: it calculates the grid internally.</p></div></details></li>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> AutoDock then docks the ligand to those grids. AutoDock Vina no longer needs this step: it calculates the grid internally.</p></div></details></li>
   <li>Which docking packages are commercial according to the syllabus?
     <ul class="opts" data-l="a">
-      <li>AutoDock 4 and AutoDock Vina</li>
-      <li>GOLD and FlexX</li>
       <li>ClusPro and ZDOCK</li>
+      <li>AutoDock 4 and AutoDock Vina</li>
       <li>DOCK and AutoGrid</li>
+      <li>GOLD and FlexX</li>
     </ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> GOLD and FlexX. AutoDock 4 is open-source.</p></div></details></li>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> GOLD and FlexX. AutoDock 4 is open-source.</p></div></details></li>
   <li>Which docking server has kept a high ranking in CAPRI assessments and is used in the workshop?
     <ul class="opts" data-l="a">
       <li>ClusPro</li>
-      <li>STRING</li>
       <li>PSIPRED</li>
       <li>SWISS-MODEL</li>
+      <li>STRING</li>
     </ul>
     <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> ClusPro. STRING is an interaction database, PSIPRED predicts secondary structure, SWISS-MODEL builds homology models.</p></div></details></li>
   <li>What do you upload to a protein docking server?
     <ul class="opts" data-l="a">
       <li>one text file with both sequences joined</li>
       <li>the structures of the interacting proteins as separate .pdb files</li>
-      <li>a multiple sequence alignment</li>
       <li>the electron density map</li>
+      <li>a multiple sequence alignment</li>
     </ul>
     <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Separate .pdb files; the server returns a number of candidate conformations of the complex.</p></div></details></li>
 </ol>

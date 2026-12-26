@@ -293,44 +293,44 @@ algemene niveau.</p></div>
 <div class="mq-tools"><button class="show" type="button">Show all answers</button><button class="hide" type="button">Hide all answers</button></div>
 <ol class="mq">
   <li>What is the correct order of the four main CATH levels, from general to specific?
-    <ul class="opts" data-l="a"><li>Class, Topology, Architecture, Homologous superfamily</li><li>Class, Architecture, Topology, Homologous superfamily</li><li>Family, Superfamily, Fold, Class</li><li>Homologous superfamily, Topology, Architecture, Class</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The name itself gives the order: C-A-T-H. Option c is SCOP (bottom-up); option d is CATH upside down.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>Homologous superfamily, Topology, Architecture, Class</li><li>Class, Topology, Architecture, Homologous superfamily</li><li>Class, Architecture, Topology, Homologous superfamily</li><li>Family, Superfamily, Fold, Class</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> The name itself gives the order: C-A-T-H. Option d is SCOP (bottom-up); option a is CATH upside down.</p></div></details></li>
   <li>Which CATH level describes the orientation of secondary structures in 3D <strong>regardless of their connectivity</strong>?
-    <ul class="opts" data-l="a"><li>Class</li><li>Architecture</li><li>Topology</li><li>Homologous superfamily</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Architecture ignores connections; Topology adds the connections and so describes the fold.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>Homologous superfamily</li><li>Class</li><li>Topology</li><li>Architecture</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> Architecture ignores connections; Topology adds the connections and so describes the fold.</p></div></details></li>
   <li>Members of the same CATH S-level (sequence family) have:
-    <ul class="opts" data-l="a"><li>&gt;35% sequence identity</li><li>&gt;90% sequence identity</li><li>no sequence similarity</li><li>the same architecture but different topology</li></ul>
+    <ul class="opts" data-l="a"><li>&gt;35% sequence identity</li><li>the same architecture but different topology</li><li>no sequence similarity</li><li>&gt;90% sequence identity</li></ul>
     <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> More than 35% identity, so they are presumed to have very similar structures and functions.</p></div></details></li>
   <li>Which SCOP level groups domains with a clear common evolutionary origin shown by sequence identity?
-    <ul class="opts" data-l="a"><li>Class</li><li>Fold</li><li>Superfamily</li><li>Family</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> Family. A superfamily groups families with <em>low</em> sequence identity but common structure and function.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>Class</li><li>Family</li><li>Superfamily</li><li>Fold</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Family. A superfamily groups families with <em>low</em> sequence identity but common structure and function.</p></div></details></li>
   <li>According to SCOP, which is <strong>not</strong> sufficient evidence for common ancestry?
     <ul class="opts" data-l="a"><li>strong sequence similarity</li><li>close structural and functional similarity together</li><li>structural similarity alone</li><li>none of these; all are sufficient</li></ul>
     <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> Neither structural nor functional similarity alone is strong evidence. Only together, or with strong sequence similarity, do they prove homology.</p></div></details></li>
   <li>How is SCOP classification mainly done?
-    <ul class="opts" data-l="a"><li>fully automatically by VAST</li><li>manually, by visual inspection and comparison, helped by automatic tools</li><li>by AlphaFold predictions</li><li>by sequence identity only</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> SCOP is manual. CATH is semi-automated.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>by AlphaFold predictions</li><li>fully automatically by VAST</li><li>by sequence identity only</li><li>manually, by visual inspection and comparison, helped by automatic tools</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> SCOP is manual. CATH is semi-automated.</p></div></details></li>
   <li>What changed in SCOP2?
-    <ul class="opts" data-l="a"><li>it dropped the class level</li><li>relationships form a network of nodes instead of a simple tree</li><li>it became fully automatic</li><li>it now classifies DNA</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> SCOP2 replaces the tree with a network; each node is a relationship of a particular type.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>relationships form a network of nodes instead of a simple tree</li><li>it dropped the class level</li><li>it became fully automatic</li><li>it now classifies DNA</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> SCOP2 replaces the tree with a network; each node is a relationship of a particular type.</p></div></details></li>
   <li>In distantly related proteins, which is more conserved?
     <ul class="opts" data-l="a"><li>the sequence</li><li>the structure</li><li>both equally</li><li>neither</li></ul>
     <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Structure. Proteins that lost detectable sequence similarity still keep the architecture and topology of the ancestral fold. That is why VAST and DALI can find distant homologs.</p></div></details></li>
   <li>Which DALI comparison gives a similarity matrix, a dendrogram and a multidimensional scaling projection?
-    <ul class="opts" data-l="a"><li>heuristic PDB search</li><li>PDB25 search</li><li>pairwise comparison</li><li>all-against-all comparison</li></ul>
+    <ul class="opts" data-l="a"><li>PDB25 search</li><li>heuristic PDB search</li><li>pairwise comparison</li><li>all-against-all comparison</li></ul>
     <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> All-against-all compares every structure in your set with every other one.</p></div></details></li>
   <li>Which PDBsum tab would you open to see the residues around a bound inhibitor?
-    <ul class="opts" data-l="a"><li>Clefts</li><li>Ligands (LIGPLOT)</li><li>DNA/RNA (NUCPLOT)</li><li>Links</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> LIGPLOT draws the protein residues that interact with the ligand: hydrogen bonds and non-bonded contacts.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>Clefts</li><li>Links</li><li>Ligands (LIGPLOT)</li><li>DNA/RNA (NUCPLOT)</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> LIGPLOT draws the protein residues that interact with the ligand: hydrogen bonds and non-bonded contacts.</p></div></details></li>
   <li>What does PROCHECK check?
-    <ul class="opts" data-l="a"><li>the sequence identity to the template</li><li>the stereochemical quality of a protein structure</li><li>the domain architecture</li><li>the PDB file syntax</li></ul>
+    <ul class="opts" data-l="a"><li>the sequence identity to the template</li><li>the stereochemical quality of a protein structure</li><li>the PDB file syntax</li><li>the domain architecture</li></ul>
     <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Overall and per-residue geometry, with a Ramachandran plot showing residues in disallowed regions. PROCHECK-NMR does this for NMR structures.</p></div></details></li>
   <li>What is the difference between CATH-B and CATH+?
-    <ul class="opts" data-l="a"><li>CATH-B covers β proteins, CATH+ covers α proteins</li><li>CATH-B is a daily snapshot; CATH+ adds derived data such as FunFams and predicted sequence domains</li><li>CATH-B is manual, CATH+ is automatic</li><li>there is no difference</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The B is not β: CATH-B is the daily snapshot of the latest domain structures and superfamily assignments.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>CATH-B is a daily snapshot; CATH+ adds derived data such as FunFams and predicted sequence domains</li><li>CATH-B is manual, CATH+ is automatic</li><li>CATH-B covers β proteins, CATH+ covers α proteins</li><li>there is no difference</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> The B is not β: CATH-B is the daily snapshot of the latest domain structures and superfamily assignments.</p></div></details></li>
   <li>Who started SCOP and in which year?
-    <ul class="opts" data-l="a"><li>Orengo, 1997</li><li>Murzin, 1995</li><li>Laskowski, 2018</li><li>Holm, 2020</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Murzin and co-workers, 1995. Orengo published CATH in 1997; Laskowski is PDBsum; Holm is DALI.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>Holm, 2020</li><li>Laskowski, 2018</li><li>Orengo, 1997</li><li>Murzin, 1995</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> Murzin and co-workers, 1995. Orengo published CATH in 1997; Laskowski is PDBsum; Holm is DALI.</p></div></details></li>
 </ol>
 
 <nav class="nav" style="margin-top:40px"><a href="5.03_ncbi_structure_tools.html">← 5.3 NCBI structure tools</a><a href="index.html">Chapter 5 index</a><a href="../chapter_6/6.01_structure_quality.html">6.1 Structure quality →</a></nav>

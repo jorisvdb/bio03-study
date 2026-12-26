@@ -278,44 +278,44 @@ AlphaFold-database (EMBL-EBI), Colab, GitHub, AlphaFold Server (AF3); ESM Metage
 <div class="mq-tools"><button class="show" type="button">Show all answers</button><button class="hide" type="button">Hide all answers</button></div>
 <ol class="mq">
   <li>Which input is described as <em>key</em> for AlphaFold2?
-    <ul class="opts" data-l="a"><li>a template structure from the PDB</li><li>the multiple sequence alignment of related sequences</li><li>an NMR spectrum</li><li>the electron density map</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The MSA is key; templates are optional, since accurate predictions are often made without one.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>an NMR spectrum</li><li>the electron density map</li><li>a template structure from the PDB</li><li>the multiple sequence alignment of related sequences</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> The MSA is key; templates are optional, since accurate predictions are often made without one.</p></div></details></li>
   <li>How many times is the Evoformer block repeated in AlphaFold2?
-    <ul class="opts" data-l="a"><li>3</li><li>9</li><li>48</li><li>100</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> 48 times. (9 is the fragment length in Rosetta, page 9.3.)</p></div></details></li>
+    <ul class="opts" data-l="a"><li>9</li><li>48</li><li>3</li><li>100</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> 48 times. (9 is the fragment length in Rosetta, page 9.3.)</p></div></details></li>
   <li>What does the structure module of AlphaFold2 predict for each residue?
-    <ul class="opts" data-l="a"><li>a pLDDT value only</li><li>a rotation and a translation placing it in 3D</li><li>its secondary structure letter H or E</li><li>its solvent accessibility</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> A rotation and translation; a small network on top predicts side-chain χ angles.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>a rotation and a translation placing it in 3D</li><li>a pLDDT value only</li><li>its secondary structure letter H or E</li><li>its solvent accessibility</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> A rotation and translation; a small network on top predicts side-chain χ angles.</p></div></details></li>
   <li>What is "recycling" in AlphaFold?
-    <ul class="opts" data-l="a"><li>reusing old PDB entries as templates</li><li>feeding certain network outputs back in to improve accuracy</li><li>deleting low-confidence residues</li><li>retraining the network for each protein</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Outputs are fed back in; the number of recyclings is one of the settings a user can change.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>reusing old PDB entries as templates</li><li>deleting low-confidence residues</li><li>feeding certain network outputs back in to improve accuracy</li><li>retraining the network for each protein</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> Outputs are fed back in; the number of recyclings is one of the settings a user can change.</p></div></details></li>
   <li>Which metric tells you whether two domains are positioned correctly relative to each other?
-    <ul class="opts" data-l="a"><li>pLDDT</li><li>PAE</li><li>R-factor</li><li>z-score</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> PAE (predicted aligned error) is pairwise and judges relative positions. pLDDT is local, per residue.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>PAE</li><li>R-factor</li><li>z-score</li><li>pLDDT</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> PAE (predicted aligned error) is pairwise and judges relative positions. pLDDT is local, per residue.</p></div></details></li>
   <li>Where are pLDDT values stored in an AlphaFold prediction file?
-    <ul class="opts" data-l="a"><li>in the REMARK records</li><li>in the B-factor column</li><li>in the HEADER record</li><li>in a separate PAE file</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> In the B-factor column; colouring by B-factor in a viewer shows the confidence.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>in the HEADER record</li><li>in a separate PAE file</li><li>in the B-factor column</li><li>in the REMARK records</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> In the B-factor column; colouring by B-factor in a viewer shows the confidence.</p></div></details></li>
   <li>A region has pLDDT below 50. How should you interpret it?
-    <ul class="opts" data-l="a"><li>as a very confident helix</li><li>as a disorder prediction rather than a structure prediction</li><li>as an experimental error</li><li>as a ligand</li></ul>
+    <ul class="opts" data-l="a"><li>as an experimental error</li><li>as a disorder prediction rather than a structure prediction</li><li>as a very confident helix</li><li>as a ligand</li></ul>
     <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Syllabus Figure 9.12: very low pLDDT (&lt;50) is best read as a prediction of disorder (page 9.5).</p></div></details></li>
   <li>Which is true for pLDDT?
-    <ul class="opts" data-l="a"><li>scale 0–100, higher is better, local confidence</li><li>scale in Å, lower is better, pairwise</li><li>only computed for side chains</li><li>measures agreement with X-ray data</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> Option b describes PAE.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>scale in Å, lower is better, pairwise</li><li>only computed for side chains</li><li>measures agreement with X-ray data</li><li>scale 0–100, higher is better, local confidence</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> Option a describes PAE.</p></div></details></li>
   <li>What is new in AlphaFold 3 compared to AlphaFold2?
-    <ul class="opts" data-l="a"><li>it no longer uses any sequence</li><li>it predicts complexes and uses a pairformer plus a diffusion module</li><li>it only predicts secondary structure</li><li>it uses the Evoformer 96 times</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Joint structures of proteins, nucleic acids, small molecules and modified residues; pairformer replaces the Evoformer; diffusion predicts raw atom coordinates.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>it uses the Evoformer 96 times</li><li>it only predicts secondary structure</li><li>it no longer uses any sequence</li><li>it predicts complexes and uses a pairformer plus a diffusion module</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> Joint structures of proteins, nucleic acids, small molecules and modified residues; pairformer replaces the Evoformer; diffusion predicts raw atom coordinates.</p></div></details></li>
   <li>What is the main difference between ESMFold and AlphaFold2?
-    <ul class="opts" data-l="a"><li>ESMFold needs an MSA, AlphaFold does not</li><li>ESMFold is a protein language model that predicts from one sequence without an MSA</li><li>ESMFold is an experimental method</li><li>ESMFold only works for DNA</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> ESMFold (ESM-2, Meta) needs no MSA; it is nearly as accurate and considerably faster.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>ESMFold is a protein language model that predicts from one sequence without an MSA</li><li>ESMFold needs an MSA, AlphaFold does not</li><li>ESMFold is an experimental method</li><li>ESMFold only works for DNA</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> ESMFold (ESM-2, Meta) needs no MSA; it is nearly as accurate and considerably faster.</p></div></details></li>
   <li>Which statement does the syllabus make about AlphaFold and language models?
-    <ul class="opts" data-l="a"><li>AlphaFold is based on ChatGPT</li><li>AlphaFold was not built using large language models</li><li>AlphaFold and ESMFold are the same model</li><li>AlphaFold uses ESM-2</li></ul>
+    <ul class="opts" data-l="a"><li>AlphaFold and ESMFold are the same model</li><li>AlphaFold was not built using large language models</li><li>AlphaFold uses ESM-2</li><li>AlphaFold is based on ChatGPT</li></ul>
     <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> AlphaFold is not a large language model; ESM is a protein language model.</p></div></details></li>
   <li>Roughly how many predicted structures did the ESM Metagenomic Atlas contain at its release in November 2022?
-    <ul class="opts" data-l="a"><li>200 000</li><li>6 million</li><li>600 million</li><li>6 billion</li></ul>
+    <ul class="opts" data-l="a"><li>6 million</li><li>6 billion</li><li>600 million</li><li>200 000</li></ul>
     <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> About 600 million, over 225 million with high confidence; 150 million more were added in March 2023.</p></div></details></li>
   <li>Which network was built specifically to generate alternative conformations?
-    <ul class="opts" data-l="a"><li>OmegaFold</li><li>RoseTTAFold</li><li>Cfold</li><li>MODELLER</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> Cfold, a new AlphaFold version trained on a conformational split of the PDB.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>MODELLER</li><li>Cfold</li><li>OmegaFold</li><li>RoseTTAFold</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Cfold, a new AlphaFold version trained on a conformational split of the PDB.</p></div></details></li>
 </ol>
 
 <nav class="nav" style="margin-top:40px"><a href="9.03_fold_recognition_ab_initio.html">← 9.3 Fold recognition and ab initio</a><a href="index.html">Chapter 9 index</a><a href="9.05_disordered_proteins.html">9.5 Disordered proteins →</a></nav>

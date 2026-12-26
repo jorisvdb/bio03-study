@@ -279,40 +279,40 @@ benoemde items en tabellen, geen limieten. PDBML: dezelfde data in XML, drie vor
 <div class="mq-tools"><button class="show" type="button">Show all answers</button><button class="hide" type="button">Hide all answers</button></div>
 <ol class="mq">
   <li>A file fragment starts with <code>loop_</code> followed by lines like <code>_atom_site.Cartn_x</code>. Which format is it?
-    <ul class="opts" data-l="a"><li>PDB format</li><li>PDBx/mmCIF</li><li>PDBML/XML</li><li>FASTA</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> <code>loop_</code> and names of the form <code>_category.attribute</code> are mmCIF syntax. The PDB format has record names such as ATOM in columns 1–6; PDBML has XML tags.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>FASTA</li><li>PDB format</li><li>PDBx/mmCIF</li><li>PDBML/XML</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> <code>loop_</code> and names of the form <code>_category.attribute</code> are mmCIF syntax. The PDB format has record names such as ATOM in columns 1–6; PDBML has XML tags.</p></div></details></li>
   <li>A file has lines starting with <code>HEADER</code>, <code>REMARK</code> and <code>ATOM</code>, with data at fixed positions. Which format?
-    <ul class="opts" data-l="a"><li>PDB format</li><li>PDBx/mmCIF</li><li>PDBML/XML</li><li>STAR</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> Fixed-format records with the record name in the first 6 columns are the PDB format.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>STAR</li><li>PDBML/XML</li><li>PDBx/mmCIF</li><li>PDB format</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> Fixed-format records with the record name in the first 6 columns are the PDB format.</p></div></details></li>
   <li>Which statement about the PDB format is correct?
-    <ul class="opts" data-l="a"><li>It is the official wwPDB archive format since 2014</li><li>It is frozen since version 3.30 (2012) but still popular</li><li>It has no limit on the number of atoms</li><li>It is written in XML</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The PDB format is frozen but still one of the most popular exchange formats. Options a and c describe PDBx/mmCIF; d describes PDBML.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>It is frozen since version 3.30 (2012) but still popular</li><li>It is the official wwPDB archive format since 2014</li><li>It is written in XML</li><li>It has no limit on the number of atoms</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> The PDB format is frozen but still one of the most popular exchange formats. Options b and d describe PDBx/mmCIF; c describes PDBML.</p></div></details></li>
   <li>What is the maximum length of a line in a PDB file?
-    <ul class="opts" data-l="a"><li>60 characters</li><li>72 characters</li><li>80 characters</li><li>no maximum</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> Each line has at most 80 columns, and the last character must be an end-of-line.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>60 characters</li><li>80 characters</li><li>no maximum</li><li>72 characters</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Each line has at most 80 columns, and the last character must be an end-of-line.</p></div></details></li>
   <li>In the mmCIF name <code>_audit_conform.dict_name</code>, what is <code>dict_name</code>?
-    <ul class="opts" data-l="a"><li>the category</li><li>the attribute</li><li>the value</li><li>a comment</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The part before the period (<code>_audit_conform</code>) is the category; the part after it is the attribute.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>the value</li><li>the category</li><li>the attribute</li><li>a comment</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> The part before the period (<code>_audit_conform</code>) is the category; the part after it is the attribute.</p></div></details></li>
   <li>How is a text value that runs over several lines written in mmCIF?
-    <ul class="opts" data-l="a"><li>between two lines that start with a semicolon</li><li>after a # sign</li><li>between angle brackets</li><li>after the word loop_</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> Semicolons in the first position of the surrounding lines. <code>#</code> starts a comment; <code>loop_</code> starts a table.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>after a # sign</li><li>between angle brackets</li><li>after the word loop_</li><li>between two lines that start with a semicolon</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> Semicolons in the first position of the surrounding lines. <code>#</code> starts a comment; <code>loop_</code> starts a table.</p></div></details></li>
   <li>In which mmCIF category are the atomic coordinates stored?
     <ul class="opts" data-l="a"><li>AUDIT_CONFORM</li><li>ATOM_SITE</li><li>STRUCT</li><li>HEADER</li></ul>
     <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> ATOM_SITE, column-wise like the PDB format. HEADER is a PDB-format record type, not an mmCIF category.</p></div></details></li>
   <li>Who founded the PDB in 1971, and where?
-    <ul class="opts" data-l="a"><li>Kendrew, Cambridge</li><li>Walter Hamilton, Brookhaven National Laboratory</li><li>Hall, IUCr</li><li>Murzin, EBI</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Walter Hamilton at Brookhaven, with only 7 structures. Hall made CIF (1991); Murzin made SCOP (page 5.4).</p></div></details></li>
+    <ul class="opts" data-l="a"><li>Walter Hamilton, Brookhaven National Laboratory</li><li>Hall, IUCr</li><li>Murzin, EBI</li><li>Kendrew, Cambridge</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> Walter Hamilton at Brookhaven, with only 7 structures. Hall made CIF (1991); Murzin made SCOP (page 5.4).</p></div></details></li>
   <li>CIF was originally developed for:
-    <ul class="opts" data-l="a"><li>NMR structures of proteins</li><li>small-molecule organic structures and the crystallographic experiment</li><li>electron microscopy maps</li><li>DNA sequences</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> CIF (Hall 1991, IUCr) describes small-molecule structures; mmCIF extended it to macromolecules.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>electron microscopy maps</li><li>DNA sequences</li><li>NMR structures of proteins</li><li>small-molecule organic structures and the crystallographic experiment</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> CIF (Hall 1991, IUCr) describes small-molecule structures; mmCIF extended it to macromolecules.</p></div></details></li>
   <li>Why does PDBx/mmCIF have "no split entries"?
-    <ul class="opts" data-l="a"><li>Because it compresses the coordinates</li><li>Because it puts no limit on the number of atoms, residues or chains in one entry</li><li>Because it only stores one chain per file</li><li>Because it is written in XML</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Without fixed column widths there is no maximum, so a very large complex fits in one entry.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>Because it compresses the coordinates</li><li>Because it only stores one chain per file</li><li>Because it puts no limit on the number of atoms, residues or chains in one entry</li><li>Because it is written in XML</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> Without fixed column widths there is no maximum, so a very large complex fits in one entry.</p></div></details></li>
   <li>Which is <strong>not</strong> one of the three forms of PDBML files?
-    <ul class="opts" data-l="a"><li>fully marked-up files</li><li>files without atom records</li><li>files with a more space-efficient encoding of atom records</li><li>files with only the HEADER record</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> The three forms are full markup, no atom records, and space-efficient atom records.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>files with only the HEADER record</li><li>files without atom records</li><li>fully marked-up files</li><li>files with a more space-efficient encoding of atom records</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> The three forms are full markup, no atom records, and space-efficient atom records.</p></div></details></li>
   <li>How are Greek letters written in a PDB file?
-    <ul class="opts" data-l="a"><li>as the Greek symbol (α)</li><li>in full ("alpha")</li><li>as a number code</li><li>they are not allowed at all</li></ul>
+    <ul class="opts" data-l="a"><li>they are not allowed at all</li><li>in full ("alpha")</li><li>as the Greek symbol (α)</li><li>as a number code</li></ul>
     <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The PDB character set has no Greek symbols, so they are spelled out: alpha, beta.</p></div></details></li>
 </ol>
 

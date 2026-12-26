@@ -322,41 +322,41 @@ architectuur, VAST = welke structuren lijken in 3D.</p></div>
 <div class="mq-tools"><button class="show" type="button">Show all answers</button><button class="hide" type="button">Hide all answers</button></div>
 <ol class="mq">
   <li>Which tool finds the conserved domains in your protein sequence?
-    <ul class="opts" data-l="a"><li>VAST</li><li>CD-search</li><li>CDART</li><li>MMDB</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> CD-search searches CDD with your sequence. CDART finds other proteins with the same architecture; VAST compares 3D structures; MMDB is the structure database.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>VAST</li><li>CDART</li><li>MMDB</li><li>CD-search</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> CD-search searches CDD with your sequence. CDART finds other proteins with the same architecture; VAST compares 3D structures; MMDB is the structure database.</p></div></details></li>
   <li>Which algorithm does CD-search use?
-    <ul class="opts" data-l="a"><li>PSI-BLAST</li><li>RPS-BLAST</li><li>DALI</li><li>VAST</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Reverse Position-Specific BLAST, a variant of PSI-BLAST.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>PSI-BLAST</li><li>DALI</li><li>RPS-BLAST</li><li>VAST</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> Reverse Position-Specific BLAST, a variant of PSI-BLAST.</p></div></details></li>
   <li>What is "reverse" about RPS-BLAST compared to PSI-BLAST?
-    <ul class="opts" data-l="a"><li>It reads the sequence from C- to N-terminus</li><li>The PSSMs are the subject (pre-calculated database) instead of the query</li><li>It searches DNA instead of protein</li><li>It iterates backwards</li></ul>
+    <ul class="opts" data-l="a"><li>It iterates backwards</li><li>The PSSMs are the subject (pre-calculated database) instead of the query</li><li>It reads the sequence from C- to N-terminus</li><li>It searches DNA instead of protein</li></ul>
     <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> In PSI-BLAST the profile is the query; in RPS-BLAST your sequence is the query and the profiles are searched. It runs in a single pass, without iteration.</p></div></details></li>
   <li>Which statement about PSI-BLAST is correct?
-    <ul class="opts" data-l="a"><li>It runs in a single pass</li><li>It builds a PSSM from the best hits of a first BLAST search and uses it iteratively as query</li><li>It compares 3D coordinates</li><li>It only searches CDD</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> PSI-BLAST is iterative: each round refines the profile. "Single pass" describes RPS-BLAST.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>It builds a PSSM from the best hits of a first BLAST search and uses it iteratively as query</li><li>It compares 3D coordinates</li><li>It runs in a single pass</li><li>It only searches CDD</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> PSI-BLAST is iterative: each round refines the profile. "Single pass" describes RPS-BLAST.</p></div></details></li>
   <li>In a PSSM, a highly conserved position gets:
-    <ul class="opts" data-l="a"><li>a low score for the conserved amino acid</li><li>a high score for the conserved amino acid</li><li>the same score for all 20 amino acids</li><li>no score</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Highly conserved positions get high scores, weakly conserved positions low scores.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>the same score for all 20 amino acids</li><li>no score</li><li>a low score for the conserved amino acid</li><li>a high score for the conserved amino acid</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> Highly conserved positions get high scores, weakly conserved positions low scores.</p></div></details></li>
   <li>From which sources does the non-curated part of CDD import domain models?
-    <ul class="opts" data-l="a"><li>SCOP and CATH</li><li>Pfam and SMART</li><li>PDBsum and DALI</li><li>GenBank and PubMed</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Pfam and SMART. SCOP and CATH are structure classifications (page 5.4).</p></div></details></li>
+    <ul class="opts" data-l="a"><li>SCOP and CATH</li><li>GenBank and PubMed</li><li>Pfam and SMART</li><li>PDBsum and DALI</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> Pfam and SMART. SCOP and CATH are structure classifications (page 5.4).</p></div></details></li>
   <li>VAST finds similar structures using:
-    <ul class="opts" data-l="a"><li>sequence identity only</li><li>purely geometric criteria</li><li>domain architecture</li><li>text mining of literature</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Purely geometric criteria, which lets it find distant homologs that sequence comparison misses.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>purely geometric criteria</li><li>sequence identity only</li><li>domain architecture</li><li>text mining of literature</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> Purely geometric criteria, which lets it find distant homologs that sequence comparison misses.</p></div></details></li>
   <li>What does VAST+ compare that the original VAST does not?
-    <ul class="opts" data-l="a"><li>DNA sequences</li><li>whole macromolecular complexes (the biological unit)</li><li>single atoms</li><li>PSSMs</li></ul>
+    <ul class="opts" data-l="a"><li>single atoms</li><li>whole macromolecular complexes (the biological unit)</li><li>PSSMs</li><li>DNA sequences</li></ul>
     <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> VAST+ looks for structures 3D-similar to your structure's whole complex; VAST works per molecule or domain.</p></div></details></li>
   <li>You want proteins that have the same domains in the same order as your protein. Which tool?
-    <ul class="opts" data-l="a"><li>CDART</li><li>CD-search</li><li>MMDB</li><li>Entrez E-utilities</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> CDART retrieves proteins with a similar domain architecture and groups them per architecture.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>MMDB</li><li>CD-search</li><li>CDART</li><li>Entrez E-utilities</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> CDART retrieves proteins with a similar domain architecture and groups them per architecture.</p></div></details></li>
   <li>MMDB is:
-    <ul class="opts" data-l="a"><li>a database of homology models</li><li>a database of experimentally resolved structures derived from the PDB, with value-added features</li><li>the NCBI literature database</li><li>a structure prediction server</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> MMDB adds chemical graphs, computed 3D domains and links to literature, similar sequences and bound chemicals.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>a database of homology models</li><li>a structure prediction server</li><li>the NCBI literature database</li><li>a database of experimentally resolved structures derived from the PDB, with value-added features</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> MMDB adds chemical graphs, computed 3D domains and links to literature, similar sequences and bound chemicals.</p></div></details></li>
   <li>What are the E-utilities?
-    <ul class="opts" data-l="a"><li>an electron-microscopy tool</li><li>the programming interface of the Entrez system</li><li>the E-value calculator of BLAST</li><li>a part of the PDB format</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> They let your own programs (e.g. Python scripts) query the 34 Entrez databases.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>the programming interface of the Entrez system</li><li>an electron-microscopy tool</li><li>a part of the PDB format</li><li>the E-value calculator of BLAST</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> They let your own programs (e.g. Python scripts) query the 34 Entrez databases.</p></div></details></li>
   <li>Which item is <strong>not</strong> shown for a domain hit in the CD-search list?
-    <ul class="opts" data-l="a"><li>accession number and link to the PSSM</li><li>position (interval) in the sequence</li><li>E-value</li><li>the crystal's R-factor</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> CD-search works on sequences; the R-factor is a quality measure of X-ray structures (page 6.1).</p></div></details></li>
+    <ul class="opts" data-l="a"><li>position (interval) in the sequence</li><li>the crystal's R-factor</li><li>accession number and link to the PSSM</li><li>E-value</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> CD-search works on sequences; the R-factor is a quality measure of X-ray structures (page 6.1).</p></div></details></li>
 </ol>
 
 <nav class="nav" style="margin-top:40px"><a href="5.02_file_formats.html">← 5.2 File formats</a><a href="index.html">Chapter 5 index</a><a href="5.04_pdbsum_dali_scop_cath.html">5.4 PDBsum, DALI, SCOP, CATH →</a></nav>

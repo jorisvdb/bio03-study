@@ -318,108 +318,108 @@ automatisch. De <strong>PDB bevat geen berekende modellen</strong>; homologiemod
 <ol class="mq">
   <li>Which observation makes homology modelling possible?
     <ul class="opts" data-l="a">
-      <li>Sequences change more slowly than structures during evolution</li>
-      <li>Structures change more slowly than sequences, so similar sequences have similar structures</li>
       <li>All proteins share the same fold</li>
       <li>Every protein can be crystallized</li>
+      <li>Sequences change more slowly than structures during evolution</li>
+      <li>Structures change more slowly than sequences, so similar sequences have similar structures</li>
     </ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Structure is more conserved than sequence. Option a is the reverse, a classic trap.</p></div></details></li>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> Structure is more conserved than sequence. Option c is the reverse, a classic trap.</p></div></details></li>
   <li>A 150-residue region of a PDB protein is 50 % identical to your 150-residue target. Where does this fall?
     <ul class="opts" data-l="a">
-      <li>twilight zone: you need fold recognition</li>
       <li>safe homology modelling zone</li>
-      <li>you need ab initio prediction</li>
       <li>no conclusion is possible without NMR</li>
+      <li>twilight zone: you need fold recognition</li>
+      <li>you need ab initio prediction</li>
     </ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> This is the syllabus example: it lies in the safe zone, so you mutate the differing residues of the template.</p></div></details></li>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> This is the syllabus example: it lies in the safe zone, so you mutate the differing residues of the template.</p></div></details></li>
   <li>Which is the correct order of the first steps?
     <ul class="opts" data-l="a">
+      <li>validation → template recognition → optimization</li>
       <li>side chains → backbone → loops</li>
       <li>template recognition → alignment correction → backbone generation → loops</li>
-      <li>validation → template recognition → optimization</li>
       <li>loops → backbone → template recognition</li>
     </ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Template + initial alignment, alignment correction, backbone, loops, side chains, optimization, validation.</p></div></details></li>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> Template + initial alignment, alignment correction, backbone, loops, side chains, optimization, validation.</p></div></details></li>
   <li>What does a residue exchange matrix contain?
     <ul class="opts" data-l="a">
-      <li>the two sequences on its axes</li>
-      <li>a 20 × 20 table of how likely two amino acids are to be aligned</li>
       <li>the x, y, z coordinates of the template</li>
+      <li>a 20 × 20 table of how likely two amino acids are to be aligned</li>
+      <li>the two sequences on its axes</li>
       <li>the rotamers of each amino acid</li>
     </ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Option a describes the alignment matrix, whose cells are filled with exchange-matrix values.</p></div></details></li>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Option c describes the alignment matrix, whose cells are filled with exchange-matrix values.</p></div></details></li>
   <li>Why is an MSA useful in step 2?
     <ul class="opts" data-l="a">
       <li>It replaces the template</li>
-      <li>It adds structural context, e.g. a position that only swaps between hydrophobic residues is probably buried</li>
-      <li>It gives the exact coordinates of loops</li>
       <li>It removes all insertions</li>
+      <li>It gives the exact coordinates of loops</li>
+      <li>It adds structural context, e.g. a position that only swaps between hydrophobic residues is probably buried</li>
     </ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> An MSA (and the PSSM/profile from it) tells you which residues fit at each position, and helps to place insertions and deletions.</p></div></details></li>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> An MSA (and the PSSM/profile from it) tells you which residues fit at each position, and helps to place insertions and deletions.</p></div></details></li>
   <li>Two aligned residues are different amino acids. What is copied from the template in step 3?
     <ul class="opts" data-l="a">
-      <li>nothing</li>
-      <li>the whole residue including the side chain</li>
       <li>only the backbone coordinates</li>
+      <li>nothing</li>
       <li>only the side chain</li>
+      <li>the whole residue including the side chain</li>
     </ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> Only the backbone; the correct side chain is placed in step 5.</p></div></details></li>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> Only the backbone; the correct side chain is placed in step 5.</p></div></details></li>
   <li>Why are insertions and deletions moved to loops?
     <ul class="opts" data-l="a">
-      <li>Loops are always conserved</li>
+      <li>Loops contain no side chains</li>
       <li>The backbone of helices and strands can hardly change shape</li>
       <li>BLAST cannot see loops</li>
-      <li>Loops contain no side chains</li>
+      <li>Loops are always conserved</li>
     </ul>
     <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Regular secondary structure barely allows conformational changes, so gaps are shifted to loops and random coils.</p></div></details></li>
   <li>Which describes knowledge-based loop modelling?
     <ul class="opts" data-l="a">
-      <li>search the PDB for a loop of the right length whose end points match, and copy it</li>
-      <li>minimize an energy function over all loop shapes</li>
-      <li>use NMR on the loop</li>
       <li>delete the loop from the model</li>
+      <li>minimize an energy function over all loop shapes</li>
+      <li>search the PDB for a loop of the right length whose end points match, and copy it</li>
+      <li>use NMR on the loop</li>
     </ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> Option b is the energy-based approach. Sphinx combines both.</p></div></details></li>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> Option b is the energy-based approach. Sphinx combines both.</p></div></details></li>
   <li>What reduces the enormous number (about 5¹⁰⁰) of side-chain combinations?
     <ul class="opts" data-l="a">
-      <li>The backbone conformation, which favours certain rotamers</li>
       <li>Ignoring all residues at the surface</li>
-      <li>Using only glycine</li>
       <li>Crystal contacts</li>
+      <li>Using only glycine</li>
+      <li>The backbone conformation, which favours certain rotamers</li>
     </ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> Backbone-dependent rotamer libraries; sometimes one rotamer is so strongly favoured that it becomes an anchor point.</p></div></details></li>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> Backbone-dependent rotamer libraries; sometimes one rotamer is so strongly favoured that it becomes an anchor point.</p></div></details></li>
   <li>Where are side chains predicted most accurately?
     <ul class="opts" data-l="a">
-      <li>at the surface</li>
       <li>in the hydrophobic core</li>
+      <li>at the surface</li>
       <li>in loops</li>
       <li>equally everywhere</li>
     </ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Surface side chains are flexible and affected by crystal contacts, and energy functions are less accurate there.</p></div></details></li>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> Surface side chains are flexible and affected by crystal contacts, and energy functions are less accurate there.</p></div></details></li>
   <li>A model built on a template with 20 % identity will most likely have:
     <ul class="opts" data-l="a">
       <li>crystal-structure accuracy</li>
-      <li>errors of at most 1.5 Å</li>
-      <li>very large errors, mainly due to the alignment</li>
       <li>no errors if MODELLER is used</li>
+      <li>very large errors, mainly due to the alignment</li>
+      <li>errors of at most 1.5 Å</li>
     </ul>
     <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> Below 25 % identity the alignment is the main bottleneck. 1.5 Å is the 50–90 % range.</p></div></details></li>
   <li>Where are calculated homology models stored?
     <ul class="opts" data-l="a">
-      <li>in the PDB</li>
-      <li>in the SWISS-MODEL repository and MODBASE</li>
       <li>in CATH</li>
+      <li>in the SWISS-MODEL repository and MODBASE</li>
       <li>in DisProt</li>
+      <li>in the PDB</li>
     </ul>
     <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The PDB holds no calculated models. CATH classifies structures; DisProt is about disordered proteins (page 9.5).</p></div></details></li>
   <li>Which statement about the tools is correct?
     <ul class="opts" data-l="a">
-      <li>MODELLER is fully automated, SWISS-MODEL needs manual control</li>
       <li>SWISS-MODEL is a fully automated server; MODELLER gives more user control</li>
       <li>Both are experimental methods</li>
       <li>SWISS-MODEL only works below 25 % identity</li>
+      <li>MODELLER is fully automated, SWISS-MODEL needs manual control</li>
     </ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> SWISS-MODEL (Expasy) is automatic; MODELLER is used for more advanced modelling with more control.</p></div></details></li>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> SWISS-MODEL (Expasy) is automatic; MODELLER is used for more advanced modelling with more control.</p></div></details></li>
 </ol>
 
 <nav class="nav" style="margin-top:40px"><a href="9.01_casp_and_1d_prediction.html">← 9.1 CASP and 1D prediction</a><a href="index.html">Chapter 9 index</a><a href="9.03_fold_recognition_ab_initio.html">9.3 Fold recognition and ab initio →</a></nav>

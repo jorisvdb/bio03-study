@@ -316,94 +316,94 @@ header bevat geen standaard kwaliteitsinfo: lees het artikel en gebruik stereoch
 <ol class="mq">
   <li>A crystallographer fits a side chain into the wrong part of the electron density. Which kind of error is this?
     <ul class="opts" data-l="a">
-      <li>a random error</li>
-      <li>a systematic error (accuracy)</li>
       <li>a precision error</li>
       <li>no error, because the R-factor will correct it</li>
+      <li>a systematic error (accuracy)</li>
+      <li>a random error</li>
     </ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> An error of interpretation while fitting into the density is the syllabus example of a systematic error: the model does not correspond to the real structure.</p></div></details></li>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> An error of interpretation while fitting into the density is the syllabus example of a systematic error: the model does not correspond to the real structure.</p></div></details></li>
   <li>Random errors relate to…
     <ul class="opts" data-l="a">
-      <li>how close the model is to the real molecule</li>
       <li>how reproducible repeated measurements are (precision)</li>
       <li>the year the structure was deposited</li>
       <li>the number of chains in the crystal</li>
+      <li>how close the model is to the real molecule</li>
     </ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Random error ≈ precision ≈ reproducibility, like a standard deviation (23.5 ± 0.5). Option a describes accuracy, which belongs to systematic errors.</p></div></details></li>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> Random error ≈ precision ≈ reproducibility, like a standard deviation (23.5 ± 0.5). Option d describes accuracy, which belongs to systematic errors.</p></div></details></li>
   <li>Which resolution shows the most detail?
     <ul class="opts" data-l="a">
-      <li>3.0 Å</li><li>2.5 Å</li><li>2.0 Å</li><li>1.2 Å</li>
+      <li>2.5 Å</li><li>2.0 Å</li><li>3.0 Å</li><li>1.2 Å</li>
     </ul>
     <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> The smaller the number, the better the resolution. At 1.2 Å (1JBC) individual atoms of Tyr100 are visible; at 3.0 Å (1VAL) it is one blob.</p></div></details></li>
   <li>A model has an R-factor of 0.50. What can you conclude?
     <ul class="opts" data-l="a">
-      <li>It is very well refined</li>
+      <li>Half of its atoms have B &gt; 40</li>
       <li>It agrees no better with the data than a totally random structure</li>
       <li>It has a resolution of 0.50 Å</li>
-      <li>Half of its atoms have B &gt; 40</li>
+      <li>It is very well refined</li>
     </ul>
     <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Values of 0.40–0.60 can be obtained from a totally random structure. A well-refined structure is below 0.25.</p></div></details></li>
   <li>Why is R<sub>free</sub> more reliable than the standard R-factor?
     <ul class="opts" data-l="a">
-      <li>It uses all the data twice</li>
-      <li>It is calculated on a test set that was excluded from refinement</li>
       <li>It is calculated from NMR data instead of X-ray data</li>
       <li>It uses a different formula that ignores the model</li>
+      <li>It is calculated on a test set that was excluded from refinement</li>
+      <li>It uses all the data twice</li>
     </ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Same formula, but on data the refinement never used, so it is an independent measurement and much harder to manipulate.</p></div></details></li>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> Same formula, but on data the refinement never used, so it is an independent measurement and much harder to manipulate.</p></div></details></li>
   <li>How large is the test set used for R<sub>free</sub>?
     <ul class="opts" data-l="a">
-      <li>about 50%</li><li>5–10%</li><li>90–95%</li><li>100%, but measured twice</li>
+      <li>about 50%</li><li>5–10%</li><li>100%, but measured twice</li><li>90–95%</li>
     </ul>
     <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> 5–10% is the test set. The other 90–95% is the working set, used for refinement.</p></div></details></li>
   <li>What does a B-factor measure?
     <ul class="opts" data-l="a">
-      <li>the resolution of the whole structure</li>
       <li>the positional error (uncertainty) of one atom</li>
-      <li>the number of bonds of an atom</li>
       <li>the agreement between model and diffraction data</li>
+      <li>the resolution of the whole structure</li>
+      <li>the number of bonds of an atom</li>
     </ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> B-factors are per-atom measures of positional error, in the last column of the ATOM line. Option d is the R-factor.</p></div></details></li>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> B-factors are per-atom measures of positional error, in the last column of the ATOM line. Option b is the R-factor.</p></div></details></li>
   <li>An atom has B = 65. What should you do if your analysis needs high precision?
     <ul class="opts" data-l="a">
       <li>Keep it: high B means a well-placed atom</li>
-      <li>Leave it out: B above 40 is considered unreliable</li>
-      <li>Multiply its coordinates by 0.65</li>
       <li>Replace the whole structure by an NMR model</li>
+      <li>Multiply its coordinates by 0.65</li>
+      <li>Leave it out: B above 40 is considered unreliable</li>
     </ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Higher B = larger positional uncertainty; above 40.0 is the rule-of-thumb limit.</p></div></details></li>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> Higher B = larger positional uncertainty; above 40.0 is the rule-of-thumb limit.</p></div></details></li>
   <li>Which set of values matches the syllabus rules of thumb for selecting X-ray structures?
     <ul class="opts" data-l="a">
+      <li>resolution ≤ 2.0 Å, R ≥ 0.5, any year</li>
       <li>resolution ≥ 3.0 Å, R ≥ 0.4, oldest structure</li>
       <li>resolution ≤ 2.0 Å, R ≤ 0.2, most recent</li>
-      <li>resolution ≤ 2.0 Å, R ≥ 0.5, any year</li>
       <li>B &gt; 40 for all atoms</li>
     </ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> 2.0 Å or better, R-factor 0.2 or less, most recent preferred.</p></div></details></li>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> 2.0 Å or better, R-factor 0.2 or less, most recent preferred.</p></div></details></li>
   <li>Why can't you check an NMR structure the same way as an X-ray structure?
     <ul class="opts" data-l="a">
-      <li>NMR files have no coordinates</li>
-      <li>NMR file headers contain no standard quality information such as resolution or R-factor</li>
-      <li>NMR structures are always wrong</li>
       <li>NMR structures cannot be stored in the PDB</li>
+      <li>NMR file headers contain no standard quality information such as resolution or R-factor</li>
+      <li>NMR files have no coordinates</li>
+      <li>NMR structures are always wrong</li>
     </ul>
     <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Use the paper and stereochemical checks like PROCHECK-NMR instead. Historically NMR structures were simply excluded, but today they are valuable, sometimes the only structure available.</p></div></details></li>
   <li>Coordinates in a PDB file are written with three decimals. This means:
     <ul class="opts" data-l="a">
-      <li>each atom is known to within 0.001 Å</li>
       <li>nothing about precision by itself: after some decimals a value becomes unreliable</li>
-      <li>the resolution is 0.001 Å</li>
       <li>the structure was solved by NMR</li>
+      <li>each atom is known to within 0.001 Å</li>
+      <li>the resolution is 0.001 Å</li>
     </ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> No measurement is infinitely precise. Judge reliability with resolution, R, R<sub>free</sub> and B-factors, not with the number of printed digits.</p></div></details></li>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> No measurement is infinitely precise. Judge reliability with resolution, R, R<sub>free</sub> and B-factors, not with the number of printed digits.</p></div></details></li>
   <li>During refinement the R-factor keeps dropping. Which statement is correct?
     <ul class="opts" data-l="a">
-      <li>The model is certainly getting better</li>
-      <li>The R-factor can be lowered by over-adjusting the model to these data; check R<sub>free</sub></li>
       <li>R<sub>free</sub> will always drop by exactly the same amount</li>
+      <li>The model is certainly getting better</li>
       <li>The resolution improves at the same time</li>
+      <li>The R-factor can be lowered by over-adjusting the model to these data; check R<sub>free</sub></li>
     </ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The R-factor can be manipulated, intentionally or unintentionally, during refinement. R<sub>free</sub>, computed on data not used in refinement, shows whether the model really improved.</p></div></details></li>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> The R-factor can be manipulated, intentionally or unintentionally, during refinement. R<sub>free</sub>, computed on data not used in refinement, shows whether the model really improved.</p></div></details></li>
 </ol>
 
 <nav class="nav" style="margin-top:40px"><a href="../chapter_5/5.04_pdbsum_dali_scop_cath.html">← 5.4 PDBsum, DALI, SCOP, CATH</a><a href="index.html">Chapter 6 index</a><a href="6.02_structure_validation.html">6.2 Structure validation →</a></nav>

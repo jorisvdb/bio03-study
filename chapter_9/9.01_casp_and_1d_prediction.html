@@ -315,16 +315,16 @@ TOPCONS2, DeepTMHMM; β-barrels PRED-TMBB2, BOCTOPUS.</p></div>
 <ol class="mq">
   <li>Which of these is <strong>not</strong> a method of structure prediction in 1D?
     <ul class="opts" data-l="a">
-      <li>secondary structure prediction</li>
-      <li>solvent accessibility prediction</li>
-      <li>transmembrane helix prediction</li>
       <li>homology modeling</li>
+      <li>solvent accessibility prediction</li>
+      <li>secondary structure prediction</li>
+      <li>transmembrane helix prediction</li>
     </ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> Homology modeling builds a full 3D model. The three 1D methods are a, b and c (sample exam Q11).</p></div></details></li>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> Homology modeling builds a full 3D model. The three 1D methods are b, c and d (sample exam Q11).</p></div></details></li>
   <li>A protein sequence has a clear homologue with a known structure in the PDB. Which approach is most appropriate?
     <ul class="opts" data-l="a">
-      <li>ab initio</li>
       <li>fold recognition</li>
+      <li>ab initio</li>
       <li>homology (comparative) modeling</li>
       <li>docking</li>
     </ul>
@@ -332,75 +332,75 @@ TOPCONS2, DeepTMHMM; β-barrels PRED-TMBB2, BOCTOPUS.</p></div>
   <li>What kind of targets are used in CASP?
     <ul class="opts" data-l="a">
       <li>old structures from the PDB with known coordinates</li>
-      <li>X-ray and NMR structures that are determined but not yet published, or expected soon</li>
       <li>only AlphaFold models</li>
       <li>random sequences that do not fold</li>
+      <li>X-ray and NMR structures that are determined but not yet published, or expected soon</li>
     </ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The test must be blind: nobody may know the answer yet. Targets are collected months before the structures become available.</p></div></details></li>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> The test must be blind: nobody may know the answer yet. Targets are collected months before the structures become available.</p></div></details></li>
   <li>What is special about CAFASP compared with CASP?
     <ul class="opts" data-l="a">
-      <li>it tests docking of complexes</li>
-      <li>predictions are collected automatically from registered servers within a short time</li>
-      <li>it only uses NMR structures</li>
       <li>it is held every ten years</li>
+      <li>predictions are collected automatically from registered servers within a short time</li>
+      <li>it tests docking of complexes</li>
+      <li>it only uses NMR structures</li>
     </ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Fully Automated. Option a describes CAPRI.</p></div></details></li>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Fully Automated. Option c describes CAPRI.</p></div></details></li>
   <li>CAPRI differs from CASP because CAPRI:
     <ul class="opts" data-l="a">
-      <li>starts from the amino acid sequence only</li>
-      <li>tests docking algorithms and starts from the 3D structures of the individual proteins</li>
       <li>tests secondary structure prediction</li>
+      <li>starts from the amino acid sequence only</li>
       <li>does not compare with experimental structures</li>
+      <li>tests docking algorithms and starts from the 3D structures of the individual proteins</li>
     </ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Critical Assessment of PRediction of Interactions: complexes, from known single structures.</p></div></details></li>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> Critical Assessment of PRediction of Interactions: complexes, from known single structures.</p></div></details></li>
   <li>Where are CASP results ranked and reviewed?
     <ul class="opts" data-l="a">
+      <li>in the SCOP database</li>
       <li>at the annual PDB meeting in Brookhaven</li>
       <li>at the biennial Asilomar meeting</li>
-      <li>in the SCOP database</li>
       <li>at CERN</li>
     </ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Every two years, at Asilomar (predictioncenter.org).</p></div></details></li>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> Every two years, at Asilomar (predictioncenter.org).</p></div></details></li>
   <li>Secondary structure prediction is treated as which kind of problem?
     <ul class="opts" data-l="a">
-      <li>an energy minimisation problem</li>
       <li>a pattern classification problem</li>
-      <li>a phase problem</li>
       <li>a docking problem</li>
+      <li>an energy minimisation problem</li>
+      <li>a phase problem</li>
     </ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Stretches of residues prefer certain structures, so each residue is classified as helix, strand or neither with pattern recognition algorithms.</p></div></details></li>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> Stretches of residues prefer certain structures, so each residue is classified as helix, strand or neither with pattern recognition algorithms.</p></div></details></li>
   <li>About 67 of 100 residues can be exchanged without changing the structure. The syllabus explains this as:
     <ul class="opts" data-l="a">
       <li>proteins have no fixed structure</li>
       <li>evolution has explored all the neutral mutations that do not affect the structure</li>
-      <li>only glycine matters for the structure</li>
       <li>secondary structure does not depend on sequence</li>
+      <li>only glycine matters for the structure</li>
     </ul>
     <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The variation seen in nature is the harmless variation; a few other exchanges can still destabilise the protein.</p></div></details></li>
   <li>Which developments made large-scale routine secondary structure prediction possible?
     <ul class="opts" data-l="a">
-      <li>X-ray crystallography and NMR</li>
-      <li>PSI-BLAST and Hidden Markov Models</li>
-      <li>AutoDock and GOLD</li>
       <li>SCOP and CATH</li>
+      <li>AutoDock and GOLD</li>
+      <li>PSI-BLAST and Hidden Markov Models</li>
+      <li>X-ray crystallography and NMR</li>
     </ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> PSI-BLAST and HMMs.</p></div></details></li>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> PSI-BLAST and HMMs.</p></div></details></li>
   <li>The classical method for solvent accessibility prediction is based on:
     <ul class="opts" data-l="a">
       <li>hydrophobicity</li>
+      <li>the number of cysteines</li>
       <li>the B-factor</li>
       <li>the molecular weight</li>
-      <li>the number of cysteines</li>
     </ul>
     <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> Hydrophobic residues tend to be buried, others exposed: two states, buried or exposed.</p></div></details></li>
   <li>Which length is typical for a transmembrane helix?
     <ul class="opts" data-l="a">
       <li>about 5 residues</li>
-      <li>about 20 residues (range 12–35), mostly non-polar</li>
-      <li>more than 60 residues, mostly charged</li>
       <li>exactly 3.6 residues</li>
+      <li>more than 60 residues, mostly charged</li>
+      <li>about 20 residues (range 12–35), mostly non-polar</li>
     </ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> 12–35, typically ~20, non-polar. 3.6 is the number of residues per turn of an α-helix (page 2.2), not a length.</p></div></details></li>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> 12–35, typically ~20, non-polar. 3.6 is the number of residues per turn of an α-helix (page 2.2), not a length.</p></div></details></li>
   <li>The positive-inside rule says that:
     <ul class="opts" data-l="a">
       <li>Asp and Glu are mostly on the inside of the membrane</li>
@@ -411,12 +411,12 @@ TOPCONS2, DeepTMHMM; β-barrels PRED-TMBB2, BOCTOPUS.</p></div>
     <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The positively charged Arg and Lys are concentrated on the inside; this tells the orientation of the protein in the membrane. Asp and Glu are negative.</p></div></details></li>
   <li>Which tools predict β-barrel transmembrane proteins?
     <ul class="opts" data-l="a">
+      <li>ClusPro and ZDOCK</li>
       <li>TMHMM2 and MEMSAT3</li>
       <li>PRED-TMBB2 and BOCTOPUS</li>
       <li>PSIPRED and JPred4</li>
-      <li>ClusPro and ZDOCK</li>
     </ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> TMHMM2 and MEMSAT3 are for α-helical TM proteins; PSIPRED and JPred4 for secondary structure; ClusPro and ZDOCK are docking servers.</p></div></details></li>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> TMHMM2 and MEMSAT3 are for α-helical TM proteins; PSIPRED and JPred4 for secondary structure; ClusPro and ZDOCK are docking servers.</p></div></details></li>
   <li>Why is transmembrane prediction important?
     <ul class="opts" data-l="a">
       <li>TM proteins are easy to crystallise, so predictions are only a check</li>

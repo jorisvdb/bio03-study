@@ -234,68 +234,68 @@ doelkeuze in structurele genomica (hoofdstuk 4.5, niet "het volgende hoofdstuk")
 <ol class="mq">
   <li>Which is <em>not</em> another name for fold recognition?
     <ul class="opts" data-l="a">
+      <li>fold recognition problem</li>
       <li>threading</li>
       <li>inverse folding problem</li>
       <li>ab initio prediction</li>
-      <li>fold recognition problem</li>
     </ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> Ab initio builds a structure from the sequence alone and does not search known folds.</p></div></details></li>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> Ab initio builds a structure from the sequence alone and does not search known folds.</p></div></details></li>
   <li>You have a new sequence with no detectable sequence similarity to any known structure. What should you try first, according to this chapter?
     <ul class="opts" data-l="a">
-      <li>homology modelling with SWISS-MODEL</li>
       <li>fold recognition, e.g. with Phyre2</li>
       <li>give up: it must be a new fold</li>
+      <li>homology modelling with SWISS-MODEL</li>
       <li>copy the PDB structure with the best BLAST hit</li>
     </ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> More than half of such proteins turn out to have a known fold. Homology modelling needs sequence similarity.</p></div></details></li>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> More than half of such proteins turn out to have a known fold. Homology modelling needs sequence similarity.</p></div></details></li>
   <li>About how many folds account for half of all protein superfamilies?
-    <ul class="opts" data-l="a"><li>about 10</li><li>about 100</li><li>about 1000</li><li>about 10 000</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> About 100 folds.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>about 10</li><li>about 1000</li><li>about 100</li><li>about 10 000</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> About 100 folds.</p></div></details></li>
   <li>Two proteins share the same fold because they descend from one ancestor, but BLAST could not detect it. Which explanation is this?
     <ul class="opts" data-l="a"><li>convergent evolution</li><li>divergent evolution</li><li>limited number of folds</li><li>wrong analysis</li></ul>
     <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Divergent evolution: related, but the sequence tools were not sensitive enough.</p></div></details></li>
   <li>Which example does the syllabus give for convergent evolution?
-    <ul class="opts" data-l="a"><li>the TIM fold</li><li>active-site residues of serine proteases</li><li>Greek key barrels in immunoglobulins</li><li>Rosetta fragments</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Convergent examples are mostly small pieces such as active-site residues (serine proteases) or DNA-binding patterns.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>the TIM fold</li><li>Greek key barrels in immunoglobulins</li><li>Rosetta fragments</li><li>active-site residues of serine proteases</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> Convergent examples are mostly small pieces such as active-site residues (serine proteases) or DNA-binding patterns.</p></div></details></li>
   <li>How often do SCOP, CATH and Dali/FSSP classifications agree?
-    <ul class="opts" data-l="a"><li>about 30 %</li><li>about 60 %</li><li>about 90 %</li><li>always</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> 60 %, which supports the "wrong analysis" explanation.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>about 60 %</li><li>always</li><li>about 90 %</li><li>about 30 %</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> 60 %, which supports the "wrong analysis" explanation.</p></div></details></li>
   <li>Why is fold recognition especially useful in the case of divergent evolution?
     <ul class="opts" data-l="a">
-      <li>because the proteins have identical sequences</li>
+      <li>because it then no longer needs a fold library</li>
       <li>because related proteins often also keep parts of their function (active site, cofactors, mechanism)</li>
       <li>because divergent proteins have no loops</li>
-      <li>because it then no longer needs a fold library</li>
+      <li>because the proteins have identical sequences</li>
     </ul>
     <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The real goal is usually function; a related fold hints at a related function.</p></div></details></li>
   <li>The "physical" view of fold recognition is based on:
     <ul class="opts" data-l="a">
-      <li>the native conformation having the lowest free energy (thermodynamic hypothesis)</li>
-      <li>evolutionary relationships between sequences</li>
       <li>X-ray diffraction</li>
       <li>the number of hydrogen bonds in the MSA</li>
+      <li>the native conformation having the lowest free energy (thermodynamic hypothesis)</li>
+      <li>evolutionary relationships between sequences</li>
     </ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> This leads to energy-based methods (threading). Option b is the biological view.</p></div></details></li>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> This leads to energy-based methods (threading). Option d is the biological view.</p></div></details></li>
   <li>Which of these is a fold recognition server?
-    <ul class="opts" data-l="a"><li>MODELLER</li><li>Phyre2</li><li>DisProt</li><li>PROCHECK</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Phyre2 (also MUSTER, GenTHREADER). MODELLER does homology modelling, DisProt is a disorder database, PROCHECK validates structures.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>DisProt</li><li>PROCHECK</li><li>MODELLER</li><li>Phyre2</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> Phyre2 (also MUSTER, GenTHREADER). MODELLER does homology modelling, DisProt is a disorder database, PROCHECK validates structures.</p></div></details></li>
   <li>ROSETTA builds structures from:
-    <ul class="opts" data-l="a"><li>whole domains copied from CATH</li><li>9-residue fragments of experimental structures</li><li>single atoms placed one by one with quantum physics</li><li>NMR conformers</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> 9-residue segments; folding is seen as short segments switching between local structures.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>NMR conformers</li><li>whole domains copied from CATH</li><li>9-residue fragments of experimental structures</li><li>single atoms placed one by one with quantum physics</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> 9-residue segments; folding is seen as short segments switching between local structures.</p></div></details></li>
   <li>Why must ab initio methods simplify the conformational space?
     <ul class="opts" data-l="a">
+      <li>because water has no effect</li>
       <li>because all atoms plus solvent are computationally very demanding</li>
       <li>because proteins have only one possible shape</li>
       <li>because templates are always available</li>
-      <li>because water has no effect</li>
     </ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> Representing all atoms and their interactions is very demanding, and it is not even clear the detail is required.</p></div></details></li>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Representing all atoms and their interactions is very demanding, and it is not even clear the detail is required.</p></div></details></li>
   <li>What is the main advantage of ab initio over homology modelling?
-    <ul class="opts" data-l="a"><li>it is always more accurate</li><li>it does not need a homologous known structure</li><li>it is faster than BLAST</li><li>it gives experimental coordinates</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Homology modelling needs at least one homologous template; ab initio does not, so it complements it.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>it does not need a homologous known structure</li><li>it is always more accurate</li><li>it gives experimental coordinates</li><li>it is faster than BLAST</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> Homology modelling needs at least one homologous template; ab initio does not, so it complements it.</p></div></details></li>
   <li>What did Rosetta@home researchers publish in 2020?
-    <ul class="opts" data-l="a"><li>the first ribosome structure</li><li>10 potent antiviral candidates against SARS-CoV-2</li><li>the AlphaFold database</li><li>a new Bravais lattice</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> A Science paper with 10 potent antiviral candidates against SARS-CoV-2.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>the AlphaFold database</li><li>a new Bravais lattice</li><li>the first ribosome structure</li><li>10 potent antiviral candidates against SARS-CoV-2</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> A Science paper with 10 potent antiviral candidates against SARS-CoV-2.</p></div></details></li>
 </ol>
 
 <nav class="nav" style="margin-top:40px"><a href="9.02_homology_modeling.html">← 9.2 Homology modelling</a><a href="index.html">Chapter 9 index</a><a href="9.04_alphafold_and_ai.html">9.4 AlphaFold and other AI →</a></nav>

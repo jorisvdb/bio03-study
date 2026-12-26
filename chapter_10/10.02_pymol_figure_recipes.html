@@ -291,38 +291,38 @@ score van de lesgever: <strong>10 %</strong> van het totaal. Niet voor BIT@home-
 <div class="mq-tools"><button class="show" type="button">Show all answers</button><button class="hide" type="button">Hide all answers</button></div>
 <ol class="mq">
   <li>Which item was <em>not</em> scored in the sample-exam figures?
-    <ul class="opts" data-l="a"><li>similar orientation and view</li><li>session file and ray-traced PNG</li><li>the number of labels</li><li>sticks + colour</li></ul>
+    <ul class="opts" data-l="a"><li>sticks + colour</li><li>similar orientation and view</li><li>the number of labels</li><li>session file and ray-traced PNG</li></ul>
     <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> Labels were not in the rubric; the other three were.</p></div></details></li>
   <li>4XR7 has 12 chains. What does that mean for your figure?
-    <ul class="opts" data-l="a"><li>the complex has 12 different proteins</li><li>the file holds four copies of the complex; keep one</li><li>you must show all 12 to get the points</li><li>the structure is an NMR ensemble</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Two proteins only (Pan2, Pan3); four copies of a 1 Pan2 + 2 Pan3 complex in the asymmetric unit.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>the structure is an NMR ensemble</li><li>the complex has 12 different proteins</li><li>you must show all 12 to get the points</li><li>the file holds four copies of the complex; keep one</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> Two proteins only (Pan2, Pan3); four copies of a 1 Pan2 + 2 Pan3 complex in the asymmetric unit.</p></div></details></li>
   <li>Where do you find which residues form the linker?
-    <ul class="opts" data-l="a"><li>PyMOL marks linkers automatically</li><li>in the paper (legend, domain scheme), then in the sequence viewer</li><li>in the PNG file</li><li>with util.cbc</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> "Linker" is the authors' definition; PyMOL only gives residue numbers.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>in the paper (legend, domain scheme), then in the sequence viewer</li><li>PyMOL marks linkers automatically</li><li>with util.cbc</li><li>in the PNG file</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> "Linker" is the authors' definition; PyMOL only gives residue numbers.</p></div></details></li>
   <li>You colour the linker orange and then colour chain A marine. What do you see?
-    <ul class="opts" data-l="a"><li>an orange linker</li><li>a marine linker</li><li>a mixed colour</li><li>nothing, the linker is hidden</li></ul>
+    <ul class="opts" data-l="a"><li>nothing, the linker is hidden</li><li>a marine linker</li><li>an orange linker</li><li>a mixed colour</li></ul>
     <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The later command wins; the linker is part of chain A.</p></div></details></li>
   <li>In the detail figure, which partner should get the surface?
-    <ul class="opts" data-l="a"><li>both</li><li>one partner only</li><li>none, surfaces are not allowed</li><li>only the water</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> A surface on both hides the cartoon and sticks that also earn points.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>both</li><li>only the water</li><li>one partner only</li><li>none, surfaces are not allowed</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> A surface on both hides the cartoon and sticks that also earn points.</p></div></details></li>
   <li>Which command pair gives the "ray-traced PNG"?
-    <ul class="opts" data-l="a"><li>save x.pse, then png</li><li>ray 2400, 1800, then png x.png</li><li>orient, then png</li><li>get_view, then save</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Ray-trace first, then save the PNG (or <code>png …, ray=1</code> in one go).</p></div></details></li>
+    <ul class="opts" data-l="a"><li>ray 2400, 1800, then png x.png</li><li>orient, then png</li><li>save x.pse, then png</li><li>get_view, then save</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> Ray-trace first, then save the PNG (or <code>png …, ray=1</code> in one go).</p></div></details></li>
   <li>Which selection shows only the side chains (plus Cα) of the contact residues?
-    <ul class="opts" data-l="a"><li>contact and name N+C+O</li><li>contact and not name N+C+O</li><li>contact and name CA</li><li>not contact</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Leaving out the backbone atoms N, C and O keeps Cα and the side chain.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>contact and name N+C+O</li><li>contact and name CA</li><li>not contact</li><li>contact and not name N+C+O</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> Leaving out the backbone atoms N, C and O keeps Cα and the side chain.</p></div></details></li>
   <li>Why type <code>get_view</code> once the orientation looks like the paper?
-    <ul class="opts" data-l="a"><li>it saves the PNG</li><li>it records the exact view so you can restore it</li><li>it rotates the molecule 90°</li><li>it checks the rubric</li></ul>
+    <ul class="opts" data-l="a"><li>it checks the rubric</li><li>it records the exact view so you can restore it</li><li>it rotates the molecule 90°</li><li>it saves the PNG</li></ul>
     <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Paste the 18 numbers into <code>set_view</code> to get back to the same view.</p></div></details></li>
   <li>Which is allowed in the presentation project?
-    <ul class="opts" data-l="a"><li>screenshots of the structure from the paper</li><li>your own PyMOL figures</li><li>a solo presentation of 30 minutes</li><li>an unpublished structure</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Own PyMOL figures (at least two); duo, ~10 min, a published structure.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>a solo presentation of 30 minutes</li><li>an unpublished structure</li><li>screenshots of the structure from the paper</li><li>your own PyMOL figures</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> Own PyMOL figures (at least two); duo, ~10 min, a published structure.</p></div></details></li>
   <li>How much does the project count towards the total score?
-    <ul class="opts" data-l="a"><li>5 %</li><li>10 %</li><li>25 %</li><li>nothing, it is only peer review</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> 10 % (lecturer's summative grade); the peer review is formative.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>10 %</li><li>nothing, it is only peer review</li><li>5 %</li><li>25 %</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> 10 % (lecturer's summative grade); the peer review is formative.</p></div></details></li>
   <li>Which command lists the chain letters of the selected Cα atoms?
-    <ul class="opts" data-l="a"><li>iterate sel and name CA, print(chain)</li><li>util.cbc</li><li>label sel, chain</li><li>orient sel</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> <code>iterate</code> runs <code>print(chain)</code> for each atom. Labels would write it in the picture, not list it.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>label sel, chain</li><li>orient sel</li><li>iterate sel and name CA, print(chain)</li><li>util.cbc</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> <code>iterate</code> runs <code>print(chain)</code> for each atom. Labels would write it in the picture, not list it.</p></div></details></li>
 </ol>
 
 <nav class="nav" style="margin-top:40px"><a href="10.01_pymol_basics.html">← 10.1 PyMOL basics</a><a href="index.html">Chapter 10 index</a><a href="10.03_database_search_exercises.html">10.3 Database search exercises →</a></nav>

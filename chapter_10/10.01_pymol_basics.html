@@ -322,41 +322,41 @@ ingediend worden.</p></div>
 <div class="mq-tools"><button class="show" type="button">Show all answers</button><button class="hide" type="button">Hide all answers</button></div>
 <ol class="mq">
   <li>Which command downloads a structure from the PDB directly into PyMOL?
-    <ul class="opts" data-l="a"><li>load</li><li>fetch</li><li>save</li><li>get_view</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> <code>fetch</code> downloads; <code>load</code> opens a file already on your computer.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>load</li><li>get_view</li><li>save</li><li>fetch</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> <code>fetch</code> downloads; <code>load</code> opens a file already on your computer.</p></div></details></li>
   <li>You type <code>fetch 4q8j</code> and it fails. Why?
-    <ul class="opts" data-l="a"><li>4Q8J is an NMR structure</li><li>4Q8J is obsolete and replaced by 4XR7</li><li>PDB codes must be typed in capitals</li><li>fetch only works for mmCIF files</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The PDB removed 4Q8J in 2015 and replaced it by 4XR7. Capitals do not matter.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>4Q8J is obsolete and replaced by 4XR7</li><li>4Q8J is an NMR structure</li><li>fetch only works for mmCIF files</li><li>PDB codes must be typed in capitals</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> The PDB removed 4Q8J in 2015 and replaced it by 4XR7. Capitals do not matter.</p></div></details></li>
   <li>In the object panel, <code>(contact)</code> is written in brackets. What is it?
-    <ul class="opts" data-l="a"><li>a hidden object</li><li>a selection</li><li>a deleted chain</li><li>a session file</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Brackets mark a selection: a name for atoms, not a copy of them.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>a deleted chain</li><li>a session file</li><li>a selection</li><li>a hidden object</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> Brackets mark a selection: a name for atoms, not a copy of them.</p></div></details></li>
   <li>Which button in the object panel do you use to add a representation such as cartoon?
     <ul class="opts" data-l="a"><li>A</li><li>S</li><li>H</li><li>L</li></ul>
     <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> S = Show. H = Hide, A = Action, L = Label.</p></div></details></li>
   <li>Which selection means "the whole residues of chain B that have an atom within 4 Å of chain A"?
-    <ul class="opts" data-l="a"><li>chain B and chain A</li><li>byres (chain B within 4 of chain A)</li><li>resi 4 and chain B</li><li>chain B+A</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> <code>within 4 of</code> takes nearby atoms, <code>byres</code> completes them to whole residues. "chain B and chain A" is empty (an atom is in one chain only).</p></div></details></li>
+    <ul class="opts" data-l="a"><li>byres (chain B within 4 of chain A)</li><li>chain B+A</li><li>resi 4 and chain B</li><li>chain B and chain A</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> <code>within 4 of</code> takes nearby atoms, <code>byres</code> completes them to whole residues. "chain B and chain A" is empty (an atom is in one chain only).</p></div></details></li>
   <li>What does <code>util.cbag</code> do?
-    <ul class="opts" data-l="a"><li>colours every chain differently</li><li>colours by element with green carbon atoms</li><li>makes the background green</li><li>colours by B-factor</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Colour by atom, green carbons. Colour by chain is <code>util.cbc</code>.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>colours by B-factor</li><li>colours every chain differently</li><li>colours by element with green carbon atoms</li><li>makes the background green</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> Colour by atom, green carbons. Colour by chain is <code>util.cbc</code>.</p></div></details></li>
   <li>Which selection word picks small ligand molecules, without protein or water?
-    <ul class="opts" data-l="a"><li>polymer</li><li>solvent</li><li>organic</li><li>hydro</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> organic. polymer = chains, solvent = water, hydro = hydrogens.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>solvent</li><li>hydro</li><li>polymer</li><li>organic</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> organic. polymer = chains, solvent = water, hydro = hydrogens.</p></div></details></li>
   <li>You first colour a linker orange, then type <code>util.cbc</code>. What happens to the linker?
-    <ul class="opts" data-l="a"><li>it stays orange</li><li>it gets its chain colour again</li><li>it becomes invisible</li><li>it turns green</li></ul>
+    <ul class="opts" data-l="a"><li>it turns green</li><li>it gets its chain colour again</li><li>it becomes invisible</li><li>it stays orange</li></ul>
     <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> A later colour command overwrites an earlier one. Colour chains first, details last.</p></div></details></li>
   <li>Which command lets you return to exactly the same view later?
-    <ul class="opts" data-l="a"><li>orient</li><li>zoom</li><li>get_view, then set_view with its numbers</li><li>turn y, 90</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> <code>get_view</code> prints 18 numbers; <code>set_view</code> restores them. <code>orient</code> picks a view by itself.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>get_view, then set_view with its numbers</li><li>zoom</li><li>orient</li><li>turn y, 90</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>a.</strong> <code>get_view</code> prints 18 numbers; <code>set_view</code> restores them. <code>orient</code> picks a view by itself.</p></div></details></li>
   <li>What does <code>ray 2400, 1800</code> do?
-    <ul class="opts" data-l="a"><li>saves a session</li><li>renders a high-quality image of 2400 × 1800 pixels</li><li>rotates 2400°</li><li>selects residues 2400 to 1800</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Ray tracing at that size; save it afterwards with <code>png</code>.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>saves a session</li><li>selects residues 2400 to 1800</li><li>renders a high-quality image of 2400 × 1800 pixels</li><li>rotates 2400°</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> Ray tracing at that size; save it afterwards with <code>png</code>.</p></div></details></li>
   <li>Which file lets someone reopen your figure with all colours, selections and the view?
-    <ul class="opts" data-l="a"><li>the .png</li><li>the .pse session</li><li>the .cif file</li><li>the .pdb file</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> The session (.pse). The PNG is only the picture; .cif and .pdb are the structure without your choices.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>the .png</li><li>the .cif file</li><li>the .pdb file</li><li>the .pse session</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>d.</strong> The session (.pse). The PNG is only the picture; .cif and .pdb are the structure without your choices.</p></div></details></li>
   <li>Which representation shows helices as spirals and strands as arrows?
-    <ul class="opts" data-l="a"><li>lines</li><li>sticks</li><li>cartoon</li><li>spheres</li></ul>
-    <details><summary>Answer</summary><div class="ans"><p><strong>c.</strong> Cartoon draws only the backbone path with secondary structure shapes.</p></div></details></li>
+    <ul class="opts" data-l="a"><li>sticks</li><li>cartoon</li><li>spheres</li><li>lines</li></ul>
+    <details><summary>Answer</summary><div class="ans"><p><strong>b.</strong> Cartoon draws only the backbone path with secondary structure shapes.</p></div></details></li>
 </ol>
 
 <nav class="nav" style="margin-top:40px"><a href="../chapter_9/9.05_disordered_proteins.html">← 9.5 Disordered proteins</a><a href="index.html">Chapter 10 index</a><a href="10.02_pymol_figure_recipes.html">10.2 PyMOL figure recipes →</a></nav>
