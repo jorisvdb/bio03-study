@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bragg's law: change the angle</title>
+<link rel="stylesheet" href="anim.css">
+<style>
+.sl { display: grid; grid-template-columns: auto minmax(0, 1fr) 4em; gap: 6px 12px; align-items: center; margin: 10px 0; max-width: 700px; }
+.sl input { width: 100%; }
+.stage svg { max-width: 760px; margin: 0 auto; }
+</style>
+</head>
+<body>
+<main>
+<nav class="nav"><a href="../index.html">← All chapters</a><a href="index.html">Animations</a><a href="../chapter_4/4.01_xray_crystallization.html">Page 4.1 X-rays and crystals</a><a href="../cheatsheet/cs4_determination.html#c-bragg">Cheatsheet 4</a></nav>
+<h1>Bragg's law: change the angle</h1>
+<p class="lede">nλ = 2d sin θ. X-rays reflect on layers of atoms (Dutch: lagen). Move the angle θ: when does the spot (Dutch: vlek) light up? <span class="note">Simplified, no voice. The wavelength λ stays 1.54 Å. Two layers are drawn; the brightness is calculated for six.</span></p>
+<div class="sl">
+<label for="th">Angle θ</label><input type="range" id="th" min="5" max="60" step="0.1" value="10"><span id="thv"></span>
+<label for="ds">Layer distance d</label><input type="range" id="ds" min="2" max="4" step="0.1" value="3"><span id="dv"></span>
+</div>
+<div class="ctrl"><button id="sw" class="play">▶ Play</button><button id="b1">Go to n = 1</button><button id="b2">Go to n = 2</button><button id="b3">Go to n = 3</button></div>
+<div class="stage"><svg viewBox="0 0 680 530" role="img"><title>X-rays reflecting from two crystal layers</title><desc>Two waves reflect from two atom layers. The deeper wave travels an extra distance. A spot lights up when that distance is a whole number of wavelengths.</desc>
+<g id="at"></g>
+<path id="ex" fill="none" stroke="#EF9F27" stroke-width="12" stroke-opacity="0.55" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="w0" fill="none" stroke="#378ADD" stroke-width="2"/><path id="w1" fill="none" stroke="#D85A30" stroke-width="2"/>
+<circle cx="340" cy="44" r="28" fill="#15171f" stroke="#888780" stroke-width="0.5"/><circle id="sp" cx="340" cy="44" r="16" fill="#ffffff"/>
+<text class="sm" x="340" y="90" text-anchor="middle">Spot</text>
+<path id="cv" fill="none" stroke="#7F77DD" stroke-width="1.5"/><line x1="60" x2="620" y1="500" y2="500" stroke="#888780" stroke-width="0.5"/>
+<line id="mk" y1="418" y2="500" stroke="#D85A30" stroke-width="1.5"/><g id="pk"></g>
+<text class="sm" x="60" y="518">5°</text><text class="sm" x="620" y="518" text-anchor="end">60°</text><text class="sm" x="340" y="518" text-anchor="middle">Brightness of the spot at each angle</text>
+</svg></div>
+<div class="text" id="out"></div>
+<ul class="legend">
+  <li><i style="background:#378ADD"></i>wave reflected by the top layer</li>
+  <li><i style="background:#D85A30"></i>wave reflected by the deeper layer</li>
+  <li><i style="background:#EF9F27"></i>extra way of the deeper wave (2d sin θ)</li>
+</ul>
+</main>
+<script>
+const $=i=>document.getElementById(i),LAM=1.54,PX=30,X=340,Y0=225,R=Math.PI/180;let t=0,sweep=false;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const waves=(th,d)=>2*d*Math.sin(th*R)/LAM;
+function bright(m){const a=Math.PI*m,s=Math.sin(a);if(Math.abs(s)<1e-4)return 1;const v=Math.sin(6*a)/(6*s);return v*v;}
+const px=th=>60+(th-5)/55*560;
+function wave(d,th,extra){const c=Math.cos(th*R),s=Math.sin(th*R),k=2*Math.PI/(LAM*PX),D=d*PX,h=extra?D*s:0,y=Y0+(extra?D:0),L=250;let p='';
+for(let q=-L;q<=L;q+=2){const A=7*Math.sin(k*(q+h)-t),bx=X+q*c,by=q<0?y+q*s:y-q*s,nx=q<0?-s:s,ny=c;p+=(p?'L':'M')+(bx+A*nx).toFixed(1)+' '+(by+A*ny).toFixed(1);}return p;}
+function paint(){const th=+$('th').value,d=+$('ds').value;$('w0').setAttribute('d',wave(d,th,false));$('w1').setAttribute('d',wave(d,th,true));}
+function peak(n,d){const s=n*LAM/(2*d);return s<=1?Math.asin(s)/R:null;}
+function update(){const th=+$('th').value,d=+$('ds').value,m=waves(th,d),I=bright(m),D=d*PX,c=Math.cos(th*R),s=Math.sin(th*R),h=D*s,y=Y0+D;
+$('thv').textContent=th.toFixed(1)+'°';$('dv').textContent=d.toFixed(1)+' Å';
+$('ex').setAttribute('d',`M${X-h*c} ${y-h*s}L${X} ${y}L${X+h*c} ${y-h*s}`);
+let a='';for(const yy of [Y0,y])for(let i=-5;i<=5;i++)a+=`<circle cx="${X+i*54}" cy="${yy}" r="6" fill="#888780" fill-opacity="0.55"/>`;
+a+=`<line x1="640" x2="640" y1="${Y0}" y2="${y}" stroke="#888780"/><text class="sm" x="650" y="${(Y0+y)/2+4}">d</text>`;$('at').innerHTML=a;
+$('sp').setAttribute('opacity',I.toFixed(3));$('mk').setAttribute('x1',px(th));$('mk').setAttribute('x2',px(th));
+let p='';for(let q=5;q<=60;q+=0.2)p+=(p?'L':'M')+px(q).toFixed(1)+' '+(500-70*bright(waves(q,d))).toFixed(1);$('cv').setAttribute('d',p);
+let l='';[1,2,3,4].forEach(n=>{const q=peak(n,d);if(q&&q>=5&&q<=60)l+=`<text class="sm" x="${px(q)}" y="412" text-anchor="middle">n = ${n}</text>`;});$('pk').innerHTML=l;
+const n=Math.round(m),on=I>0.6&&n>0;
+const w=m.toFixed(2),nlw=w.replace('.',',');
+$('out').innerHTML='<h2>'+(on?'In step: bright spot (n = '+n+')':'Not in step: no spot')+'</h2><p>Extra way of the deeper wave: 2d sin θ = 2 × '+d.toFixed(1)+' × sin '+th.toFixed(1)+'° = '+(2*d*s).toFixed(2)+' Å = <b>'+w+' wavelengths</b>. '+(on?'That is (almost) a whole number, so the waves of all layers add up.':'That is not a whole number, so the waves of all the layers cancel out.')+'</p><p class="nl">De diepere golf legt '+nlw+' golflengtes extra af: '+(on?'(bijna) een geheel getal, dus de golven versterken elkaar tot een heldere vlek.':'geen geheel getal, dus de golven doven elkaar uit.')+'</p>';paint();}
+function go(n){sweep=false;$('sw').textContent='▶ Play';const q=peak(n,+$('ds').value);if(q&&q<=60){$('th').value=q.toFixed(1);update();}else $('out').innerHTML='<h2>n = '+n+' is out of reach</h2><p>With this d it needs an angle above 60°, outside this slider. Make d larger.</p><p class="nl">Met deze d is de hoek groter dan 60°. Maak d groter.</p>';}
+$('th').oninput=()=>{sweep=false;$('sw').textContent='▶ Play';update();};$('ds').oninput=update;[1,2,3].forEach(n=>$('b'+n).onclick=()=>go(n));
+$('sw').onclick=()=>{sweep=!sweep;$('sw').textContent=sweep?'⏸ Pause':'▶ Play';if(sweep&&+$('th').value>=60)$('th').value=5;};
+let last=0;function tick(now){const dt=Math.min(50,now-last);last=now;if(!still)t+=dt*0.004;if(sweep){acc+=dt*0.004;if(acc>=0.1){$('th').value=(+$('th').value+acc).toFixed(1);acc=0;if(+$('th').value>=60){sweep=false;$('sw').textContent='▶ Play';}update();}}else if(!still)paint();requestAnimationFrame(tick);}
+let acc=0;update();requestAnimationFrame(tick);
+</script>
+</body>
+</html>
